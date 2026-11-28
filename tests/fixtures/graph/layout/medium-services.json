@@ -1,8 +1,9 @@
 {
-  "schema": "diagram.graph-layout/v2",
+  "schema": "diagram.graph-layout/v3",
   "cloud": "aws",
   "mode": "full",
   "level": "services",
+  "view": "default",
   "focus": null,
   "compared": false,
   "width": 1400,

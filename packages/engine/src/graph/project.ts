@@ -4,11 +4,28 @@
 import { type GraphFinding, SEVERITIES, type Severity, tally } from "./findings.ts";
 import { diffNormal } from "./diff.ts";
 import { DEFAULT_GLUE, type GlueRule } from "./glue.ts";
-import { atLevel, cutView, focusView } from "./levels.ts";
+import { atLevel, collapseOutside, cutView, focusView, GraphViewError } from "./levels.ts";
+import { inferPlacement, networkView, type Placement } from "./network.ts";
 import { compareText, type NormalGraph, type NormalNode, normalizeGraph } from "./normalize.ts";
 import type { GraphDocument } from "./schema.ts";
+import { securityView } from "./security.ts";
 import { serviceOf } from "./services.ts";
-import type { EdgeStatus, FocusOptions, GraphLevel, GraphStatus, GraphView, ViewEdge, ViewGroup, ViewNode } from "./view.ts";
+import {
+  EDGE_KINDS,
+  type EdgeKind,
+  type EdgeStatus,
+  type FocusOptions,
+  GRAPH_VIEWS,
+  type GraphLevel,
+  type GraphStatus,
+  type GraphView,
+  type GraphViewKind,
+  UNPLACED_MODES,
+  type UnplacedMode,
+  type ViewEdge,
+  type ViewGroup,
+  type ViewNode,
+} from "./view.ts";
 
 /**
  * The drawing of an estate before any drawing: what is in the picture, how it nests
@@ -54,6 +71,16 @@ export type ProjectOptions = {
    * are added up. Ids of the cards that stand for several resources are `a0`, `a1`, and `aggregate` lists the ids they stand for.
    */
   level?: GraphLevel;
+  /**
+   * What the picture is about. `default` is the estate with its accounts, environments and module calls as boxes. `network` shows how it sits in its
+   * networks: an account, then its VPCs (VNets, VPC networks), their subnets and the resources placed in them, with the gateways in a row at the edge
+   * of their network and what is in no network in a box of its own (see `unplaced`). `security` keeps only identity and security resources and
+   * what refers to them or is referred to by them, with each reference named where the types say what it is. It combines with `level`, `focus`,
+   * `delta` and `findings`: the view is applied to the picture that `delta` leaves, then `level`, then `focus`. Default `default`.
+   */
+  view?: GraphViewKind;
+  /** The Network view: what to do with resources that are in no network. `collapse` (the default) folds them into one card per service at the detailed level, `show` draws each one, `hide` leaves them out. */
+  unplaced?: UnplacedMode;
   /** Draw only this node, the nodes within `hops` references of it (either direction) and the boxes around them. Applied after `level` and `delta`. */
   focus?: FocusOptions;
   findings?: readonly GraphFinding[];
@@ -154,9 +181,14 @@ function placeFindings(head: NormalGraph, findings: readonly GraphFinding[], res
 
 export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): GraphView {
   if (options.delta && options.base === undefined) throw new Error("a delta view needs a base graph to compare with");
+  const kind = options.view ?? "default";
+  if (!GRAPH_VIEWS.includes(kind)) throw new GraphViewError(`view must be one of ${GRAPH_VIEWS.join(", ")}`);
+  const unplacedMode = options.unplaced ?? "collapse";
+  if (!UNPLACED_MODES.includes(unplacedMode)) throw new GraphViewError(`unplaced must be one of ${UNPLACED_MODES.join(", ")}`);
   const glue = options.glue === undefined ? DEFAULT_GLUE : options.glue;
-  const head = normalizeGraph(doc, glue);
-  const base = options.base ? normalizeGraph(options.base, glue) : undefined;
+  const bridge = { bridge: kind === "security" ? EDGE_KINDS : kind === "network" ? (["applied"] as const) : [] };
+  const head = normalizeGraph(doc, glue, bridge);
+  const base = options.base ? normalizeGraph(options.base, glue, bridge) : undefined;
   const diff = base ? diffNormal(base, head) : undefined;
 
   // Everything in either graph, with what became of it.
@@ -168,9 +200,22 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   }
   for (const node of diff?.nodes.removed ?? []) entries.set(node.key, { node, status: "removed" });
 
-  const edges = new Map<string, { from: string; to: string; status: EdgeStatus }>();
+  const edges = new Map<string, { from: string; to: string; status: EdgeStatus; kind?: EdgeKind }>();
   for (const [key, edge] of head.edges) edges.set(key, { ...edge, status: base && !base.edges.has(key) ? "added" : "unchanged" });
   for (const [key, edge] of base?.edges ?? []) if (!head.edges.has(key)) edges.set(key, { ...edge, status: "removed" });
+
+  // The Network view places resources by what they refer to, so it reads the whole estate, not the part a delta draws.
+  const netPlacement = new Map<string, Placement>();
+  if (kind === "network") {
+    const keys = [...entries.keys()].filter((key) => entries.get(key)?.node.kind === "resource").sort(compareText);
+    const items = keys.flatMap((key, order) => {
+      const node = entries.get(key)?.node;
+      if (node === undefined) return [];
+      const service = serviceOf(node.type ?? "");
+      return [{ key, account: node.account, type: node.type ?? "", service: service.id, category: service.category, order }];
+    });
+    for (const [key, at] of inferPlacement(items, [...edges.values()])) netPlacement.set(key, at);
+  }
 
   // Delta: the changes, and the nodes one reference from them.
   const shown = new Map(entries);
@@ -188,6 +233,14 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
     for (const key of context) {
       const entry = shown.get(key);
       if (entry) shown.set(key, { ...entry, status: "context" });
+    }
+    // A network that holds a changed resource is drawn around it, whether or not it changed.
+    // A copy of the keys: the loop adds containers to `shown` as it goes.
+    for (const key of Array.from(shown.keys())) {
+      for (const container of [netPlacement.get(key)?.vpc, netPlacement.get(key)?.subnet]) {
+        const entry = container === undefined ? undefined : entries.get(container);
+        if (container !== undefined && entry !== undefined && !shown.has(container)) shown.set(container, { ...entry, status: "context" });
+      }
     }
   }
 
@@ -304,10 +357,10 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
     .flatMap((e) => {
       const from = nodeId.get(e.from);
       const to = nodeId.get(e.to);
-      return from !== undefined && to !== undefined ? [{ from, to, status: e.status, at: [nodeIndex.get(e.from) ?? 0, nodeIndex.get(e.to) ?? 0] as const }] : [];
+      return from !== undefined && to !== undefined ? [{ from, to, status: e.status, kind: e.kind ?? "reference", at: [nodeIndex.get(e.from) ?? 0, nodeIndex.get(e.to) ?? 0] as const }] : [];
     })
     .sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1])
-    .map(({ from, to, status }) => ({ from, to, status, count: 1 }));
+    .map(({ from, to, status, kind: edgeKind }): ViewEdge => ({ from, to, status, count: 1, kind: edgeKind }));
 
   const hiddenCounts = new Map<string, number>();
   for (const n of head.hidden) hiddenCounts.set(n.type ?? "", (hiddenCounts.get(n.type ?? "") ?? 0) + 1);
@@ -320,11 +373,12 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   }
 
   const view: GraphView = {
-    schema: "diagram.graph-view/v2",
+    schema: "diagram.graph-view/v3",
     cloud: doc.cloud,
     ...(options.title !== undefined && { title: options.title }),
     mode: options.delta ? "delta" : "full",
     level: "detailed",
+    view: "default",
     compared: base !== undefined,
     groups,
     nodes,
@@ -346,6 +400,17 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   };
   // The level and the focus change which cards there are, so the cut is of what is left: an estate of ten thousand
   // resources is whole at the Overview level.
-  const leveled = atLevel(view, options.level ?? "detailed");
+  const placedById = new Map<string, Placement>();
+  for (const [key, at] of netPlacement) {
+    const id = nodeId.get(key);
+    if (id === undefined) continue;
+    const vpc = at.vpc === undefined ? undefined : nodeId.get(at.vpc);
+    const subnet = at.subnet === undefined ? undefined : nodeId.get(at.subnet);
+    placedById.set(id, { ...(vpc !== undefined && { vpc }), ...(subnet !== undefined && { subnet }) });
+  }
+  const level = options.level ?? "detailed";
+  const shaped = kind === "network" ? networkView(view, doc.cloud, placedById, unplacedMode) : kind === "security" ? securityView(view) : view;
+  const levelled = atLevel(shaped, level);
+  const leveled = kind === "network" && unplacedMode === "collapse" && level === "detailed" ? collapseOutside(levelled) : levelled;
   return cutView(options.focus === undefined ? leveled : focusView(leveled, options.focus), options.maxNodes ?? MAX_GRAPH_NODES);
 }

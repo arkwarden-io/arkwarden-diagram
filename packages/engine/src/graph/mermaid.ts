@@ -1,6 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { EDGE_LABELS } from "./edge-kinds.ts";
 import { kindOf } from "./layout-view.ts";
 import type { EdgeStatus, GraphStatus, GraphView, ViewGroup, ViewNode } from "./view.ts";
 
@@ -59,8 +60,11 @@ export function renderGraphMermaid(view: GraphView): string {
   const emit = (group: ViewGroup, depth: number) => {
     const pad = "  ".repeat(depth);
     lines.push(`${pad}subgraph ${group.id}["${text(groupTitle(group))}"]`);
+    const opened = lines.length;
     for (const child of view.groups) if (child.parent === group.id) emit(child, depth + 1);
     for (const node of view.nodes) if (node.group === group.id) lines.push(nodeLine(node, `${pad}  `));
+    // A subgraph holds at least one node in Mermaid: a VPC or subnet with nothing in it says what it is.
+    if (lines.length === opened) lines.push(`${pad}  ${group.id}_self["${text(group.resource?.type ?? group.kind)}"]`);
     lines.push(`${pad}end`);
   };
   for (const group of view.groups) if (group.parent === null) emit(group, 1);
@@ -75,7 +79,8 @@ export function renderGraphMermaid(view: GraphView): string {
   const linkStyles: string[] = [];
   view.edges.forEach((edge, i) => {
     const link = LINK[edge.status];
-    lines.push(`  ${edge.from} ${link.arrow}${edge.count > 1 ? `|"×${edge.count}"|` : ""} ${edge.to}`);
+    const words = [EDGE_LABELS[edge.kind], edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
+    lines.push(`  ${edge.from} ${link.arrow}${words === "" ? "" : `|"${text(words)}"|`} ${edge.to}`);
     if (link.style) linkStyles.push(`  linkStyle ${i} ${link.style}`);
   });
   lines.push(...linkStyles);

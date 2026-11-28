@@ -143,6 +143,8 @@ terragram graph graph.json --findings ocsf-findings.json       # lay findings ov
 terragram graph graph.json --level services                     # "Lambda x12" instead of twelve cards
 terragram graph graph.json --level overview                     # one card per group, counted by category
 terragram graph graph.json --focus n28 --hops 2                 # one node and what is within 2 references of it
+terragram graph graph.json --view network                       # accounts, VPCs, subnets and what is placed in them
+terragram graph graph.json --view security                      # identity and security resources and what touches them
 ```
 
 An account (or subscription, or project) is a box, an environment is a box inside it when the graph
@@ -214,6 +216,25 @@ an id of the picture with the same level, comparison and delta (`n12`; `a0` for 
 Ids do not change with the focus, so a viewer that draws a picture can ask for a focus on a node it drew. A focus on a node the picture does not have is a
 `GraphViewError` (exit 2 in the CLI). The focus is applied after the level and the delta, so it works with both.
 
+**Views.** `--view default|network|security` (`view`) chooses what the picture is about, and combines with `--level`, `--focus`, `--base` and `--delta` (the view is applied to the
+picture the delta leaves, then the level, then the focus). `graph/v1` has no attribute values, tags or edge kinds, so both views are read from resource types, the service table and the references the graph has.
+
+- **Network** shows containment: the account (or subscription, or project), then its VPCs (VNets, VPC networks), then their subnets, then the resources placed in them. A VPC and a subnet are boxes that carry the
+  resource's status and findings and say which resource they are (`resource`); every other resource is a card with the id it has in the default picture. Placement is inferred. A subnet is in the VPC it refers to, or is referred to by.
+  A resource that refers to exactly one subnet is in it; one that refers to several subnets of one VPC, or to a VPC and no subnet, is in the VPC. A resource also takes the placement of the *carrier* it refers to, one step and no further: a
+  network interface, a security group, a route table, an elastic IP, a database subnet group (`*_subnet_group`), so an instance is in the subnet of its network interface and a function in the VPC of its security group, while its IAM role is not placed.
+  A listener takes the placement of its load balancer and a Cloud NAT that of its router, and a network security group that of the subnets an association (hidden glue) applies it to. **Gateways** (internet, NAT, VPN, transit, peering, load balancer, firewall, private endpoint, interconnect, bastion, router; the table is `networkRoleOf`)
+  are drawn in a row across the top of their VPC box (`edge`), or of the account's box when they are in no VPC; so are network services that face a network (DNS, a CDN, an API front door, a global load balancer). Whatever else is in no network is
+  in the box **Not in a network**, folded into one card per service (`--unplaced collapse`, the default), drawn card by card (`--unplaced show`) or left out (`--unplaced hide`; the footer counts them). A reference that ends at a VPC or a subnet is not a line
+  (the nesting says it, or a line cannot end at a box); `network.contained` counts them, so every resource and every reference of the default picture is accounted for. Environment and module boxes are not drawn in this view (a card still says its environment).
+  With `--delta`, a VPC and a subnet that hold something that changed are drawn around it.
+- **Security** keeps the identity and security resources of the picture (the `identity` category of the service table: IAM, roles and policies, managed identities, service accounts, Key Vault, KMS, Secrets Manager, WAF, Cloud Armor, Entra ID, ...,
+  and security groups, network security groups, firewall rules and policies) and the resources one reference from them, in either direction, drawn fainter (`relation: "adjacent"`). Only the references that touch an identity or security resource are drawn.
+  A resource with findings is outlined in its worst severity and keeps its count; the footer says how many findings sit on resources the view leaves out. Each reference is named where the two types say what it is (`edge.kind`, written on the line): `runs-as`
+  (a workload and its role, service account or managed identity), `encrypted-by`, `secret`, `protected-by` (a security group, WAF or firewall), `policy`, `member`, `grant` (a role assignment or an IAM binding), `allow` and `applied`; any other is `reference`.
+  A glue resource that joins two others (an IAM policy attachment, a group membership, a Google IAM binding, a security group association) is still hidden, but its two sides are drawn to each other with the kind of the glue. The engine's typed access edges
+  (`runs-as`, read, write, admin) live in the architecture model, not in `graph/v1`, so they are not used here.
+
 **Services and icons.** Each node has a `service` id from the engine's own table of Terraform resource types (`aws_db_instance` and `aws_rds_cluster` are `aws.rds`,
 `azurerm_mssql_server` is `azure.sql`, `google_container_cluster` is `gcp.gke`; 217 services: 110 AWS, 62 Azure, 45 Google Cloud, every type
 infraharvest can import included, which `tests/graph-services.test.ts` checks). `serviceOf(type)` returns the id, a name and a category; a type the table does not know
@@ -232,9 +253,9 @@ finding markers become words in the text; a removed card is struck through and d
 shape's name (draw.io's own AWS 19, Azure 2 and Google Cloud 3 libraries; `drawioIconStyle(service)`) in a small cell inside it, and draw.io draws it from its own library:
 the file holds no art. A service draw.io has no shape for keeps the plain card.
 
-In code, import `terragram-engine/graph`: `parseGraphDocument`, `projectGraph(doc, { level, focus, base, delta, findings, ... })` (a view
+In code, import `terragram-engine/graph`: `parseGraphDocument`, `projectGraph(doc, { view, unplaced, level, focus, base, delta, findings, ... })` (a view
 model), `renderGraphSvg(view, { aspect, icon })`, `renderGraphDrawio(view)`, `renderGraphMermaid(view)`, `layoutGraphDocument(doc, options)` (the picture as
-`diagram.graph-layout/v2` data), `serviceOf(type)` and `diffGraphs(base, head)`.
+`diagram.graph-layout/v3` data), `serviceOf(type)` and `diffGraphs(base, head)`.
 
 ## Schemas
 

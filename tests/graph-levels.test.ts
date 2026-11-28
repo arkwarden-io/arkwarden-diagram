@@ -69,7 +69,7 @@ describe("level: detailed", () => {
     const view = projectGraph(medium);
     assert.equal(view.level, "detailed");
     assert.deepEqual(projectGraph(medium, { level: "detailed" }), view);
-    assert.equal(view.schema, "diagram.graph-view/v2");
+    assert.equal(view.schema, "diagram.graph-view/v3");
     assert.equal(aggregates(view).length, 0);
     assert.ok(view.edges.every((e) => e.count === 1));
     assert.ok(view.nodes.every((n) => /^n\d+$/.test(n.id) && n.service.length > 0));

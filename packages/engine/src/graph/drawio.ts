@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { drawioIconStyle } from "./drawio-shapes.ts";
+import { EDGE_LABELS } from "./edge-kinds.ts";
 import { type Box, layoutGraph, type LayoutOptions } from "./layout.ts";
 import { kindOf } from "./layout-view.ts";
 import { GRAPH_CATEGORIES } from "./services.ts";
@@ -164,6 +165,7 @@ export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}):
 
     view.edges.forEach((edge, i) => {
       const line = EDGE_STYLE[edge.status];
+      const words = [EDGE_LABELS[edge.kind], edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
       const css = style({
         curved: 1,
         endArrow: "block",
@@ -172,11 +174,11 @@ export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}):
         strokeWidth: line.width,
         dashed: line.dash ? 1 : undefined,
         dashPattern: line.dash,
-        ...(edge.count > 1 && { fontSize: 10, fontStyle: 1, fontColor: INK, labelBackgroundColor: "#faf8f4" }),
+        ...(words !== "" && { fontSize: 10, fontStyle: 1, fontColor: INK, labelBackgroundColor: "#faf8f4" }),
       });
       const waypoints = (layout.edges[i] ?? []).slice(1, -1);
       const points = waypoints.length === 0 ? "" : `<Array as="points">${waypoints.map((p) => `<mxPoint x="${p.x}" y="${p.y}"/>`).join("")}</Array>`;
-      cells.push(`<mxCell id="e${i}" value="${edge.count > 1 ? attr(`×${edge.count}`) : ""}" style="${css}" edge="1" source="${attr(edge.from)}" target="${attr(edge.to)}" parent="1"><mxGeometry relative="1" as="geometry">${points}</mxGeometry></mxCell>`);
+      cells.push(`<mxCell id="e${i}" value="${attr(words)}" style="${css}" edge="1" source="${attr(edge.from)}" target="${attr(edge.to)}" parent="1"><mxGeometry relative="1" as="geometry">${points}</mxGeometry></mxCell>`);
     });
   } else {
     cells.push(textCell("empty", view.mode === "delta" ? "No changes." : "No resources to draw.", 24, top + 24, width, false));

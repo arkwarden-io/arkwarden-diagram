@@ -1,8 +1,10 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { BRIDGES } from "./edge-kinds.ts";
 import { type GlueRule, glueMatcher } from "./glue.ts";
 import type { GraphDocument } from "./schema.ts";
+import type { EdgeKind } from "./view.ts";
 
 /**
  * A graph document with its positional indexes replaced by keys that name a node
@@ -52,7 +54,7 @@ export type NormalGraph = {
   /** Everything drawn, resources and module calls, by key in key order. */
   nodes: Map<string, NormalNode>;
   /** The references between them, glue folded away, by key in key order. */
-  edges: Map<string, { from: string; to: string }>;
+  edges: Map<string, { from: string; to: string; kind?: EdgeKind }>;
   /** The glue resources, in key order: not drawn, but findings on them count for their container. */
   hidden: NormalNode[];
 };
@@ -61,7 +63,16 @@ const resourceKey = (n: { account: string; type?: string | undefined; id?: strin
 
 const placeAddressOf = (n: GraphDocument["nodes"][number]) => (n.kind === "module" ? n.module_address : n.address);
 
-export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | false): NormalGraph {
+export type NormalizeOptions = {
+  /**
+   * Draw the two sides of a glue resource that joins them (a policy attachment, a security group association) to each
+   * other with a line of the glue's kind (see {@link BRIDGES}), instead of only hiding the glue, for the kinds named. The Security
+   * view asks for all of them, and the Network view for `applied`, so that a network security group is placed with the subnets it is applied to.
+   */
+  bridge?: readonly EdgeKind[];
+};
+
+export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | false, options: NormalizeOptions = {}): NormalGraph {
   const isGlue = glueMatcher(glue);
 
   // Module calls first, numbered by what they contain, so a resource can name its call.
@@ -154,7 +165,7 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
   }
 
   // A line from a drawn node to a drawn node, directly or through glue alone.
-  const edges = new Map<string, { from: string; to: string }>();
+  const edges = new Map<string, { from: string; to: string; kind?: EdgeKind }>();
   for (const from of keys) {
     if (hiddenKeys.has(from)) continue;
     const seen = new Set<string>([from]);
@@ -167,6 +178,29 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
       }
     };
     walk(from);
+  }
+
+  if (options.bridge !== undefined && options.bridge.length > 0) {
+    const adjacent = new Map<string, Set<string>>();
+    const join = (a: string, b: string) => adjacent.set(a, (adjacent.get(a) ?? new Set()).add(b));
+    for (const [from, tos] of successors) {
+      for (const to of tos) {
+        join(from, to);
+        join(to, from);
+      }
+    }
+    for (const key of hiddenKeys) {
+      const glueType = all.get(key)?.type ?? "";
+      const family = BRIDGES.find((b) => b.glue(glueType));
+      if (family === undefined || !options.bridge.includes(family.kind)) continue;
+      const sides = [...(adjacent.get(key) ?? [])].filter((k) => !hiddenKeys.has(k) && all.get(k)?.kind === "resource").sort(compareText);
+      const lead = sides.find((k) => family.lead(all.get(k)?.type ?? "")) ?? sides[0];
+      if (lead === undefined) continue;
+      for (const other of sides) {
+        if (other === lead) continue;
+        edges.set(`${lead} -> ${other}`, { from: lead, to: other, kind: family.kind });
+      }
+    }
   }
 
   const nodes = new Map<string, NormalNode>();

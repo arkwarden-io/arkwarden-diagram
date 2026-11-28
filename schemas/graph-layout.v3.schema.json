@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/arkwarden-io/arkwarden-diagram/schemas/graph-layout.v2.schema.json",
-  "title": "Estate graph layout (diagram.graph-layout/v2)",
+  "$id": "https://github.com/arkwarden-io/arkwarden-diagram/schemas/graph-layout.v3.schema.json",
+  "title": "Estate graph layout (diagram.graph-layout/v3)",
   "description": "An infraharvest graph/v1 estate laid out as plain data: nodes and boxes with their rectangles, edges with their routes, and the badges (change, findings) each carries. These are the coordinates the engine's SVG is drawn from, so a viewer that places them draws the same picture. Every string is plain text, never markup. At most 1000 nodes; `cut` says when an estate was cut.",
   "type": "object",
   "properties": {
     "schema": {
       "type": "string",
-      "const": "diagram.graph-layout/v2"
+      "const": "diagram.graph-layout/v3"
     },
     "cloud": {
       "type": "string",
@@ -35,6 +35,101 @@
         "detailed"
       ],
       "description": "How much is drawn: `detailed` a node per resource, `services` a node per service in a box (`Lambda ×12`), `overview` a node per group, with its resources counted by category."
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "default",
+        "network",
+        "security"
+      ],
+      "description": "What the picture is about: `default` the estate in its accounts, environments and module calls; `network` its VPCs, subnets and what is placed in them; `security` only identity and security resources and what is one reference from them."
+    },
+    "network": {
+      "description": "Present in the `network` view.",
+      "type": "object",
+      "properties": {
+        "unplaced": {
+          "type": "string",
+          "enum": [
+            "collapse",
+            "show",
+            "hide"
+          ],
+          "description": "What was done with the resources that are in no network: folded into a card per service, drawn each, or left out."
+        },
+        "inSubnet": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Resources placed in a subnet box (not counting the subnets)."
+        },
+        "inNetwork": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Resources placed in a VPC, VNet or VPC network box but in no subnet."
+        },
+        "atEdge": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Gateways, and network resources that are in no network, in a row at the edge of a network or an account."
+        },
+        "outside": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Resources in the box of those that are in no network."
+        },
+        "hidden": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Resources left out because `unplaced` is `hide`."
+        },
+        "contained": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "References that end at a VPC or a subnet: each is a box, so the nesting says them (an instance to its subnet) or they cannot be drawn as a line. Not in `edges`."
+        }
+      },
+      "required": [
+        "unplaced",
+        "inSubnet",
+        "inNetwork",
+        "atEdge",
+        "outside",
+        "hidden",
+        "contained"
+      ]
+    },
+    "security": {
+      "description": "Present in the `security` view.",
+      "type": "object",
+      "properties": {
+        "subjects": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Identity and security resources drawn."
+        },
+        "adjacent": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Resources drawn because they are one reference from a subject."
+        },
+        "left": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Resources of the picture that are neither, and are not drawn."
+        },
+        "findingsLeft": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Findings that sit on those resources."
+        }
+      },
+      "required": [
+        "subjects",
+        "adjacent",
+        "left",
+        "findingsLeft"
+      ]
     },
     "focus": {
       "anyOf": [
@@ -156,9 +251,13 @@
             "enum": [
               "scope",
               "environment",
-              "module"
+              "module",
+              "network",
+              "subnet",
+              "edge",
+              "outside"
             ],
-            "description": "An account, subscription or project; an environment; a module call."
+            "description": "An account, subscription or project; an environment; a module call. In the `network` view also a VPC, VNet or VPC network (`network`); a subnet; the row of gateways at the edge of a network or an account (`edge`); the resources that are in no network (`outside`)."
           },
           "label": {
             "type": "string"
@@ -170,6 +269,26 @@
           "heading": {
             "type": "string",
             "description": "The text the SVG writes on the box's top edge."
+          },
+          "resource": {
+            "description": "A `network` or `subnet` box stands for a resource: its id in the default picture, its type and service. Its badges are the resource's.",
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "service": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "node",
+              "type",
+              "service"
+            ]
           },
           "parent": {
             "description": "The id of the box this one is inside.",
@@ -346,6 +465,31 @@
                   "symbol"
                 ]
               }
+            ]
+          },
+          "gateway": {
+            "description": "The `network` view: this node is a gateway at the edge of a network, and of what kind.",
+            "type": "string",
+            "enum": [
+              "internet",
+              "nat",
+              "vpn",
+              "transit",
+              "peering",
+              "loadbalancer",
+              "firewall",
+              "endpoint",
+              "interconnect",
+              "bastion",
+              "router"
+            ]
+          },
+          "relation": {
+            "description": "The `security` view: `subject` is an identity or security resource, `adjacent` one that refers to one or is referred to by one (a viewer may draw it fainter).",
+            "type": "string",
+            "enum": [
+              "subject",
+              "adjacent"
             ]
           },
           "aggregate": {
@@ -596,7 +740,23 @@
           },
           "kind": {
             "type": "string",
-            "const": "reference"
+            "enum": [
+              "reference",
+              "runs-as",
+              "encrypted-by",
+              "secret",
+              "protected-by",
+              "policy",
+              "member",
+              "grant",
+              "allow",
+              "applied"
+            ],
+            "description": "What the reference means where the picture knows (`runs-as`, `encrypted-by`, `policy`, ...); `reference` otherwise, and for a line that stands for references of different kinds."
+          },
+          "label": {
+            "description": "The words the SVG writes on a line whose kind has some.",
+            "type": "string"
           },
           "status": {
             "type": "string",
@@ -750,6 +910,7 @@
     "cloud",
     "mode",
     "level",
+    "view",
     "focus",
     "compared",
     "width",

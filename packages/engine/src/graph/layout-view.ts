@@ -3,6 +3,7 @@
 
 import { z } from "zod";
 
+import { EDGE_LABELS } from "./edge-kinds.ts";
 import { SEVERITIES } from "./findings.ts";
 import { checkIcon, type IconResolver } from "./icons.ts";
 import { layoutGraph, type LayoutOptions, type Point } from "./layout.ts";
@@ -10,7 +11,7 @@ import { projectGraph, type ProjectOptions } from "./project.ts";
 import type { GraphDocument } from "./schema.ts";
 import { GRAPH_CATEGORIES } from "./services.ts";
 import { cleanText, clip, footerLines, headerLines } from "./text.ts";
-import { GRAPH_LEVELS, type GraphView } from "./view.ts";
+import { EDGE_KINDS, GATEWAY_KINDS, GRAPH_LEVELS, GRAPH_VIEWS, type GraphView, UNPLACED_MODES } from "./view.ts";
 
 /**
  * Where everything of an estate sits, as plain data: `diagram.graph-layout/v1`. The SVG, draw.io file and Mermaid
@@ -28,12 +29,13 @@ import { GRAPH_LEVELS, type GraphView } from "./view.ts";
  * - Deterministic: the same document and options give the same bytes, whatever order the document lists its nodes in.
  */
 
-export const GRAPH_LAYOUT_SCHEMA = "diagram.graph-layout/v2";
+export const GRAPH_LAYOUT_SCHEMA = "diagram.graph-layout/v3";
 
 const severity = z.enum(SEVERITIES);
 const status = z.enum(["unchanged", "context", "added", "removed", "changed"]);
 const category = z.enum(GRAPH_CATEGORIES);
 const level = z.enum(GRAPH_LEVELS);
+const viewKind = z.enum(GRAPH_VIEWS);
 const rect = { x: z.number().int(), y: z.number().int(), width: z.number().int().min(0), height: z.number().int().min(0) };
 
 const findingBadge = z
@@ -55,6 +57,28 @@ export const graphLayoutSchema = z.object({
   title: z.string().optional(),
   mode: z.enum(["full", "delta"]),
   level: level.describe("How much is drawn: `detailed` a node per resource, `services` a node per service in a box (`Lambda ×12`), `overview` a node per group, with its resources counted by category."),
+  view: viewKind.describe("What the picture is about: `default` the estate in its accounts, environments and module calls; `network` its VPCs, subnets and what is placed in them; `security` only identity and security resources and what is one reference from them."),
+  network: z
+    .object({
+      unplaced: z.enum(UNPLACED_MODES).describe("What was done with the resources that are in no network: folded into a card per service, drawn each, or left out."),
+      inSubnet: z.number().int().min(0).describe("Resources placed in a subnet box (not counting the subnets)."),
+      inNetwork: z.number().int().min(0).describe("Resources placed in a VPC, VNet or VPC network box but in no subnet."),
+      atEdge: z.number().int().min(0).describe("Gateways, and network resources that are in no network, in a row at the edge of a network or an account."),
+      outside: z.number().int().min(0).describe("Resources in the box of those that are in no network."),
+      hidden: z.number().int().min(0).describe("Resources left out because `unplaced` is `hide`."),
+      contained: z.number().int().min(0).describe("References that end at a VPC or a subnet: each is a box, so the nesting says them (an instance to its subnet) or they cannot be drawn as a line. Not in `edges`."),
+    })
+    .optional()
+    .describe("Present in the `network` view."),
+  security: z
+    .object({
+      subjects: z.number().int().min(0).describe("Identity and security resources drawn."),
+      adjacent: z.number().int().min(0).describe("Resources drawn because they are one reference from a subject."),
+      left: z.number().int().min(0).describe("Resources of the picture that are neither, and are not drawn."),
+      findingsLeft: z.number().int().min(0).describe("Findings that sit on those resources."),
+    })
+    .optional()
+    .describe("Present in the `security` view."),
   focus: z
     .object({
       node: z.string().describe("The id of the node the picture is centred on."),
@@ -82,10 +106,16 @@ export const graphLayoutSchema = z.object({
   groups: z.array(
     z.object({
       id: z.string(),
-      kind: z.enum(["scope", "environment", "module"]).describe("An account, subscription or project; an environment; a module call."),
+      kind: z
+        .enum(["scope", "environment", "module", "network", "subnet", "edge", "outside"])
+        .describe("An account, subscription or project; an environment; a module call. In the `network` view also a VPC, VNet or VPC network (`network`); a subnet; the row of gateways at the edge of a network or an account (`edge`); the resources that are in no network (`outside`)."),
       label: z.string(),
       detail: z.string().optional().describe("A module call's version."),
       heading: z.string().describe("The text the SVG writes on the box's top edge."),
+      resource: z
+        .object({ node: z.string(), type: z.string(), service: z.string() })
+        .optional()
+        .describe("A `network` or `subnet` box stands for a resource: its id in the default picture, its type and service. Its badges are the resource's."),
       parent: z.string().nullable().describe("The id of the box this one is inside."),
       status,
       badges,
@@ -102,6 +132,11 @@ export const graphLayoutSchema = z.object({
         .union([z.object({ href: z.string() }), z.object({ symbol: z.string() })])
         .optional()
         .describe("Where the icon the caller's resolver chose for this node is: a URL, a data URI or path (`href`), or the id of an SVG symbol in the page (`symbol`). Absent: draw the glyph of the `category`."),
+      gateway: z.enum(GATEWAY_KINDS).optional().describe("The `network` view: this node is a gateway at the edge of a network, and of what kind."),
+      relation: z
+        .enum(["subject", "adjacent"])
+        .optional()
+        .describe("The `security` view: `subject` is an identity or security resource, `adjacent` one that refers to one or is referred to by one (a viewer may draw it fainter)."),
       aggregate: z
         .object({
           level: z.enum(["overview", "services"]),
@@ -129,7 +164,8 @@ export const graphLayoutSchema = z.object({
       id: z.string(),
       source: z.string().describe("The id of the node that refers to the other."),
       target: z.string(),
-      kind: z.literal("reference"),
+      kind: z.enum(EDGE_KINDS).describe("What the reference means where the picture knows (`runs-as`, `encrypted-by`, `policy`, ...); `reference` otherwise, and for a line that stands for references of different kinds."),
+      label: z.string().optional().describe("The words the SVG writes on a line whose kind has some."),
       status: z.enum(["unchanged", "added", "removed", "changed"]).describe("`changed`: it stands for several references that did not all change the same way."),
       count: z.number().int().min(1).describe("How many references of the detailed picture it stands for: 1 at the `detailed` level."),
       points: z.array(z.object({ x: z.number(), y: z.number() })).describe("The route the SVG draws, from the source to the target; empty when none was found."),
@@ -211,6 +247,7 @@ export function layoutGraphView(view: GraphView, options: LayoutViewOptions = {}
       kind: group.kind,
       label: text(group.label),
       ...(group.detail !== undefined && { detail: text(group.detail) }),
+      ...(group.resource !== undefined && { resource: { node: group.resource.node, type: text(group.resource.type), service: group.resource.service } }),
       heading: headingOf(group, box.width),
       parent: group.parent,
       status: group.status,
@@ -236,6 +273,8 @@ export function layoutGraphView(view: GraphView, options: LayoutViewOptions = {}
       service: node.service,
       category: node.category,
       ...(icon !== undefined && { icon }),
+      ...(node.gateway !== undefined && { gateway: node.gateway }),
+      ...(node.relation !== undefined && { relation: node.relation }),
       ...(aggregate !== undefined && {
         aggregate: { ...aggregate, types: aggregate.types.map((t) => ({ type: text(t.type), count: t.count })) },
       }),
@@ -256,7 +295,8 @@ export function layoutGraphView(view: GraphView, options: LayoutViewOptions = {}
     id: `e${i}`,
     source: edge.from,
     target: edge.to,
-    kind: "reference",
+    kind: edge.kind,
+    ...(EDGE_LABELS[edge.kind] !== undefined && { label: EDGE_LABELS[edge.kind] as string }),
     status: edge.status,
     count: edge.count,
     points: (layout?.edges[i] ?? []).map((p: Point) => ({ x: p.x, y: p.y })),
@@ -268,6 +308,9 @@ export function layoutGraphView(view: GraphView, options: LayoutViewOptions = {}
     ...(view.title !== undefined && { title: text(view.title, LINE_LIMIT) }),
     mode: view.mode,
     level: view.level,
+    view: view.view,
+    ...(view.network && { network: view.network }),
+    ...(view.security && { security: view.security }),
     focus: view.focus ? { ...view.focus, node: text(view.focus.node), label: text(view.focus.label) } : null,
     compared: view.compared,
     width: layout ? Math.ceil(layout.width) : 0,

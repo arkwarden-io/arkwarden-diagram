@@ -6,8 +6,8 @@
  * flowchart, optionally against an earlier graph and with findings laid over it. Pure and
  * deterministic: the same document gives the same bytes, in whatever order it lists its
  * nodes. `layoutGraphDocument` / `layoutGraphView` return the picture as plain data
- * (`diagram.graph-layout/v2`: rectangles, routes, badges) for a viewer that draws it itself;
- * the SVG is drawn from it. `level` (overview, services, detailed) and `focus` choose how much is drawn; `icon` lets a caller that
+ * (`diagram.graph-layout/v3`: rectangles, routes, badges) for a viewer that draws it itself;
+ * the SVG is drawn from it. `level` (overview, services, detailed) and `focus` choose how much is drawn, and `view` (default, network, security) what it is about; `icon` lets a caller that
  * has the clouds' icons put them on the cards (the engine ships none). `serviceOf` maps a Terraform type to a service id.
  * See AGENTS.md's "Graph rendering".
  */
@@ -40,6 +40,7 @@ export {
   type LayoutViewOptions,
 } from "./graph/layout-view.ts";
 export { renderGraphMermaid } from "./graph/mermaid.ts";
+export { networkRoleOf } from "./graph/network.ts";
 export { MAX_GRAPH_NODES, type ProjectOptions, projectGraph } from "./graph/project.ts";
 export { type GraphDocument, GraphDocumentError, graphDocumentSchema, parseGraphDocument } from "./graph/schema.ts";
 export {
@@ -54,12 +55,20 @@ export {
 } from "./graph/services.ts";
 export { renderGraphSvg } from "./graph/svg.ts";
 export {
+  EDGE_KINDS,
+  type EdgeKind,
   type FocusOptions,
+  GATEWAY_KINDS,
+  type GatewayKind,
   GRAPH_LEVELS,
+  GRAPH_VIEWS,
   type GraphCategory,
   type GraphLevel,
   type GraphView,
+  type GraphViewKind,
   MAX_FOCUS_HOPS,
+  UNPLACED_MODES,
+  type UnplacedMode,
   type ViewAggregate,
   type ViewEdge,
   type ViewGroup,

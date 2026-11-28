@@ -53,6 +53,9 @@ const CARD_HEIGHT = NODE_HEIGHT;
 const SUMMARY_CARD_HEIGHT = 84;
 
 const MARGIN = 24;
+/** The room inside a VPC or subnet box with nothing placed in it. */
+const EMPTY_BOX_WIDTH = 140;
+const EMPTY_BOX_HEIGHT = 8;
 /** Room above the first thing in a box, for its label. */
 export const HEADER = 22;
 const PAD = 14;
@@ -338,16 +341,36 @@ export function layoutGraph(view: GraphView, top = 0, options: LayoutOptions = {
   };
   const ownBlocks = (id: string, limit: number): Block[] => ownParts(id).map((part) => ("block" in part ? clusterWithin(part, heights, limit) : part));
 
-  /** What a box holds, its inner boxes packed toward `inner`; undefined when it holds nothing. */
+  const kindOf = new Map(view.groups.map((g) => [g.id, g.kind] as const));
+  const resourceBoxes = new Set(view.groups.filter((g) => g.resource !== undefined).map((g) => g.id));
+  /**
+   * What a box holds, its inner boxes packed toward `inner`; undefined when it holds nothing. The row of gateways of a network
+   * (a box of kind `edge`) is not packed with the rest: it runs across the top of the box, wide, as the edge of the network.
+   */
   const build = (id: string, inner: number, limit: number): Block | undefined => {
     const blocks = [...ownBlocks(id, limit)];
+    let edgeRow: Block | undefined;
     for (const child of childrenOf.get(id) ?? []) {
-      const block = build(child, inner, limit);
-      if (block !== undefined) blocks.push(block);
+      const isEdge = kindOf.get(child) === "edge";
+      const block = build(child, isEdge ? MAX_ASPECT : inner, limit);
+      if (block === undefined) continue;
+      if (isEdge) edgeRow = block;
+      else blocks.push(block);
     }
-    if (blocks.length === 0) return undefined;
+    if (blocks.length === 0 && edgeRow === undefined) {
+      // A VPC or a subnet with nothing placed in it is still drawn: it is a box for a resource, not only a place for others.
+      if (!resourceBoxes.has(id)) return undefined;
+      // Wide enough for its heading (about 6.6 pixels a character, and room for a findings marker).
+      const heading = Math.ceil((view.groups.find((g) => g.id === id)?.label.length ?? 0) * 6.6 + 56);
+      const empty: Block = { ...emptyPlaced(), width: Math.max(2 * PAD + EMPTY_BOX_WIDTH, heading), height: 2 * PAD + HEADER + EMPTY_BOX_HEIGHT };
+      empty.groups.set(id, { x: 0, y: 0, width: empty.width, height: empty.height });
+      return empty;
+    }
 
-    const content = pack(blocks, inner).block;
+    const rest = blocks.length === 0 ? undefined : pack(blocks, inner).block;
+    const content: Block = { ...emptyPlaced(), width: Math.max(edgeRow?.width ?? 0, rest?.width ?? 0), height: (edgeRow?.height ?? 0) + (edgeRow !== undefined && rest !== undefined ? BLOCK_GAP : 0) + (rest?.height ?? 0) };
+    if (edgeRow !== undefined) absorb(content, edgeRow, 0, 0);
+    if (rest !== undefined) absorb(content, rest, 0, edgeRow === undefined ? 0 : edgeRow.height + BLOCK_GAP);
     const width = content.width + 2 * PAD;
     const height = content.height + 2 * PAD + HEADER;
     const box: Block = { ...emptyPlaced(), width, height };

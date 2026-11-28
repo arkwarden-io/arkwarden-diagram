@@ -163,7 +163,7 @@ describe("terragram graph --level and --focus", () => {
     }
     const json = JSON.parse((await cli("graph", medium, "--level", "services", "-f", "json")).stdout);
     assert.equal(json.level, "services");
-    assert.equal(json.schema, "diagram.graph-view/v2");
+    assert.equal(json.schema, "diagram.graph-view/v3");
     assert.ok(json.nodes.some((n: { aggregate?: unknown }) => n.aggregate !== undefined));
     assert.equal(json.edges.some((e: { count: number }) => e.count > 1), true);
   });
@@ -210,5 +210,57 @@ describe("terragram graph --level and --focus", () => {
     assert.match(help, /--level <level>/);
     assert.match(help, /--focus <node>/);
     assert.match(help, /--hops <n>.*1 to 3/);
+  });
+});
+
+describe("terragram graph --view and --unplaced", () => {
+  it("draws the view asked for, the one the renderer draws", async () => {
+    for (const view of ["network", "security", "default"] as const) {
+      const svg = await cli("graph", medium, "--view", view);
+      assert.equal(svg.code, 0, svg.stderr);
+      assert.equal(svg.stdout, `${renderGraphSvg(projectGraph(doc(medium), { view }))}\n`);
+      const mermaid = await cli("graph", medium, "--view", view, "-f", "mermaid");
+      assert.equal(mermaid.stdout, renderGraphMermaid(projectGraph(doc(medium), { view })));
+      const drawio = await cli("graph", medium, "--view", view, "-f", "drawio");
+      assert.equal(drawio.stdout, renderGraphDrawio(projectGraph(doc(medium), { view })));
+    }
+    const json = JSON.parse((await cli("graph", medium, "--view", "network", "-f", "json")).stdout);
+    assert.equal(json.view, "network");
+    assert.ok(json.groups.some((g: { kind: string }) => g.kind === "network"));
+    assert.equal(JSON.parse((await cli("graph", medium, "-f", "json")).stdout).view, "default");
+  });
+
+  it("combines with --level, --focus and --delta", async () => {
+    const services = await cli("graph", medium, "--view", "security", "--level", "services", "-f", "json");
+    assert.equal(JSON.parse(services.stdout).view, "security");
+    assert.equal(JSON.parse(services.stdout).level, "services");
+    const delta = await cli("graph", small, "--base", base, "--delta", "--view", "network", "-f", "json");
+    assert.equal(delta.code, 0, delta.stderr);
+    assert.equal(JSON.parse(delta.stdout).mode, "delta");
+    const focus = await cli("graph", medium, "--view", "network", "--focus", "i-0web1", "-f", "json");
+    assert.equal(focus.code, 0, focus.stderr);
+    assert.equal(JSON.parse(focus.stdout).focus.label, "i-0web1");
+  });
+
+  it("takes what to do with the resources that are in no network", async () => {
+    const count = async (mode: string) => JSON.parse((await cli("graph", medium, "--view", "network", "--unplaced", mode, "-f", "json")).stdout).nodes.length;
+    const [collapse, show, hide] = [await count("collapse"), await count("show"), await count("hide")];
+    assert.ok(hide < collapse && collapse < show, `${hide} < ${collapse} < ${show}`);
+    assert.equal(await count("collapse"), JSON.parse((await cli("graph", medium, "--view", "network", "-f", "json")).stdout).nodes.length, "collapse is the default");
+  });
+
+  it("exits 2 on a view or a mode it cannot use", async () => {
+    for (const args of [["--view", "cost"], ["--view", ""], ["--view", "network", "--unplaced", "fold"], ["--unplaced", "hide"], ["--view", "security", "--unplaced", "show"]]) {
+      const result = await cli("graph", medium, ...args);
+      assert.equal(result.code, 2, args.join(" "));
+      assert.match(result.stderr, /^terragram: /);
+    }
+    assert.match((await cli("graph", medium, "--unplaced", "hide")).stderr, /--unplaced needs --view network/);
+  });
+
+  it("describes them in its help", async () => {
+    const help = (await cli("graph", "--help")).stdout;
+    assert.match(help, /--view <view>/);
+    assert.match(help, /--unplaced <mode>/);
   });
 });

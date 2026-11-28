@@ -28,17 +28,18 @@ function golden(name: string, actual: string): void {
 
 /** A group, two cards and one reference, written out so that the golden does not depend on the projection. */
 const tiny: GraphView = {
-  schema: "diagram.graph-view/v2",
+  schema: "diagram.graph-view/v3",
   cloud: "aws",
   mode: "full",
   level: "detailed",
+  view: "default",
   compared: false,
   groups: [{ id: "g0", kind: "scope", label: "AWS account 123456789012", parent: null, status: "unchanged", findings: null }],
   nodes: [
     { id: "n0", group: "g0", type: "aws_vpc", label: "vpc-0a1b2c3d", service: "aws.network", category: "network", status: "unchanged", findings: null },
     { id: "n1", group: "g0", type: "aws_subnet", label: "subnet-0f1e2d3c", service: "aws.network", category: "network", status: "unchanged", findings: null },
   ],
-  edges: [{ from: "n1", to: "n0", status: "unchanged", count: 1 }],
+  edges: [{ from: "n1", to: "n0", status: "unchanged", count: 1, kind: "reference" }],
   hidden: { count: 0, types: [] },
 };
 

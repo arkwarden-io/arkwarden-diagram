@@ -5,6 +5,7 @@ import { type FindingTally, mergeTallies } from "./findings.ts";
 import { compareText } from "./normalize.ts";
 import { serviceLabel } from "./services.ts";
 import {
+  type EdgeKind,
   type EdgeStatus,
   type FocusOptions,
   GRAPH_LEVELS,
@@ -101,7 +102,7 @@ function fold(view: GraphView, level: "overview" | "services", plans: readonly (
   }
 
   const place = new Map(nodes.map((n, i) => [n.id, i]));
-  const lines = new Map<string, { from: string; to: string; count: number; statuses: EdgeStatus[] }>();
+  const lines = new Map<string, { from: string; to: string; count: number; statuses: EdgeStatus[]; kinds: EdgeKind[] }>();
   for (const edge of view.edges) {
     const from = cardOf.get(edge.from);
     const to = cardOf.get(edge.to);
@@ -112,22 +113,26 @@ function fold(view: GraphView, level: "overview" | "services", plans: readonly (
       continue;
     }
     const key = `${from}${SEPARATOR}${to}`;
-    const line = lines.get(key) ?? { from, to, count: 0, statuses: [] };
+    const line = lines.get(key) ?? { from, to, count: 0, statuses: [], kinds: [] };
     line.count += edge.count;
     line.statuses.push(edge.status);
+    line.kinds.push(edge.kind);
     lines.set(key, line);
   }
   const edges: ViewEdge[] = [...lines.values()]
     .sort((a, b) => (place.get(a.from) ?? 0) - (place.get(b.from) ?? 0) || (place.get(a.to) ?? 0) - (place.get(b.to) ?? 0))
-    .map((line) => ({ from: line.from, to: line.to, status: combineEdgeStatus(line.statuses), count: line.count }));
+    .map((line) => ({ from: line.from, to: line.to, status: combineEdgeStatus(line.statuses), count: line.count, kind: shared(line.kinds) as EdgeKind | undefined ?? "reference" }));
   return { nodes, edges };
 }
 
-/** Services: inside each box, the resources of one service become one card (`Lambda ×12`); a service of one resource keeps its card. */
-function byService(view: GraphView): Pick<GraphView, "nodes" | "edges"> {
+/**
+ * Services: inside each box, the resources of one service become one card (`Lambda ×12`); a service of one resource keeps its card.
+ * With `only`, the cards it accepts are folded and every other card is kept as it is.
+ */
+function byService(view: GraphView, only: (node: ViewNode) => boolean = () => true): Pick<GraphView, "nodes" | "edges"> {
   const parts = new Map<string, ViewNode[]>();
   for (const node of view.nodes) {
-    const key = `${node.group}${SEPARATOR}${node.service}`;
+    const key = only(node) ? `${node.group}${SEPARATOR}${node.service}` : `${SEPARATOR}${node.id}`;
     parts.set(key, [...(parts.get(key) ?? []), node]);
   }
   const plans = [...parts.values()].map((members): Plan & { keep: true } => ({
@@ -148,11 +153,19 @@ function byService(view: GraphView): Pick<GraphView, "nodes" | "edges"> {
         ...(environment !== undefined && { environment }),
         status: combineStatus(members.map((m) => m.status)),
         findings: mergeTallies(members.map((m) => m.findings)),
+        ...(members.some((m) => m.relation === "subject") ? { relation: "subject" as const } : members.every((m) => m.relation === "adjacent") && { relation: "adjacent" as const }),
         aggregate,
       };
     },
   }));
   return fold(view, "services", plans);
+}
+
+/** The resources of the boxes that hold the resources of no network, folded into one card per service in each box (the Network view at the detailed level). */
+export function collapseOutside(view: GraphView): GraphView {
+  const outside = new Set(view.groups.filter((g) => g.kind === "outside").map((g) => g.id));
+  if (!view.nodes.some((n) => outside.has(n.group))) return view;
+  return { ...view, ...byService(view, (n) => outside.has(n.group)) };
 }
 
 /**
@@ -176,7 +189,13 @@ function byGroup(view: GraphView): Pick<GraphView, "groups" | "nodes" | "edges">
   const kindsInside = new Map<string, Set<string>>();
   for (const g of view.groups) if (g.parent !== null) kindsInside.set(g.parent, (kindsInside.get(g.parent) ?? new Set()).add(g.kind));
   /** What the resources that sit directly in a box are not in: the boxes inside it. */
-  const looseName = (id: string) => (kindsInside.get(id)?.has("environment") ? "not in an environment" : kindsInside.has(id) ? "not in a module" : "resources");
+  const looseName = (id: string) => {
+    const kinds = kindsInside.get(id);
+    if (kinds?.has("environment")) return "not in an environment";
+    if (kinds?.has("module")) return "not in a module";
+    if (kinds?.has("subnet")) return "not in a subnet";
+    return kinds?.has("network") ? "not in a network" : "resources";
+  };
   const keptIds = new Set(kept.map((g) => g.id));
   const plans: Plan[] = [];
   for (const group of view.groups) {
@@ -217,7 +236,7 @@ export function atLevel(view: GraphView, level: GraphLevel): GraphView {
 }
 
 /** `view` with only the nodes in `keep`, the references between them and the boxes around them. */
-function restrict(view: GraphView, keep: ReadonlySet<string>): Pick<GraphView, "groups" | "nodes" | "edges"> {
+export function restrict(view: GraphView, keep: ReadonlySet<string>): Pick<GraphView, "groups" | "nodes" | "edges"> {
   const nodes = view.nodes.filter((n) => keep.has(n.id));
   const parentOf = new Map(view.groups.map((g) => [g.id, g.parent]));
   const used = new Set<string>();
@@ -250,7 +269,7 @@ function findFocus(view: GraphView, name: string): ViewNode {
   const byLabel = view.nodes.filter((n) => n.label === name);
   if (byLabel.length === 1 && byLabel[0] !== undefined) return byLabel[0];
   if (byLabel.length > 1) throw new GraphViewError(`${byLabel.length} nodes are labelled "${name}": give a node id (${byLabel.slice(0, 3).map((n) => n.id).join(", ")}) from the layout`);
-  throw new GraphViewError(`there is no node "${name}" in this picture (level ${view.level}${view.mode === "delta" ? ", delta" : ""}): give a node id from its layout`);
+  throw new GraphViewError(`there is no node "${name}" in this picture (level ${view.level}${view.view === "default" ? "" : `, ${view.view} view`}${view.mode === "delta" ? ", delta" : ""}): give a node id from its layout`);
 }
 
 /**

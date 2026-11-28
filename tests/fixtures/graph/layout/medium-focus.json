@@ -1,8 +1,9 @@
 {
-  "schema": "diagram.graph-layout/v2",
+  "schema": "diagram.graph-layout/v3",
   "cloud": "aws",
   "mode": "full",
   "level": "services",
+  "view": "default",
   "focus": {
     "node": "a3",
     "label": "EC2 ×2",

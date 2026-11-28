@@ -515,15 +515,15 @@ describe("graph layout levels and icons", () => {
   });
 });
 
-describe("schemas/graph-layout.v2.schema.json", () => {
-  const schema = JSON.parse(readFileSync(new URL("../schemas/graph-layout.v2.schema.json", import.meta.url), "utf8")) as object;
+describe("schemas/graph-layout.v3.schema.json", () => {
+  const schema = JSON.parse(readFileSync(new URL("../schemas/graph-layout.v3.schema.json", import.meta.url), "utf8")) as object;
   const ajv = new Ajv2020({ strict: true, allErrors: true });
   addFormats(ajv);
   const valid = ajv.compile(schema);
   const accepts = (value: unknown) => valid(value) === true;
 
   it("is the schema the engine's own validator is", () => {
-    assert.equal((schema as { $id?: string }).$id, "https://github.com/arkwarden-io/arkwarden-diagram/schemas/graph-layout.v2.schema.json");
+    assert.equal((schema as { $id?: string }).$id, "https://github.com/arkwarden-io/arkwarden-diagram/schemas/graph-layout.v3.schema.json");
     for (const [name, layout] of layouts()) {
       assert.ok(accepts(layout), `${name}: ${JSON.stringify(valid.errors)}`);
       assert.deepEqual(graphLayoutSchema.parse(layout), layout, name);
@@ -538,6 +538,8 @@ describe("schemas/graph-layout.v2.schema.json", () => {
       "medium-services.json": layoutGraphDocument(medium, { level: "services" }),
       "medium-overview.json": layoutGraphDocument(medium, { level: "overview", findings: findingsOn(medium) }),
       "medium-focus.json": layoutGraphDocument(medium, { level: "services", focus: { node: "a3", hops: 1 } }),
+      "medium-network.json": layoutGraphDocument(medium, { view: "network" }),
+      "medium-security.json": layoutGraphDocument(medium, { view: "security", findings: findingsOn(medium) }),
     };
     for (const [file, layout] of Object.entries(examples)) {
       const url = new URL(`./fixtures/graph/layout/${file}`, import.meta.url);

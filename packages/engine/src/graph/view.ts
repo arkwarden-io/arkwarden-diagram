@@ -16,6 +16,12 @@ export type EdgeStatus = "unchanged" | "added" | "removed" | "changed";
 /** How much of the estate a picture draws: a box per group, a card per service in a group, or a card per resource. */
 export const GRAPH_LEVELS = ["overview", "services", "detailed"] as const;
 export type GraphLevel = (typeof GRAPH_LEVELS)[number];
+/** What a picture is about: everything (`default`), how the estate sits in its networks (`network`), or only identity and security (`security`). */
+export const GRAPH_VIEWS = ["default", "network", "security"] as const;
+export type GraphViewKind = (typeof GRAPH_VIEWS)[number];
+/** What the Network view does with resources that are in no network: `collapse` folds them into one card per service (at the detailed level), `show` draws each, `hide` leaves them out. */
+export const UNPLACED_MODES = ["collapse", "show", "hide"] as const;
+export type UnplacedMode = (typeof UNPLACED_MODES)[number];
 /** The most hops a focus reaches. */
 export const MAX_FOCUS_HOPS = 3;
 
@@ -26,14 +32,29 @@ export type FocusOptions = {
   hops?: number;
 };
 
+/**
+ * How a reference reads where the Security view knows: a workload that runs as an identity, a resource that a key encrypts, a secret
+ * it uses, a security group or WAF that protects it, a role and its policy, a grant. `reference` is every other reference, and every
+ * reference in the other views. graph/v1 carries no edge kind, so the kind is read off the two resource types.
+ */
+export const EDGE_KINDS = ["reference", "runs-as", "encrypted-by", "secret", "protected-by", "policy", "member", "grant", "allow", "applied"] as const;
+export type EdgeKind = (typeof EDGE_KINDS)[number];
+
+/** What kind of gateway a network resource is, in the Network view. */
+export const GATEWAY_KINDS = ["internet", "nat", "vpn", "transit", "peering", "loadbalancer", "firewall", "endpoint", "interconnect", "bastion", "router"] as const;
+export type GatewayKind = (typeof GATEWAY_KINDS)[number];
+
 export type ViewGroup = {
   id: string;
-  kind: "scope" | "environment" | "module";
+  /** `network` a VPC, VNet or VPC network; `subnet`; `edge` the row of gateways at the edge of a network (or of a scope); `outside` the resources that are in no network. The last four are the Network view only. */
+  kind: "scope" | "environment" | "module" | "network" | "subnet" | "edge" | "outside";
   label: string;
   detail?: string;
   parent: string | null;
   status: GraphStatus;
   findings: FindingTally | null;
+  /** A `network` or `subnet` box of the Network view stands for a resource: the id it has in the default picture, its type and its service. Its status and findings are the resource's. */
+  resource?: { node: string; type: string; service: string };
 };
 
 export type ViewNode = {
@@ -52,6 +73,10 @@ export type ViewNode = {
   findings: FindingTally | null;
   /** Present on a card that stands for several resources: which, and how many. */
   aggregate?: ViewAggregate;
+  /** The Network view only: this resource is a gateway at the edge of a network, and of what kind. */
+  gateway?: GatewayKind;
+  /** The Security view only: `subject` is an identity or security resource, `adjacent` one that refers to one or is referred to by one. */
+  relation?: "subject" | "adjacent";
 };
 
 /** What a card of the Overview or Services level stands for, so that a viewer can expand it. */
@@ -75,14 +100,32 @@ export type ViewEdge = {
   status: EdgeStatus;
   /** How many references of the detailed picture the line stands for: 1 unless its ends are cards of the Overview or Services level. */
   count: number;
+  /** What the reference means, where the view knows; `reference` for a line that stands for references of different kinds. */
+  kind: EdgeKind;
 };
 
 export type GraphView = {
-  schema: "diagram.graph-view/v2";
+  schema: "diagram.graph-view/v3";
   cloud: GraphDocument["cloud"];
   title?: string;
   mode: "full" | "delta";
   level: GraphLevel;
+  view: GraphViewKind;
+  /** The Network view: how the resources were placed. Every resource is a card still; a reference that the nesting already says (an instance to its subnet) is not drawn and is counted in `contained`. */
+  network?: {
+    unplaced: UnplacedMode;
+    /** Cards in a subnet box, in a network box but in no subnet, in the row of gateways (and edge services) of a network or scope, and in the box of resources that are in no network. */
+    inSubnet: number;
+    inNetwork: number;
+    atEdge: number;
+    outside: number;
+    /** Resources left out because `unplaced` is `hide`. */
+    hidden: number;
+    /** References that end at a VPC or a subnet. Each VPC and subnet is a box, not a card, so the nesting says them (an instance to its subnet) or they cannot be drawn as a line (a peering to the other VPC). */
+    contained: number;
+  };
+  /** The Security view: how many cards are identity and security resources, how many sit next to one, how many of the picture were left out, and how many findings sit on those. */
+  security?: { subjects: number; adjacent: number; left: number; findingsLeft: number };
   /** Present when the picture was cut to a node and its neighbours: which, how far, and how many cards of the picture it kept. */
   focus?: { node: string; label: string; hops: number; shown: number; of: number };
   /** A base graph was given, so statuses say what changed. */

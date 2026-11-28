@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Graph views: Network and Security. `projectGraph`, `layoutGraphDocument` and `terragram graph --view` take `view: "default" | "network" | "security"`, which combines with `level`, `focus`, `delta` and findings.
+  **Network** draws the account, then its VPCs (VNets, VPC networks), their subnets and the resources placed in them. Placement is inferred from the resource types and the references graph/v1 has: a resource that refers to one subnet is in it, to several
+  subnets of one VPC or to a VPC only is in the VPC, and a resource takes the placement of the network interface, security group, route table, elastic IP or subnet group it refers to, one step and no further. Gateways (internet, NAT, VPN, transit,
+  peering, load balancers, firewalls, private endpoints, interconnects, bastions, routers) are drawn in a row at the top of their network, or of the account when they are in no network; what else is in no network is in a "Not in a network" box, collapsed to a
+  card per service (`--unplaced collapse`, the default), shown or hidden. A VPC or subnet is a box that carries its resource's status and findings; the references that end at one are counted (`network.contained`), not drawn. AWS, Azure and Google Cloud are covered by a table of
+  network roles (`networkRoleOf`). **Security** keeps identity and security resources (IAM, roles and policies, managed identities, service accounts, Key Vault, KMS, secrets, WAF, security groups, NSGs, firewalls) and the resources one reference from them, fainter;
+  a resource with findings is outlined in its worst severity, the count stays and the footer says how many findings sit on what the view leaves out. A reference is named where the types say what it is (`runs-as`, `encrypted-by`, `secret`, `protected-by`, `policy`,
+  `member`, `grant`, `allow`, `applied`: `edge.kind`, written on the line), and glue that joins two resources (a policy attachment, a group membership, a Google IAM binding, a security group association) is drawn as a line between its sides. A comparison and a delta work in
+  both views (a changed resource is drawn inside the VPC and subnet that hold it). `diagram.graph-layout/v2` becomes `diagram.graph-layout/v3` (`schemas/graph-layout.v3.schema.json`: `view`, `network`, `security`, a box's `resource` and the kinds `network`, `subnet`, `edge` and `outside`,
+  a node's `gateway` and `relation`, an edge's `kind` and `label`) and the view `diagram.graph-view/v3`; no backward compatibility.
 - Graph levels and focus. `projectGraph`, `layoutGraphDocument` and `terragram graph --level` take `level: "overview" | "services" | "detailed"` (default `detailed`, today's picture).
   `services` merges, inside each box, the resources of one cloud service into one card ("Lambda ×12"; a service of one resource keeps its card) and adds the references up;
   `overview` turns each box with no box inside it into one summary card, with its resources counted by category and its findings, and adds the references between groups up. A card

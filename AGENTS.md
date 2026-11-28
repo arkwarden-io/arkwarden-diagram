@@ -204,10 +204,15 @@ the CLI, so its output is a contract.
   `graph/services.ts` is the Terraform type to service table (rows of id, name, category and exact types or `prefix*`, the longest prefix wins, an exact type beats a prefix); a node's category comes from it, and a type it lacks is
   `<cloud>.<category>` with `known: false`. `tests/graph-services.test.ts` holds every type of `tests/fixtures/graph/catalogue-types.json` (infraharvest's catalogue, with the commit) to a row: refresh the fixture when the catalogue grows
   and add rows. Written from scratch: never copy another project's mapping (cycloidio/tfdocs has no licence). Keep service names short (a card shows 24 characters of "Name ×N").
+- **Views** (`view: default | network | security`). The order is delta, then the view (`network.ts` / `security.ts`, applied to the detailed view), then `atLevel`, then the collapse of what is in no network (detailed level only), then focus, then the cut.
+  Network placement (`inferPlacement`, `networkRoleOf`) is read from the whole estate in `projectGraph` before the delta (a changed resource pulls in the VPC and subnet around it as context) and uses only types and references: subnet or VPC by direct
+  reference, one step through a carrier or a same-service gateway, gateways in an `edge` row (laid across the top of their box in `layout.ts`), the rest in `outside`. A VPC or subnet is a box (`ViewGroup.resource`), not a card; edges that end at one are counted in
+  `network.contained`. Security keeps `identity`-category services plus the types in `SECURITY_TYPES`, and one hop; `edge-kinds.ts` names references from the two types and folds glue into lines (`BRIDGES`, applied in `normalizeGraph` only for this view). Conservation is
+  tested in `tests/graph-views.test.ts`. The default view is byte-identical to before (the goldens did not change).
 - **No vendor art in the engine.** Icons come in through `icon` (`graph/icons.ts`: `{ href } | { symbol }`, validated, a `TypeError` otherwise), are carried on the layout node and drawn by the SVG as `<image>`/`<use>`; the default is
   `CATEGORY_GLYPHS` (`graph/glyphs.ts`, our own line drawings). draw.io gets shape *names* (`graph/drawio-shapes.ts`, copied from draw.io's own sidebar definitions: AWS 19 `resIcon`, Azure 2 `img/lib/azure2/...`, Google Cloud 3 `mxgraph.gcp3.*`),
   so the file holds no art. Never add an SVG or PNG of a cloud's icon to this repo or a data URI of one to a test.
-- **The layout is a public API** (`graph/layout-view.ts`, `diagram.graph-layout/v2`, `schemas/graph-layout.v2.schema.json`).
+- **The layout is a public API** (`graph/layout-view.ts`, `diagram.graph-layout/v3`, `schemas/graph-layout.v3.schema.json`).
   `layoutGraphDocument(doc, options)` (or `layoutGraphView(view)`) returns the picture as plain data: `groups` and `nodes` with their
   rectangles (whole numbers, the SVG's coordinates, shifted down by `top` when a title or summary sits above), `edges` with their routes,
   badges (`change`, `findings`), header and footer lines, `cut`. The web app's React Flow canvas places these; it must not lay out again.
@@ -217,7 +222,7 @@ the CLI, so its output is a contract.
   escapes it on writing and a viewer must render it as text, never as HTML. A field is added there (and to the zod schema, then `npm run schemas:gen`) before any
   renderer or viewer reads it. The bound is `MAX_GRAPH_NODES` (1000, `projectGraph`'s `maxNodes`): a larger estate is cut to the first cards of
   the picture's order in `projectGraph`, so every format shows the same part, and `view.cut` / `layout.cut` and a footer line say how much was left out.
-  Changing the shape is a new schema version (it is v2 since the levels; the view is `diagram.graph-view/v2`).
+  Changing the shape is a new schema version (it is v3 since the views; the view is `diagram.graph-view/v3`).
 - **Deterministic by construction.** Every order is by key with `compareText` (never `localeCompare`; the receipt hash, the preview id and the variable order included),
   ids are assigned after sorting, coordinates are rounded, nothing reads the clock or the environment.
   The one order of a picture (`byPlace` in `graph/project.ts`) is scope, environment name, module path

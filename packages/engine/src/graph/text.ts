@@ -44,6 +44,17 @@ export function footerLines(view: GraphView): string[] {
   } else if (view.level === "services") {
     lines.push("Services: one card per service in a box, with its number of resources; a line carries the number of references between two cards.");
   }
+  if (view.network) {
+    const n = view.network;
+    const parts = [`${n.inSubnet} in a subnet`, `${n.inNetwork} in a network`, `${n.atEdge} at an edge`];
+    if (n.unplaced !== "hide") parts.push(`${n.outside} in no network`);
+    lines.push(`Network: ${parts.join(", ")}; ${n.contained} reference${n.contained === 1 ? "" : "s"} said by the nesting, not drawn.`);
+    if (n.hidden > 0) lines.push(`${n.hidden} resource${n.hidden === 1 ? "" : "s"} in no network hidden.`);
+  }
+  if (view.security) {
+    const s = view.security;
+    lines.push(`Security: ${s.subjects} identity and security resource${s.subjects === 1 ? "" : "s"} and ${s.adjacent} next to them (fainter); ${s.left} other resource${s.left === 1 ? "" : "s"} not drawn${s.findingsLeft > 0 ? `, with ${s.findingsLeft} finding${s.findingsLeft === 1 ? "" : "s"} on them` : ""}.`);
+  }
   if (view.focus) {
     const { label, hops, shown, of } = view.focus;
     lines.push(`Focus: ${label} and what is within ${hops} reference${hops === 1 ? "" : "s"} of it, ${shown} of ${of} cards.`);

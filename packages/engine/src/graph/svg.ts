@@ -52,6 +52,11 @@ export const GROUP_STYLE: Record<ViewGroup["kind"], readonly [string, string, st
   scope: ["#cfc7b4", "#f6f3ec", ""],
   environment: ["#c9bfa6", "#f1ede2", "2 3"],
   module: ["#c4baa0", "#efe9da", "6 4"],
+  // The Network view: a network is a cool blue, a subnet inside it a green, the row of gateways a violet, and what is in no network a plain grey.
+  network: ["#9db4c4", "#e9f0f5", ""],
+  subnet: ["#a8bfae", "#eef4ee", "6 4"],
+  edge: ["#c3b3d0", "#f3eff7", "2 3"],
+  outside: ["#c8c8c8", "#f3f3f3", "2 3"],
 };
 
 export const EDGE_STYLE: Record<EdgeStatus, { stroke: string; width: number; dash?: string }> = {
@@ -137,18 +142,21 @@ function chipsSvg(node: LayoutNode): string {
   }).join("");
 }
 
-function nodeSvg(node: LayoutNode): string {
+function nodeSvg(node: LayoutNode, security: boolean): string {
   const colour = CATEGORY_COLOUR[node.category];
   const style = STATUS_STYLE[node.status];
-  const stroke = style.stroke ?? colour;
-  const faded = node.status === "context" ? ' opacity="0.55"' : "";
+  const findings = security ? node.badges.findings : null;
+  // The Security view: a resource with findings is outlined in its worst severity (thick, with a halo), one that is only next to a subject is fainter.
+  const stroke = findings ? SEVERITY_COLOUR[findings.worst] : (style.stroke ?? colour);
+  const faded = node.status === "context" ? ' opacity="0.55"' : node.relation === "adjacent" ? ' opacity="0.6"' : "";
+  const halo = findings ? `<rect x="${node.x - 3}" y="${node.y - 3}" width="${node.width + 6}" height="${node.height + 6}" rx="11" fill="none" stroke="${stroke}" stroke-width="3" opacity="0.3"/>` : "";
   const { x, y } = node;
   const strike = node.status === "removed" ? ' text-decoration="line-through"' : "";
   const mark = style.mark
     ? `<circle cx="${x}" cy="${y}" r="8" fill="${stroke}"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-family="${FONT}" font-size="12" font-weight="700" fill="#ffffff">${style.mark}</text>`
     : "";
-  return `<g${faded}><title>${esc(node.title)}</title>
-<rect x="${x}" y="${y}" width="${node.width}" height="${node.height}" rx="9" fill="${style.fill}" stroke="${stroke}" stroke-width="1.5"${style.dash ? ` stroke-dasharray="${style.dash}"` : ""}/>
+  return `<g${faded}><title>${esc(node.title)}</title>${halo}
+<rect x="${x}" y="${y}" width="${node.width}" height="${node.height}" rx="9" fill="${style.fill}" stroke="${stroke}" stroke-width="${findings ? 3 : 1.5}"${style.dash ? ` stroke-dasharray="${style.dash}"` : ""}/>
 <rect x="${x}" y="${y + 10}" width="4" height="${node.height - 20}" rx="2" fill="${colour}"/>
 <text x="${x + 14}" y="${y + 24}" font-family="${FONT}" font-size="9" font-weight="600" fill="${colour}" letter-spacing="0.3"${strike}>${esc(clipMiddle(node.kind, CARD_KIND_CHARS))}</text>
 <text x="${x + 14}" y="${y + 46}" font-family="${FONT}" font-size="12" font-weight="700" fill="${INK}"${strike}>${esc(clipMiddle(node.label, CARD_LABEL_CHARS))}</text>${node.aggregate?.level === "overview" ? chipsSvg(node) : pictureSvg(node, colour)}${mark}${node.badges.findings ? marker(node.badges.findings, x + node.width - 6, y) : ""}
@@ -184,11 +192,10 @@ function middle(points: readonly Point[]): Point | undefined {
   return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
 }
 
-/** `×12` on a line that stands for twelve references. */
-function countSvg(count: number, at: Point, stroke: string): string {
-  const label = `×${count}`;
+/** The words on a line (`policy`), and `×12` when it stands for twelve references. */
+function countSvg(label: string, title: string, at: Point, stroke: string): string {
   const width = 10 + label.length * 6.4;
-  return `<g><title>${count} references</title><rect x="${num(at.x - width / 2)}" y="${num(at.y - 8)}" width="${num(width)}" height="16" rx="8" fill="${PAPER}" stroke="${stroke}" stroke-width="1"/><text x="${num(at.x)}" y="${num(at.y + 4)}" text-anchor="middle" font-family="${FONT}" font-size="10" font-weight="700" fill="${INK}">${label}</text></g>`;
+  return `<g><title>${esc(title)}</title><rect x="${num(at.x - width / 2)}" y="${num(at.y - 8)}" width="${num(width)}" height="16" rx="8" fill="${PAPER}" stroke="${stroke}" stroke-width="1"/><text x="${num(at.x)}" y="${num(at.y + 4)}" text-anchor="middle" font-family="${FONT}" font-size="10" font-weight="700" fill="${INK}">${label}</text></g>`;
 }
 
 /** The picture of `view`, its boxes packed toward `options.aspect` (width over height; see {@link LayoutOptions}) and its cards showing the icons `options.icon` chooses. */
@@ -221,10 +228,11 @@ export function renderGraphSvg(view: GraphView, options: LayoutViewOptions = {})
       const s = EDGE_STYLE[edge.status];
       parts.push(`<path d="${d}" fill="none" stroke="${s.stroke}" stroke-width="${s.width}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""} marker-end="url(#tg-arrow-${edge.status})"/>`);
     }
-    for (const node of layout.nodes) parts.push(nodeSvg(node));
+    for (const node of layout.nodes) parts.push(nodeSvg(node, layout.view === "security"));
     for (const edge of layout.edges) {
-      const at = edge.count > 1 ? middle(edge.points) : undefined;
-      if (at !== undefined) parts.push(countSvg(edge.count, at, EDGE_STYLE[edge.status].stroke));
+      const label = [edge.label, edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
+      const at = label === "" ? undefined : middle(edge.points);
+      if (at !== undefined) parts.push(countSvg(label, edge.count > 1 ? `${edge.count} references` : (edge.label ?? ""), at, EDGE_STYLE[edge.status].stroke));
     }
   } else {
     parts.push(`<text x="24" y="${top + 36}" font-family="${FONT}" font-size="12" fill="${MUTED}">${message}</text>`);

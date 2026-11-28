@@ -1,9 +1,10 @@
 {
-  "schema": "diagram.graph-layout/v2",
+  "schema": "diagram.graph-layout/v3",
   "cloud": "aws",
   "title": "Estate",
   "mode": "full",
   "level": "detailed",
+  "view": "default",
   "focus": null,
   "compared": true,
   "width": 852,

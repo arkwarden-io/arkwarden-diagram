@@ -9,6 +9,7 @@ import {
   type GraphLayoutOptions,
   type GraphDocument,
   GRAPH_LEVELS,
+  GRAPH_VIEWS,
   GraphDocumentError,
   GraphViewError,
   MAX_ASPECT,
@@ -20,6 +21,7 @@ import {
   renderGraphDrawio,
   renderGraphMermaid,
   renderGraphSvg,
+  UNPLACED_MODES,
 } from "terragram-engine/graph";
 
 import { CommandError, type Io, readText, UsageError, writeText } from "../io.ts";
@@ -46,6 +48,15 @@ Options:
                            resources of one service in a box as one card, "Lambda x12") or overview
                            (each box as one card, its resources counted by category); a line between
                            cards carries the number of references it stands for
+  --view <view>            what the picture is about: default (accounts, environments and module
+                           calls as boxes), network (an account, its VPCs or VNets, their subnets and
+                           what is placed in them, with gateways in a row at the edge of a network)
+                           or security (only identity and security resources and what is one
+                           reference from them, with each reference named where the types say what
+                           it is). It combines with --level, --focus and --delta
+  --unplaced <mode>        with --view network: what to do with resources that are in no network,
+                           collapse (default: one card per service in a "Not in a network" box),
+                           show (a card each) or hide
   --focus <node>           draw only this node and what is within --hops references of it, with the
                            boxes around them; a node id from \`--format json\` run with the same --level,
                            --base and --delta (n12; a0 for a card of several resources), or a label (a
@@ -93,6 +104,8 @@ export async function graph(argv: string[], io: Io): Promise<number> {
       title: { type: "string" },
       aspect: { type: "string" },
       level: { type: "string" },
+      view: { type: "string" },
+      unplaced: { type: "string" },
       focus: { type: "string" },
       hops: { type: "string" },
       "show-glue": { type: "boolean", default: false },
@@ -120,6 +133,11 @@ export async function graph(argv: string[], io: Io): Promise<number> {
   if (values.delta && values.base === undefined) throw new UsageError("--delta needs --base");
   const level = values.level === undefined ? "detailed" : GRAPH_LEVELS.find((l) => l === values.level);
   if (level === undefined) throw new UsageError(`--level must be one of ${GRAPH_LEVELS.join(", ")}`);
+  const kind = values.view === undefined ? "default" : GRAPH_VIEWS.find((v) => v === values.view);
+  if (kind === undefined) throw new UsageError(`--view must be one of ${GRAPH_VIEWS.join(", ")}`);
+  const unplaced = values.unplaced === undefined ? undefined : UNPLACED_MODES.find((m) => m === values.unplaced);
+  if (values.unplaced !== undefined && unplaced === undefined) throw new UsageError(`--unplaced must be one of ${UNPLACED_MODES.join(", ")}`);
+  if (unplaced !== undefined && kind !== "network") throw new UsageError("--unplaced needs --view network");
   if (values.focus === undefined && values.hops !== undefined) throw new UsageError("--hops needs --focus");
   if (values.focus === "") throw new UsageError("--focus needs a node");
   const hops = values.hops === undefined ? 1 : /^[0-9]+$/.test(values.hops) ? Number(values.hops) : Number.NaN;
@@ -146,6 +164,8 @@ export async function graph(argv: string[], io: Io): Promise<number> {
     glue,
     delta: values.delta,
     level,
+    view: kind,
+    ...(unplaced !== undefined && { unplaced }),
     ...(values.focus !== undefined && { focus: { node: values.focus, hops } }),
     ...(base && { base }),
     ...(findings && { findings }),

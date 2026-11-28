@@ -1,0 +1,1404 @@
+{
+  "schema": "diagram.graph-layout/v3",
+  "cloud": "aws",
+  "mode": "full",
+  "level": "detailed",
+  "view": "network",
+  "network": {
+    "unplaced": "collapse",
+    "inSubnet": 6,
+    "inNetwork": 7,
+    "atEdge": 3,
+    "outside": 13,
+    "hidden": 0,
+    "contained": 21
+  },
+  "focus": null,
+  "compared": false,
+  "width": 1948,
+  "height": 1168,
+  "top": 0,
+  "cut": null,
+  "header": [],
+  "footer": [
+    "Network: 6 in a subnet, 7 in a network, 3 at an edge, 13 in no network; 21 references said by the nesting, not drawn.",
+    "11 glue resources hidden: aws_route_table_association x4, aws_iam_role_policy_attachment x2, aws_lb_target_group_attachment x2, aws_lambda_permission x1, and 2 more types."
+  ],
+  "groups": [
+    {
+      "id": "g0",
+      "kind": "scope",
+      "label": "AWS account 123456789012",
+      "heading": "AWS account 123456789012",
+      "parent": null,
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 24,
+      "y": 24,
+      "width": 1900,
+      "height": 824
+    },
+    {
+      "id": "g1",
+      "kind": "scope",
+      "label": "AWS account 210987654321",
+      "heading": "AWS account 210987654321",
+      "parent": null,
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 24,
+      "y": 884,
+      "width": 1144,
+      "height": 260
+    },
+    {
+      "id": "g2",
+      "kind": "network",
+      "label": "VPC vpc-0a1b2c3d",
+      "resource": {
+        "node": "n25",
+        "type": "aws_vpc",
+        "service": "aws.vpc"
+      },
+      "heading": "VPC vpc-0a1b2c3d",
+      "parent": "g0",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 38,
+      "y": 60,
+      "width": 1324,
+      "height": 774
+    },
+    {
+      "id": "g3",
+      "kind": "subnet",
+      "label": "subnet subnet-0a1",
+      "resource": {
+        "node": "n21",
+        "type": "aws_subnet",
+        "service": "aws.vpc"
+      },
+      "heading": "subnet subnet-0a1",
+      "parent": "g2",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 576,
+      "y": 342,
+      "width": 512,
+      "height": 210
+    },
+    {
+      "id": "g4",
+      "kind": "subnet",
+      "label": "subnet subnet-0a2",
+      "resource": {
+        "node": "n22",
+        "type": "aws_subnet",
+        "service": "aws.vpc"
+      },
+      "heading": "subnet subnet-0a2",
+      "parent": "g2",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 52,
+      "y": 708,
+      "width": 252,
+      "height": 112
+    },
+    {
+      "id": "g5",
+      "kind": "subnet",
+      "label": "subnet subnet-0b1",
+      "resource": {
+        "node": "n23",
+        "type": "aws_subnet",
+        "service": "aws.vpc"
+      },
+      "heading": "subnet subnet-0b1",
+      "parent": "g2",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 600,
+      "y": 708,
+      "width": 169,
+      "height": 58
+    },
+    {
+      "id": "g6",
+      "kind": "subnet",
+      "label": "subnet subnet-0b2",
+      "resource": {
+        "node": "n24",
+        "type": "aws_subnet",
+        "service": "aws.vpc"
+      },
+      "heading": "subnet subnet-0b2",
+      "parent": "g2",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 805,
+      "y": 708,
+      "width": 169,
+      "height": 58
+    },
+    {
+      "id": "g7",
+      "kind": "outside",
+      "label": "Not in a network",
+      "heading": "Not in a network",
+      "parent": "g0",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 1398,
+      "y": 60,
+      "width": 512,
+      "height": 210
+    },
+    {
+      "id": "g8",
+      "kind": "edge",
+      "label": "Gateways",
+      "heading": "Gateways",
+      "parent": "g2",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 52,
+      "y": 96,
+      "width": 512,
+      "height": 210
+    },
+    {
+      "id": "g9",
+      "kind": "network",
+      "label": "VPC vpc-0b1b2c3d",
+      "resource": {
+        "node": "n36",
+        "type": "aws_vpc",
+        "service": "aws.vpc"
+      },
+      "heading": "VPC vpc-0b1b2c3d",
+      "parent": "g1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 586,
+      "y": 920,
+      "width": 568,
+      "height": 162
+    },
+    {
+      "id": "g10",
+      "kind": "subnet",
+      "label": "subnet subnet-0b1",
+      "resource": {
+        "node": "n34",
+        "type": "aws_subnet",
+        "service": "aws.vpc"
+      },
+      "heading": "subnet subnet-0b1",
+      "parent": "g9",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 600,
+      "y": 956,
+      "width": 252,
+      "height": 112
+    },
+    {
+      "id": "g11",
+      "kind": "subnet",
+      "label": "subnet subnet-0b2",
+      "resource": {
+        "node": "n35",
+        "type": "aws_subnet",
+        "service": "aws.vpc"
+      },
+      "heading": "subnet subnet-0b2",
+      "parent": "g9",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 888,
+      "y": 956,
+      "width": 252,
+      "height": 112
+    },
+    {
+      "id": "g12",
+      "kind": "outside",
+      "label": "Not in a network",
+      "heading": "Not in a network",
+      "parent": "g1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 38,
+      "y": 920,
+      "width": 512,
+      "height": 210
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a0",
+      "kind": "module call",
+      "service": "terraform.module",
+      "category": "other",
+      "aggregate": {
+        "level": "services",
+        "count": 2,
+        "ids": [
+          "n0",
+          "n1"
+        ],
+        "byCategory": {
+          "other": 2
+        },
+        "byStatus": {
+          "unchanged": 2
+        },
+        "types": [
+          {
+            "type": "module call",
+            "count": 2
+          }
+        ],
+        "internal": 0
+      },
+      "label": "Module call ×2",
+      "title": "Module call ×2: 2 resources; module call 2",
+      "group": "g7",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 1412,
+      "y": 96,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n2",
+      "kind": "aws_db_instance",
+      "service": "aws.rds",
+      "category": "data",
+      "label": "db-main",
+      "title": "aws_db_instance db-main, region eu-west-1",
+      "group": "g2",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 184,
+      "y": 342,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n3",
+      "kind": "aws_db_subnet_group",
+      "service": "aws.rds",
+      "category": "data",
+      "label": "main-db",
+      "title": "aws_db_subnet_group main-db, region eu-west-1",
+      "group": "g2",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 52,
+      "y": 476,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n4",
+      "kind": "aws_eip",
+      "service": "aws.vpc",
+      "category": "network",
+      "label": "eipalloc-0a1",
+      "title": "aws_eip eipalloc-0a1, region eu-west-1",
+      "group": "g3",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 590,
+      "y": 378,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "a1",
+      "kind": "aws_iam_instance_profile +2 more",
+      "service": "aws.iam",
+      "category": "identity",
+      "aggregate": {
+        "level": "services",
+        "count": 3,
+        "ids": [
+          "n5",
+          "n6",
+          "n7"
+        ],
+        "byCategory": {
+          "identity": 3
+        },
+        "byStatus": {
+          "unchanged": 3
+        },
+        "types": [
+          {
+            "type": "aws_iam_instance_profile",
+            "count": 1
+          },
+          {
+            "type": "aws_iam_policy",
+            "count": 1
+          },
+          {
+            "type": "aws_iam_role",
+            "count": 1
+          }
+        ],
+        "internal": 1
+      },
+      "label": "IAM ×3",
+      "title": "IAM ×3: 3 resources; aws_iam_instance_profile 1, aws_iam_policy 1, aws_iam_role 1",
+      "group": "g7",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 1672,
+      "y": 96,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n8",
+      "kind": "aws_instance",
+      "service": "aws.ec2",
+      "category": "compute",
+      "label": "i-0web1",
+      "title": "aws_instance i-0web1, region eu-west-1",
+      "group": "g3",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 850,
+      "y": 378,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n9",
+      "kind": "aws_instance",
+      "service": "aws.ec2",
+      "category": "compute",
+      "label": "i-0web2",
+      "title": "aws_instance i-0web2, region eu-west-1",
+      "group": "g4",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 66,
+      "y": 744,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n10",
+      "kind": "aws_internet_gateway",
+      "service": "aws.vpc",
+      "category": "network",
+      "gateway": "internet",
+      "label": "igw-0a1",
+      "title": "aws_internet_gateway igw-0a1, region eu-west-1",
+      "group": "g8",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 66,
+      "y": 132,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n11",
+      "kind": "aws_lb_listener",
+      "service": "aws.elb",
+      "category": "network",
+      "label": "f2f7dc8efc522ab2",
+      "title": "aws_lb_listener f2f7dc8efc522ab2, region eu-west-1",
+      "group": "g2",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 1124,
+      "y": 342,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n12",
+      "kind": "aws_lb_target_group",
+      "service": "aws.elb",
+      "category": "network",
+      "label": "73e2d6bc24d8a067",
+      "title": "aws_lb_target_group 73e2d6bc24d8a067, region eu-west-1",
+      "group": "g2",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 1124,
+      "y": 476,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n13",
+      "kind": "aws_lb",
+      "service": "aws.elb",
+      "category": "network",
+      "gateway": "loadbalancer",
+      "label": "50dc6c495c0c9188",
+      "title": "aws_lb 50dc6c495c0c9188, region eu-west-1",
+      "group": "g8",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 326,
+      "y": 132,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n14",
+      "kind": "aws_nat_gateway",
+      "service": "aws.vpc",
+      "category": "network",
+      "gateway": "nat",
+      "label": "nat-0a1",
+      "title": "aws_nat_gateway nat-0a1, region eu-west-1",
+      "group": "g8",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 66,
+      "y": 230,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n15",
+      "kind": "aws_route_table",
+      "service": "aws.vpc",
+      "category": "network",
+      "label": "rtb-0a1",
+      "title": "aws_route_table rtb-0a1, region eu-west-1",
+      "group": "g2",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 340,
+      "y": 708,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n16",
+      "kind": "aws_route_table",
+      "service": "aws.vpc",
+      "category": "network",
+      "label": "rtb-0a2",
+      "title": "aws_route_table rtb-0a2, region eu-west-1",
+      "group": "g3",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 590,
+      "y": 476,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "a2",
+      "kind": "aws_s3_bucket +1 more",
+      "service": "aws.s3",
+      "category": "storage",
+      "aggregate": {
+        "level": "services",
+        "count": 2,
+        "ids": [
+          "n17",
+          "n18"
+        ],
+        "byCategory": {
+          "storage": 2
+        },
+        "byStatus": {
+          "unchanged": 2
+        },
+        "types": [
+          {
+            "type": "aws_s3_bucket",
+            "count": 1
+          },
+          {
+            "type": "aws_s3_bucket_policy",
+            "count": 1
+          }
+        ],
+        "internal": 1
+      },
+      "label": "S3 ×2",
+      "title": "S3 ×2: 2 resources; aws_s3_bucket 1, aws_s3_bucket_policy 1, region eu-west-1",
+      "group": "g7",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 1412,
+      "y": 194,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n19",
+      "kind": "aws_security_group",
+      "service": "aws.securitygroup",
+      "category": "network",
+      "label": "sg-0db",
+      "title": "aws_security_group sg-0db, region eu-west-1",
+      "group": "g2",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 316,
+      "y": 476,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n20",
+      "kind": "aws_security_group",
+      "service": "aws.securitygroup",
+      "category": "network",
+      "label": "sg-0web",
+      "title": "aws_security_group sg-0web, region eu-west-1",
+      "group": "g2",
+      "region": "eu-west-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 316,
+      "y": 610,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n26",
+      "kind": "module call",
+      "service": "terraform.module",
+      "category": "other",
+      "label": "terraform-aws-modules/vpc/aws",
+      "title": "module call terraform-aws-modules/vpc/aws",
+      "group": "g12",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 52,
+      "y": 956,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "a3",
+      "kind": "aws_cloudwatch_log_group",
+      "service": "aws.cloudwatch",
+      "category": "other",
+      "aggregate": {
+        "level": "services",
+        "count": 2,
+        "ids": [
+          "n27",
+          "n28"
+        ],
+        "byCategory": {
+          "other": 2
+        },
+        "byStatus": {
+          "unchanged": 2
+        },
+        "types": [
+          {
+            "type": "aws_cloudwatch_log_group",
+            "count": 2
+          }
+        ],
+        "internal": 0
+      },
+      "label": "CloudWatch ×2",
+      "title": "CloudWatch ×2: 2 resources; aws_cloudwatch_log_group 2, region us-east-1",
+      "group": "g12",
+      "region": "us-east-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 312,
+      "y": 956,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n29",
+      "kind": "aws_dynamodb_table",
+      "service": "aws.dynamodb",
+      "category": "data",
+      "label": "events",
+      "title": "aws_dynamodb_table events, region us-east-1",
+      "group": "g12",
+      "region": "us-east-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 52,
+      "y": 1054,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "a4",
+      "kind": "aws_iam_policy +1 more",
+      "service": "aws.iam",
+      "category": "identity",
+      "aggregate": {
+        "level": "services",
+        "count": 2,
+        "ids": [
+          "n30",
+          "n31"
+        ],
+        "byCategory": {
+          "identity": 2
+        },
+        "byStatus": {
+          "unchanged": 2
+        },
+        "types": [
+          {
+            "type": "aws_iam_policy",
+            "count": 1
+          },
+          {
+            "type": "aws_iam_role",
+            "count": 1
+          }
+        ],
+        "internal": 0
+      },
+      "label": "IAM ×2",
+      "title": "IAM ×2: 2 resources; aws_iam_policy 1, aws_iam_role 1",
+      "group": "g12",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 312,
+      "y": 1054,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n32",
+      "kind": "aws_lambda_function",
+      "service": "aws.lambda",
+      "category": "compute",
+      "label": "ingest",
+      "title": "aws_lambda_function ingest, region us-east-1",
+      "group": "g10",
+      "region": "us-east-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 614,
+      "y": 992,
+      "width": 224,
+      "height": 62
+    },
+    {
+      "id": "n33",
+      "kind": "aws_lambda_function",
+      "service": "aws.lambda",
+      "category": "compute",
+      "label": "report",
+      "title": "aws_lambda_function report, region us-east-1",
+      "group": "g11",
+      "region": "us-east-1",
+      "status": "unchanged",
+      "badges": {
+        "change": null,
+        "findings": null
+      },
+      "x": 902,
+      "y": 992,
+      "width": 224,
+      "height": 62
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "n2",
+      "target": "n3",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 235,
+          "y": 404
+        },
+        {
+          "x": 164,
+          "y": 440
+        },
+        {
+          "x": 164,
+          "y": 476
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "source": "n2",
+      "target": "n19",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 357,
+          "y": 404
+        },
+        {
+          "x": 428,
+          "y": 440
+        },
+        {
+          "x": 428,
+          "y": 476
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "source": "n8",
+      "target": "a0",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 2,
+      "points": [
+        {
+          "x": 962,
+          "y": 378
+        },
+        {
+          "x": 962,
+          "y": 188
+        },
+        {
+          "x": 1524,
+          "y": 188
+        },
+        {
+          "x": 1524,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "source": "n8",
+      "target": "a1",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 962,
+          "y": 378
+        },
+        {
+          "x": 962,
+          "y": 268
+        },
+        {
+          "x": 1784,
+          "y": 268
+        },
+        {
+          "x": 1784,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "source": "n8",
+      "target": "a2",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 962,
+          "y": 378
+        },
+        {
+          "x": 962,
+          "y": 317
+        },
+        {
+          "x": 1524,
+          "y": 317
+        },
+        {
+          "x": 1524,
+          "y": 256
+        }
+      ]
+    },
+    {
+      "id": "e5",
+      "source": "n8",
+      "target": "n20",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 962,
+          "y": 440
+        },
+        {
+          "x": 962,
+          "y": 549
+        },
+        {
+          "x": 428,
+          "y": 549
+        },
+        {
+          "x": 428,
+          "y": 610
+        }
+      ]
+    },
+    {
+      "id": "e6",
+      "source": "n9",
+      "target": "a0",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 178,
+          "y": 744
+        },
+        {
+          "x": 1524,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "e7",
+      "source": "n9",
+      "target": "a1",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 178,
+          "y": 744
+        },
+        {
+          "x": 178,
+          "y": 547
+        },
+        {
+          "x": 1784,
+          "y": 547
+        },
+        {
+          "x": 1784,
+          "y": 158
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "source": "n9",
+      "target": "n20",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 178,
+          "y": 744
+        },
+        {
+          "x": 178,
+          "y": 700
+        },
+        {
+          "x": 428,
+          "y": 700
+        },
+        {
+          "x": 428,
+          "y": 672
+        }
+      ]
+    },
+    {
+      "id": "e9",
+      "source": "n11",
+      "target": "n12",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 1236,
+          "y": 404
+        },
+        {
+          "x": 1236,
+          "y": 440
+        },
+        {
+          "x": 1236,
+          "y": 476
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "source": "n11",
+      "target": "n13",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 1236,
+          "y": 342
+        },
+        {
+          "x": 438,
+          "y": 194
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "source": "n13",
+      "target": "a2",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 438,
+          "y": 194
+        },
+        {
+          "x": 1524,
+          "y": 194
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "source": "n13",
+      "target": "n20",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 438,
+          "y": 194
+        },
+        {
+          "x": 428,
+          "y": 610
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "source": "n14",
+      "target": "n4",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 178,
+          "y": 292
+        },
+        {
+          "x": 178,
+          "y": 335
+        },
+        {
+          "x": 702,
+          "y": 335
+        },
+        {
+          "x": 702,
+          "y": 378
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "source": "n15",
+      "target": "n10",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 452,
+          "y": 708
+        },
+        {
+          "x": 178,
+          "y": 194
+        }
+      ]
+    },
+    {
+      "id": "e15",
+      "source": "n16",
+      "target": "n14",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 702,
+          "y": 476
+        },
+        {
+          "x": 702,
+          "y": 448
+        },
+        {
+          "x": 178,
+          "y": 448
+        },
+        {
+          "x": 178,
+          "y": 292
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "source": "n19",
+      "target": "n20",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 428,
+          "y": 538
+        },
+        {
+          "x": 428,
+          "y": 574
+        },
+        {
+          "x": 428,
+          "y": 610
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "source": "a3",
+      "target": "n32",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 536,
+          "y": 987
+        },
+        {
+          "x": 575,
+          "y": 987
+        },
+        {
+          "x": 575,
+          "y": 1023
+        },
+        {
+          "x": 614,
+          "y": 1023
+        }
+      ]
+    },
+    {
+      "id": "e18",
+      "source": "a3",
+      "target": "n33",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 424,
+          "y": 956
+        },
+        {
+          "x": 424,
+          "y": 944
+        },
+        {
+          "x": 1014,
+          "y": 944
+        },
+        {
+          "x": 1014,
+          "y": 992
+        }
+      ]
+    },
+    {
+      "id": "e19",
+      "source": "n32",
+      "target": "n26",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 726,
+          "y": 992
+        },
+        {
+          "x": 726,
+          "y": 944
+        },
+        {
+          "x": 164,
+          "y": 944
+        },
+        {
+          "x": 164,
+          "y": 956
+        }
+      ]
+    },
+    {
+      "id": "e20",
+      "source": "n32",
+      "target": "n29",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 726,
+          "y": 1054
+        },
+        {
+          "x": 164,
+          "y": 1054
+        }
+      ]
+    },
+    {
+      "id": "e21",
+      "source": "n32",
+      "target": "a4",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 726,
+          "y": 1054
+        },
+        {
+          "x": 424,
+          "y": 1054
+        }
+      ]
+    },
+    {
+      "id": "e22",
+      "source": "n33",
+      "target": "n29",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 1014,
+          "y": 1054
+        },
+        {
+          "x": 164,
+          "y": 1054
+        }
+      ]
+    },
+    {
+      "id": "e23",
+      "source": "n33",
+      "target": "a4",
+      "kind": "reference",
+      "status": "unchanged",
+      "count": 1,
+      "points": [
+        {
+          "x": 1014,
+          "y": 1054
+        },
+        {
+          "x": 424,
+          "y": 1054
+        }
+      ]
+    }
+  ],
+  "hidden": {
+    "count": 11,
+    "types": [
+      {
+        "type": "aws_route_table_association",
+        "count": 4
+      },
+      {
+        "type": "aws_iam_role_policy_attachment",
+        "count": 2
+      },
+      {
+        "type": "aws_lb_target_group_attachment",
+        "count": 2
+      },
+      {
+        "type": "aws_lambda_permission",
+        "count": 1
+      },
+      {
+        "type": "null_resource",
+        "count": 1
+      },
+      {
+        "type": "random_id",
+        "count": 1
+      }
+    ]
+  }
+}
