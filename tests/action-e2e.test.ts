@@ -13,7 +13,7 @@ import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { COMMENT_MARKER } from "../action/src/comment.ts";
-import { run as terragram } from "../packages/cli/src/cli.ts";
+import { run as arkwardenDiagram } from "../packages/cli/src/cli.ts";
 import type { Io } from "../packages/cli/src/io.ts";
 
 /**
@@ -24,7 +24,7 @@ import type { Io } from "../packages/cli/src/io.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const fixture = join(root, "tests/fixtures/action");
-const scratch = mkdtempSync(join(tmpdir(), "terragram-action-test-"));
+const scratch = mkdtempSync(join(tmpdir(), "arkwarden-diagram-action-test-"));
 const bundle = join(scratch, "index.mjs");
 after(() => rmSync(scratch, { recursive: true, force: true }));
 
@@ -46,7 +46,7 @@ function parseOutputs(text: string): Record<string, string> {
   const out: Record<string, string> = {};
   const lines = text.split("\n");
   for (let i = 0; i < lines.length; i++) {
-    const match = /^(.+)<<(terragram_[0-9a-f-]+)$/.exec(lines[i] ?? "");
+    const match = /^(.+)<<(arkwarden_diagram_[0-9a-f-]+)$/.exec(lines[i] ?? "");
     if (!match) continue;
     const value: string[] = [];
     for (i += 1; lines[i] !== match[2]; i++) value.push(lines[i] ?? "");
@@ -101,7 +101,7 @@ const read = (ws: string, ...parts: string[]) => readFileSync(join(ws, ...parts)
 function verify(args: string[]): Promise<{ code: number; stdout: string }> {
   const out: string[] = [];
   const io: Io = { out: (t) => void out.push(t), err: (t) => void out.push(t), cwd: scratch };
-  return terragram(["verify", ...args], io).then((code) => ({ code, stdout: out.join("") }));
+  return arkwardenDiagram(["verify", ...args], io).then((code) => ({ code, stdout: out.join("") }));
 }
 
 describe("check mode", () => {

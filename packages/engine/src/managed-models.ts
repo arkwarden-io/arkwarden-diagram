@@ -35,7 +35,7 @@ export const DEFAULT_MANAGED_MODEL: ManagedModelId = "claude-sonnet-5-5";
  * Ids we used to offer, and the 5.5 model each one moves to.
  *
  * The proxy still maps the 5 ids, but they are no longer offered, so a stored
- * setting or a deployment's `TERRAGRAM_WORKSPACE_MODEL` naming one is migrated
+ * setting or a deployment's `ARKWARDEN_DIAGRAM_WORKSPACE_MODEL` naming one is migrated
  * here instead of refused. Refusing would be worse than it sounds: a settings blob
  * that fails to parse is replaced by the defaults wholesale, so one stale model id
  * would also reset every other preference. The tier is kept — an Opus user stays on

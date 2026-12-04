@@ -12,18 +12,18 @@ import { after, describe, it } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
-import { buildEvidenceReceipt } from "terragram-engine/build-receipt";
-import { modelToSvg } from "terragram-engine/diagram-svg";
-import { composeFromPrompt } from "terragram-engine/engine";
-import { explainModel } from "terragram-engine/explain";
-import { parseMermaid } from "terragram-engine/interchange";
-import { GENERATED_CLOUDS, type InfraModel } from "terragram-engine/model";
-import { parseTerraform } from "terragram-engine/parse";
-import type { Signer } from "terragram-engine/ports";
-import { buildBundle } from "terragram-engine/receipt";
-import { SAMPLE_MERMAID, SAMPLE_TERRAFORM } from "terragram-engine/samples";
-import { emitTerraform } from "terragram-engine/terraform";
-import { templateModel, WORKSPACE_TEMPLATES } from "terragram-engine/templates";
+import { buildEvidenceReceipt } from "@arkwarden/diagram-engine/build-receipt";
+import { modelToSvg } from "@arkwarden/diagram-engine/diagram-svg";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { explainModel } from "@arkwarden/diagram-engine/explain";
+import { parseMermaid } from "@arkwarden/diagram-engine/interchange";
+import { GENERATED_CLOUDS, type InfraModel } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+import type { Signer } from "@arkwarden/diagram-engine/ports";
+import { buildBundle } from "@arkwarden/diagram-engine/receipt";
+import { SAMPLE_MERMAID, SAMPLE_TERRAFORM } from "@arkwarden/diagram-engine/samples";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
+import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 
 import { run } from "../packages/cli/src/cli.ts";
 import { type Io, writeUnder } from "../packages/cli/src/io.ts";
@@ -36,7 +36,7 @@ import { BRIEFS } from "../scripts/emit-briefs.ts";
  * (`emitTerraform`, `modelToSvg`, `explainModel`) return.
  */
 
-const scratch = mkdtempSync(join(tmpdir(), "terragram-cli-test-"));
+const scratch = mkdtempSync(join(tmpdir(), "arkwarden-diagram-cli-test-"));
 after(() => rmSync(scratch, { recursive: true, force: true }));
 
 let counter = 0;
@@ -84,7 +84,7 @@ const validModel = modelValidator();
 const BRIEF_WEB = BRIEFS[1] ?? "";
 const BRIEF_API = BRIEFS[2] ?? "";
 
-describe("terragram generate matches the engine's emit path", () => {
+describe("arkwarden-diagram generate matches the engine's emit path", () => {
   for (const [i, brief] of BRIEFS.entries()) {
     for (const cloud of GENERATED_CLOUDS) {
       it(`brief ${i + 1} on ${cloud}`, async () => {
@@ -196,7 +196,7 @@ describe("terragram generate matches the engine's emit path", () => {
   });
 });
 
-describe("terragram parse, render and explain", () => {
+describe("arkwarden-diagram parse, render and explain", () => {
   it("parses a directory the way the engine parses Terraform", async () => {
     const dir = fresh("tf");
     writeFileSync(join(dir, "main.tf"), SAMPLE_TERRAFORM);
@@ -295,7 +295,7 @@ describe("terragram parse, render and explain", () => {
   });
 });
 
-describe("terragram verify", () => {
+describe("arkwarden-diagram verify", () => {
   /**
    * A bundle on disk as `buildBundle` lays it out, and the signer's public key kept
    * OUTSIDE it: that separate copy is the only thing a verifier may trust.
@@ -353,7 +353,7 @@ describe("terragram verify", () => {
     const { dir, trustedKey } = await bundleDir({ signed: false });
     for (const args of [["--key", trustedKey], []]) {
       const result = await cli(["verify", dir, ...args]);
-      assert.notEqual(result.code, 0, `terragram verify ${args.join(" ")}`);
+      assert.notEqual(result.code, 0, `arkwarden-diagram verify ${args.join(" ")}`);
       assert.doesNotMatch(result.stdout, /^verified$/m);
     }
     const noKey = await cli(["verify", dir]);
@@ -378,7 +378,7 @@ describe("terragram verify", () => {
     assert.equal((await cli(["verify", dir, "--allow-unsigned"])).code, 1, "a changed plan still fails the hash");
   });
 
-  it("still checks a receipt that carries the codename schema id it was written under", async () => {
+  it("still checks a receipt that carries the product-named schema id it was written under", async () => {
     // A v2 receipt, as issued before v3, with its signature stripped for --allow-unsigned.
     const dir = fresh("bundle-v2");
     cpSync(join(import.meta.dirname, "fixtures", "receipt-v2"), dir, { recursive: true });
@@ -392,7 +392,7 @@ describe("terragram verify", () => {
     assert.match(body, /"diagram\.receipt\/v2"/);
     const current = await cli(["verify", dir, "--allow-unsigned"]);
     assert.equal(current.code, 0, current.stdout);
-    for (const oldId of ["terragram.receipt/v1", "terragram.receipt/v2"]) {
+    for (const oldId of ["arkwarden-diagram.receipt/v1", "arkwarden-diagram.receipt/v2"]) {
       writeFileSync(receipt, body.replace("diagram.receipt/v2", oldId));
       const result = await cli(["verify", dir, "--allow-unsigned"]);
       assert.equal(result.code, 0, `${oldId}: ${result.stdout}`);
@@ -522,7 +522,7 @@ describe("arguments, help and exit codes", () => {
       assert.match(help.stdout, new RegExp(`^  ${command} `, "m"));
       const sub = await cli([command, "--help"]);
       assert.equal(sub.code, 0);
-      assert.match(sub.stdout, /^Usage: terragram /);
+      assert.match(sub.stdout, /^Usage: arkwarden-diagram /);
     }
   });
 
@@ -542,7 +542,7 @@ describe("arguments, help and exit codes", () => {
     ];
     for (const args of cases) {
       const result = await cli(args);
-      assert.equal(result.code, 2, `terragram ${args.join(" ")}`);
+      assert.equal(result.code, 2, `arkwarden-diagram ${args.join(" ")}`);
       assert.ok(result.stderr.length > 0);
     }
   });
@@ -559,7 +559,7 @@ describe("arguments, help and exit codes", () => {
         (JSON.parse(readFileSync(new URL("../packages/engine/package.json", import.meta.url), "utf8")) as {
           exports: Record<string, string>;
         }).exports,
-      ).map((subpath) => `terragram-engine/${subpath.slice(2)}`),
+      ).map((subpath) => `@arkwarden/diagram-engine/${subpath.slice(2)}`),
     );
     const sources = readdirSync(new URL("../packages/cli/src", import.meta.url), {
       recursive: true,

@@ -3,12 +3,12 @@
 
 import { generateKeyPairSync, sign } from "node:crypto";
 
-import { buildEvidenceReceipt as buildReceipt } from "terragram-engine/build-receipt";
-import type { EngineKind } from "terragram-engine/engine";
-import { DEFAULT_MANAGED_MODEL, type ManagedModelId } from "terragram-engine/managed-models";
-import type { Cloud, InfraModel } from "terragram-engine/model";
-import type { Signer } from "terragram-engine/ports";
-import type { TerraformTool } from "terragram-engine/terraform";
+import { buildEvidenceReceipt as buildReceipt } from "@arkwarden/diagram-engine/build-receipt";
+import type { EngineKind } from "@arkwarden/diagram-engine/engine";
+import { DEFAULT_MANAGED_MODEL, type ManagedModelId } from "@arkwarden/diagram-engine/managed-models";
+import type { Cloud, InfraModel } from "@arkwarden/diagram-engine/model";
+import type { Signer } from "@arkwarden/diagram-engine/ports";
+import type { TerraformTool } from "@arkwarden/diagram-engine/terraform";
 
 /** A signer over a fresh Ed25519 key, in the shape a host hands the engine. */
 export function testSigner(keyId = "test-key", signedAt = "2026-09-11T00:00:00Z"): Signer {

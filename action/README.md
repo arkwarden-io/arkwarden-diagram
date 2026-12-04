@@ -2,7 +2,7 @@
 
 Keeps a repository's Terraform in line with a diagram model file.
 
-The model file (`diagram.json`, validated against `diagram.model/v1`) is the source of truth. On every run the Action regenerates the Terraform from it with the same engine the `terragram` CLI uses, then either fails when the committed Terraform differs (`check`) or writes the regenerated files (`write`). On a pull request it also posts one comment that shows what the change does to the model: a Mermaid diagram of the diff between the base and head versions of the model file, a summary table and the content hash of the receipt.
+The model file (`diagram.json`, validated against `diagram.model/v1`) is the source of truth. On every run the Action regenerates the Terraform from it with the same engine the `arkwarden-diagram` CLI uses, then either fails when the committed Terraform differs (`check`) or writes the regenerated files (`write`). On a pull request it also posts one comment that shows what the change does to the model: a Mermaid diagram of the diff between the base and head versions of the model file, a summary table and the content hash of the receipt.
 
 It runs from one committed bundle (`action/dist/index.mjs`) with no install step, makes no network call except to the GitHub API to post the comment (and to your control plane, only if you set `control-plane-url`), and never runs Terraform or any code from your repository.
 
@@ -64,10 +64,10 @@ Pass an Ed25519 private key (PKCS#8 PEM, or the PEM base64-encoded) from a secre
           signing-key: ${{ secrets.DIAGRAM_SIGNING_KEY }}
 ```
 
-The key is masked in the log (`::add-mask::`, every line of it) and is used only to sign. The receipt carries the public key, and `terragram verify` checks it against a key you got from somewhere else:
+The key is masked in the log (`::add-mask::`, every line of it) and is used only to sign. The receipt carries the public key, and `arkwarden-diagram verify` checks it against a key you got from somewhere else:
 
 ```sh
-terragram verify _diagram --key trusted-public-key.pem
+arkwarden-diagram verify _diagram --key trusted-public-key.pem
 ```
 
 Secrets are not available to workflows triggered from a fork's pull request, so those runs write an unsigned receipt.
@@ -87,7 +87,7 @@ Set `control-plane-url` to keep each approved bundle (receipt, signature, model 
           control-plane-url: https://control-plane.example
 ```
 
-What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUEST_URL` for the audience `control-plane-audience` (default `infraharvest-api`); sends it in `X-GitHub-OIDC-Token` to `POST <url>/api/v1/session`, which answers a run token; then sends the bundle, gzip-compressed, to `POST <url>/api/v1/ingest/diagram` with that token as the bearer. The control plane checks the receipt against the engine (its schema, the content hash recomputed from the model and plan, and the signatures) and keeps it as an approval of the diagram for this repository and model path. The same bundle again is a replay, not a second approval.
+What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUEST_URL` for the audience `control-plane-audience` (default `arkwarden-import-api`); sends it in `X-GitHub-OIDC-Token` to `POST <url>/api/v1/session`, which answers a run token; then sends the bundle, gzip-compressed, to `POST <url>/api/v1/ingest/diagram` with that token as the bearer. The control plane checks the receipt against the engine (its schema, the content hash recomputed from the model and plan, and the signatures) and keeps it as an approval of the diagram for this repository and model path. The same bundle again is a replay, not a second approval.
 
 - Both tokens are masked in the log the moment they are received, and neither is written anywhere.
 - The address must be `https://` (a machine's own loopback excepted), with no credentials or query. Redirects are not followed, so a token is never sent to a place you did not name.
@@ -101,11 +101,11 @@ What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUE
 | --- | --- | --- |
 | `model` | `diagram.json` | Path to the model file, relative to the workspace. Its `cloud` field picks `aws`, `azure` or `gcp`; without one, `azure`. |
 | `terraform-dir` | `infra/` | Directory holding the generated Terraform, relative to the workspace. |
-| `mode` | `check` | `check` regenerates in memory and fails, printing a unified diff and one error annotation per file, when a generated file differs or is missing. `write` writes the regenerated files. Only the files Terragram generates are compared or written; anything else in the directory is left alone. Line endings are not compared. |
+| `mode` | `check` | `check` regenerates in memory and fails, printing a unified diff and one error annotation per file, when a generated file differs or is missing. `write` writes the regenerated files. Only the files Arkwarden Diagram generates are compared or written; anything else in the directory is left alone. Line endings are not compared. |
 | `comment` | `true` | On a `pull_request` run, post or update one sticky comment (found by an HTML marker, and only if a bot wrote it). Ignored on other events. |
 | `signing-key` | none | Ed25519 private key to sign the receipt with. |
 | `control-plane-url` | none | Address of a control plane to upload the bundle to after the check; see above. Needs `id-token: write`. |
-| `control-plane-audience` | `infraharvest-api` | The audience the identity token is requested for. The control plane must accept it. |
+| `control-plane-audience` | `arkwarden-import-api` | The audience the identity token is requested for. The control plane must accept it. |
 | `github-token` | `${{ github.token }}` | Token for the comment. It needs `pull-requests: write` and nothing else. |
 
 ## Outputs
@@ -119,7 +119,7 @@ What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUE
 
 ## The receipt bundle
 
-Every run writes `_diagram/` in the workspace: `receipt.json`, `model.json` and `plan/` (the generated files), plus `receipt.json.sig` and `signing-key.pem` (the public half) when signed. That is the layout `terragram verify` reads. The directory is replaced on each run, and it is meant for `actions/upload-artifact`, not for committing (the receipt carries a timestamp), so add `_diagram/` to `.gitignore`.
+Every run writes `_diagram/` in the workspace: `receipt.json`, `model.json` and `plan/` (the generated files), plus `receipt.json.sig` and `signing-key.pem` (the public half) when signed. That is the layout `arkwarden-diagram verify` reads. The directory is replaced on each run, and it is meant for `actions/upload-artifact`, not for committing (the receipt carries a timestamp), so add `_diagram/` to `.gitignore`.
 
 ## The pull-request comment
 
@@ -127,7 +127,7 @@ The comment holds, under a hidden marker so the next run updates it in place:
 
 - a Mermaid flowchart of the model diff: added components and edges green, removed ones red and dashed, changed ones amber (a changed label, kind, attribute or review flag);
 - a table of nodes and edges added, removed and changed;
-- an "Access changes" list when edges carry an access type (`terragram parse` writes them from the Terraform's IAM): grants added, removed, widened or narrowed, widened and unscoped ones first, with "(conditional)" on a grant behind a condition, and the level it gives without one when that is lower. It names components and levels only, never a policy. For Google Cloud the grants are the `google_*_iam_member`, `_binding` and `_policy` resources: one that is not for a drawn service account starts at a stand-in for its kind of principal ("A person (user)", "A group", "Anyone on the internet (allUsers)"), never the address, and a project-level grant ends at "Any resource (*)";
+- an "Access changes" list when edges carry an access type (`arkwarden-diagram parse` writes them from the Terraform's IAM): grants added, removed, widened or narrowed, widened and unscoped ones first, with "(conditional)" on a grant behind a condition, and the level it gives without one when that is lower. It names components and levels only, never a policy. For Google Cloud the grants are the `google_*_iam_member`, `_binding` and `_policy` resources: one that is not for a drawn service account starts at a stand-in for its kind of principal ("A person (user)", "A group", "Anyone on the internet (allUsers)"), never the address, and a project-level grant ends at "Any resource (*)";
 - the number of feasibility warnings (components that cannot be built on the chosen cloud, or flagged for review), the Terraform files the model change alters, the files that differ from `terraform-dir`, and the receipt hash.
 
 A model too large for Mermaid's limits is drawn as its changed part only, or not at all, with the table still there.
@@ -147,10 +147,10 @@ Report a vulnerability as described in the repository's [SECURITY.md](../SECURIT
 
 ## Install the command line: `action/install-cli`
 
-A separate action, `arkwarden-io/arkwarden-diagram/action/install-cli@<full commit SHA>`, downloads a released `terragram`
+A separate action, `arkwarden-io/arkwarden-diagram/action/install-cli@<full commit SHA>`, downloads a released `arkwarden-diagram`
 command line for steps that call it. Inputs: `version` (for example `0.1.0`) and `sha256` (the hash of
-`terragram-<version>.mjs` from the release's `SHA256SUMS`), both required, and `verify-attestation` (default `true`):
+`arkwarden-diagram-<version>.mjs` from the release's `SHA256SUMS`), both required, and `verify-attestation` (default `true`):
 it runs `gh attestation verify` for the repository's `release-cli.yml` workflow and the tag `cli-v<version>`, and the
 step fails when that fails. It needs Node 24 on the runner (run `actions/setup-node` first) and a Linux or macOS runner,
-and puts a `terragram` wrapper on `PATH`. The file is fetched with curl from the release, and nothing is installed
+and puts a `arkwarden-diagram` wrapper on `PATH`. The file is fetched with curl from the release, and nothing is installed
 when its SHA-256 differs from the one you pin. See the README's Install section for an example.

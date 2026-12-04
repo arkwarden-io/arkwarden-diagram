@@ -31,7 +31,7 @@ export const LEGACY_RECEIPT_SCHEMA = "diagram.receipt/v2" as const;
 export const VERIFIABLE_RECEIPT_SCHEMAS: readonly string[] = [RECEIPT_SCHEMA, LEGACY_RECEIPT_SCHEMA];
 
 /** The detached signature's filename inside the bundle, and the key beside it.
- *  Named by `@infraweaver-io/attest`'s convention: the signature covers the
+ *  Named by `@arkwarden-io/attest`'s convention: the signature covers the
  *  artefact's exact bytes and sits next to it. */
 const RECEIPT_FILE = "receipt.json";
 const RECEIPT_SIGNATURE_FILE = "receipt.json.sig";
@@ -39,7 +39,7 @@ const SIGNING_KEY_FILE = "signing-key.pem";
 
 export type SbomEntry = { name: string; version: string };
 
-/** Who produced the plan. Structurally the `@infraweaver-io/attest` envelope's
+/** Who produced the plan. Structurally the `@arkwarden-io/attest` envelope's
  *  `EvidenceProvenance` (a test pins the two together), declared here so the
  *  receipt's types, and the schema published for them, name no restricted package. */
 export type ReceiptProvenance = {
@@ -69,9 +69,9 @@ export type EvidenceReceipt = {
   engine: EngineKind;
   resourceCount: number;
   /** The engine, the provider, and every registry module the plan calls at its
-   *  exact pinned version — code Terragram did not write is named, not implied. */
+   *  exact pinned version — code Arkwarden Diagram did not write is named, not implied. */
   sbom: SbomEntry[];
-  /** Components on the diagram that generation left out because Terragram cannot
+  /** Components on the diagram that generation left out because Arkwarden Diagram cannot
    *  build them on this cloud. Empty when the whole diagram was built. */
   omitted: string[];
   /** The plain-English description the approver was shown at the gate. */
@@ -81,11 +81,11 @@ export type EvidenceReceipt = {
   /**
    * WHO produced this: the model that chose the components, the runtime that ran
    * the emitter, and the scanners observed while doing it. The shape is
-   * `@infraweaver-io/attest`'s, so one reader understands both products'
+   * `@arkwarden-io/attest`'s, so one reader understands both products'
    * artefacts.
    *
    * `scanners` is deliberately empty here and that is the point of recording it.
-   * Terragram scans nothing at generation time — the plan is checked by the emit
+   * Arkwarden Diagram scans nothing at generation time — the plan is checked by the emit
    * gate before release and by whatever the customer runs in their own pipeline
    * — and before this field a receipt had no way to SAY that. An absent section
    * would be ambiguous; an empty list is a statement.
@@ -218,7 +218,7 @@ export function buildBundle(
   return [
     { name: RECEIPT_FILE, content: receiptJson(receipt) },
     // A second, detached signature over receipt.json's exact bytes, in the form
-    // `infraweaver verify-evidence <bundle> <sig> <pubkey>` already reads — so one
+    // `arkwarden verify-evidence <bundle> <sig> <pubkey>` already reads — so one
     // verifier covers both products, and an auditor with the CLI needs no browser.
     // The in-receipt signature over the content hash is unchanged and is still
     // what `verifyBundle` checks.

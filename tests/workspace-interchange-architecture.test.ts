@@ -4,8 +4,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { type InterchangeResult, looksLikeMermaid, parseMermaid } from "terragram-engine/interchange";
-import { emitTerraform } from "terragram-engine/terraform";
+import { type InterchangeResult, looksLikeMermaid, parseMermaid } from "@arkwarden/diagram-engine/interchange";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 /**
  * The `architecture-beta` reader keeps the flowchart reader's promises: every

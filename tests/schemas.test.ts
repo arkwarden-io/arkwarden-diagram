@@ -9,15 +9,15 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import type { z } from "zod";
 
-import { buildEvidenceReceipt } from "terragram-engine/build-receipt";
-import { composeFromPrompt } from "terragram-engine/engine";
-import { parseMermaid } from "terragram-engine/interchange";
-import { type InfraModel, MODEL_SCHEMA, modelDocumentSchema } from "terragram-engine/model";
-import { parseTerraform } from "terragram-engine/parse";
-import { type EvidenceReceipt, type ReceiptProvenance, RECEIPT_SCHEMA } from "terragram-engine/receipt";
-import { evidenceReceiptSchema } from "terragram-engine/receipt-schema";
-import { SAMPLE_MERMAID, SAMPLE_TERRAFORM } from "terragram-engine/samples";
-import { templateModel, WORKSPACE_TEMPLATES } from "terragram-engine/templates";
+import { buildEvidenceReceipt } from "@arkwarden/diagram-engine/build-receipt";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { parseMermaid } from "@arkwarden/diagram-engine/interchange";
+import { type InfraModel, MODEL_SCHEMA, modelDocumentSchema } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+import { type EvidenceReceipt, type ReceiptProvenance, RECEIPT_SCHEMA } from "@arkwarden/diagram-engine/receipt";
+import { evidenceReceiptSchema } from "@arkwarden/diagram-engine/receipt-schema";
+import { SAMPLE_MERMAID, SAMPLE_TERRAFORM } from "@arkwarden/diagram-engine/samples";
+import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 
 /**
  * The published JSON Schemas are what a reader outside this repo validates against,
@@ -31,7 +31,7 @@ type Equal<A, B> =
 // The receipt schema and the receipt type cannot drift apart: this stops compiling
 // if either changes without the other.
 const receiptSchemaMatchesType: Equal<z.infer<typeof evidenceReceiptSchema>, EvidenceReceipt> = true;
-// The provenance is the shape the sibling evidence envelope (`@infraweaver-io/attest`, 0.1.x) carries, so one
+// The provenance is the shape the sibling evidence envelope (`@arkwarden-io/attest`, 0.1.x) carries, so one
 // reader understands both: this stops compiling if it changes without the schema and the readers being told.
 const provenanceShape: Equal<
   ReceiptProvenance,

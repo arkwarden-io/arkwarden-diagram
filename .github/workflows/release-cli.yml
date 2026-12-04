@@ -7,7 +7,7 @@ name: Release CLI
 #
 # The tag must name the version in packages/cli/package.json (scripts/release-cli.ts) and
 # point at a commit on the default branch.
-# The release holds terragram-<version>.mjs, the bundle `npm run build:packages` makes,
+# The release holds arkwarden-diagram-<version>.mjs, the bundle `npm run build:packages` makes,
 # and SHA256SUMS; the bundle's build provenance is attested, so
 # `gh attestation verify` can tie it to this workflow and this tag.
 #
@@ -107,19 +107,19 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir release
-          cp packages/cli/dist/terragram.mjs "release/terragram-$VERSION.mjs"
+          cp packages/cli/dist/arkwarden-diagram.mjs "release/arkwarden-diagram-$VERSION.mjs"
           node scripts/release-cli.ts notes "$VERSION" release/NOTES.md
           cd release
-          sha256sum "terragram-$VERSION.mjs" > SHA256SUMS
+          sha256sum "arkwarden-diagram-$VERSION.mjs" > SHA256SUMS
           cat SHA256SUMS
           # What is released is what runs: the staged file, on the Node the consumer needs.
-          test "$(node "terragram-$VERSION.mjs" --version)" = "$VERSION"
+          test "$(node "arkwarden-diagram-$VERSION.mjs" --version)" = "$VERSION"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-release
           path: |
-            release/terragram-*.mjs
+            release/arkwarden-diagram-*.mjs
             release/SHA256SUMS
             release/NOTES.md
           if-no-files-found: error
@@ -162,8 +162,8 @@ jobs:
         run: |
           flags=()
           case "$VERSION" in *-*) flags+=(--prerelease) ;; esac
-          gh release create "$TAG" "terragram-$VERSION.mjs" SHA256SUMS \
+          gh release create "$TAG" "arkwarden-diagram-$VERSION.mjs" SHA256SUMS \
             --verify-tag \
-            --title "terragram $VERSION" \
+            --title "arkwarden-diagram $VERSION" \
             --notes-file NOTES.md \
             "${flags[@]}"

@@ -45,7 +45,7 @@ async function call(target: CommentTarget, method: string, path: string, body?: 
       accept: "application/vnd.github+json",
       authorization: `Bearer ${target.token}`,
       "content-type": "application/json",
-      "user-agent": "terragram-action",
+      "user-agent": "arkwarden-diagram-action",
       "x-github-api-version": "2022-11-28",
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),

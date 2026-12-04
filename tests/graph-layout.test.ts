@@ -32,7 +32,7 @@ import {
   parseGraphDocument,
   projectGraph,
   renderGraphSvg,
-} from "terragram-engine/graph";
+} from "@arkwarden/diagram-engine/graph";
 
 /**
  * The layout is the picture as data: a viewer that places these rectangles draws what the SVG draws.

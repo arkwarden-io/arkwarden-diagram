@@ -2,21 +2,21 @@
 
 ## Our pledge
 
-We want participation in the Terragram project to be a respectful, harassment-free
+We want participation in the Arkwarden Diagram project to be a respectful, harassment-free
 experience for everyone, regardless of background or identity. We expect all
 contributors, maintainers, and participants to act professionally and considerately
 in all project spaces — issues, pull requests, discussions, and any other channel.
 
 ## Our standard
 
-Terragram adopts the **[Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)**
+Arkwarden Diagram adopts the **[Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)**
 as its code of conduct. Please read it — it defines the expected behaviour, the
 responsibilities of maintainers, the scope, and the enforcement guidelines in full.
 
 ## Reporting
 
 If you experience or witness unacceptable behaviour, report it privately to the
-maintainers through the contact page at <https://terragram.dev/contact>, saying
+maintainers through the contact page at <https://arkwarden.io/contact>, saying
 it is a conduct report. A report about a security problem goes the way
 [SECURITY.md](SECURITY.md) describes. All reports are reviewed and investigated
 promptly and confidentially. Maintainers are obligated to respect the privacy and

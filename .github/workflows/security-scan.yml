@@ -1,6 +1,6 @@
 name: Security scan
 
-# Terragram generates Terraform people review and apply, so its own CI is held to the
+# Arkwarden Diagram generates Terraform people review and apply, so its own CI is held to the
 # bar it publishes: Semgrep SAST over the TypeScript source, plus Trivy for committed
 # secrets and known-vulnerable dependencies (it reads package-lock.json).
 #

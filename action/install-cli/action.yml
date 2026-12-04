@@ -1,7 +1,7 @@
-name: Install the Terragram CLI
+name: Install the Arkwarden Diagram CLI
 description: >-
-  Downloads a released terragram CLI (one .mjs file) from this repository's GitHub releases, checks it against the
-  SHA-256 you pin, optionally verifies its build provenance, and puts a `terragram` command on PATH. Needs Node.js 24
+  Downloads a released arkwarden-diagram CLI (one .mjs file) from this repository's GitHub releases, checks it against the
+  SHA-256 you pin, optionally verifies its build provenance, and puts an `arkwarden-diagram` command on PATH. Needs Node.js 24
   on the runner (actions/setup-node first) and a Linux or macOS runner.
 author: arkwarden-io
 
@@ -15,7 +15,7 @@ inputs:
     required: true
   sha256:
     description: >-
-      The SHA-256 of terragram-<version>.mjs as a 64-character hex string, taken from the release's SHA256SUMS and kept
+      The SHA-256 of arkwarden-diagram-<version>.mjs as a 64-character hex string, taken from the release's SHA256SUMS and kept
       in your workflow, so a changed release asset fails the install instead of running.
     required: true
   verify-attestation:
@@ -28,7 +28,7 @@ inputs:
 
 outputs:
   path:
-    description: The installed terragram-<version>.mjs file.
+    description: The installed arkwarden-diagram-<version>.mjs file.
     value: ${{ steps.install.outputs.path }}
 
 runs:
@@ -57,7 +57,7 @@ runs:
           exit 1
         fi
         if [[ "$RUNNER_OS" == Windows ]]; then
-          echo "::error::the terragram wrapper needs a Linux or macOS runner"
+          echo "::error::the arkwarden-diagram wrapper needs a Linux or macOS runner"
           exit 1
         fi
         if ! command -v node > /dev/null; then
@@ -81,12 +81,12 @@ runs:
       run: |
         set -euo pipefail
         repo=arkwarden-io/arkwarden-diagram
-        dir="$RUNNER_TEMP/terragram-cli-$VERSION"
-        file="$dir/terragram-$VERSION.mjs"
+        dir="$RUNNER_TEMP/arkwarden-diagram-cli-$VERSION"
+        file="$dir/arkwarden-diagram-$VERSION.mjs"
         mkdir -p "$dir"
 
         curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 --retry 3 \
-          --output "$file" "https://github.com/$repo/releases/download/cli-v$VERSION/terragram-$VERSION.mjs"
+          --output "$file" "https://github.com/$repo/releases/download/cli-v$VERSION/arkwarden-diagram-$VERSION.mjs"
 
         if command -v sha256sum > /dev/null; then
           actual=$(sha256sum "$file" | cut -d ' ' -f 1)
@@ -96,7 +96,7 @@ runs:
         expected=$(printf '%s' "$SHA256" | tr 'A-F' 'a-f')
         if [ "$actual" != "$expected" ]; then
           rm -f "$file"
-          echo "::error::terragram-$VERSION.mjs has the SHA-256 $actual, not the pinned $expected; nothing was installed"
+          echo "::error::arkwarden-diagram-$VERSION.mjs has the SHA-256 $actual, not the pinned $expected; nothing was installed"
           exit 1
         fi
 
@@ -108,28 +108,28 @@ runs:
               --signer-workflow "$repo/.github/workflows/release-cli.yml" \
               --source-ref "refs/tags/cli-v$VERSION"
           else
-            echo "::warning::gh is not installed, so the build provenance of terragram-$VERSION.mjs was not verified; its SHA-256 was"
+            echo "::warning::gh is not installed, so the build provenance of arkwarden-diagram-$VERSION.mjs was not verified; its SHA-256 was"
           fi
         fi
 
         # The wrapper is what goes on PATH.
-        printf '#!/bin/sh\nexec node %q "$@"\n' "$file" > "$dir/terragram"
-        chmod 0755 "$dir/terragram"
+        printf '#!/bin/sh\nexec node %q "$@"\n' "$file" > "$dir/arkwarden-diagram"
+        chmod 0755 "$dir/arkwarden-diagram"
         echo "path=$file" >> "$GITHUB_OUTPUT"
         echo "dir=$dir" >> "$GITHUB_OUTPUT"
 
-        installed=$("$dir/terragram" --version)
+        installed=$("$dir/arkwarden-diagram" --version)
         if [ "$installed" != "$VERSION" ]; then
-          echo "::error::terragram --version printed '$installed', not $VERSION"
+          echo "::error::arkwarden-diagram --version printed '$installed', not $VERSION"
           exit 1
         fi
-        echo "Installed terragram $installed ($file)"
+        echo "Installed arkwarden-diagram $installed ($file)"
 
     # Putting the wrapper on PATH is this action's job. The directory is the one the step above made under
     # RUNNER_TEMP, named from a version checked against a strict pattern; zizmor flags every write to GITHUB_PATH
     # in a composite action, at low confidence, because it cannot see what the value is.
-    - name: Put terragram on PATH
+    - name: Put arkwarden-diagram on PATH
       shell: bash
       env:
-        TERRAGRAM_DIR: ${{ steps.install.outputs.dir }}
-      run: echo "$TERRAGRAM_DIR" >> "$GITHUB_PATH" # zizmor: ignore[github-env]
+        ARKWARDEN_DIAGRAM_DIR: ${{ steps.install.outputs.dir }}
+      run: echo "$ARKWARDEN_DIAGRAM_DIR" >> "$GITHUB_PATH" # zizmor: ignore[github-env]

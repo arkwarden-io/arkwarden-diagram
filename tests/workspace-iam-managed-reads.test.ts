@@ -4,8 +4,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { ANY_RESOURCE_ID } from "terragram-engine/iam";
-import { parseTerraform } from "terragram-engine/parse";
+import { ANY_RESOURCE_ID } from "@arkwarden/diagram-engine/iam";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 
 import { managedPolicyGrants } from "../packages/engine/src/aws-managed-policies.ts";
 

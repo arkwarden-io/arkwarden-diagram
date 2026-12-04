@@ -4,16 +4,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { addNode } from "terragram-engine/inspector";
+import { addNode } from "@arkwarden/diagram-engine/inspector";
 import {
   cloudSpec,
   KIND_DEFINITIONS,
   MODEL_KIND_IDS,
   resourceTypeToKind,
-} from "terragram-engine/kinds";
-import { type Cloud, EMPTY_MODEL, GENERATED_CLOUDS, type InfraModel } from "terragram-engine/model";
-import { parseTerraform } from "terragram-engine/parse";
-import { emitTerraform } from "terragram-engine/terraform";
+} from "@arkwarden/diagram-engine/kinds";
+import { type Cloud, EMPTY_MODEL, GENERATED_CLOUDS, type InfraModel } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 /**
  * The invariant the registry exists to enforce. Before it, adding a kind meant

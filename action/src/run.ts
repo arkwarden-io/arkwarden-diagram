@@ -4,12 +4,12 @@
 
 import { relative, sep } from "node:path";
 
-import { checkAzureSkus } from "terragram-engine/azure-sku";
-import { buildEvidenceReceipt } from "terragram-engine/build-receipt";
-import { assessFeasibility } from "terragram-engine/feasibility";
-import { resourceNodes } from "terragram-engine/model";
-import { buildBundle } from "terragram-engine/receipt";
-import { emitTerraform } from "terragram-engine/terraform";
+import { checkAzureSkus } from "@arkwarden/diagram-engine/azure-sku";
+import { buildEvidenceReceipt } from "@arkwarden/diagram-engine/build-receipt";
+import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
+import { resourceNodes } from "@arkwarden/diagram-engine/model";
+import { buildBundle } from "@arkwarden/diagram-engine/receipt";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 import { type CommentTarget, GitHubApiError, upsertStickyComment } from "./comment.ts";
 import { readInputs, resolveInside } from "./inputs.ts";
@@ -25,7 +25,7 @@ import { pushSkipReason } from "./push.ts";
 import { uploadBundle } from "./upload.ts";
 import { ActionError, createWorkflow, type Host, type Workflow } from "./workflow.ts";
 
-/** Where the receipt bundle goes, under the workspace: for `terragram verify` and upload-artifact. */
+/** Where the receipt bundle goes, under the workspace: for `arkwarden-diagram verify` and upload-artifact. */
 const BUNDLE_DIR = "_diagram";
 
 /** The one event whose model can be an approved one, so the only one the bundle is uploaded from (and then only on the default branch). */

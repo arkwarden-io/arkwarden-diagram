@@ -4,11 +4,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { assembleModel, composeFromPrompt } from "terragram-engine/engine";
-import { explainModel } from "terragram-engine/explain";
-import { addNode, removeNodes, setNodeAttribute } from "terragram-engine/inspector";
-import { EMPTY_MODEL } from "terragram-engine/model";
-import { templateModel, WORKSPACE_TEMPLATES } from "terragram-engine/templates";
+import { assembleModel, composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { explainModel } from "@arkwarden/diagram-engine/explain";
+import { addNode, removeNodes, setNodeAttribute } from "@arkwarden/diagram-engine/inspector";
+import { EMPTY_MODEL } from "@arkwarden/diagram-engine/model";
+import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 
 const WEB_PROMPT = "A web app with a Postgres database and Redis cache";
 

@@ -28,11 +28,11 @@
  */
 import { errorMessage } from "./lib/runtime.ts";
 
-import { attributeOf, type HclBlock, parseHcl, stringValue } from "terragram-engine/hcl";
-import { KIND_DEFINITIONS } from "terragram-engine/kinds";
-import { addNode } from "terragram-engine/inspector";
-import { type Cloud, GENERATED_CLOUDS, EMPTY_MODEL } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
+import { attributeOf, type HclBlock, parseHcl, stringValue } from "@arkwarden/diagram-engine/hcl";
+import { KIND_DEFINITIONS } from "@arkwarden/diagram-engine/kinds";
+import { addNode } from "@arkwarden/diagram-engine/inspector";
+import { type Cloud, GENERATED_CLOUDS, EMPTY_MODEL } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 const REGISTRY = "https://registry.terraform.io/v1/modules";
 

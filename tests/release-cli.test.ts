@@ -101,7 +101,7 @@ describe("changelogSection", () => {
 
 describe("releaseNotes", () => {
   it("falls back to a line that points at the changelog", () => {
-    assert.match(releaseNotes(CHANGELOG, "0.3.0"), /Terragram CLI 0\.3\.0.*CHANGELOG\.md/);
+    assert.match(releaseNotes(CHANGELOG, "0.3.0"), /Arkwarden Diagram CLI 0\.3\.0.*CHANGELOG\.md/);
     assert.match(releaseNotes(CHANGELOG, "0.1.0"), /First release/);
   });
 });

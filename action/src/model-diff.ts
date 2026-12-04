@@ -1,8 +1,8 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { mergeAccess } from "terragram-engine/iam";
-import type { InfraModel, ModelEdge, ModelNode } from "terragram-engine/model";
+import { mergeAccess } from "@arkwarden/diagram-engine/iam";
+import type { InfraModel, ModelEdge, ModelNode } from "@arkwarden/diagram-engine/model";
 
 /**
  * What changed between two versions of a model, by identity: a node by its id, an edge by

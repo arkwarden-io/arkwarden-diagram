@@ -24,7 +24,7 @@ import {
   type GraphView,
   type ViewAggregate,
   type ViewNode,
-} from "terragram-engine/graph";
+} from "@arkwarden/diagram-engine/graph";
 
 /**
  * The Overview and Services levels fold the resources of the detailed picture into cards that stand for several; a focus
@@ -250,10 +250,10 @@ function refs(n: number): unknown {
   const nodes: unknown[] = Array.from({ length: n }, (_, i) => ({ kind: "resource", type: "aws_instance", id: `i-${i}`, account: "123456789012" }));
   nodes.push({ kind: "resource", type: "aws_security_group", id: "sg-1", account: "123456789012" });
   return {
-    schema: "infraharvest/graph/v1",
+    schema: "arkwarden-import/graph/v1",
     run_id: "6f1c9d3e-0a52-5b8e-9c47-2d1f3a5b7c90",
     generated_at: "2026-11-20T10:00:00Z",
-    tool: { name: "infraharvest", version: "0.4.0" },
+    tool: { name: "arkwarden-import", version: "0.4.0" },
     cloud: "aws",
     nodes,
     edges: Array.from({ length: n }, (_, i) => ({ from: i, to: n })),

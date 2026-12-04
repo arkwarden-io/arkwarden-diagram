@@ -4,9 +4,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { addNode } from "terragram-engine/inspector";
-import { EMPTY_MODEL } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
+import { addNode } from "@arkwarden/diagram-engine/inspector";
+import { EMPTY_MODEL } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 /**
  * `var.labels` is merged over the plan's labels and set on every resource. Google Cloud refuses a label whose key

@@ -33,12 +33,12 @@ import {
   type ViewEdge,
   type ViewGroup,
   type ViewNode,
-} from "terragram-engine/graph";
+} from "@arkwarden/diagram-engine/graph";
 
 import { layoutGraph } from "../packages/engine/src/graph/layout.ts";
 
 /**
- * The Graph renderer: infraharvest's graph/v1 document in, a deterministic diagram out.
+ * The Graph renderer: Arkwarden Import's graph/v1 document in, a deterministic diagram out.
  * The goldens in tests/fixtures/graph/golden are the diagrams themselves; regenerate them
  * with `UPDATE_GOLDEN=1 npm test` and read the diff before committing it.
  */
@@ -97,13 +97,13 @@ describe("graph/v1 schema", () => {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
   const jsonSchema = JSON.parse(
-    readFileSync(new URL("../schemas/vendor/infraharvest/graph-v1.schema.json", import.meta.url), "utf8"),
+    readFileSync(new URL("../schemas/vendor/arkwarden-import/graph-v1.schema.json", import.meta.url), "utf8"),
   ) as object;
   const validate = ajv.compile(jsonSchema);
 
-  it("is vendored unchanged from infraharvest, with its licence", () => {
+  it("is vendored unchanged from Arkwarden Import, with its licence", () => {
     assert.match(readFileSync(new URL("../REUSE.toml", import.meta.url), "utf8"), /schemas\/vendor\/\*\*[\s\S]*Apache-2\.0/);
-    assert.equal((jsonSchema as { $id: string }).$id, "https://ignatg.github.io/infraharvest/schemas/graph-v1.schema.json");
+    assert.equal((jsonSchema as { $id: string }).$id, "https://arkwarden-io.github.io/arkwarden-import/schemas/graph-v1.schema.json");
   });
 
   const mutate = (change: (doc: Record<string, unknown>) => void): unknown => {
@@ -122,7 +122,7 @@ describe("graph/v1 schema", () => {
     ["another cloud", mutate((d) => { d.cloud = "google"; }), true],
     ["an unknown cloud", mutate((d) => { d.cloud = "oracle"; }), false],
     ["an unknown field", mutate((d) => { d.extra = 1; }), false],
-    ["a wrong schema id", mutate((d) => { d.schema = "infraharvest/graph/v2"; }), false],
+    ["a wrong schema id", mutate((d) => { d.schema = "arkwarden-import/graph/v2"; }), false],
     ["a run id that is not a uuid", mutate((d) => { d.run_id = "run-1"; }), false],
     ["a timestamp with an offset", mutate((d) => { d.generated_at = "2026-11-20T10:00:00+01:00"; }), false],
     ["a missing tool", mutate((d) => { delete d.tool; }), false],
@@ -163,7 +163,7 @@ describe("graph/v1 schema", () => {
   it("reads JSON text, and says so when it is not JSON or not a graph", () => {
     assert.equal(parseGraphDocument(JSON.stringify(small)).nodes.length, small.nodes.length);
     assert.throws(() => parseGraphDocument("{"), GraphDocumentError);
-    assert.throws(() => parseGraphDocument("{}"), /not an infraharvest graph\/v1 document:\n.*schema/);
+    assert.throws(() => parseGraphDocument("{}"), /not an Arkwarden Import graph\/v1 document:\n.*schema/);
     const many = { ...small, nodes: Array.from({ length: 9 }, () => ({ kind: "resource" })) };
     assert.throws(() => parseGraphDocument(many), /\.\.\. and \d+ more/);
   });
@@ -308,7 +308,7 @@ function without(doc: GraphDocument, drop: (node: GraphDocument["nodes"][number]
   return { ...doc, nodes, edges };
 }
 
-/** What `infraharvest export --drop-addresses` leaves of a document: no addresses and no roots. */
+/** What `arkwarden-import export --drop-addresses` leaves of a document: no addresses and no roots. */
 function dropAddresses(doc: GraphDocument): GraphDocument {
   return {
     ...doc,
@@ -824,7 +824,7 @@ describe("findings", () => {
     assert.equal(v.nodes.filter((n) => n.findings).length, 1);
   });
 
-  it("places an account's findings on its scope, which is where infraharvest's gate findings land", () => {
+  it("places an account's findings on its scope, which is where Arkwarden Import's gate findings land", () => {
     const v = view(medium, { findings: [{ severity: "medium", title: "G5 scanners", account: "210987654321" }] });
     assert.equal(v.groups.find((g) => g.label.endsWith("210987654321"))?.findings?.count, 1);
     assert.equal(v.groups.find((g) => g.label.endsWith("123456789012"))?.findings, null);
@@ -938,9 +938,9 @@ describe("findings", () => {
     assert.match(mermaid, /classDef high /);
   });
 
-  it("reads infraharvest's OCSF findings: one per failed check, on the root's account", () => {
+  it("reads Arkwarden Import's OCSF findings: one per failed check, on the root's account", () => {
     const ocsf = {
-      schema: "infraharvest/ocsf-findings/v1",
+      schema: "arkwarden-import/ocsf-findings/v1",
       run_id: "6f1c9d3e-0a52-5b8e-9c47-2d1f3a5b7c90",
       events: [
         { severity: "High", message: "G6 secrets failed", finding_info: { title: "G6 secrets", types: ["secrets_found"] }, cloud: { provider: "AWS", account: { uid: "123456789012" }, region: "eu-west-1" } },
@@ -955,7 +955,7 @@ describe("findings", () => {
     assert.equal(view(small, { findings: findingsFromOcsf(ocsf) }).findings?.unplaced, 1);
   });
 
-  it("reads a review's findings, from a findings list or Infraweaver's introduced_findings", () => {
+  it("reads a review's findings, from a findings list or Arkwarden Refactor's introduced_findings", () => {
     const list = { findings: [{ severity: "medium", rule_id: "CKV_AWS_1", resource: "aws_s3_bucket.logs" }, { severity: "info", title: "note", type: "aws_vpc", id: "vpc-1", account: "1" }] };
     assert.deepEqual(findingsFromReview(list), [
       { severity: "medium", title: "CKV_AWS_1", address: "aws_s3_bucket.logs" },
@@ -967,7 +967,7 @@ describe("findings", () => {
 
   it("refuses findings it cannot read", () => {
     assert.throws(() => parseFindings({ findings: [{ severity: "urgent", title: "x" }] }), /not a findings document/);
-    assert.throws(() => parseFindings({ schema: "infraharvest/ocsf-findings/v1", events: [{}] }), GraphDocumentError);
+    assert.throws(() => parseFindings({ schema: "arkwarden-import/ocsf-findings/v1", events: [{}] }), GraphDocumentError);
     assert.throws(() => parseFindings("nope"), /not valid JSON/);
   });
 });

@@ -3,7 +3,7 @@
 
 import { createHash, createPrivateKey, createPublicKey, sign } from "node:crypto";
 
-import type { Signer } from "terragram-engine/ports";
+import type { Signer } from "@arkwarden/diagram-engine/ports";
 
 import { ActionError } from "./workflow.ts";
 

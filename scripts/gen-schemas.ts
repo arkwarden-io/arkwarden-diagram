@@ -22,9 +22,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
-import { graphLayoutSchema, MAX_GRAPH_NODES } from "terragram-engine/graph";
-import { modelDocumentSchema } from "terragram-engine/model";
-import { evidenceReceiptSchema, legacyEvidenceReceiptSchema } from "terragram-engine/receipt-schema";
+import { graphLayoutSchema, MAX_GRAPH_NODES } from "@arkwarden/diagram-engine/graph";
+import { modelDocumentSchema } from "@arkwarden/diagram-engine/model";
+import { evidenceReceiptSchema, legacyEvidenceReceiptSchema } from "@arkwarden/diagram-engine/receipt-schema";
 
 /** Where the published schemas live, until they have a home of their own. */
 const ID_BASE = "https://github.com/arkwarden-io/arkwarden-diagram/schemas";
@@ -41,7 +41,7 @@ const SCHEMAS: SchemaSpec[] = [
     file: "graph-layout.v3.schema.json",
     title: "Estate graph layout (diagram.graph-layout/v3)",
     description:
-      `An infraharvest graph/v1 estate laid out as plain data: nodes and boxes with their rectangles, edges with their routes, and the badges (change, findings) each carries. These are the coordinates the engine's SVG is drawn from, so a viewer that places them draws the same picture. Every string is plain text, never markup. At most ${MAX_GRAPH_NODES} nodes; \`cut\` says when an estate was cut.`,
+      `An Arkwarden Import graph/v1 estate laid out as plain data: nodes and boxes with their rectangles, edges with their routes, and the badges (change, findings) each carries. These are the coordinates the engine's SVG is drawn from, so a viewer that places them draws the same picture. Every string is plain text, never markup. At most ${MAX_GRAPH_NODES} nodes; \`cut\` says when an estate was cut.`,
     schema: graphLayoutSchema,
   },
   {

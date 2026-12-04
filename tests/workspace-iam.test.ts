@@ -4,14 +4,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { modelToSvg } from "terragram-engine/diagram-svg";
-import { explainModel } from "terragram-engine/explain";
-import { parseHcl } from "terragram-engine/hcl";
+import { modelToSvg } from "@arkwarden/diagram-engine/diagram-svg";
+import { explainModel } from "@arkwarden/diagram-engine/explain";
+import { parseHcl } from "@arkwarden/diagram-engine/hcl";
 import { AWS_MANAGED_POLICIES_VERSION, MAX_MANAGED_EDGES, MAX_MANAGED_TARGETS, managedPolicyGrants, managedPolicyKeys } from "../packages/engine/src/aws-managed-policies.ts";
-import { ANY_RESOURCE_ID, mergeAccess, readIam, runsAsAddresses, strongerAccess } from "terragram-engine/iam";
-import type { InfraModel } from "terragram-engine/model";
-import { infraModelSchema } from "terragram-engine/model";
-import { parseTerraform } from "terragram-engine/parse";
+import { ANY_RESOURCE_ID, mergeAccess, readIam, runsAsAddresses, strongerAccess } from "@arkwarden/diagram-engine/iam";
+import type { InfraModel } from "@arkwarden/diagram-engine/model";
+import { infraModelSchema } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 
 import { renderDiagram } from "../action/src/mermaid.ts";
 import { diffModels } from "../action/src/model-diff.ts";
@@ -1168,7 +1168,7 @@ resource "aws_iam_role_policy" "fn" {
     assert.deepEqual(model(200), [ANY]);
   });
 
-  it("does not crash terragram parse on a pile of hostile policies", () => {
+  it("does not crash arkwarden-diagram parse on a pile of hostile policies", () => {
     const junk = ["\"", "${", "[[[", "}}}", "<<", "jsonencode(", "\\", "%{", "\"${\"${"].join("");
     for (let i = 0; i < junk.length; i++) {
       const policy = junk.slice(i);

@@ -4,14 +4,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { resolveManagedModel } from "terragram-engine/managed-compose";
+import { resolveManagedModel } from "@arkwarden/diagram-engine/managed-compose";
 import {
   DEFAULT_MANAGED_MODEL,
   isManagedModelId,
   MANAGED_MODEL_IDS,
   MANAGED_MODELS,
   migrateManagedModelId,
-} from "terragram-engine/managed-models";
+} from "@arkwarden/diagram-engine/managed-models";
 
 describe("managed model allow-list", () => {
   it("offers only models the EU proxy can serve", () => {

@@ -44,7 +44,7 @@ export interface Signer {
   signedAt: string;
   /** Base64 SPKI DER of the public half, the form a verifier imports. */
   publicKey: string;
-  /** The public half as PEM, the form `infraweaver verify-evidence` takes. */
+  /** The public half as PEM, the form `arkwarden verify-evidence` takes. */
   publicKeyPem: string;
   /** Detached Ed25519 signature over the exact bytes, base64. */
   sign(bytes: string): string;

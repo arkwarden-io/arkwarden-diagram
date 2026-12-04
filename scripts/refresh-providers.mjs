@@ -19,7 +19,7 @@
  * the same way with no import attributes.
  *
  * Providers pin `~> major.minor`; modules pin an EXACT version, because a module
- * call is code Terragram did not write and the evidence receipt records which.
+ * call is code Arkwarden Diagram did not write and the evidence receipt records which.
  *
  * Every pin stays on the major version it is on now (for a 0.x module, the same minor
  * version): a major release can rename or remove inputs, which is a change to the

@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
 import {
   attributeValue,
   connectNodes,
@@ -14,9 +14,9 @@ import {
   setNodeAttribute,
   setNodeLabel,
   setNodePosition,
-} from "terragram-engine/inspector";
-import { countFlags } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
+} from "@arkwarden/diagram-engine/inspector";
+import { countFlags } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 import { buildEvidenceReceipt } from "./helpers/receipt.ts";
 
 const WEB_PROMPT = "A web app with a Postgres database and Redis cache";

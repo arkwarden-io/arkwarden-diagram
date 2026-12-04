@@ -4,11 +4,11 @@
 import { z } from "zod";
 
 /**
- * infraharvest's `graph/v1` document: the resources an import took over, the module
+ * Arkwarden Import's `graph/v1` document: the resources an import took over, the module
  * calls they sit in, and the references between them. Names, paths, attributes and
  * values are not in it, which is why a diagram of it can be shared.
  *
- * This mirrors `schemas/vendor/infraharvest/graph-v1.schema.json` (Apache-2.0, vendored
+ * This mirrors `schemas/vendor/arkwarden-import/graph-v1.schema.json` (Apache-2.0, vendored
  * unchanged); `tests/graph.test.ts` checks that both accept and refuse the same
  * documents. It adds the one thing a JSON Schema cannot say: an edge or a parent is
  * an index into `nodes`, so it must point at one, and a parent must be a module call.
@@ -63,7 +63,7 @@ const graphEdgeSchema = z.strictObject({ from: index, to: index });
 
 export const graphDocumentSchema = z
   .strictObject({
-    schema: z.literal("infraharvest/graph/v1"),
+    schema: z.literal("arkwarden-import/graph/v1"),
     run_id: uuid,
     generated_at: timestamp,
     tool: z.strictObject({ name: text, version: text }),
@@ -125,7 +125,7 @@ export function parseGraphDocument(input: unknown): GraphDocument {
   }
   const parsed = graphDocumentSchema.safeParse(value);
   if (!parsed.success) {
-    throw new GraphDocumentError(`not an infraharvest graph/v1 document:\n${describeIssues(parsed.error)}`);
+    throw new GraphDocumentError(`not an Arkwarden Import graph/v1 document:\n${describeIssues(parsed.error)}`);
   }
   return parsed.data;
 }

@@ -3,14 +3,14 @@
 
 import { parseArgs } from "node:util";
 
-import { explainModel } from "terragram-engine/explain";
-import { assessFeasibility } from "terragram-engine/feasibility";
-import { emitTerraform } from "terragram-engine/terraform";
+import { explainModel } from "@arkwarden/diagram-engine/explain";
+import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 import { type Io, UsageError } from "../io.ts";
 import { DEFAULT_CLOUD, parseCloud, readModel } from "../model-file.ts";
 
-const EXPLAIN_HELP = `Usage: terragram explain <model.json> [options]
+const EXPLAIN_HELP = `Usage: arkwarden-diagram explain <model.json> [options]
 
 Describe a model in plain English: what it builds, the path a request takes through it
 and what still needs confirming. Deterministic, the same text the review gate shows.

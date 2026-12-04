@@ -52,7 +52,7 @@ jobs:
 
   # The generated-Terraform gate: every brief and template, every generated cloud, through
   # terraform fmt/init/validate, the three scanners (tflint/trivy/checkov run in
-  # their pinned containers here — the runner has Docker), and Infraweaver's own
+  # their pinned containers here — the runner has Docker), and Arkwarden Refactor's own
   # assess, then every module call against its published interface. This is
   # the check that the engine's output is Terraform a reviewer can apply; it
   # needs the registry, so it is its own job and does not gate the unit tests.
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     # Forty documents' worth of work: twenty `terraform init`s (the Azure ones
     # fetch twenty Verified Modules each), three container scanners, and one
-    # Infraweaver assess per document. The gate caches providers within a run;
+    # Arkwarden Refactor assess per document. The gate caches providers within a run;
     # this is the ceiling for a cold one, not the expected time.
     timeout-minutes: 45
     permissions:
@@ -89,7 +89,7 @@ jobs:
 
   # What a user installs rather than what runs from the repo: the generated JSON
   # Schemas are current, the CLI bundles into one file that runs on a bare Node with
-  # no @infraweaver-io import left in it, the engine builds as ESM + declarations,
+  # no @arkwarden-io import left in it, the engine builds as ESM + declarations,
   # and the CLI's output equals the engine's emit path (terraform fmt included). The
   # unit-test job runs these tests too, without Terraform installed; this one
   # installs it so the fmt check is not skipped.
@@ -125,7 +125,7 @@ jobs:
         run: npm run test:packages
 
       - name: CLI smoke test
-        run: node packages/cli/dist/terragram.mjs --version
+        run: node packages/cli/dist/arkwarden-diagram.mjs --version
 
   # A workflow runs the Action from the bundle committed at action/dist, not from the
   # source beside it, so a source change that did not rebuild the bundle would ship

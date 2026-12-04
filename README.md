@@ -1,18 +1,20 @@
-# Terragram**Terragram** turns a plain-English brief, a Mermaid flowchart or `architecture-beta` diagram, or an architecture picture into reviewed
+# Arkwarden Diagram
+
+**Arkwarden Diagram** turns a plain-English brief, a Mermaid flowchart or `architecture-beta` diagram, or an architecture picture into reviewed
 Terraform or OpenTofu, and reads Terraform back into a diagram, through one auditable internal model.
 This repository holds the TypeScript engine that does it, a command line over that engine, and a GitHub
 Action that keeps a repository's Terraform in line with a model file.
 
 > Licensed under [AGPL-3.0-only](./LICENSE). The JSON Schemas under [`schemas/`](schemas/) are Apache-2.0.
 >
-> A commercial licence is also available for organisations that cannot use Terragram under the AGPL, for example to embed it in a closed-source product or to run a modified version as a service without publishing the changes. Contact contact@infraweaver.io.
+> A commercial licence is also available for organisations that cannot use Arkwarden Diagram under the AGPL, for example to embed it in a closed-source product or to run a modified version as a service without publishing the changes. Contact contact@arkwarden.io.
 
 ## What is here
 
 | Path | What it is |
 | --- | --- |
-| [`packages/engine`](packages/engine) | `terragram-engine`: the model and kind registry, the Terraform/OpenTofu emitter, the HCL parser, Mermaid import, verifier, explainer, evidence receipts, layout and SVG export. Pure functions: models, signing and logging come in through ports. |
-| [`packages/cli`](packages/cli) | `terragram`: the command line, bundled into one file with no runtime dependencies. |
+| [`packages/engine`](packages/engine) | `@arkwarden/diagram-engine`: the model and kind registry, the Terraform/OpenTofu emitter, the HCL parser, Mermaid import, verifier, explainer, evidence receipts, layout and SVG export. Pure functions: models, signing and logging come in through ports. |
+| [`packages/cli`](packages/cli) | `arkwarden-diagram`: the command line, bundled into one file with no runtime dependencies. |
 | [`action`](action) | The GitHub Action, one committed bundle, and `action/install-cli`, the action that installs a released command line. See [`action/README.md`](action/README.md). |
 | [`schemas`](schemas) | JSON Schemas for the model (`diagram.model/v1`) and the evidence receipt (`diagram.receipt/v3`, with `v2` kept for receipts already issued), generated from the engine's zod schemas. |
 | [`scripts`](scripts) | The release gates (generated-Terraform validation, module-interface check, schema generation) and the provider-version refresher. |
@@ -35,12 +37,12 @@ runtime dependencies, beside a `SHA256SUMS` file:
 ```bash
 version=0.2.0
 curl --fail --location --proto '=https' --tlsv1.2 --remote-name \
-  "https://github.com/arkwarden-io/arkwarden-diagram/releases/download/cli-v${version}/terragram-${version}.mjs"
-echo "<sha256 from the release's SHA256SUMS>  terragram-${version}.mjs" | sha256sum --check --strict
-gh attestation verify "terragram-${version}.mjs" --repo arkwarden-io/arkwarden-diagram \
+  "https://github.com/arkwarden-io/arkwarden-diagram/releases/download/cli-v${version}/arkwarden-diagram-${version}.mjs"
+echo "<sha256 from the release's SHA256SUMS>  arkwarden-diagram-${version}.mjs" | sha256sum --check --strict
+gh attestation verify "arkwarden-diagram-${version}.mjs" --repo arkwarden-io/arkwarden-diagram \
   --signer-workflow arkwarden-io/arkwarden-diagram/.github/workflows/release-cli.yml \
   --source-ref "refs/tags/cli-v${version}"
-node "terragram-${version}.mjs" --help
+node "arkwarden-diagram-${version}.mjs" --help
 ```
 
 Keep the SHA-256 where you pin the version (in a workflow, a lockfile or a script), not only on the release
@@ -48,7 +50,7 @@ page, so a changed asset fails the check instead of running. The attestation is 
 `release-cli.yml` workflow and names the tag it ran for, so it shows that the file came from that tag's source.
 
 In another repository's workflow, `arkwarden-io/arkwarden-diagram/action/install-cli@<full commit SHA>` does the
-download, both checks and puts `terragram` on `PATH`; it needs Node 24 on the runner and a Linux or macOS runner:
+download, both checks and puts `arkwarden-diagram` on `PATH`; it needs Node 24 on the runner and a Linux or macOS runner:
 
 ```yaml
 - uses: actions/setup-node@<full commit SHA>
@@ -59,7 +61,7 @@ download, both checks and puts `terragram` on `PATH`; it needs Node 24 on the ru
     version: "0.2.0"
     sha256: "<sha256 from the release's SHA256SUMS>"
     # verify-attestation: "true" (default) fails the step when `gh attestation verify` fails
-- run: terragram generate --mermaid diagram.mmd -o infra/
+- run: arkwarden-diagram generate --mermaid diagram.mmd -o infra/
 ```
 
 ## Install from source
@@ -70,21 +72,21 @@ and the generated-Terraform gate.
 ```bash
 npm ci
 npm run build:packages
-node packages/cli/dist/terragram.mjs --help
+node packages/cli/dist/arkwarden-diagram.mjs --help
 ```
 
 ## Command line
 
-`terragram` runs offline with no model and no account.
+`arkwarden-diagram` runs offline with no model and no account.
 
 ```bash
-terragram generate --prompt "A web app with a Postgres database" --cloud aws -o out/   # Terraform + model.json
-terragram generate --mermaid diagram.mmd --tofu -o out/                               # from a Mermaid flowchart or architecture-beta diagram
-terragram parse infra/ -o model.json                                                  # Terraform -> model
-terragram render model.json -o diagram.svg
-terragram explain model.json                                                          # plain-English description
-terragram graph graph.json -o estate.svg                                              # an existing estate, from infraharvest
-terragram verify bundle/ --key signer.pem                                             # offline receipt check
+arkwarden-diagram generate --prompt "A web app with a Postgres database" --cloud aws -o out/   # Terraform + model.json
+arkwarden-diagram generate --mermaid diagram.mmd --tofu -o out/                               # from a Mermaid flowchart or architecture-beta diagram
+arkwarden-diagram parse infra/ -o model.json                                                  # Terraform -> model
+arkwarden-diagram render model.json -o diagram.svg
+arkwarden-diagram explain model.json                                                          # plain-English description
+arkwarden-diagram graph graph.json -o estate.svg                                              # an existing estate, from Arkwarden Import
+arkwarden-diagram verify bundle/ --key signer.pem                                             # offline receipt check
 ```
 
 `verify` reports "verified" only when the content hash recomputed from `model.json` and `plan/`
@@ -99,17 +101,17 @@ for bad arguments; `--json` prints a machine-readable result where it helps.
 
 ## Mermaid architecture diagrams
 
-`terragram generate --mermaid <file>` reads a flowchart or an `architecture-beta` diagram, chosen by the
+`arkwarden-diagram generate --mermaid <file>` reads a flowchart or an `architecture-beta` diagram, chosen by the
 file's first line. Both go through the same registry: a service's label is matched to a resource kind
 as a flowchart box's is, every edge becomes a connection you own, and a service that matches nothing
 stays on the diagram as a flagged generic component. Nothing is guessed and nothing is fetched.
 
-| Syntax | What Terragram does |
+| Syntax | What Arkwarden Diagram does |
 | --- | --- |
 | `service id(icon)[Title]` | A component. The title decides the kind; the icon never does. |
 | Icon `internet` | The model's internet node. |
 | Icons `cloud`, `database`, `disk`, `server` | Shape only, so the title decides. No warning. |
-| Any other icon (`logos:aws-lambda`, `aws:ec2`) | A flagged generic component, not matched by its title, with a warning. Terragram has no icon-to-resource map to trust, so it does not invent one. |
+| Any other icon (`logos:aws-lambda`, `aws:ec2`) | A flagged generic component, not matched by its title, with a warning. Arkwarden Diagram has no icon-to-resource map to trust, so it does not invent one. |
 | `group id(icon)[Title] (in parent)` | Read for nesting, then dropped with a warning: the model has no groups. Its services are kept. |
 | `junction id (in parent)` | Not a component. Every edge into it is joined to every edge out of it. A junction with edges on one side only joins nothing and warns. |
 | `a:R -- L:b`, `-->`, `<--` | An edge from the left operand to the right one (`<--` reverses it). `<-->` keeps one edge, left to right, and warns. The sides `L`/`R`/`T`/`B` are validated but only steer Mermaid's drawing. `a{group}` is accepted for a service in a group. |
@@ -128,23 +130,23 @@ security notes are in [`action/README.md`](action/README.md).
 
 ## Graph rendering
 
-`terragram graph` draws an estate that already exists, from the `graph/v1` document
-`infraharvest export --schema graph` writes (its JSON Schema is vendored in
-[`schemas/vendor/infraharvest/`](schemas/vendor/infraharvest/)). It is the one diagram renderer
+`arkwarden-diagram graph` draws an estate that already exists, from the `graph/v1` document
+`arkwarden-import export --schema graph` writes (its JSON Schema is vendored in
+[`schemas/vendor/arkwarden-import/`](schemas/vendor/arkwarden-import/)). It is the one diagram renderer
 for pull request comments and for the platform's web app: the same document gives the same bytes,
 whatever order it lists its nodes in.
 
 ```bash
-terragram graph graph.json -o estate.svg                       # SVG (default); --format drawio | mermaid | json
-terragram graph graph.json -f drawio -o estate.drawio          # a file diagrams.net opens and edits
-terragram graph graph.json --base main/graph.json              # mark what was added, removed, changed
-terragram graph graph.json --base main/graph.json --delta      # only the changes and one reference of context
-terragram graph graph.json --findings ocsf-findings.json       # lay findings over it
-terragram graph graph.json --level services                     # "Lambda x12" instead of twelve cards
-terragram graph graph.json --level overview                     # one card per group, counted by category
-terragram graph graph.json --focus n28 --hops 2                 # one node and what is within 2 references of it
-terragram graph graph.json --view network                       # accounts, VPCs, subnets and what is placed in them
-terragram graph graph.json --view security                      # identity and security resources and what touches them
+arkwarden-diagram graph graph.json -o estate.svg                       # SVG (default); --format drawio | mermaid | json
+arkwarden-diagram graph graph.json -f drawio -o estate.drawio          # a file diagrams.net opens and edits
+arkwarden-diagram graph graph.json --base main/graph.json              # mark what was added, removed, changed
+arkwarden-diagram graph graph.json --base main/graph.json --delta      # only the changes and one reference of context
+arkwarden-diagram graph graph.json --findings ocsf-findings.json       # lay findings over it
+arkwarden-diagram graph graph.json --level services                     # "Lambda x12" instead of twelve cards
+arkwarden-diagram graph graph.json --level overview                     # one card per group, counted by category
+arkwarden-diagram graph graph.json --focus n28 --hops 2                 # one node and what is within 2 references of it
+arkwarden-diagram graph graph.json --view network                       # accounts, VPCs, subnets and what is placed in them
+arkwarden-diagram graph graph.json --view security                      # identity and security resources and what touches them
 ```
 
 An account (or subscription, or project) is a box, an environment is a box inside it when the graph
@@ -185,7 +187,7 @@ When the graph is missing a field the layout still works:
 
 Findings are placed by what `graph/v1` can name: a resource by its `type` and `id`, or by its Terraform
 address when the graph keeps addresses (`redaction.addresses: plain`; a module call by `module.<name>`), a scope
-by its `account`. infraharvest's `ocsf-findings` land on the account of the root they were found in.
+by its `account`. Arkwarden Import's `ocsf-findings` land on the account of the root they were found in.
 The same address recurs in every root, so a finding with only an address is placed when exactly one node
 has it, narrowed by the finding's `account`, `environment` and `root` when it names them (a node's `root` is the
 root it was generated in, so the same address in two roots of one environment, such as two regions, is told apart by it).
@@ -237,7 +239,7 @@ picture the delta leaves, then the level, then the focus). `graph/v1` has no att
 
 **Services and icons.** Each node has a `service` id from the engine's own table of Terraform resource types (`aws_db_instance` and `aws_rds_cluster` are `aws.rds`,
 `azurerm_mssql_server` is `azure.sql`, `google_container_cluster` is `gcp.gke`; 217 services: 110 AWS, 62 Azure, 45 Google Cloud, every type
-infraharvest can import included, which `tests/graph-services.test.ts` checks). `serviceOf(type)` returns the id, a name and a category; a type the table does not know
+Arkwarden Import can import included, which `tests/graph-services.test.ts` checks). `serviceOf(type)` returns the id, a name and a category; a type the table does not know
 falls back to `<cloud>.<category>` (`aws.data`). `listServices()` lists the table, so an app can map each id to the icon it draws. The engine ships **no vendor art**:
 a card shows the engine's own glyph of its category (`CATEGORY_GLYPHS`), unless the caller passes `icon: (node) => ({ href } | { symbol } | undefined)` to `layoutGraphDocument`,
 `layoutGraphView` or `renderGraphSvg`; the answer is carried on the layout node (`icon`) and drawn as an `<image>` or a `<use href="#symbol">` (a symbol must be defined in the page that
@@ -253,7 +255,7 @@ finding markers become words in the text; a removed card is struck through and d
 shape's name (draw.io's own AWS 19, Azure 2 and Google Cloud 3 libraries; `drawioIconStyle(service)`) in a small cell inside it, and draw.io draws it from its own library:
 the file holds no art. A service draw.io has no shape for keeps the plain card.
 
-In code, import `terragram-engine/graph`: `parseGraphDocument`, `projectGraph(doc, { view, unplaced, level, focus, base, delta, findings, ... })` (a view
+In code, import `@arkwarden/diagram-engine/graph`: `parseGraphDocument`, `projectGraph(doc, { view, unplaced, level, focus, base, delta, findings, ... })` (a view
 model), `renderGraphSvg(view, { aspect, icon })`, `renderGraphDrawio(view)`, `renderGraphMermaid(view)`, `layoutGraphDocument(doc, options)` (the picture as
 `diagram.graph-layout/v3` data), `serviceOf(type)` and `diffGraphs(base, head)`.
 
@@ -276,11 +278,11 @@ on the AGPL, and they are generated (`npm run schemas:gen`), not hand-written.
 | `npm run lint:ci` / `lint:ox` | Biome / oxlint |
 | `npm run check:imports` | Import rules (dependency-cruiser) and the engine-reads-no-environment check |
 | `npm run knip` | Unused files, exports and dependencies |
-| `npm run build:packages` | Bundle the CLI (`packages/cli/dist/terragram.mjs`) and build the engine library (`packages/engine/dist`) |
+| `npm run build:packages` | Bundle the CLI (`packages/cli/dist/arkwarden-diagram.mjs`) and build the engine library (`packages/engine/dist`) |
 | `node scripts/release-cli.ts version [<tag>]` | The CLI's version; with a tag, fails unless the tag names it (the release workflow's gate) |
 | `npm run build:action` | Rebuild the committed Action bundle (`action/dist/index.mjs`) |
 | `npm run schemas:gen` / `schemas:check` | Write / verify `schemas/*.schema.json` |
-| `npm run validate:emit` | The generated-Terraform gate: `fmt`, `validate`, tflint, trivy and checkov over every brief and template, then Infraweaver's assess |
+| `npm run validate:emit` | The generated-Terraform gate: `fmt`, `validate`, tflint, trivy and checkov over every brief and template, then Arkwarden Refactor's assess |
 | `npm run check:modules` | Check every pinned module call against its published interface |
 | `npm run refresh:providers` | Refresh the pinned provider and module versions the emitter writes (patch and minor releases on the major each is on; `refresh-pins.yml` runs it weekly and opens a pull request) |
 

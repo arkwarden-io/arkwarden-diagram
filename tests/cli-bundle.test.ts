@@ -10,23 +10,23 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, before, describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import { emitTerraform } from "terragram-engine/terraform";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 import { BRIEFS } from "../scripts/emit-briefs.ts";
 
 /**
  * What a user gets when they install the built packages rather than run from the
  * repo. The CLI is one file that must run on a bare Node, and neither build may leave
- * an import of the restricted `@infraweaver-io/*` packages behind, because that is the
+ * an import of the restricted `@arkwarden-io/*` packages behind, because that is the
  * one thing a public install cannot resolve.
  */
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const cliBundle = join(root, "packages/cli/dist/terragram.mjs");
+const cliBundle = join(root, "packages/cli/dist/arkwarden-diagram.mjs");
 const engineDist = join(root, "packages/engine/dist");
 
-const scratch = mkdtempSync(join(tmpdir(), "terragram-bundle-test-"));
+const scratch = mkdtempSync(join(tmpdir(), "arkwarden-diagram-bundle-test-"));
 after(() => rmSync(scratch, { recursive: true, force: true }));
 
 /** Every module specifier a JS or .d.ts file imports, whatever the form. */
@@ -63,11 +63,11 @@ describe("the CLI bundle", () => {
     assert.ok(statSync(cliBundle).mode & 0o100, "the bin file must be executable");
   });
 
-  it("imports nothing but Node's own modules: no @infraweaver-io, no zod, no node_modules", () => {
+  it("imports nothing but Node's own modules: no @arkwarden-io, no zod, no node_modules", () => {
     const specifiers = importSpecifiers(readFileSync(cliBundle, "utf8"));
     assert.ok(specifiers.length > 0, "the scan found no imports at all, so it proves nothing");
     assert.deepEqual(
-      specifiers.filter((s) => s.includes("@infraweaver-io")),
+      specifiers.filter((s) => s.includes("@arkwarden-io")),
       [],
     );
     assert.deepEqual(
@@ -87,7 +87,7 @@ describe("the CLI bundle", () => {
 
   it("runs --version from a directory with no node_modules", () => {
     const bare = mkdtempSync(join(scratch, "bare-"));
-    const copy = join(bare, "terragram.mjs");
+    const copy = join(bare, "arkwarden-diagram.mjs");
     copyFileSync(cliBundle, copy);
     const version = (JSON.parse(readFileSync(join(root, "packages/cli/package.json"), "utf8")) as { version: string })
       .version;
@@ -104,11 +104,11 @@ describe("the CLI bundle", () => {
 
   it("generates the same Terraform from a bare directory as the engine does", () => {
     const bare = mkdtempSync(join(scratch, "bare-"));
-    copyFileSync(cliBundle, join(bare, "terragram.mjs"));
+    copyFileSync(cliBundle, join(bare, "arkwarden-diagram.mjs"));
     const brief = BRIEFS[1] ?? "";
     const result = spawnSync(
       process.execPath,
-      ["terragram.mjs", "generate", "--prompt", brief, "--cloud", "aws", "-o", "out"],
+      ["arkwarden-diagram.mjs", "generate", "--prompt", brief, "--cloud", "aws", "-o", "out"],
       { cwd: bare, encoding: "utf8", env: { PATH: process.env.PATH ?? "" } },
     );
     assert.equal(result.status, 0, result.stderr);
@@ -143,7 +143,7 @@ describe("the engine library build", () => {
     const allowed = new Set(["zod", "dagre"]);
     for (const file of files) {
       for (const specifier of importSpecifiers(readFileSync(file, "utf8"))) {
-        assert.ok(!specifier.includes("@infraweaver-io"), `${file} imports ${specifier}`);
+        assert.ok(!specifier.includes("@arkwarden-io"), `${file} imports ${specifier}`);
         if (specifier.startsWith(".")) {
           assert.ok(specifier.endsWith(".js"), `${file} imports ${specifier}, which a consumer cannot resolve`);
         } else {
@@ -154,8 +154,8 @@ describe("the engine library build", () => {
   });
 
   it("emits the same Terraform as the source it was built from", async () => {
-    const built = (await import(join(engineDist, "engine.js"))) as typeof import("terragram-engine/engine");
-    const builtTerraform = (await import(join(engineDist, "terraform.js"))) as typeof import("terragram-engine/terraform");
+    const built = (await import(join(engineDist, "engine.js"))) as typeof import("@arkwarden/diagram-engine/engine");
+    const builtTerraform = (await import(join(engineDist, "terraform.js"))) as typeof import("@arkwarden/diagram-engine/terraform");
     for (const brief of BRIEFS) {
       for (const cloud of ["aws", "azure"] as const) {
         assert.deepEqual(
@@ -168,17 +168,17 @@ describe("the engine library build", () => {
 });
 
 
-describe("terragram graph, as built", () => {
+describe("arkwarden-diagram graph, as built", () => {
   const fixtures = join(root, "tests/fixtures/graph");
 
   it("draws the same SVG and Mermaid as the engine, from a bare directory", async () => {
-    const { parseGraphDocument, projectGraph, renderGraphDrawio, renderGraphMermaid, renderGraphSvg } = await import("terragram-engine/graph");
+    const { parseGraphDocument, projectGraph, renderGraphDrawio, renderGraphMermaid, renderGraphSvg } = await import("@arkwarden/diagram-engine/graph");
     const bare = mkdtempSync(join(scratch, "bare-"));
-    copyFileSync(cliBundle, join(bare, "terragram.mjs"));
+    copyFileSync(cliBundle, join(bare, "arkwarden-diagram.mjs"));
     for (const name of ["small.json", "small-base.json"]) copyFileSync(join(fixtures, name), join(bare, name));
     const doc = (name: string) => parseGraphDocument(readFileSync(join(bare, name), "utf8"));
     const spawn = (...args: string[]) =>
-      spawnSync(process.execPath, ["terragram.mjs", "graph", ...args], { cwd: bare, encoding: "utf8", env: { PATH: process.env.PATH ?? "" } });
+      spawnSync(process.execPath, ["arkwarden-diagram.mjs", "graph", ...args], { cwd: bare, encoding: "utf8", env: { PATH: process.env.PATH ?? "" } });
 
     const svg = spawn("small.json", "--base", "small-base.json", "-o", "diff.svg");
     assert.equal(svg.status, 0, svg.stderr);
@@ -196,7 +196,7 @@ describe("terragram graph, as built", () => {
   });
 
   it("is in the engine's library build, which draws the same bytes as the source", async () => {
-    const source = await import("terragram-engine/graph");
+    const source = await import("@arkwarden/diagram-engine/graph");
     const built = (await import(join(engineDist, "graph.js"))) as typeof source;
     const doc = source.parseGraphDocument(readFileSync(join(fixtures, "medium.json"), "utf8"));
     assert.equal(built.renderGraphSvg(built.projectGraph(doc)), source.renderGraphSvg(source.projectGraph(doc)));

@@ -6,10 +6,10 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, it } from "node:test";
 
-import { type HclBlock, parseHcl } from "terragram-engine/hcl";
+import { type HclBlock, parseHcl } from "@arkwarden/diagram-engine/hcl";
 
 /**
- * Differential oracle — Terragram's HCL reader against the real `hashicorp/hcl`.
+ * Differential oracle — Arkwarden Diagram's HCL reader against the real `hashicorp/hcl`.
  *
  * `hcl.ts` is a hand-written structural reader, and until this file every test of
  * it used HCL we wrote ourselves or that our own emitter produced. Both halves of

@@ -4,7 +4,7 @@
 import { lstatSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 
-import type { TerraformFile } from "terragram-engine/terraform";
+import type { TerraformFile } from "@arkwarden/diagram-engine/terraform";
 
 import { assertNoSymlinks, readRegularFile, regularFileExists, writeRegularFile } from "./safe-fs.ts";
 import { unifiedDiff } from "./text-diff.ts";

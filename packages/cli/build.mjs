@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * Bundle the CLI into one file, `dist/terragram.mjs`, with the engine, zod and dagre
+ * Bundle the CLI into one file, `dist/arkwarden-diagram.mjs`, with the engine, zod and dagre
  * inside it. Nothing is left external, so the file runs on a bare Node 24: no
- * node_modules, no registry. `@infraweaver-io/*` would be bundled like the rest, so a
+ * node_modules, no registry. `@arkwarden-io/*` would be bundled like the rest, so a
  * public install can never need GitHub Packages; `tests/cli-bundle.test.ts` proves no
  * such import specifier survives.
  *
@@ -19,7 +19,7 @@ import { build } from "esbuild";
 import { bundleNotices } from "../../scripts/bundle-notices.mjs";
 
 const root = import.meta.dirname;
-const outfile = join(root, "dist", "terragram.mjs");
+const outfile = join(root, "dist", "arkwarden-diagram.mjs");
 
 rmSync(join(root, "dist"), { recursive: true, force: true });
 mkdirSync(join(root, "dist"), { recursive: true });
@@ -52,4 +52,4 @@ const result = await build({
 writeFileSync(outfile, `${result.outputFiles[0].text}\n${bundleNotices(result.metafile, root)}`);
 
 chmodSync(outfile, 0o755);
-console.log(`terragram.mjs: ${(statSync(outfile).size / 1024).toFixed(0)} KiB`);
+console.log(`arkwarden-diagram.mjs: ${(statSync(outfile).size / 1024).toFixed(0)} KiB`);

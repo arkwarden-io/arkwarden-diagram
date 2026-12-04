@@ -4,10 +4,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { buildGraphModel } from "terragram-engine/graph-build";
-import { DEFAULT_MANAGED_MODEL } from "terragram-engine/managed-models";
-import type { MessagesRequest, ModelClient } from "terragram-engine/ports";
-import { buildImageRequest, modelFromReading, runManagedDiagramRead } from "terragram-engine/vision";
+import { buildGraphModel } from "@arkwarden/diagram-engine/graph-build";
+import { DEFAULT_MANAGED_MODEL } from "@arkwarden/diagram-engine/managed-models";
+import type { MessagesRequest, ModelClient } from "@arkwarden/diagram-engine/ports";
+import { buildImageRequest, modelFromReading, runManagedDiagramRead } from "@arkwarden/diagram-engine/vision";
 
 const IMAGE = { data: "aGVsbG8=", mediaType: "image/png" as const };
 

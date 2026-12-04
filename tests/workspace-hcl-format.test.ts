@@ -4,11 +4,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import { block, mapExpression, quote, renderDocument } from "terragram-engine/hcl";
-import { GENERATED_CLOUDS, type Cloud } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
-import { templateModel, WORKSPACE_TEMPLATES } from "terragram-engine/templates";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { block, mapExpression, quote, renderDocument } from "@arkwarden/diagram-engine/hcl";
+import { GENERATED_CLOUDS, type Cloud } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
+import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 
 /**
  * The emitter writes HCL a person reads, reviews and commits, so `terraform fmt`

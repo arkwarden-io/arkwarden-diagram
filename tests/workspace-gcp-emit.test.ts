@@ -6,15 +6,15 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt, detectCloud } from "terragram-engine/engine";
-import { explainModel } from "terragram-engine/explain";
-import { assessFeasibility } from "terragram-engine/feasibility";
-import { addNode, connectNodes as addEdge, setNodeAttribute } from "terragram-engine/inspector";
-import { EMPTY_MODEL, type InfraModel } from "terragram-engine/model";
-import { parseHcl } from "terragram-engine/hcl";
-import { fieldsForKind, isScaffoldResource } from "terragram-engine/kinds";
-import { parseTerraform } from "terragram-engine/parse";
-import { emitTerraform } from "terragram-engine/terraform";
+import { composeFromPrompt, detectCloud } from "@arkwarden/diagram-engine/engine";
+import { explainModel } from "@arkwarden/diagram-engine/explain";
+import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
+import { addNode, connectNodes as addEdge, setNodeAttribute } from "@arkwarden/diagram-engine/inspector";
+import { EMPTY_MODEL, type InfraModel } from "@arkwarden/diagram-engine/model";
+import { parseHcl } from "@arkwarden/diagram-engine/hcl";
+import { fieldsForKind, isScaffoldResource } from "@arkwarden/diagram-engine/kinds";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 import { skipsFor } from "../scripts/scanner-skips.ts";
 
 /**

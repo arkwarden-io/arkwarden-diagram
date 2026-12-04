@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement to the Terragram engine, CLI, GitHub Action or schemas.
+description: Suggest an improvement to the Arkwarden Diagram engine, CLI, GitHub Action or schemas.
 labels: ["enhancement"]
 body:
   - type: textarea

@@ -4,11 +4,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import { addNode, setNodeAttribute } from "terragram-engine/inspector";
-import { fieldsForKind } from "terragram-engine/kinds";
-import { type Cloud, EMPTY_MODEL } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { addNode, setNodeAttribute } from "@arkwarden/diagram-engine/inspector";
+import { fieldsForKind } from "@arkwarden/diagram-engine/kinds";
+import { type Cloud, EMPTY_MODEL } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 /**
  * The hardening each kind carries by default — pinned so that an edit to a spec

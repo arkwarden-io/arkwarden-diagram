@@ -9,7 +9,7 @@ import type { TerraformFile } from "./terraform.ts";
  * Does the Azure plan name a SKU that exists, and one the region sells?
  *
  * Reads the Terraform the emitter wrote (or any azurerm Terraform) and checks each
- * SKU argument of the resource types Terragram emits against `azure-sku-data.ts`: the
+ * SKU argument of the resource types Arkwarden Diagram emits against `azure-sku-data.ts`: the
  * names the azurerm provider documents, and the regions that have a price for the SKU.
  * Nothing here reaches the network. The data is a dated snapshot, so every finding
  * names its date and is a warning, never an error: a SKU Azure added since is "not

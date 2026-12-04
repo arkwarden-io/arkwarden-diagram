@@ -4,7 +4,7 @@
 /**
  * Bundle the Action into one file, `dist/index.mjs`, with the engine, zod and dagre
  * inside it. Nothing is left external, so `node dist/index.mjs` runs on a bare runner:
- * no `npm ci`, no registry, and no `@infraweaver-io/*` import left to resolve.
+ * no `npm ci`, no registry, and no `@arkwarden-io/*` import left to resolve.
  *
  * The bundle is committed (a JavaScript Action runs from the checked-out repository),
  * so it is not minified: it is what a user is asked to pin and trust, and a diff of it

@@ -31,7 +31,7 @@ import {
  * The drawing of an estate before any drawing: what is in the picture, how it nests
  * and what is connected to what, with every id and every order fixed by the content of
  * the document, never by the order it was written in. The SVG and Mermaid renderers
- * both read this, and `terragram graph --format json` prints it.
+ * both read this, and `arkwarden-diagram graph --format json` prints it.
  *
  * The nesting is scope (an account, subscription or project), then environment (when the
  * graph names the environment of its roots), then module call, then the resources. A

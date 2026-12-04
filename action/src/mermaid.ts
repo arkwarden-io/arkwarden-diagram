@@ -1,7 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { type EdgeAccess, edgeAccessLabel, type ModelEdge, type ModelNode, selfAccessPhrase } from "terragram-engine/model";
+import { type EdgeAccess, edgeAccessLabel, type ModelEdge, type ModelNode, selfAccessPhrase } from "@arkwarden/diagram-engine/model";
 
 import type { ModelDiff } from "./model-diff.ts";
 

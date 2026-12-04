@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
  */
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const scratch = mkdtempSync(join(tmpdir(), "terragram-action-bundle-"));
+const scratch = mkdtempSync(join(tmpdir(), "arkwarden-diagram-action-bundle-"));
 after(() => rmSync(scratch, { recursive: true, force: true }));
 
 const committed = readFileSync(join(root, "action/dist/index.mjs"), "utf8");
@@ -45,14 +45,14 @@ describe("action/dist/index.mjs", () => {
     );
   });
 
-  it("imports nothing but Node's own modules: no @infraweaver-io, no zod, no node_modules", () => {
+  it("imports nothing but Node's own modules: no @arkwarden-io, no zod, no node_modules", () => {
     const specifiers = importSpecifiers(committed);
     assert.ok(specifiers.length > 0, "the scan found no imports at all, so it proves nothing");
     assert.deepEqual(
       specifiers.filter((s) => !(s.startsWith("node:") || builtinModules.includes(s))),
       [],
     );
-    assert.equal(committed.includes("@infraweaver-io"), false);
+    assert.equal(committed.includes("@arkwarden-io"), false);
   });
 
   it("carries the licence notice of every third-party package bundled into it", () => {
@@ -75,7 +75,7 @@ describe("the Action's source", () => {
     const engine = JSON.parse(readFileSync(join(root, "packages/engine/package.json"), "utf8")) as {
       exports: Record<string, string>;
     };
-    const exported = new Set(Object.keys(engine.exports).map((key) => `terragram-engine/${key.slice(2)}`));
+    const exported = new Set(Object.keys(engine.exports).map((key) => `@arkwarden/diagram-engine/${key.slice(2)}`));
     const dir = join(root, "action/src");
     const files = readdirSync(dir).filter((name) => name.endsWith(".ts"));
     assert.ok(files.length > 5);
@@ -136,7 +136,7 @@ describe("action.yml", () => {
     assert.equal(defaultOf(inputs.get("comment")), '"true"');
     assert.equal(defaultOf(inputs.get("github-token")), "${{ github.token }}");
     assert.equal(defaultOf(inputs.get("signing-key")), undefined);
-    assert.equal(defaultOf(inputs.get("control-plane-audience")), "infraharvest-api");
+    assert.equal(defaultOf(inputs.get("control-plane-audience")), "arkwarden-import-api");
     assert.equal(defaultOf(inputs.get("control-plane-url")), undefined);
     for (const [name, lines] of inputs) assert.ok(!lines.includes("    required: true"), `${name} must be optional`);
   });

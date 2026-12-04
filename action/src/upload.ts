@@ -30,7 +30,7 @@ const ATTEMPTS = 3;
 const BUNDLE_SCHEMA = "diagram.bundle/v1";
 
 /** The audience the control plane's session endpoint accepts unless it is configured otherwise. */
-export const DEFAULT_AUDIENCE = "infraharvest-api";
+export const DEFAULT_AUDIENCE = "arkwarden-import-api";
 
 type BundleFile = { name: string; content: string };
 

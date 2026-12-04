@@ -6,7 +6,7 @@
  *
  * Runs a fixed set of briefs, every template and the Google Cloud plans of `emit-plans.ts` through the deterministic engine,
  * emits each for every generated cloud, writes the files to a scratch directory and puts
- * them through the same tools `infraweaver-action` scans a customer's repo with:
+ * them through the same tools `arkwarden-refactor` scans a customer's repo with:
  *
  *   terraform fmt -check   canonical formatting — the emitter writes HCL a human
  *                          reads and commits, so "fmt would change it" is a defect
@@ -18,7 +18,7 @@
  *                          once into a cache shared by the run)
  *   trivy config           misconfiguration scan over the generated plan
  *   checkov                policy scan over the generated plan
- *   infraweaver assess     Infraweaver's own scorecard — the native rules plus the
+ *   arkwarden assess       Arkwarden Refactor's own scorecard — the native rules plus the
  *                          Cyber Essentials / NCSC crosswalk — over every document
  *                          at once, the way it would score a customer's repo
  *
@@ -65,10 +65,10 @@ import { dirname, join } from "node:path";
 
 import { errorMessage, retry, spawn } from "./lib/runtime.ts";
 
-import { assembleModel, composeFromPrompt } from "terragram-engine/engine";
-import { type Cloud, GENERATED_CLOUDS, type InfraModel } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
-import { templateModel, WORKSPACE_TEMPLATES } from "terragram-engine/templates";
+import { assembleModel, composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { type Cloud, GENERATED_CLOUDS, type InfraModel } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
+import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 import { BRIEFS } from "./emit-briefs.ts";
 import { GCP_PLANS } from "./emit-plans.ts";
 import { SCANNER_SKIPS, skipsFor } from "./scanner-skips.ts";
@@ -78,7 +78,7 @@ const keep = process.argv.includes("--keep");
 const onlyCloud = process.argv.find((a) => a.startsWith("--cloud="))?.slice("--cloud=".length);
 const terraformBin = process.env.TERRAFORM_BIN ?? "terraform";
 
-/** Every timeout is explicit: `@infraweaver-io/sandbox` kills the process GROUP,
+/** Every timeout is explicit: `@arkwarden-io/sandbox` kills the process GROUP,
  *  so a `terraform init` wedged on a registry fetch cannot hang the gate. */
 const INIT_TIMEOUT_MS = 180_000;
 const TOOL_TIMEOUT_MS = 120_000;
@@ -98,7 +98,7 @@ const PULL_TIMEOUT_MS = 600_000;
  * a rare path rather than a regular one. The directory has to exist before
  * Terraform will use it, and a run that cannot create one simply goes without.
  */
-const pluginCache = process.env.TF_PLUGIN_CACHE_DIR ?? join(tmpdir(), "terragram-plugin-cache");
+const pluginCache = process.env.TF_PLUGIN_CACHE_DIR ?? join(tmpdir(), "arkwarden-diagram-plugin-cache");
 try {
   mkdirSync(pluginCache, { recursive: true });
 } catch {
@@ -150,7 +150,7 @@ async function run(cmd: string, args: string[], cwd: string, timeout: number): P
  * is installed here or on the CI runner, so until now every gate run reported
  * all three as skipped and the checks they cover were never performed at all.
  *
- * Images are VERSION+DIGEST-PINNED the way `infraweaver-action` pins
+ * Images are VERSION+DIGEST-PINNED the way `arkwarden-refactor` pins
  * terraform-mcp-server: the tag is for humans, the `@sha256:` is the
  * authoritative pin, so a re-tagged upstream cannot be substituted. Bump both
  * halves together, resolving the new digest with
@@ -182,7 +182,7 @@ const PLUGINS_MOUNT = "/tflint-plugins";
  * for the whole run, so a second Google document finds the ruleset already installed instead of
  * downloading it again. The version is pinned in the config written beside each Google document.
  */
-const tflintPlugins = process.env.TFLINT_PLUGIN_DIR ?? join(tmpdir(), "terragram-tflint-plugins");
+const tflintPlugins = process.env.TFLINT_PLUGIN_DIR ?? join(tmpdir(), "arkwarden-diagram-tflint-plugins");
 try {
   mkdirSync(tflintPlugins, { recursive: true });
 } catch {
@@ -415,7 +415,7 @@ const skipped = new Map<string, string>();
 
 await resolveRoutes();
 
-const RUN_PREFIX = "terragram-validate-";
+const RUN_PREFIX = "arkwarden-diagram-validate-";
 /** How many previous runs to leave on disk for debugging. */
 const KEEP_RUNS = 2;
 
@@ -555,12 +555,12 @@ for (const item of cases) {
   }
 }
 
-/* -------------------------------------------------------- infraweaver assess -- */
+/* -------------------------------------------------------- arkwarden assess -- */
 
 /**
- * Infraweaver's scorecard over the generated plans. This is the reuse that
- * matters: the scanner Infraweaver sells is a CLI, deterministic and offline, and
- * it maps what it finds to the compliance vocabulary Terragram's customers are
+ * Arkwarden Refactor's scorecard over the generated plans. This is the reuse that
+ * matters: the scanner Arkwarden sells is a CLI, deterministic and offline, and
+ * it maps what it finds to the compliance vocabulary Arkwarden Diagram's customers are
  * audited in.
  *
  * ONE DOCUMENT AT A TIME, for two reasons that turned out to be the same reason.
@@ -572,7 +572,7 @@ for (const item of cases) {
  * Scoring each document on its own is both the honest unit and the fast one.
  *
  * It reads `scan/`, the copy Terraform never initialised, so the subject is
- * Terragram's output rather than the module sources `init` vendored beside it.
+ * Arkwarden Diagram's output rather than the module sources `init` vendored beside it.
  *
  * Critical, high and medium concerns fail the document they are in. Low and info
  * are reported only. The CLI lists at most ten concerns per document, so the
@@ -588,9 +588,9 @@ type Assessed = {
 
 const GATING = ["critical", "high", "medium"];
 
-const assessCli = join(process.cwd(), "node_modules", "infraweaver", "dist", "cli.mjs");
+const assessCli = join(process.cwd(), "node_modules", "@arkwarden", "refactor", "dist", "cli.mjs");
 if (!existsSync(assessCli)) {
-  skipped.set("infraweaver", "not installed (npm i -D infraweaver)");
+  skipped.set("arkwarden", "not installed (npm i -D @arkwarden/refactor)");
 } else {
   /** Assess one document. A throw is a verdict of "no verdict", never a crash:
    *  documents that passed the toolchain must not be thrown away because the
@@ -655,7 +655,7 @@ if (!existsSync(assessCli)) {
   }
 
   if (scored === 0) {
-    skipped.set("infraweaver", `no document produced a verdict: ${noVerdict[0] ?? "unknown"}`);
+    skipped.set("arkwarden", `no document produced a verdict: ${noVerdict[0] ?? "unknown"}`);
   } else {
     const gating = GATING.reduce((n, severity) => n + (totals[severity] ?? 0), 0);
     const advisory = ["low", "info"].reduce((n, severity) => n + (totals[severity] ?? 0), 0);
@@ -663,7 +663,7 @@ if (!existsSync(assessCli)) {
       ? ""
       : `, Cyber Essentials ${Math.min(...scores)}${Math.min(...scores) === Math.max(...scores) ? "" : `-${Math.max(...scores)}`}/100`;
     console.log(
-      `\ninfraweaver assess: ${scored} document(s) — ${concerns} concern(s), ` +
+      `\narkwarden assess: ${scored} document(s) — ${concerns} concern(s), ` +
         `${gating} gating, ${advisory} advisory${band}`,
     );
     if (atRisk.size > 0) console.log(`  controls at risk: ${[...atRisk].sort().join(", ")}`);

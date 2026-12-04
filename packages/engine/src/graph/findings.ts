@@ -19,7 +19,7 @@ import { describeIssues, GraphDocumentError } from "./schema.ts";
  *   dropped), or that more than one node has, is turned into a type and ID by the caller's
  *   `resolveAddress` when it passes one to `projectGraph`, and is otherwise unplaced;
  * - `account` alone, with no address, type or ID: the finding is on that account's scope, which is
- *   where infraharvest's own gate findings land (they name a root's account, not a resource). A
+ *   where Arkwarden Import's own gate findings land (they name a root's account, not a resource). A
  *   finding that names an address which does not narrow to one node stays unplaced even when it
  *   also names an account: it is about a resource, and on the scope it would read as account-wide.
  *
@@ -45,7 +45,7 @@ export type GraphFinding = {
 
 const text = z.string().min(1);
 
-/** The findings file the CLI reads next to infraharvest's: what a review or refactor run reports. */
+/** The findings file the CLI reads next to Arkwarden Import's: what a review or refactor run reports. */
 const reviewFindingsSchema = z.object({
   findings: z
     .array(
@@ -66,9 +66,9 @@ const reviewFindingsSchema = z.object({
     .default([]),
 });
 
-/** The part of infraharvest's `ocsf-findings/v1` that placing a finding reads. */
+/** The part of Arkwarden Import's `ocsf-findings/v1` that placing a finding reads. */
 const ocsfFindingsSchema = z.object({
-  schema: z.literal("infraharvest/ocsf-findings/v1"),
+  schema: z.literal("arkwarden-import/ocsf-findings/v1"),
   events: z.array(
     z.object({
       severity: z.enum(["Low", "Medium", "High"]),
@@ -84,7 +84,7 @@ function fail(error: z.ZodError): never {
 }
 
 /**
- * Findings from infraharvest's OCSF export (`ocsf-findings/v1`): one for each failed or
+ * Findings from Arkwarden Import's OCSF export (`ocsf-findings/v1`): one for each failed or
  * skipped check of a root, placed on the root's account.
  */
 export function findingsFromOcsf(input: unknown): GraphFinding[] {
@@ -103,7 +103,7 @@ export function findingsFromOcsf(input: unknown): GraphFinding[] {
 }
 
 /**
- * Findings from a JSON file with a `findings` array (or Infraweaver's `introduced_findings`,
+ * Findings from a JSON file with a `findings` array (or Arkwarden Refactor's `introduced_findings`,
  * whose `resource` is a Terraform address): each has a severity and a title or rule ID,
  * and says where it is as in {@link GraphFinding}.
  */
@@ -134,7 +134,7 @@ export function findingsFromReview(input: unknown): GraphFinding[] {
 export function parseFindings(input: unknown): GraphFinding[] {
   const value = typeof input === "string" ? parseJson(input) : input;
   const schema = typeof value === "object" && value !== null ? (value as { schema?: unknown }).schema : undefined;
-  return typeof schema === "string" && schema.startsWith("infraharvest/ocsf-findings/")
+  return typeof schema === "string" && schema.startsWith("arkwarden-import/ocsf-findings/")
     ? findingsFromOcsf(value)
     : findingsFromReview(value);
 }

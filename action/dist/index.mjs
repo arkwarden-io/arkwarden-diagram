@@ -24864,7 +24864,7 @@ function buildBundle(receipt, model, files, attestation) {
   return [
     { name: RECEIPT_FILE, content: receiptJson(receipt) },
     // A second, detached signature over receipt.json's exact bytes, in the form
-    // `infraweaver verify-evidence <bundle> <sig> <pubkey>` already reads — so one
+    // `arkwarden verify-evidence <bundle> <sig> <pubkey>` already reads — so one
     // verifier covers both products, and an auditor with the CLI needs no browser.
     // The in-receipt signature over the content hash is unchanged and is still
     // what `verifyBundle` checks.
@@ -25746,7 +25746,7 @@ async function call(target, method, path, body) {
       accept: "application/vnd.github+json",
       authorization: `Bearer ${target.token}`,
       "content-type": "application/json",
-      "user-agent": "terragram-action",
+      "user-agent": "arkwarden-diagram-action",
       "x-github-api-version": "2022-11-28"
     },
     ...body === void 0 ? {} : { body: JSON.stringify(body) }
@@ -25872,7 +25872,7 @@ ${text}
         this.log(`output ${name}=${value}`);
         return;
       }
-      const delimiter = `terragram_${randomUUID()}`;
+      const delimiter = `arkwarden_diagram_${randomUUID()}`;
       appendFileSync(file2, `${name}<<${delimiter}
 ${value}
 ${delimiter}
@@ -25890,7 +25890,7 @@ ${delimiter}
 var REQUEST_TIMEOUT_MS = 3e4;
 var ATTEMPTS = 3;
 var BUNDLE_SCHEMA = "diagram.bundle/v1";
-var DEFAULT_AUDIENCE = "infraharvest-api";
+var DEFAULT_AUDIENCE = "arkwarden-import-api";
 function controlPlaneBase(raw) {
   let parsed;
   try {

@@ -15,7 +15,7 @@ import { gunzipSync } from "node:zlib";
 
 import { Ajv2020 } from "ajv/dist/2020.js";
 
-import { run as terragram } from "../packages/cli/src/cli.ts";
+import { run as arkwardenDiagram } from "../packages/cli/src/cli.ts";
 import type { Io } from "../packages/cli/src/io.ts";
 
 /**
@@ -29,7 +29,7 @@ import type { Io } from "../packages/cli/src/io.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const fixture = join(root, "tests/fixtures/action");
-const scratch = mkdtempSync(join(tmpdir(), "terragram-action-upload-"));
+const scratch = mkdtempSync(join(tmpdir(), "arkwarden-diagram-action-upload-"));
 const bundle = join(scratch, "index.mjs");
 after(() => rmSync(scratch, { recursive: true, force: true }));
 
@@ -50,7 +50,7 @@ function parseOutputs(text: string): Record<string, string> {
   const out: Record<string, string> = {};
   const lines = text.split("\n");
   for (let i = 0; i < lines.length; i++) {
-    const match = /^(.+)<<(terragram_[0-9a-f-]+)$/.exec(lines[i] ?? "");
+    const match = /^(.+)<<(arkwarden_diagram_[0-9a-f-]+)$/.exec(lines[i] ?? "");
     if (!match) continue;
     const value: string[] = [];
     for (i += 1; lines[i] !== match[2]; i++) value.push(lines[i] ?? "");
@@ -87,7 +87,7 @@ const read = (ws: string, ...parts: string[]) => readFileSync(join(ws, ...parts)
 
 function verify(args: string[]): Promise<number> {
   const io: Io = { out: () => undefined, err: () => undefined, cwd: scratch };
-  return terragram(["verify", ...args], io);
+  return arkwardenDiagram(["verify", ...args], io);
 }
 
 type Seen = { method: string; path: string; headers: Record<string, string | string[] | undefined>; body: Buffer };
@@ -183,7 +183,7 @@ describe("uploading the bundle", () => {
       );
       const [oidc, session, ingest] = plane.seen;
       assert.equal(oidc?.headers.authorization, "Bearer request-secret");
-      assert.match(oidc?.path ?? "", /audience=infraharvest-api/);
+      assert.match(oidc?.path ?? "", /audience=arkwarden-import-api/);
       assert.match(oidc?.path ?? "", /api-version=2\.0/, "the runner's own query is kept");
       assert.equal(session?.headers["x-github-oidc-token"], "oidc-secret-jwt");
       assert.equal(ingest?.headers.authorization, "Bearer run-secret-token");
@@ -283,7 +283,7 @@ describe("uploading the bundle", () => {
     }));
 
   const refusals: [string, Plan, RegExp][] = [
-    ["GitHub refuses the identity token", { oidc: [{ status: 403, body: {} }] }, /would not issue an identity token for the audience "infraharvest-api" \(status 403\)/],
+    ["GitHub refuses the identity token", { oidc: [{ status: 403, body: {} }] }, /would not issue an identity token for the audience "arkwarden-import-api" \(status 403\)/],
     [
       "the control plane does not know the repository's owner",
       { session: [{ status: 403, body: { error: 'No active GitHub App installation for "acme"' } }] },

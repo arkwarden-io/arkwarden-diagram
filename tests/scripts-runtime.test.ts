@@ -25,9 +25,9 @@ describe("spawn", () => {
   });
 
   it("says a command that is not installed was not found, as a result and not a throw", async () => {
-    const result = await spawn({ cmd: "terragram-no-such-tool", args: [], cwd: process.cwd(), timeout: 5000, env: process.env });
+    const result = await spawn({ cmd: "arkwarden-diagram-no-such-tool", args: [], cwd: process.cwd(), timeout: 5000, env: process.env });
     assert.equal(result.exitCode, 1);
-    assert.match(result.stderr, /\[spawn\] terragram-no-such-tool: spawn terragram-no-such-tool ENOENT/);
+    assert.match(result.stderr, /\[spawn\] arkwarden-diagram-no-such-tool: spawn arkwarden-diagram-no-such-tool ENOENT/);
   });
 
   it("reports a command killed by a signal as a failure that names the signal", async () => {

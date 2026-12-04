@@ -6,15 +6,15 @@
  * each under `--out`, for the sandbox workflow to apply: `node scripts/sandbox-gcp-plans.ts --out <dir>`.
  *
  * The plans are generated the way `validate-emit.ts` generates them, from their kinds, by the engine the CLI
- * is bundled from: `terragram generate` reads a brief or a Mermaid diagram, which cannot name a plan's kinds
+ * is bundled from: `arkwarden-diagram generate` reads a brief or a Mermaid diagram, which cannot name a plan's kinds
  * one for one. Each is then changed for a sandbox project by `lib/sandbox-gcp.ts`, which lists what.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-import { assembleModel } from "terragram-engine/engine";
-import { emitTerraform } from "terragram-engine/terraform";
+import { assembleModel } from "@arkwarden/diagram-engine/engine";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 import { GCP_PLANS } from "./emit-plans.ts";
 import { adaptForSandbox, SANDBOX_ADAPTATIONS } from "./lib/sandbox-gcp.ts";
 

@@ -1,8 +1,8 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { attributeProblems } from "terragram-engine/kinds";
-import { type Cloud, type InfraModel, modelDocumentSchema, resourceNodes } from "terragram-engine/model";
+import { attributeProblems } from "@arkwarden/diagram-engine/kinds";
+import { type Cloud, type InfraModel, modelDocumentSchema, resourceNodes } from "@arkwarden/diagram-engine/model";
 
 /** The cloud a model targets when its file does not say: the CLI's default. */
 const DEFAULT_CLOUD: Cloud = "azure";

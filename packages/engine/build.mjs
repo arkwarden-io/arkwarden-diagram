@@ -7,7 +7,7 @@
  * the matching `.d.ts` beside them (the `build` script runs both).
  *
  * Only `zod` and `dagre` stay external: they are the engine's declared dependencies.
- * Anything else, `@infraweaver-io/*` included, is bundled, so installing the built
+ * Anything else, `@arkwarden-io/*` included, is bundled, so installing the built
  * package never reaches for a registry that needs a token. The engine imports none of
  * them today; the rule is here so that one slipping in is bundled, not shipped as a
  * dependency, and `tests/cli-bundle.test.ts` fails if its specifier survives.

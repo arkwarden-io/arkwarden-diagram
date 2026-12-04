@@ -28,7 +28,7 @@ name: Sandbox (Google Cloud)
 # The plans are the generator's own, with the changes a shared project needs (scripts/lib/sandbox-gcp.ts
 # lists them, and the run's summary says which): no App Engine application (one per project, for good),
 # no project to create, no deletion protection. Every resource is named ih-sbx-tg-... and labelled
-# terragram_sandbox=<run id>. The run sweeps by that name first (what an earlier run that was
+# diagram_sandbox=<run id>. The run sweeps by that name first (what an earlier run that was
 # cancelled, timed out or lost its runner left) and last, and a run with the plan "sweep" does only that.
 #
 # A cancelled job gets five minutes for its always() steps before GitHub stops it, too few for a

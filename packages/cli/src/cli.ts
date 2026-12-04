@@ -1,7 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { ModelAttributeError } from "terragram-engine/terraform";
+import { ModelAttributeError } from "@arkwarden/diagram-engine/terraform";
 
 import pkg from "../package.json" with { type: "json" };
 import { explain } from "./commands/explain.ts";
@@ -14,19 +14,19 @@ import { CommandError, type Io, processIo, UsageError } from "./io.ts";
 
 const VERSION: string = pkg.version;
 
-const HELP = `terragram ${VERSION}: a brief or a diagram to reviewed Terraform, and back.
+const HELP = `arkwarden-diagram ${VERSION}: a brief or a diagram to reviewed Terraform, and back.
 
-Usage: terragram <command> [options]
+Usage: arkwarden-diagram <command> [options]
 
 Commands:
   generate  a brief (--prompt) or Mermaid flowchart (--mermaid) to Terraform files + model.json
   parse     Terraform (a directory or .tf files) to model.json
   render    model.json to an SVG diagram
-  graph     an infraharvest graph/v1 document to an SVG or Mermaid diagram of the estate
+  graph     an Arkwarden Import graph/v1 document to an SVG or Mermaid diagram of the estate
   explain   model.json to a plain-English description
   verify    check an evidence receipt offline, optionally with its detached signature
 
-Run \`terragram <command> --help\` for a command's options.
+Run \`arkwarden-diagram <command> --help\` for a command's options.
 Everything here is deterministic and runs offline; no model is called.
 
 Options:
@@ -62,16 +62,16 @@ export async function run(argv: string[], io: Io = processIo()): Promise<number>
     return await handler(rest, io);
   } catch (error) {
     if (error instanceof CommandError || error instanceof ModelAttributeError) {
-      io.err(`terragram: ${error.message}\n`);
+      io.err(`arkwarden-diagram: ${error.message}\n`);
       return 1;
     }
     // parseArgs reports an unknown flag or a missing value with a coded TypeError.
     const code = (error as { code?: unknown }).code;
     if (error instanceof UsageError || (typeof code === "string" && code.startsWith("ERR_PARSE_ARGS"))) {
-      io.err(`terragram: ${(error as Error).message}\nRun \`terragram ${command ?? ""} --help\` for usage.\n`);
+      io.err(`arkwarden-diagram: ${(error as Error).message}\nRun \`arkwarden-diagram ${command ?? ""} --help\` for usage.\n`);
       return 2;
     }
-    io.err(`terragram: unexpected error: ${(error as Error).message ?? String(error)}\n`);
+    io.err(`arkwarden-diagram: unexpected error: ${(error as Error).message ?? String(error)}\n`);
     return 1;
   }
 }

@@ -6,15 +6,15 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { describe, it } from "node:test";
 
-import { modelToSvg } from "terragram-engine/diagram-svg";
-import { explainModel } from "terragram-engine/explain";
-import { assessFeasibility } from "terragram-engine/feasibility";
-import { parseHcl } from "terragram-engine/hcl";
-import { cloudSpec, moduleSourceToKind, readSpec, resourceTypeToKind } from "terragram-engine/kinds";
-import { parseTerraform } from "terragram-engine/parse";
-import { buildBundle } from "terragram-engine/receipt";
-import { emitTerraform } from "terragram-engine/terraform";
-import { verifyBundle } from "terragram-engine/verify";
+import { modelToSvg } from "@arkwarden/diagram-engine/diagram-svg";
+import { explainModel } from "@arkwarden/diagram-engine/explain";
+import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
+import { parseHcl } from "@arkwarden/diagram-engine/hcl";
+import { cloudSpec, moduleSourceToKind, readSpec, resourceTypeToKind } from "@arkwarden/diagram-engine/kinds";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+import { buildBundle } from "@arkwarden/diagram-engine/receipt";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
+import { verifyBundle } from "@arkwarden/diagram-engine/verify";
 
 import { renderDiagram } from "../action/src/mermaid.ts";
 import { diffModels } from "../action/src/model-diff.ts";
@@ -251,7 +251,7 @@ resource "google_pubsub_topic" "events" { name = "e" }
 resource "google_service_account" "a" { account_id = "a" }
 resource "google_dns_managed_zone" "z" { name = "z" }
 `;
-    // Google Cloud is read only: it never outvotes a cloud Terragram generates for.
+    // Google Cloud is read only: it never outvotes a cloud Arkwarden Diagram generates for.
     assert.equal(read(AWS + moreGoogle).cloud, "aws");
     assert.equal(read(`${AWS}${moreGoogle}${moreGoogle.replaceAll('"a"', '"b"').replaceAll('"z"', '"y"')}`).cloud, "aws");
     assert.equal(read(`resource "azurerm_redis_cache" "c" {}\n${moreGoogle}`).cloud, "azure");

@@ -12,8 +12,7 @@
       ],
       "ignoreDependencies": [
         "@swc/core",
-        "@cdktf/hcl2json",
-        "infraweaver"
+        "@cdktf/hcl2json"
       ],
       "ignoreBinaries": [
         "terraform"

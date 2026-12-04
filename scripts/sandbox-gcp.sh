@@ -15,7 +15,7 @@
 #   sandbox-gcp.sh sweep                 delete every resource named like a run's own (ih-sbx-tg-<plan letter><4 hex digits>), whatever made it
 #
 # <plan> is gcp-data, gcp-platform, gcp-site or gcp-serverless. Everything a run creates is named
-# ih-sbx-tg-<plan letter><four hex digits of the run> and labelled terragram_sandbox=<run id>, so the
+# ih-sbx-tg-<plan letter><four hex digits of the run> and labelled diagram_sandbox=<run id>, so the
 # sweep finds it by that exact shape of name, never by the prefix alone (networks, firewall rules, routers and service accounts take no labels) and a
 # reader finds whose it is by label. Terraform's state stays in the runner's temporary directory: it is
 # never printed, uploaded or kept, and no command here prints an output or an attribute value.
@@ -133,7 +133,7 @@ tf_init() {
 write_vars() {
   local dir=$1 id=$2 extra=$3
   jq -n --arg project "$project" --arg region "$region" --arg prefix "$(prefix "$id")" --arg run "${GITHUB_RUN_ID:?}" --argjson extra "$extra" \
-    '{project_id: $project, region: $region, name_prefix: $prefix, labels: {terragram_sandbox: $run}} + $extra' > "$dir/sandbox.auto.tfvars.json"
+    '{project_id: $project, region: $region, name_prefix: $prefix, labels: {diagram_sandbox: $run}} + $extra' > "$dir/sandbox.auto.tfvars.json"
 }
 
 network_name() {
@@ -182,14 +182,14 @@ apply_plan() {
       apply_network
       local net
       net=$(cd "$work/network" && terraform output -json)
-      write_vars "$dir" "$id" "$(jq -c '{alert_email: "terragram-sandbox@example.com", network_id: .network_id.value, subnetwork_id: .subnetwork_id.value}' <<< "$net")"
+      write_vars "$dir" "$id" "$(jq -c '{alert_email: "arkwarden-diagram-sandbox@example.com", network_id: .network_id.value, subnetwork_id: .subnetwork_id.value}' <<< "$net")"
       ;;
     gcp-platform)
       # TEST-NET-1: a /24 nothing is reached from, which the control plane's authorised network must be.
       write_vars "$dir" "$id" '{gke_authorized_cidr: "192.0.2.0/24"}'
       ;;
     gcp-serverless)
-      write_vars "$dir" "$id" '{alert_email: "terragram-sandbox@example.com"}'
+      write_vars "$dir" "$id" '{alert_email: "arkwarden-diagram-sandbox@example.com"}'
       ;;
     *)
       write_vars "$dir" "$id" '{}'

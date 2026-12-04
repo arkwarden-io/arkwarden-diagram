@@ -1,9 +1,9 @@
 {
-  "schema": "infraharvest/graph/v1",
+  "schema": "arkwarden-import/graph/v1",
   "run_id": "6f1c9d3e-0a52-5b8e-9c47-2d1f3a5b7c90",
   "generated_at": "2026-11-20T10:00:00Z",
   "tool": {
-    "name": "infraharvest",
+    "name": "arkwarden-import",
     "version": "0.4.0"
   },
   "cloud": "aws",

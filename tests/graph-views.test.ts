@@ -31,7 +31,7 @@ import {
   renderGraphSvg,
   type ViewGroup,
   type ViewNode,
-} from "terragram-engine/graph";
+} from "@arkwarden/diagram-engine/graph";
 
 /**
  * The Network and Security views. Each is tried on the three clouds with a small estate written here, so that what is
@@ -56,10 +56,10 @@ function estate(cloud: GraphDocument["cloud"], specs: readonly Spec[]): GraphDoc
     }),
   );
   return parseGraphDocument({
-    schema: "infraharvest/graph/v1",
+    schema: "arkwarden-import/graph/v1",
     run_id: "00000000-0000-4000-8000-000000000000",
     generated_at: "2026-11-28T10:00:00Z",
-    tool: { name: "infraharvest", version: "0.0.0" },
+    tool: { name: "arkwarden-import", version: "0.0.0" },
     cloud,
     nodes: specs.map((s) => ({ kind: "resource", type: s[0], id: s[1], account: ACCOUNT[cloud] })),
     edges,
