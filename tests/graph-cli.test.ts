@@ -7,13 +7,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
 
-import { parseGraphDocument, projectGraph, renderGraphDrawio, renderGraphMermaid, renderGraphSvg } from "terragram-engine/graph";
+import { parseGraphDocument, projectGraph, renderGraphDrawio, renderGraphMermaid, renderGraphSvg } from "@arkwarden/diagram-engine/graph";
 
 import { run } from "../packages/cli/src/cli.ts";
 import type { Io } from "../packages/cli/src/io.ts";
 
 /**
- * `terragram graph` is a front door onto the Graph renderer, so its output is the
+ * `arkwarden-diagram graph` is a front door onto the Graph renderer, so its output is the
  * renderer's output byte for byte; these run it in-process over the committed fixtures
  * and compare. tests/cli-bundle.test.ts runs the built file.
  */
@@ -25,7 +25,7 @@ const medium = join(fixtures, "medium.json");
 const environments = join(fixtures, "environments.json");
 const doc = (path: string) => parseGraphDocument(readFileSync(path, "utf8"));
 
-const scratch = mkdtempSync(join(tmpdir(), "terragram-graph-test-"));
+const scratch = mkdtempSync(join(tmpdir(), "arkwarden-diagram-graph-test-"));
 after(() => rmSync(scratch, { recursive: true, force: true }));
 
 async function cli(...args: string[]) {
@@ -36,7 +36,7 @@ async function cli(...args: string[]) {
   return { code, stdout: out.join(""), stderr: err.join("") };
 }
 
-describe("terragram graph", () => {
+describe("arkwarden-diagram graph", () => {
   it("prints the SVG the renderer draws, by default", async () => {
     const result = await cli("graph", small);
     assert.equal(result.code, 0, result.stderr);
@@ -88,7 +88,7 @@ describe("terragram graph", () => {
     assert.equal(mermaid.stdout, renderGraphMermaid(projectGraph(doc(environments))));
   });
 
-  it("lays findings over the graph, from infraharvest's OCSF export or a findings list", async () => {
+  it("lays findings over the graph, from Arkwarden Import's OCSF export or a findings list", async () => {
     writeFileSync(
       join(scratch, "findings.json"),
       JSON.stringify({ findings: [{ severity: "high", title: "wildcard", type: "aws_iam_role", id: "web-role" }] }),
@@ -99,7 +99,7 @@ describe("terragram graph", () => {
     writeFileSync(
       join(scratch, "ocsf.json"),
       JSON.stringify({
-        schema: "infraharvest/ocsf-findings/v1",
+        schema: "arkwarden-import/ocsf-findings/v1",
         events: [{ severity: "Medium", message: "m", finding_info: { title: "G5 scanners", types: [] }, cloud: { account: { uid: "123456789012" } } }],
       }),
     );
@@ -126,18 +126,18 @@ describe("terragram graph", () => {
     for (const args of [["graph"], ["graph", small, medium], ["graph", small, "--format", "png"], ["graph", small, "--delta"], ["graph", small, "--nope"], ["graph", small, "--aspect", "wide"], ["graph", small, "--aspect", ""], ["graph", small, "--aspect", "0.1"], ["graph", small, "--aspect", "9"]]) {
       const result = await cli(...args);
       assert.equal(result.code, 2, args.join(" "));
-      assert.match(result.stderr, /^terragram: /);
+      assert.match(result.stderr, /^arkwarden-diagram: /);
     }
   });
 
   it("exits 1 and names the file when a document is missing or is not what it should be", async () => {
     assert.equal((await cli("graph", "missing.json")).code, 1);
-    writeFileSync(join(scratch, "bad.json"), JSON.stringify({ schema: "infraharvest/graph/v1" }));
+    writeFileSync(join(scratch, "bad.json"), JSON.stringify({ schema: "arkwarden-import/graph/v1" }));
     const bad = await cli("graph", "bad.json");
     assert.equal(bad.code, 1);
-    assert.match(bad.stderr, /bad\.json: not an infraharvest graph\/v1 document/);
+    assert.match(bad.stderr, /bad\.json: not an Arkwarden Import graph\/v1 document/);
     const badBase = await cli("graph", small, "--base", "bad.json");
-    assert.match(badBase.stderr, /bad\.json: not an infraharvest/);
+    assert.match(badBase.stderr, /bad\.json: not an Arkwarden Import/);
     writeFileSync(join(scratch, "worse.json"), JSON.stringify({ findings: [{ severity: "urgent" }] }));
     const badFindings = await cli("graph", small, "--findings", "worse.json");
     assert.equal(badFindings.code, 1);
@@ -147,12 +147,12 @@ describe("terragram graph", () => {
   it("shows its help, and is listed in the CLI's", async () => {
     const help = await cli("graph", "--help");
     assert.equal(help.code, 0);
-    assert.match(help.stdout, /Usage: terragram graph <graph\.json>/);
-    assert.match((await cli("--help")).stdout, /graph {5}an infraharvest graph\/v1 document/);
+    assert.match(help.stdout, /Usage: arkwarden-diagram graph <graph\.json>/);
+    assert.match((await cli("--help")).stdout, /graph {5}an Arkwarden Import graph\/v1 document/);
   });
 });
 
-describe("terragram graph --level and --focus", () => {
+describe("arkwarden-diagram graph --level and --focus", () => {
   it("draws the level asked for, the one the renderer draws", async () => {
     for (const level of ["services", "overview", "detailed"] as const) {
       const svg = await cli("graph", medium, "--level", level);
@@ -200,7 +200,7 @@ describe("terragram graph --level and --focus", () => {
     ]) {
       const result = await cli("graph", medium, ...args);
       assert.equal(result.code, 2, args.join(" "));
-      assert.match(result.stderr, /^terragram: /);
+      assert.match(result.stderr, /^arkwarden-diagram: /);
     }
     assert.match((await cli("graph", medium, "--focus", "n9999")).stderr, /there is no node "n9999"/);
   });
@@ -213,7 +213,7 @@ describe("terragram graph --level and --focus", () => {
   });
 });
 
-describe("terragram graph --view and --unplaced", () => {
+describe("arkwarden-diagram graph --view and --unplaced", () => {
   it("draws the view asked for, the one the renderer draws", async () => {
     for (const view of ["network", "security", "default"] as const) {
       const svg = await cli("graph", medium, "--view", view);
@@ -253,7 +253,7 @@ describe("terragram graph --view and --unplaced", () => {
     for (const args of [["--view", "cost"], ["--view", ""], ["--view", "network", "--unplaced", "fold"], ["--unplaced", "hide"], ["--view", "security", "--unplaced", "show"]]) {
       const result = await cli("graph", medium, ...args);
       assert.equal(result.code, 2, args.join(" "));
-      assert.match(result.stderr, /^terragram: /);
+      assert.match(result.stderr, /^arkwarden-diagram: /);
     }
     assert.match((await cli("graph", medium, "--unplaced", "hide")).stderr, /--unplaced needs --view network/);
   });

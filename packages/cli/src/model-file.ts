@@ -1,7 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { type Cloud, CLOUDS, type InfraModel, MODEL_SCHEMA, modelDocumentSchema } from "terragram-engine/model";
+import { type Cloud, CLOUDS, type InfraModel, MODEL_SCHEMA, modelDocumentSchema } from "@arkwarden/diagram-engine/model";
 
 import { CommandError, type Io, readText, UsageError } from "./io.ts";
 

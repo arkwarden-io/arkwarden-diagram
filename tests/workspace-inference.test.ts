@@ -4,12 +4,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { assembleModel, MODEL_KIND_IDS } from "terragram-engine/engine";
-import { extractToolUse, runManagedCompose, toolNameOf } from "terragram-engine/managed-compose";
-import { DEFAULT_MANAGED_MODEL } from "terragram-engine/managed-models";
-import { countFlags } from "terragram-engine/model";
-import { type Logger, ManagedCapReachedError, type MessagesRequest, type ModelClient } from "terragram-engine/ports";
-import { translateRequestSchema, translateWithFallback } from "terragram-engine/translate";
+import { assembleModel, MODEL_KIND_IDS } from "@arkwarden/diagram-engine/engine";
+import { extractToolUse, runManagedCompose, toolNameOf } from "@arkwarden/diagram-engine/managed-compose";
+import { DEFAULT_MANAGED_MODEL } from "@arkwarden/diagram-engine/managed-models";
+import { countFlags } from "@arkwarden/diagram-engine/model";
+import { type Logger, ManagedCapReachedError, type MessagesRequest, type ModelClient } from "@arkwarden/diagram-engine/ports";
+import { translateRequestSchema, translateWithFallback } from "@arkwarden/diagram-engine/translate";
 
 /** A `ModelClient` that answers every call with `output` and remembers the requests. */
 function clientReturning(output: unknown) {

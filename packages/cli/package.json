@@ -1,12 +1,12 @@
 {
-  "name": "terragram",
+  "name": "@arkwarden/diagram",
   "version": "0.2.0",
-  "description": "Terragram on the command line: a brief or a diagram to reviewed Terraform, Terraform back to a diagram, an existing estate drawn from infraharvest's graph document, and offline checks of evidence receipts. One bundled file, no runtime dependencies.",
+  "description": "Arkwarden Diagram on the command line: a brief or a diagram to reviewed Terraform, Terraform back to a diagram, an existing estate drawn from Arkwarden Import's graph document, and offline checks of evidence receipts. One bundled file, no runtime dependencies.",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
   "bin": {
-    "terragram": "./dist/terragram.mjs"
+    "arkwarden-diagram": "./dist/arkwarden-diagram.mjs"
   },
   "files": [
     "dist"
@@ -18,6 +18,6 @@
     "build": "node build.mjs"
   },
   "devDependencies": {
-    "terragram-engine": "*"
+    "@arkwarden/diagram-engine": "*"
   }
 }

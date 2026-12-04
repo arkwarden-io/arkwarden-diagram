@@ -1,8 +1,8 @@
-# terragram
+# arkwarden-diagram
 
-TypeScript monorepo: the Terragram generation engine (`packages/engine`), a command line over it
+TypeScript monorepo: the Arkwarden Diagram generation engine (`packages/engine`), a command line over it
 (`packages/cli`), a GitHub Action (`action/`) and the JSON Schemas (`schemas/`). Tests run with
-`node --test`, Biome lints (its formatter is off). Terragram turns a diagram or brief into reviewed
+`node --test`, Biome lints (its formatter is off). Arkwarden Diagram turns a diagram or brief into reviewed
 Terraform: the model proposes component *kinds*, and the HCL comes from the deterministic registry
 in `packages/engine/src/kinds.ts`. Node **24** is the floor (`engines`, `.nvmrc`, CI all agree). npm,
 not pnpm: use `npm ci`, and a lockfile mismatch is a real failure to fix in the commit.
@@ -35,10 +35,10 @@ fails `tests/sandbox-gcp-plans.test.ts`. Before a token is had, `scripts/sandbox
 
 ## The engine: `packages/engine`
 
-`terragram-engine` (an npm workspace, private for now) is the generation engine and nothing
+`@arkwarden/diagram-engine` (an npm workspace, private for now) is the generation engine and nothing
 else: the model and kind registry, the Terraform/OpenTofu emitter, the HCL parser, importers,
 verifier, explainer, receipts, layout and the SVG export. It is imported by subpath
-(`terragram-engine/kinds`, `terragram-engine/terraform`, …; the `exports` map is its public
+(`@arkwarden/diagram-engine/kinds`, `@arkwarden/diagram-engine/terraform`, …; the `exports` map is its public
 surface) and ships TypeScript source. The CLI and the Action import it in-process.
 
 - **Nothing host-shaped goes in.** No framework, no service SDK, no `process.env`. `check:imports`
@@ -98,7 +98,7 @@ surface) and ships TypeScript source. The CLI and the Action import it in-proces
   `explain`, the SVG card, the Mermaid node and the Action's "Access changes" list all use it; `model-diff` counts it in a node's signature). Reads and writes on oneself and
   `serviceAccountUser` on itself are not recorded. A new reader of grants must not filter `source === target` itself. The table's IAM reads (`["iam", "read"]`) come from the policy documents; do not drop them for being "console only".
   Renderers take the wording and colour from `EDGE_ACCESS_META` (`model.ts`); an untyped edge must still draw exactly as before.
-- **Google Cloud is read and generated** (`gcp` in `CLOUDS` and in `GENERATED_CLOUDS`). A file is `gcp` only when it has no AWS or Azure resource or module in it (`detectCloud`); otherwise it goes to the one of those it has most of, and `assessFeasibility` says which Google parts that cloud cannot build. A kind's `gcp` entry is a `ReadSpec` (`type`, `matches`, `matchBlock`, `read`, `moduleSource`: what a `google_*` resource or Google registry module reverse-maps to) and, for a kind Terragram builds there, also an `emit`, `connection`, `hostname`, `settings` and the other `CloudSpec` hooks. `cloudSpec(kind, "gcp")` is non-null exactly when the entry has an `emit`, so `emitTerraform`, `assessFeasibility` and `MODEL_KIND_IDS` follow it; a kind with only a `ReadSpec` is read, drawn and explained and reported as not buildable. The emit code lives in `gcp-kinds.ts`, a leaf module that imports nothing from the registry (`no-circular`): `kinds.ts` binds each `GCP.<kind>.emit` into the kind's entry.
+- **Google Cloud is read and generated** (`gcp` in `CLOUDS` and in `GENERATED_CLOUDS`). A file is `gcp` only when it has no AWS or Azure resource or module in it (`detectCloud`); otherwise it goes to the one of those it has most of, and `assessFeasibility` says which Google parts that cloud cannot build. A kind's `gcp` entry is a `ReadSpec` (`type`, `matches`, `matchBlock`, `read`, `moduleSource`: what a `google_*` resource or Google registry module reverse-maps to) and, for a kind Arkwarden Diagram builds there, also an `emit`, `connection`, `hostname`, `settings` and the other `CloudSpec` hooks. `cloudSpec(kind, "gcp")` is non-null exactly when the entry has an `emit`, so `emitTerraform`, `assessFeasibility` and `MODEL_KIND_IDS` follow it; a kind with only a `ReadSpec` is read, drawn and explained and reported as not buildable. The emit code lives in `gcp-kinds.ts`, a leaf module that imports nothing from the registry (`no-circular`): `kinds.ts` binds each `GCP.<kind>.emit` into the kind's entry.
   **Google plans are resources, not registry modules.** The maintained Google modules cap the provider below its newest major (`lb-http`, `cloud-run` and `bigquery` do), pull in `google-beta` and hide the arguments a scanner looks for, so `modules` is empty and `moduleSource` on a `gcp` entry is only what a module call reads back through (`workspace-kinds.test.ts` knows). The plan around the resources is `terraform.ts`'s: the `google` provider (`~> 8.12`, `provider-versions.ts`, refreshed by `refresh:providers`; `hashicorp/archive` only when a function packages its source, `google-beta` only for the one resource the main provider lacks, `google_project_service_identity`; both recorded in the receipt through `TerraformOutput.extraProviders`), `var.project_id` (no default), `var.region`, `var.labels` and `local.labels` as `default_labels`, one `google_project_service.enabled` for the APIs the kinds asked for through `GcpPlan.api`, and one private service connection per network when a kind asks for it through `GcpPlan.privateServices`. `waitForApis` gives every resource that stands on no other resource of its component `depends_on = [google_project_service.enabled]`. A kind that needs a network takes the model's or asks for `var.network_id` and `var.subnetwork_id` (no defaults). A plan with a `key-vault` puts every bucket (the scaffold buckets too), Pub/Sub topic and BigQuery dataset under its key (`encryptUnderKeyStore` in `terraform.ts`: one grant per service agent, reusing the one an edge wrote), and the scanner skips for those three are `enforcedWith: "key-vault"`. A GKE cluster's control-plane `/28` is a validated variable per cluster, defaulted from `GcpPlan.position`. The model offers only database majors still in support. **No secret is ever created**: a database user is the service account the plan makes, through IAM database authentication; a secret holds no value. The network's own firewall rule takes its source from the subnetwork's `ip_cidr_range` reference, and `cidrProblem` refuses an "Address space" that is not whole RFC 1918 space or `100.64.0.0/10` on Google Cloud (on AWS and Azure only the internet and a block wider than a /8 are refused), so no rule is ever written from a public range; the scanner skips for that rule (GCP-0072/0074) say so, and the findings for a public source (GCP-0027, 0070, 0071) are not skipped. Names go through `cloudName`, bucket names are prefixed with the project id (they are global), and a service account id is `sa-<name_prefix>-<slug>` when that fits in 30 characters and otherwise its first 23 characters, a hyphen and six of the SHA-256 of the whole (`accountId`), so two nodes sharing a long prefix never collide; `name_prefix` is validated (1 to 20 lowercase letters, digits and hyphens). What the plan adds around a component (the API switches, a log or source bucket, the private service connection, a function's archive data source) is `isScaffoldResource` (`isGcpScaffold`): `parse` does not draw it. The Azure resource group, network and private DNS zones and the AWS log bucket are the same kind of scaffold (`scaffold.ts`'s `isAzureScaffold`, `isScaffoldModule`'s S3 log bucket check: the generator's own builders are what a block is compared with). An Azure module is scaffold only when a block the reader draws reads it by reference (a resource of a kind it reads or a module call; not a variable, output, local, data source, a resource type no kind reads, another scaffold block, or a string or heredoc that only spells the address), its `subnets` is absent or an object written out (`objectLiteral`: not a reference, `merge()` or `for`) with at least one subnet and every one exact, and a private DNS zone is one of `PRIVATE_SERVICES`' three, the same table the plan's note reads. A block is scaffold only when it is exactly what the generator writes (every attribute, no others, the one purpose label, a name of the generator's shape) **and** is tied to the component that uses it (a log bucket named as another bucket's `log_bucket`, a source bucket named by the function deployed from it, the one grant of `roles/storage.objectCreator` to `group:cloud-storage-analytics@google.com` on such a log bucket); anything near is drawn, a queue's dead-letter topic folds into the queue under the same rule (`isGcpDeadLetterTopic`, read in `parse` as a secondary of the queue, so a grant on it is a grant on the queue; the topic, dead-letter topic and subscription are compared together as `queue` writes them, and no subscription but the plan's own may read or give up on the dead-letter topic), a `google_pubsub_subscription` that is not the plan's own (`isForeignSubscription`: a push endpoint, a filter, a second consumer) is never absorbed into a queue but drawn as its own flagged `external` node and listed as untranslated, so a grant on it is a grant on that node, and a grant to any other principal, or of any other role, is never hidden. Do not loosen it to a name or a label. Google's `google_service_account` and project-wide grants the plan writes are read back like any other, so a plan's own `roles/cloudsql.instanceUser` shows as a grant over any resource, which it is. A new Google kind needs an `emit` with the hardening a reviewer asks for first (uniform bucket-level access and public access prevention, no public IP, private nodes, flow logs, backups), an `api` call for what it needs, a row in `workspace-hardening.test.ts`, and a golden (`tests/fixtures/gcp/golden/emit/`, `UPDATE_GOLDEN=1`); `npm run validate:emit -- --cloud=gcp` must pass with nothing added to `scripts/scanner-skips.ts` that is not a reviewed exception with its reason. The Google documents are linted with `tflint-ruleset-google` (its version is pinned in `validate-emit.ts`, installed once per run into a shared plugin directory). **Balancers and the CDN**: `load-balancer` and `front-door` both write a front end (`frontend()`: address, URL map, proxy, rule); the edges to a target add its backend (`gcpBackend`, called from `wireEdge`: a serverless NEG for Cloud Run, Functions and App Engine, an internet NEG for another balancer, a backend bucket for a static site) and the first one becomes the URL map's `default_service`; a map with none is given a redirect to `var.origin_domain_name` by `finalizeFrontend`. A front door's own resources are named `cdn-...` (`isEdgeBlock`), which is how `parse` reads its balancer as the front door's and a plain one as a load balancer; `resourceTypeToKind` prefers the kind whose primary a type is when it has no block to tell two kinds apart. `foldedFronts` says which balancer a CDN has become (wired to it, or sending to a target it sends to: one front end, so no way in around the policy), `plainHttpFrontEnds` which ones no zone names (the plan's header, `explain` and `assessFeasibility` say they serve HTTP only), and a CDN's static site takes a `CLOUD_ARMOR_EDGE` policy of its own (`edgeArmorPolicy`; the application policy's WAF expressions cannot be written in one, hence the `CKV_GCP_73` skip). An App Engine service is `INTERNAL_ONLY` until a balancer is wired (then `INTERNAL_AND_LB`) or the model draws the internet straight to it (then public, with a header note). A domain from a DNS zone adds the managed certificate, TLS policy and HTTPS proxy and turns port 80 into a redirect (`domainFrontend`). The Google documents are linted with `tflint-ruleset-google` (its version is pinned in `validate-emit.ts`, installed once per run into a shared plugin directory).
 - **Azure SKU check** (`azure-sku.ts`, data in `azure-sku-data.ts`). `generate` and the Action run `checkAzureSkus` over the
   emitted files and report its findings as warnings (CLI notes, the Action's report). It parses the HCL, reads the SKU argument of
@@ -111,10 +111,10 @@ surface) and ships TypeScript source. The CLI and the Action import it in-proces
 
 ## The CLI and the schemas: `packages/cli`, `schemas/`
 
-`terragram` (`packages/cli`, private for now) is a host of the engine: `generate`, `parse`,
+`arkwarden-diagram` (`packages/cli`, private for now) is a host of the engine: `generate`, `parse`,
 `render`, `explain` and `verify`, deterministic and offline.
 
-- **Public exports only.** Import `terragram-engine/<subpath>` and Node, nothing else: no npm
+- **Public exports only.** Import `@arkwarden/diagram-engine/<subpath>` and Node, nothing else: no npm
   package (`cli-*` rules in `.dependency-cruiser.cjs`, and `tests/cli.test.ts` checks every
   specifier against the engine's `exports` map). If it needs something the engine does not export,
   export it from the engine.
@@ -125,13 +125,13 @@ surface) and ships TypeScript source. The CLI and the Action import it in-proces
 - **`verify` trusts only a key from outside the bundle.** `--key` or `--trust` (key id to PEM); never
   `signing-key.pem` from the bundle directory, and an unsigned receipt does not verify
   (`--allow-unsigned` is hashes only and says UNSIGNED). The receipt's carried key must equal the trusted
-  one. Keep those tests (`terragram verify` in `tests/cli.test.ts`) when touching it.
+  one. Keep those tests (`arkwarden-diagram verify` in `tests/cli.test.ts`) when touching it.
 - **Inference seam.** `--prompt` goes through a `Composer` (`src/inference.ts`); the only one is the
   deterministic engine. Managed inference would be a second `Composer` over the engine's `ModelClient`
   port, chosen in `composerFor`. Do not call a model from a command directly.
-- **Builds.** `npm run build:packages` bundles `packages/cli/dist/terragram.mjs` (esbuild: engine, zod
+- **Builds.** `npm run build:packages` bundles `packages/cli/dist/arkwarden-diagram.mjs` (esbuild: engine, zod
   and dagre inside, no runtime dependencies) and `packages/engine/dist` (ESM + `.d.ts`; only zod
-  and dagre stay external). No `@infraweaver-io/*` package is a dependency, so `npm ci` reaches only the public
+  and dagre stay external). No `@arkwarden-io/*` package is a dependency, so `npm ci` reaches only the public
   registry; `tests/cli-bundle.test.ts` fails if such a specifier ever appears in the bundle, and runs the bundle from a directory with no `node_modules`. The engine's
   `exports` still point at `src/`; they flip to `dist/` when it is published, which this repo does not
   do yet: both packages are `"private": true`, with no npm publish. The CLI bundle is published as a GitHub
@@ -147,22 +147,22 @@ surface) and ships TypeScript source. The CLI and the Action import it in-proces
   `tests/action-upload.test.ts` validates the document the Action really sends against it; change both together.
   `diagram.receipt/v3` hashes a JSON canonical form in code-unit order (`canonicalPayload` in `receipt.ts`,
   worded in the schema); `diagram.receipt/v2` hashed with the process locale and unescaped delimiters.
-  `verifyBundle` and `terragram verify` pick the hash by the receipt's schema id: v3 by the canonical form,
-  `diagram.receipt/v2` and the `terragram.receipt/v1`/`v2` ids by the original one, kept unchanged so issued
+  `verifyBundle` and `arkwarden-diagram verify` pick the hash by the receipt's schema id: v3 by the canonical form,
+  `diagram.receipt/v2` and the `arkwarden-diagram.receipt/v1`/`v2` ids by the original one, kept unchanged so issued
   receipts verify (`VERIFIABLE_RECEIPT_SCHEMAS`); any other id is refused. New receipts are always v3. A change to
   what the v3 hash covers needs a new schema id, never an edit. The model reader accepts only `diagram.model/v1`.
   Adding a value to an enum (a cloud, an access level) is additive inside a version: a document without the new value is byte for byte what it was, and
   a consumer that validates against a closed list must learn the value before it sees one, which is the fail-closed outcome. `gcp` joined `cloud` that way, and the
   schemas say so in the field's `description` (`CLOUD_DESCRIPTION`). A new id is for a change to what a hash covers or to what an existing value means, since it would
   otherwise force every Azure and AWS document to be reissued.
-- **Codename versus wire names.** `terragram` is the repository, package and command name for now.
+- **Product name versus wire names.** `arkwarden-diagram` is the repository, package and command name.
   Anything that lands in a document, generated code or a customer's repository says `diagram`:
   the schema ids, the `ManagedBy = "diagram"` tag, the Action's `diagram.json`, `_diagram/` and
-  comment marker. Do not write the codename into any of those.
+  comment marker. Do not write the product name into any of those.
 
 ## Releasing the CLI: `.github/workflows/release-cli.yml`, `action/install-cli`
 
-The bundle `packages/cli/dist/terragram.mjs` is released as `terragram-<version>.mjs` plus `SHA256SUMS` on a GitHub
+The bundle `packages/cli/dist/arkwarden-diagram.mjs` is released as `arkwarden-diagram-<version>.mjs` plus `SHA256SUMS` on a GitHub
 release, with build provenance attested; other repositories' workflows download a pinned version with
 `action/install-cli` (version + sha256 pinned by the caller, attestation verified with `gh`).
 
@@ -179,22 +179,22 @@ To cut a release:
 4. *Run workflow* from a branch is a dry run: it uploads the files as a workflow artifact and makes no release.
 
 Keep `release-cli.yml` and `action/install-cli/action.yml` the only places that name the asset
-(`terragram-<version>.mjs`) and the tag (`cli-v<version>`); change them together. `action/install-cli` writes
+(`arkwarden-diagram-<version>.mjs`) and the tag (`cli-v<version>`); change them together. `action/install-cli` writes
 `GITHUB_PATH`, which zizmor flags in every composite action; the one inline `zizmor: ignore[github-env]` is the
 exception, and any other write still fails the build.
 
-## Graph rendering: `terragram-engine/graph`, `terragram graph`
+## Graph rendering: `@arkwarden/diagram-engine/graph`, `arkwarden-diagram graph`
 
-The one renderer of an *existing* estate (the design features draw a model; this draws infraharvest's
-`graph/v1`). The platform web app imports the module and infraharvest's and Infraweaver's Actions call
+The one renderer of an *existing* estate (the design features draw a model; this draws Arkwarden Import's
+`graph/v1`). The platform web app imports the module and Arkwarden Import's and Arkwarden Refactor's Actions call
 the CLI, so its output is a contract.
 
-- **Pipeline.** `parseGraphDocument` (zod, mirrors `schemas/vendor/infraharvest/graph-v1.schema.json`)
+- **Pipeline.** `parseGraphDocument` (zod, mirrors `schemas/vendor/arkwarden-import/graph-v1.schema.json`)
   → `normalizeGraph` (index-free keys, glue folded away) → `projectGraph` (the `GraphView`: groups,
   nodes, edges, statuses, finding tallies; then `atLevel` and `focusView` in `graph/levels.ts`, then the cut) → `renderGraphSvg` / `renderGraphDrawio` / `renderGraphMermaid`. Layout (`graph/layout.ts`) is built inside out:
   the cards of a box that refer to each other are a dagre cluster, a card that refers to none is a block of one, and a box's blocks (clusters,
   lone cards, inner boxes) are shelf-packed toward an `aspect` (width over height, default 1.6, bounds `MIN_ASPECT`..`MAX_ASPECT`, a RangeError outside them;
-  `terragram graph --aspect`), tallest first with the view's order as the tie-break. The inner boxes are tried at a few shapes and the best picture is kept.
+  `arkwarden-diagram graph --aspect`), tallest first with the view's order as the tie-break. The inner boxes are tried at a few shapes and the best picture is kept.
   A line between two cards of one box is the cluster's own route; every other line is routed in `route` through the gaps between cards.
 - **Levels, focus and the service table.** The view types are in `graph/view.ts` (types only, so `levels.ts` can reshape a view without importing `project.ts`: the import cycle rule). `projectGraph` builds the detailed
   view (delta already applied), then `atLevel` folds it (`services`: per box, per service id; `overview`: a box with no box inside becomes a summary card, a scope or a box with boxes inside stays a box with a card for what is directly in it),
@@ -202,7 +202,7 @@ the CLI, so its output is a contract.
   resource at `services` keeps its `n<n>` id. Focus keeps the ids of the unfocused picture and resolves `node` by id (of the same level, comparison and delta) or by a unique label. A folded card's status is the one all its members share,
   else `changed` (any change among them); a folded line's likewise (`EdgeStatus` has `changed` for this). Conservation is tested: every detailed node is in one card, every reference is a line or inside a card.
   `graph/services.ts` is the Terraform type to service table (rows of id, name, category and exact types or `prefix*`, the longest prefix wins, an exact type beats a prefix); a node's category comes from it, and a type it lacks is
-  `<cloud>.<category>` with `known: false`. `tests/graph-services.test.ts` holds every type of `tests/fixtures/graph/catalogue-types.json` (infraharvest's catalogue, with the commit) to a row: refresh the fixture when the catalogue grows
+  `<cloud>.<category>` with `known: false`. `tests/graph-services.test.ts` holds every type of `tests/fixtures/graph/catalogue-types.json` (Arkwarden Import's catalogue, with the commit) to a row: refresh the fixture when the catalogue grows
   and add rows. Written from scratch: never copy another project's mapping (cycloidio/tfdocs has no licence). Keep service names short (a card shows 24 characters of "Name ×N").
 - **Views** (`view: default | network | security`). The order is delta, then the view (`network.ts` / `security.ts`, applied to the detailed view), then `atLevel`, then the collapse of what is in no network (detailed level only), then focus, then the cut.
   Network placement (`inferPlacement`, `networkRoleOf`) is read from the whole estate in `projectGraph` before the delta (a changed resource pulls in the VPC and subnet around it as context) and uses only types and references: subnet or VPC by direct
@@ -233,7 +233,7 @@ the CLI, so its output is a contract.
   writes `html=1`, and escapes every label with `attr`; it writes only what the picture shows, so keep it that way.
   `tests/graph.test.ts` shuffles the input and requires identical bytes; keep that when adding output.
 - **Goldens** are in `tests/fixtures/graph/golden/`; `UPDATE_GOLDEN=1 npm test` rewrites them, then read
-  the diff. The vendored schema is copied unchanged from infraharvest (commit in its README); to
+  the diff. The vendored schema is copied unchanged from Arkwarden Import (commit in its README); to
   update it, copy it and change the commit.
 - **Glue** is data (`graph/glue.ts`, `DEFAULT_GLUE`): a type list, patterns and a keep list. Changing
   it changes every picture, so change the goldens with it and say why in the PR.
@@ -248,7 +248,7 @@ a model file (default `diagram.json`), regenerates the Terraform in memory and e
 unified diff) or writes the files (`write`); on a pull request it posts one sticky comment with the model diff as Mermaid.
 Usage and the security notes are in `action/README.md`.
 
-- **Same boundary as the CLI.** Engine public exports (`terragram-engine/<subpath>`) and Node only: `action-*` rules in
+- **Same boundary as the CLI.** Engine public exports (`@arkwarden/diagram-engine/<subpath>`) and Node only: `action-*` rules in
   `.dependency-cruiser.cjs`, and `tests/action-bundle.test.ts` checks every specifier against the engine's `exports`. No
   `@actions/*`: the runner protocol (`workflow.ts`) and the REST calls (`comment.ts`) are small enough to own.
 - **`action/dist/index.mjs` is committed**, because a workflow runs it from the checkout. Rebuild it with
@@ -290,12 +290,12 @@ Usage and the security notes are in `action/README.md`.
 ## No restricted packages
 
 - `npm ci` reads the public npm registry only, so an outside contributor needs no token. The release gates in
-  `scripts/` use their own small helpers (`scripts/lib/runtime.ts`) rather than the `@infraweaver-io/*` packages,
+  `scripts/` use their own small helpers (`scripts/lib/runtime.ts`) rather than the `@arkwarden-io/*` packages,
   and the tests use `node:crypto`. Do not add a dependency on a package from GitHub Packages.
 
 ## Working rules
 
-- Planning and assessment notes (`TERRAGRAM-*.md`) are local only: never commit, push or link
+- Planning and assessment notes (`ARKWARDEN-DIAGRAM-*.md`) are local only: never commit, push or link
   them, and don't cite them in code comments.
 - Commits are plain Conventional Commits, with no AI attribution. `pull.rebase=true`, no merge
   commits on `main`.

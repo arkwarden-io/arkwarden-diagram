@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { describe, it } from "node:test";
 
-import { type GraphView, parseGraphDocument, projectGraph, renderGraphDrawio } from "terragram-engine/graph";
+import { type GraphView, parseGraphDocument, projectGraph, renderGraphDrawio } from "@arkwarden/diagram-engine/graph";
 
 /**
  * The draw.io export of the Graph renderer: uncompressed `mxfile` XML that diagrams.net
@@ -140,10 +140,10 @@ describe("renderGraphDrawio", () => {
     const doc = (cloud: "aws" | "azure" | "google", nodes: object[]) =>
       parseGraphDocument(
         JSON.stringify({
-          schema: "infraharvest/graph/v1",
+          schema: "arkwarden-import/graph/v1",
           run_id: "6f1c9d3e-0a52-5b8e-9c47-2d1f3a5b7c90",
           generated_at: "2026-11-20T10:00:00Z",
-          tool: { name: "infraharvest", version: "0.4.0" },
+          tool: { name: "arkwarden-import", version: "0.4.0" },
           cloud,
           nodes,
           edges: [],

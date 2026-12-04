@@ -4,9 +4,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { ANY_RESOURCE_ID } from "terragram-engine/iam";
-import { type InfraModel, infraModelSchema } from "terragram-engine/model";
-import { parseTerraform } from "terragram-engine/parse";
+import { ANY_RESOURCE_ID } from "@arkwarden/diagram-engine/iam";
+import { type InfraModel, infraModelSchema } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 
 /**
  * The rule these tests hold the reader to: a grant it cannot fully resolve still appears,

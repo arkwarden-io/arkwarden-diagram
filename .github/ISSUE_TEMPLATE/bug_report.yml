@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with the Terragram engine, CLI, GitHub Action or schemas.
+description: Report a problem with the Arkwarden Diagram engine, CLI, GitHub Action or schemas.
 labels: ["bug"]
 body:
   - type: markdown
@@ -12,8 +12,8 @@ body:
     attributes:
       label: Component
       options:
-        - Engine (terragram-engine)
-        - CLI (terragram)
+        - Engine (@arkwarden/diagram-engine)
+        - CLI (arkwarden-diagram)
         - GitHub Action
         - JSON Schemas
         - Other

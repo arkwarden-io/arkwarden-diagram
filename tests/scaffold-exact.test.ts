@@ -4,11 +4,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import { type HclBlock, parseHcl } from "terragram-engine/hcl";
-import { isScaffoldModule } from "terragram-engine/kinds";
-import { parseTerraform } from "terragram-engine/parse";
-import { emitTerraform } from "terragram-engine/terraform";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { type HclBlock, parseHcl } from "@arkwarden/diagram-engine/hcl";
+import { isScaffoldModule } from "@arkwarden/diagram-engine/kinds";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 /**
  * What a plan adds around its Azure and AWS components (the resource group, the network and private

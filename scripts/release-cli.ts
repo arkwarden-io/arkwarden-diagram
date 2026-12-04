@@ -69,7 +69,7 @@ export function changelogSection(changelog: string, version: string): string | n
 
 /** The release notes: the changelog section when there is one, else a line saying where to look. */
 export function releaseNotes(changelog: string, version: string): string {
-  return changelogSection(changelog, version) ?? `Terragram CLI ${version}. See CHANGELOG.md for the changes.`;
+  return changelogSection(changelog, version) ?? `Arkwarden Diagram CLI ${version}. See CHANGELOG.md for the changes.`;
 }
 
 function main(argv: string[]): void {

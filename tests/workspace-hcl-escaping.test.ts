@@ -7,12 +7,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import { quote, quoteTemplate } from "terragram-engine/hcl";
-import { addNode, setNodeAttribute } from "terragram-engine/inspector";
-import { attributeProblems } from "terragram-engine/kinds";
-import { type Cloud, EMPTY_MODEL, type InfraModel } from "terragram-engine/model";
-import { emitTerraform, ModelAttributeError } from "terragram-engine/terraform";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { quote, quoteTemplate } from "@arkwarden/diagram-engine/hcl";
+import { addNode, setNodeAttribute } from "@arkwarden/diagram-engine/inspector";
+import { attributeProblems } from "@arkwarden/diagram-engine/kinds";
+import { type Cloud, EMPTY_MODEL, type InfraModel } from "@arkwarden/diagram-engine/model";
+import { emitTerraform, ModelAttributeError } from "@arkwarden/diagram-engine/terraform";
 
 import { parseModelDocument } from "../action/src/model-file.ts";
 import { run } from "../packages/cli/src/cli.ts";
@@ -175,17 +175,17 @@ describe("free-text attributes", () => {
   });
 });
 
-describe("terragram explain", () => {
+describe("arkwarden-diagram explain", () => {
   it("reports a value that cannot be used as a failed command, not an unexpected error", async () => {
     const model = withAttribute("dns", "Zone name", "${var.db_password}.example.org");
-    const dir = mkdtempSync(join(tmpdir(), "terragram-escaping-"));
+    const dir = mkdtempSync(join(tmpdir(), "arkwarden-diagram-escaping-"));
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "model.json"), JSON.stringify({ schema: "diagram.model/v1", cloud: "aws", ...model }));
     const err: string[] = [];
     const io: Io = { out: () => undefined, err: (t) => void err.push(t), cwd: dir };
     const code = await run(["explain", "model.json"], io);
     assert.equal(code, 1);
-    assert.match(err.join(""), /terragram: The model has values that cannot be used[\s\S]*Zone name/);
+    assert.match(err.join(""), /arkwarden-diagram: The model has values that cannot be used[\s\S]*Zone name/);
     assert.doesNotMatch(err.join(""), /unexpected error/);
   });
 });

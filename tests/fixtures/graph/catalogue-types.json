@@ -1,6 +1,6 @@
 {
-  "_comment": "The Terraform resource types infraharvest's catalogue (internal/catalogue/data in IgnatG/infraharvest) can import, as of the commit below. tests/graph-services.test.ts holds every one to a row of the service table. Refresh it when the catalogue gains a type.",
-  "source": "https://github.com/IgnatG/infraharvest",
+  "_comment": "The Terraform resource types Arkwarden Import's catalogue (internal/catalogue/data in arkwarden-io/arkwarden-import) can import, as of the commit below. tests/graph-services.test.ts holds every one to a row of the service table. Refresh it when the catalogue gains a type.",
+  "source": "https://github.com/arkwarden-io/arkwarden-import",
   "commit": "1764cf2336739ad0de433f3bc9bb5d3c3d3b559a",
   "aws": [
     "aws_accessanalyzer_analyzer",

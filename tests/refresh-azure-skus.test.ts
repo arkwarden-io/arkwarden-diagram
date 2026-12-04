@@ -8,7 +8,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { AZURE_SKU_DATA } from "terragram-engine/azure-sku-data";
+import { AZURE_SKU_DATA } from "@arkwarden/diagram-engine/azure-sku-data";
 
 // Plain .mjs ops script helpers, deliberately untyped like their peers in scripts/.
 import {

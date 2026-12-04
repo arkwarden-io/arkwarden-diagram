@@ -4,10 +4,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { assembleModel, composeFromPrompt } from "terragram-engine/engine";
-import { KIND_DEFINITIONS } from "terragram-engine/kinds";
-import { emitTerraform } from "terragram-engine/terraform";
-import { templateModel, WORKSPACE_TEMPLATES } from "terragram-engine/templates";
+import { assembleModel, composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { KIND_DEFINITIONS } from "@arkwarden/diagram-engine/kinds";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
+import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 import { BRIEFS } from "../scripts/emit-briefs.ts";
 import { GCP_PLANS } from "../scripts/emit-plans.ts";
 

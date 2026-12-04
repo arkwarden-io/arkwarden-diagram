@@ -1,9 +1,9 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import type { InfraModel } from "terragram-engine/model";
-import { contentHashFor } from "terragram-engine/receipt";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import type { InfraModel } from "@arkwarden/diagram-engine/model";
+import { contentHashFor } from "@arkwarden/diagram-engine/receipt";
 
 /**
  * Prints the content hash of one model, under the v3 canonical form and the original

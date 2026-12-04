@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
 import {
   attributeOf,
   extractReferences,
@@ -12,12 +12,12 @@ import {
   parseHcl,
   renderDocument,
   stringValue,
-} from "terragram-engine/hcl";
-import { addNode, connectNodes, setNodeAttribute } from "terragram-engine/inspector";
-import { EMPTY_MODEL } from "terragram-engine/model";
-import { parseTerraform } from "terragram-engine/parse";
-import { SAMPLE_TERRAFORM, SAMPLE_TERRAFORM_PARTIAL } from "terragram-engine/samples";
-import { emitTerraform } from "terragram-engine/terraform";
+} from "@arkwarden/diagram-engine/hcl";
+import { addNode, connectNodes, setNodeAttribute } from "@arkwarden/diagram-engine/inspector";
+import { EMPTY_MODEL } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+import { SAMPLE_TERRAFORM, SAMPLE_TERRAFORM_PARTIAL } from "@arkwarden/diagram-engine/samples";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 describe("hcl reader", () => {
   it("reads blocks, labels, nested blocks and multi-line values", () => {

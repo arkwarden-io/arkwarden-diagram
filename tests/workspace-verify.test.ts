@@ -9,14 +9,14 @@ import { fileURLToPath } from "node:url";
 import { createPublicKey, verify } from "node:crypto";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import { addNode } from "terragram-engine/inspector";
-import { EMPTY_MODEL } from "terragram-engine/model";
-import { explainModel } from "terragram-engine/explain";
-import { DEFAULT_MANAGED_MODEL } from "terragram-engine/managed-models";
-import { type BundleEntry, buildBundle, receiptJson } from "terragram-engine/receipt";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { addNode } from "@arkwarden/diagram-engine/inspector";
+import { EMPTY_MODEL } from "@arkwarden/diagram-engine/model";
+import { explainModel } from "@arkwarden/diagram-engine/explain";
+import { DEFAULT_MANAGED_MODEL } from "@arkwarden/diagram-engine/managed-models";
+import { type BundleEntry, buildBundle, receiptJson } from "@arkwarden/diagram-engine/receipt";
 import { buildEvidenceReceipt, testSigner } from "./helpers/receipt.ts";
-import { readBundleZip, verifyBundle } from "terragram-engine/verify";
+import { readBundleZip, verifyBundle } from "@arkwarden/diagram-engine/verify";
 import { makeZip } from "./helpers/zip.ts";
 
 /**
@@ -247,7 +247,7 @@ describe("bundle zip round-trip", () => {
     // The reader and the writer are the two halves of the download, and they are the
     // one seam a unit test of either half alone would miss.
     const blob = makeZip(bundle);
-    const file = new File([await blob.arrayBuffer()], "terragram-evidence.zip");
+    const file = new File([await blob.arrayBuffer()], "arkwarden-diagram-evidence.zip");
     const entries = await readBundleZip(file);
 
     assert.deepEqual(
@@ -266,7 +266,7 @@ describe("bundle zip round-trip", () => {
 
 /**
  * Provenance and the detached signature — the two things the receipt gained by
- * adopting `@infraweaver-io/attest`'s envelope frame.
+ * adopting `@arkwarden-io/attest`'s envelope frame.
  *
  * The point of the provenance section is not the values it carries on a good day.
  * It is that a bundle can now state what did NOT happen: no model chose the
@@ -281,7 +281,7 @@ describe("receipt provenance", () => {
     assert.deepEqual(
       receipt.provenance.scanners,
       [],
-      "Terragram runs no scanner at generation time, and the bundle has to be able to say so",
+      "Arkwarden Diagram runs no scanner at generation time, and the bundle has to be able to say so",
     );
   });
 
@@ -342,8 +342,8 @@ describe("receipt provenance", () => {
   });
 
   for (const [name, oldId] of [
-    ["before provenance existed", "terragram.receipt/v1"],
-    ["under the codename schema id", "terragram.receipt/v2"],
+    ["before provenance existed", "arkwarden-diagram.receipt/v1"],
+    ["under the product-named schema id", "arkwarden-diagram.receipt/v2"],
   ] as const) {
     it(`verifies a receipt written ${name} only when the caller accepts its id`, async () => {
       // Receipts under these ids were hashed the original way, as the v2 fixture is.
@@ -382,7 +382,7 @@ describe("detached signature for the command-line verifier", () => {
     assert.ok(sig, "the bundle carries a detached signature");
     assert.ok(pem?.content.includes("-----BEGIN PUBLIC KEY-----"), "and the key to check it with");
 
-    // Exactly the form `infraweaver verify-evidence <bundle> <sig> <pubkey>` reads:
+    // Exactly the form `arkwarden verify-evidence <bundle> <sig> <pubkey>` reads:
     // the signature covers receipt.json's bytes verbatim, not a field inside it.
     const bytes = bundle.find((e) => e.name === "receipt.json")?.content ?? "";
     assert.equal(bytes, receiptJson(receipt));

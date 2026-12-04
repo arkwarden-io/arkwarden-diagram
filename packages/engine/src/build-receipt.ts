@@ -23,7 +23,7 @@ import {
 } from "./terraform.ts";
 
 /**
- * The signed evidence receipt Terragram emits when a reviewer confirms the gate.
+ * The signed evidence receipt Arkwarden Diagram emits when a reviewer confirms the gate.
  *
  * The `content_hash` is a real SHA-256 over the canonical model plus the generated
  * plan; `signature` is a detached Ed25519 signature over that hash, present only
@@ -74,7 +74,7 @@ export async function buildEvidenceReceipt(
   terraform: TerraformOutput;
   /** Present only when a signer is configured: the detached signature over
    *  `receipt.json`'s exact bytes and the public half in the PEM form
-   *  `infraweaver verify-evidence` takes. */
+   *  `arkwarden verify-evidence` takes. */
   attestation: { detachedSignature: string; publicKeyPem: string } | null;
 }> {
   const tool = options.tool ?? "terraform";

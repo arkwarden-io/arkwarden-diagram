@@ -8,9 +8,9 @@ import {
   type InterchangeResult,
   looksLikeMermaid,
   parseMermaid,
-} from "terragram-engine/interchange";
-import { SAMPLE_MERMAID } from "terragram-engine/samples";
-import { emitTerraform } from "terragram-engine/terraform";
+} from "@arkwarden/diagram-engine/interchange";
+import { SAMPLE_MERMAID } from "@arkwarden/diagram-engine/samples";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 /**
  * The importer's promise: what you drew is what you get. Every box lands on the

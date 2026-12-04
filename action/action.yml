@@ -44,7 +44,7 @@ inputs:
       The audience the job's identity token is requested for, which the control plane must accept.
       Only used with control-plane-url.
     required: false
-    default: infraharvest-api
+    default: arkwarden-import-api
   github-token:
     description: >-
       Token for the pull-request comment. The default is the job token, which needs
@@ -56,7 +56,7 @@ outputs:
   changed:
     description: "true when check found the Terraform differs from the model, or write changed a file; otherwise false."
   receipt-path:
-    description: Workspace-relative path of the evidence receipt (_diagram/receipt.json). The bundle beside it verifies with terragram verify.
+    description: Workspace-relative path of the evidence receipt (_diagram/receipt.json). The bundle beside it verifies with arkwarden-diagram verify.
   content-hash:
     description: The receipt's content hash (sha256:...) over the model and the generated Terraform.
   snapshot-id:

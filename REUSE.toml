@@ -25,7 +25,7 @@ precedence = "override"
 SPDX-FileCopyrightText = "Copyright The terraform-aws-modules/terraform-aws-lambda authors"
 SPDX-License-Identifier = "Apache-2.0"
 
-# The JSON Schemas for Terragram's documents (schemas/), generated from the engine's
+# The JSON Schemas for Arkwarden Diagram's documents (schemas/), generated from the engine's
 # zod schemas by `npm run schemas:gen`. They are Apache-2.0, unlike the code that
 # generates them, so anyone can validate or build against the formats without taking
 # on the AGPL.
@@ -35,10 +35,10 @@ precedence = "override"
 SPDX-FileCopyrightText = "Copyright 2026 Gabriel Ignat"
 SPDX-License-Identifier = "Apache-2.0"
 
-# infraharvest's graph/v1 JSON Schema, copied unchanged from
-# IgnatG/infraharvest schemas/graph-v1.schema.json at commit 6988dfa4 (see
-# schemas/vendor/infraharvest/README.md). It is Apache-2.0 there, so it stays so here;
-# `terragram graph` reads documents written against it.
+# Arkwarden Import's graph/v1 JSON Schema, copied unchanged from
+# arkwarden-io/arkwarden-import schemas/graph-v1.schema.json at commit 6988dfa4 (see
+# schemas/vendor/arkwarden-import/README.md). It is Apache-2.0 there, so it stays so here;
+# `arkwarden-diagram graph` reads documents written against it.
 [[annotations]]
 path = "schemas/vendor/**"
 precedence = "override"

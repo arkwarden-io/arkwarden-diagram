@@ -4,12 +4,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { checkAzureSkus, SKU_PATTERNS, SKU_RULE_IDS } from "terragram-engine/azure-sku";
-import { AZURE_SKU_DATA } from "terragram-engine/azure-sku-data";
-import { composeFromPrompt } from "terragram-engine/engine";
-import { GENERATED_CLOUDS } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
-import { templateModel, WORKSPACE_TEMPLATES } from "terragram-engine/templates";
+import { checkAzureSkus, SKU_PATTERNS, SKU_RULE_IDS } from "@arkwarden/diagram-engine/azure-sku";
+import { AZURE_SKU_DATA } from "@arkwarden/diagram-engine/azure-sku-data";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { GENERATED_CLOUDS } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
+import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 
 import { BRIEFS } from "../scripts/emit-briefs.ts";
 

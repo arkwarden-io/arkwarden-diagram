@@ -8,9 +8,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 
-import { assembleModel } from "terragram-engine/engine";
-import { GCP_IMAGES, GCP_LOG_DELIVERY_MEMBER, GCP_ROLES } from "terragram-engine/kinds";
-import { emitTerraform } from "terragram-engine/terraform";
+import { assembleModel } from "@arkwarden/diagram-engine/engine";
+import { GCP_IMAGES, GCP_LOG_DELIVERY_MEMBER, GCP_ROLES } from "@arkwarden/diagram-engine/kinds";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 import { GCP_PLANS } from "../scripts/emit-plans.ts";
 import { adaptForSandbox, dropBlock } from "../scripts/lib/sandbox-gcp.ts";
 import { ALLOWED_DATA, ALLOWED_IMAGES, ALLOWED_PROVIDERS, ALLOWED_RESOURCES, ALLOWED_ROLES, DATA_SHAPES, DENIED_DATA, LOG_DELIVERY_MEMBER, PINNED_SOURCES, PLAN_IDS, PlanRejected, SHAPES, validatePlans, validateSource } from "../scripts/sandbox-gcp-validate.mjs";

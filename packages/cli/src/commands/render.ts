@@ -3,12 +3,12 @@
 
 import { parseArgs } from "node:util";
 
-import { modelToSvg } from "terragram-engine/diagram-svg";
+import { modelToSvg } from "@arkwarden/diagram-engine/diagram-svg";
 
 import { CommandError, type Io, UsageError, writeText } from "../io.ts";
 import { readModel } from "../model-file.ts";
 
-const RENDER_HELP = `Usage: terragram render <model.json> [-o diagram.svg]
+const RENDER_HELP = `Usage: arkwarden-diagram render <model.json> [-o diagram.svg]
 
 Draw a model as a standalone SVG, laid out the way the engine lays out a model.
 

@@ -109,7 +109,7 @@ export function createWorkflow(host: Host) {
         return;
       }
       // The heredoc form carries any value; the delimiter is random so a value cannot close it.
-      const delimiter = `terragram_${randomUUID()}`;
+      const delimiter = `arkwarden_diagram_${randomUUID()}`;
       appendFileSync(file, `${name}<<${delimiter}\n${value}\n${delimiter}\n`);
     },
     summary(markdown: string) {

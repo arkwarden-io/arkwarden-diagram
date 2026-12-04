@@ -16,11 +16,11 @@ import {
   serviceById,
   serviceLabel,
   serviceOf,
-} from "terragram-engine/graph";
+} from "@arkwarden/diagram-engine/graph";
 
 /**
  * The service table maps a Terraform resource type to a stable service id, a name and a category. The web app maps the id to an
- * icon and the Services level merges by it, so what these hold is that every type infraharvest can import has a row of its own.
+ * icon and the Services level merges by it, so what these hold is that every type Arkwarden Import can import has a row of its own.
  */
 
 type Catalogue = { commit: string; aws: string[]; google: string[]; azurerm: string[]; azapi: string[] };
@@ -30,7 +30,7 @@ const ID = /^(aws|azure|gcp)\.[a-z0-9]+$|^terraform\.(module|group)$/;
 const CLOUD_OF = { aws: "aws", google: "gcp", azurerm: "azure", azapi: "azure" } as const;
 
 describe("the service table", () => {
-  it("covers every type of infraharvest's catalogue with a row of its own, not a fallback", () => {
+  it("covers every type of Arkwarden Import's catalogue with a row of its own, not a fallback", () => {
     assert.ok(catalogue.aws.length >= 236 && catalogue.google.length >= 88 && catalogue.azurerm.length >= 38, "the fixture lost types");
     const unmapped: string[] = [];
     for (const provider of ["aws", "google", "azurerm", "azapi"] as const) {

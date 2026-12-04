@@ -4,15 +4,15 @@
 /**
  * Managed-model map contract (contracts/model-map.json).
  *
- * Terragram decides which models a managed turn may ask for
+ * Arkwarden Diagram decides which models a managed turn may ask for
  * (`MANAGED_MODEL_IDS`); the EU gateway decides which Bedrock id each one runs as
  * (its `bedrock_model_map`). A model asked for with no key over there is answered
  * by the gateway's DEFAULT model under the name the caller asked for, and metered
  * at the default's rate — silently. Nothing spans the two repos, so this fixture
  * does: a copy of the gateway's own map, kept by hand (see AGENTS.md). These tests check
- * Terragram's side of it.
+ * Arkwarden Diagram's side of it.
  *
- * Terragram sends the BARE id (`claude-sonnet-5-5`); the gateway resolves a bare
+ * Arkwarden Diagram sends the BARE id (`claude-sonnet-5-5`); the gateway resolves a bare
  * name through its `anthropic/` key, so that is the mapping asserted here.
  */
 import assert from "node:assert/strict";
@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { isManagedModelId, MANAGED_MODEL_IDS } from "terragram-engine/managed-models";
+import { isManagedModelId, MANAGED_MODEL_IDS } from "@arkwarden/diagram-engine/managed-models";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const contract = JSON.parse(readFileSync(join(here, "..", "contracts", "model-map.json"), "utf8")) as {

@@ -14,7 +14,7 @@
  * cruiser's TS extractor needs, so it parses with swc (`@swc/core`). That is also
  * why every run ends in a `missing-typescript-transpiler` warning.
  *
- * The engine is a workspace package, so a `terragram-engine/<subpath>` import resolves
+ * The engine is a workspace package, so a `@arkwarden/diagram-engine/<subpath>` import resolves
  * to its real path under packages/engine/src and reads as a local dependency here.
  */
 

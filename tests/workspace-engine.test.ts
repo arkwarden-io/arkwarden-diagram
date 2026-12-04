@@ -4,12 +4,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import { buildEvidence } from "terragram-engine/evidence";
-import { countFlags, resourceNodes } from "terragram-engine/model";
-import { parseTerraform } from "terragram-engine/parse";
-import { SAMPLE_TERRAFORM } from "terragram-engine/samples";
-import { emitTerraform } from "terragram-engine/terraform";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import { buildEvidence } from "@arkwarden/diagram-engine/evidence";
+import { countFlags, resourceNodes } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+import { SAMPLE_TERRAFORM } from "@arkwarden/diagram-engine/samples";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 const WEB_PROMPT = "A web app with a Postgres database and Redis cache";
 

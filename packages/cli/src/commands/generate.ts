@@ -3,17 +3,17 @@
 
 import { parseArgs } from "node:util";
 
-import { checkAzureSkus } from "terragram-engine/azure-sku";
-import { assessFeasibility } from "terragram-engine/feasibility";
-import { parseMermaid } from "terragram-engine/interchange";
-import { type Cloud, GENERATED_CLOUDS, type InfraModel, resourceNodes } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
+import { checkAzureSkus } from "@arkwarden/diagram-engine/azure-sku";
+import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
+import { parseMermaid } from "@arkwarden/diagram-engine/interchange";
+import { type Cloud, GENERATED_CLOUDS, type InfraModel, resourceNodes } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 import { composerFor } from "../inference.ts";
 import { CommandError, type Io, readText, UsageError, writeUnder } from "../io.ts";
 import { DEFAULT_CLOUD, modelDocument, parseCloud } from "../model-file.ts";
 
-const GENERATE_HELP = `Usage: terragram generate (--prompt <text> | --mermaid <file>) -o <dir> [options]
+const GENERATE_HELP = `Usage: arkwarden-diagram generate (--prompt <text> | --mermaid <file>) -o <dir> [options]
 
 Turn a brief, a Mermaid flowchart or a Mermaid architecture-beta diagram into Terraform. Writes main.tf, variables.tf,
 outputs.tf (and anything a component adds beside them) plus model.json to <dir>.

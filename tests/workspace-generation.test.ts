@@ -4,16 +4,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { attributesFromPrompt, composeFromPrompt, detectCloud } from "terragram-engine/engine";
-import { assessFeasibility } from "terragram-engine/feasibility";
-import { buildGraphModel } from "terragram-engine/graph-build";
-import { cloudSpec } from "terragram-engine/kinds";
-import { addNode, connectNodes } from "terragram-engine/inspector";
-import { EMPTY_MODEL } from "terragram-engine/model";
-import { MODULE_VERSIONS } from "terragram-engine/module-versions";
-import { parseTerraform } from "terragram-engine/parse";
+import { attributesFromPrompt, composeFromPrompt, detectCloud } from "@arkwarden/diagram-engine/engine";
+import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
+import { buildGraphModel } from "@arkwarden/diagram-engine/graph-build";
+import { cloudSpec } from "@arkwarden/diagram-engine/kinds";
+import { addNode, connectNodes } from "@arkwarden/diagram-engine/inspector";
+import { EMPTY_MODEL } from "@arkwarden/diagram-engine/model";
+import { MODULE_VERSIONS } from "@arkwarden/diagram-engine/module-versions";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 import { buildEvidenceReceipt } from "./helpers/receipt.ts";
-import { emitTerraform } from "terragram-engine/terraform";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
 /**
  * The two flows the product is: a brief in plain English, and a picture of a

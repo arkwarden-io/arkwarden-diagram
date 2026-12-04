@@ -3,12 +3,12 @@
 
 import { parseArgs } from "node:util";
 
-import { parseTerraform } from "terragram-engine/parse";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 
 import { CommandError, type Io, isDirectory, listDirectory, readText, UsageError, writeText } from "../io.ts";
 import { modelDocument } from "../model-file.ts";
 
-const PARSE_HELP = `Usage: terragram parse <dir | file.tf ...> [-o model.json] [options]
+const PARSE_HELP = `Usage: arkwarden-diagram parse <dir | file.tf ...> [-o model.json] [options]
 
 Read Terraform and write the diagram model it describes. A directory contributes its
 *.tf files; resources the registry has no component for are listed on stderr, not

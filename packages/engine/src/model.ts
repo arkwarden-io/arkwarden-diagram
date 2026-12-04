@@ -24,7 +24,7 @@ export type NodeCategory = (typeof NODE_CATEGORIES)[number];
 export const CLOUDS = ["azure", "aws", "gcp"] as const;
 export type Cloud = (typeof CLOUDS)[number];
 
-/** The clouds Terragram writes Terraform for: what `generate`, a brief and a picture can target. */
+/** The clouds Arkwarden Diagram writes Terraform for: what `generate`, a brief and a picture can target. */
 export const GENERATED_CLOUDS = ["azure", "aws", "gcp"] as const;
 export type GeneratedCloud = (typeof GENERATED_CLOUDS)[number];
 
@@ -149,8 +149,8 @@ export type InfraModel = z.infer<typeof infraModelSchema>;
 export const MODEL_SCHEMA = "diagram.model/v1" as const;
 
 /**
- * The model as a standalone JSON document: what `terragram parse` writes and
- * `terragram generate` reads back. It is `infraModelSchema` plus two optional
+ * The model as a standalone JSON document: what `arkwarden-diagram parse` writes and
+ * `arkwarden-diagram generate` reads back. It is `infraModelSchema` plus two optional
  * envelope fields, so a bare model (the `model.json` in an evidence bundle, which
  * the content hash covers) is a valid document too. The target cloud rides along
  * because a model alone does not say which cloud it is for.

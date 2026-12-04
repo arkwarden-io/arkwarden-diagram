@@ -4,8 +4,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { assembleModel } from "terragram-engine/engine";
-import { emitTerraform } from "terragram-engine/terraform";
+import { assembleModel } from "@arkwarden/diagram-engine/engine";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 import { GCP_PLANS } from "../scripts/emit-plans.ts";
 import { evalHcl } from "./helpers/hcl-eval.ts";
 import { AdaptationError, adaptForSandbox, dropBlock, replaceOnce, SANDBOX_ADAPTATIONS } from "../scripts/lib/sandbox-gcp.ts";

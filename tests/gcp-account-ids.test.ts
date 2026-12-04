@@ -4,9 +4,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { addNode } from "terragram-engine/inspector";
-import { EMPTY_MODEL, type InfraModel } from "terragram-engine/model";
-import { emitTerraform } from "terragram-engine/terraform";
+import { addNode } from "@arkwarden/diagram-engine/inspector";
+import { EMPTY_MODEL, type InfraModel } from "@arkwarden/diagram-engine/model";
+import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 import { evalHcl } from "./helpers/hcl-eval.ts";
 
 /**

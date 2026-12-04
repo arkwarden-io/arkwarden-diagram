@@ -1,5 +1,5 @@
 {
-  "name": "terragram-workspace",
+  "name": "arkwarden-diagram-workspace",
   "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-only",
@@ -9,8 +9,8 @@
     "action"
   ],
   "scripts": {
-    "build:packages": "npm run build -w terragram-engine -w terragram",
-    "build:action": "npm run build -w terragram-action",
+    "build:packages": "npm run build -w @arkwarden/diagram-engine -w @arkwarden/diagram",
+    "build:action": "npm run build -w @arkwarden/diagram-action",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "typecheck:engine": "tsc -p packages/engine --noEmit",
     "typecheck:cli": "tsc -p packages/cli --noEmit",
@@ -43,12 +43,11 @@
     "c8": "^12.0.0",
     "dependency-cruiser": "^18.8.0",
     "esbuild": "^0.28.2",
-    "infraweaver": "^0.3.14",
     "knip": "^6.47.0",
     "lefthook": "^2.2.2",
     "lockfile-lint": "^5.1.0",
     "oxlint": "^1.94.0",
-    "terragram-engine": "*",
+    "@arkwarden/diagram-engine": "*",
     "typescript": "7.0.2",
     "zod": "^4.6.7"
   },

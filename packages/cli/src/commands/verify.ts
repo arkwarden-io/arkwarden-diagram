@@ -5,18 +5,18 @@ import { createPublicKey, type KeyObject, verify as verifySignature } from "node
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
-import type { BundleEntry } from "terragram-engine/receipt";
-import { verifyBundle } from "terragram-engine/verify";
+import type { BundleEntry } from "@arkwarden/diagram-engine/receipt";
+import { verifyBundle } from "@arkwarden/diagram-engine/verify";
 
 import { CommandError, type Io, isDirectory, isFile, listFiles, readText, UsageError } from "../io.ts";
 
 /** The schema ids receipts carried before they were renamed to `diagram.receipt/*`.
  *  They hash and sign exactly as today's do, so they still verify; none is written. */
-const LEGACY_RECEIPT_SCHEMAS = ["terragram.receipt/v1", "terragram.receipt/v2"] as const;
+const LEGACY_RECEIPT_SCHEMAS = ["arkwarden-diagram.receipt/v1", "arkwarden-diagram.receipt/v2"] as const;
 
-const VERIFY_HELP = `Usage: terragram verify <receipt.json | bundle-dir> --key <pem> [options]
-       terragram verify <receipt.json | bundle-dir> --trust <file> [options]
-       terragram verify <receipt.json | bundle-dir> --allow-unsigned
+const VERIFY_HELP = `Usage: arkwarden-diagram verify <receipt.json | bundle-dir> --key <pem> [options]
+       arkwarden-diagram verify <receipt.json | bundle-dir> --trust <file> [options]
+       arkwarden-diagram verify <receipt.json | bundle-dir> --allow-unsigned
 
 Check an evidence receipt offline. It is verified only when BOTH hold:
   1. the content hash recomputed from model.json and plan/ (beside the receipt)

@@ -17,7 +17,7 @@
  *    capacity limits or restrictions on a given subscription, so "not sold here" is a
  *    reason to look, not proof that an apply fails.
  *
- * Only the resource types Terragram emits are here.
+ * Only the resource types Arkwarden Diagram emits are here.
  */
 
 export type SkuRuleData = {

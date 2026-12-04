@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import type { InfraModel, ModelEdge, ModelNode } from "terragram-engine/model";
+import type { InfraModel, ModelEdge, ModelNode } from "@arkwarden/diagram-engine/model";
 
 import { mermaidText, renderDiagram } from "../action/src/mermaid.ts";
 import { diffModels, hasModelChanges } from "../action/src/model-diff.ts";

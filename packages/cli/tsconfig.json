@@ -1,6 +1,6 @@
 {
   // The CLI on its own terms: Node only, no DOM, and nothing but the engine's public
-  // exports (`terragram-engine/<subpath>`), exactly as a host outside this repo sees them.
+  // exports (`@arkwarden/diagram-engine/<subpath>`), exactly as a host outside this repo sees them.
   "extends": "../../tsconfig.base.json",
   "include": ["src/**/*.ts", "package.json"],
   "exclude": ["node_modules"]

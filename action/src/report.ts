@@ -1,8 +1,8 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { type Cloud, EDGE_ACCESS_META, type EdgeAccess, edgeAccessLabel, type ModelEdge, type ModelNode, selfAccessLabel, selfAccessPhrase } from "terragram-engine/model";
-import { PUBLIC_PRINCIPAL_IDS, strongerAccess, unconditionalLevel } from "terragram-engine/iam";
+import { type Cloud, EDGE_ACCESS_META, type EdgeAccess, edgeAccessLabel, type ModelEdge, type ModelNode, selfAccessLabel, selfAccessPhrase } from "@arkwarden/diagram-engine/model";
+import { PUBLIC_PRINCIPAL_IDS, strongerAccess, unconditionalLevel } from "@arkwarden/diagram-engine/iam";
 
 import { COMMENT_MARKER } from "./comment.ts";
 import type { Inputs } from "./inputs.ts";

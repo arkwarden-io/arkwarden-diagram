@@ -8,10 +8,10 @@ import { join, relative } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { composeFromPrompt } from "terragram-engine/engine";
-import type { Cloud, InfraModel } from "terragram-engine/model";
-import { type BundleEntry, buildBundle, contentHashFor, RECEIPT_SCHEMA } from "terragram-engine/receipt";
-import { verifyBundle } from "terragram-engine/verify";
+import { composeFromPrompt } from "@arkwarden/diagram-engine/engine";
+import type { Cloud, InfraModel } from "@arkwarden/diagram-engine/model";
+import { type BundleEntry, buildBundle, contentHashFor, RECEIPT_SCHEMA } from "@arkwarden/diagram-engine/receipt";
+import { verifyBundle } from "@arkwarden/diagram-engine/verify";
 import { buildEvidenceReceipt, testSigner } from "./helpers/receipt.ts";
 import { nonAsciiModel } from "./helpers/hash-model.ts";
 

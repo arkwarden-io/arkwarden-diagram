@@ -4,12 +4,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { modelToSvg } from "terragram-engine/diagram-svg";
-import { explainModel } from "terragram-engine/explain";
-import { parseHcl } from "terragram-engine/hcl";
-import { ANY_RESOURCE_ID, readIam } from "terragram-engine/iam";
-import { type InfraModel, infraModelSchema, selfAccessPhrase } from "terragram-engine/model";
-import { parseTerraform } from "terragram-engine/parse";
+import { modelToSvg } from "@arkwarden/diagram-engine/diagram-svg";
+import { explainModel } from "@arkwarden/diagram-engine/explain";
+import { parseHcl } from "@arkwarden/diagram-engine/hcl";
+import { ANY_RESOURCE_ID, readIam } from "@arkwarden/diagram-engine/iam";
+import { type InfraModel, infraModelSchema, selfAccessPhrase } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 
 import { renderDiagram } from "../action/src/mermaid.ts";
 import { diffModels } from "../action/src/model-diff.ts";
