@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Terragram are documented in this file.
+All notable changes to Arkwarden Diagram are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -200,6 +200,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cannot see capacity or subscription restrictions.
 
 ### Changed
+
+- Terragram is now Arkwarden Diagram. The command is `arkwarden-diagram` (release file `arkwarden-diagram-<version>.mjs`), the packages are `@arkwarden/diagram`, `@arkwarden/diagram-engine` and `@arkwarden/diagram-action`, the legacy receipt ids are `arkwarden-diagram.receipt/v1` and `v2`, the environment variables are `ARKWARDEN_DIAGRAM_*`, and the Action's default identity-token audience is `arkwarden-import-api`. Earlier entries below keep the names they were released under.
 
 - `terragram graph` places every card, box and arrow by one fixed order: scope, environment name,
   module call, then the resource's Terraform address (then its root), so the same estate gives the same
