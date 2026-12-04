@@ -21913,17 +21913,17 @@ var MODULE_VERSIONS = {
   "azure/key-vault": { source: "Azure/avm-res-keyvault-vault/azurerm", version: "0.11.0" },
   "azure/log-analytics": { source: "Azure/avm-res-operationalinsights-workspace/azurerm", version: "0.5.1" },
   "azure/app-insights": { source: "Azure/avm-res-insights-component/azurerm", version: "0.4.0" },
-  "aws/lambda": { source: "terraform-aws-modules/lambda/aws", version: "8.13.2" },
+  "aws/lambda": { source: "terraform-aws-modules/lambda/aws", version: "8.13.3" },
   "aws/s3-bucket": { source: "terraform-aws-modules/s3-bucket/aws", version: "5.18.0" },
   "aws/sqs": { source: "terraform-aws-modules/sqs/aws", version: "5.2.2" },
-  "aws/dynamodb-table": { source: "terraform-aws-modules/dynamodb-table/aws", version: "5.5.2" },
+  "aws/dynamodb-table": { source: "terraform-aws-modules/dynamodb-table/aws", version: "5.5.3" },
   "aws/rds": { source: "terraform-aws-modules/rds/aws", version: "7.2.2" },
-  "aws/vpc": { source: "terraform-aws-modules/vpc/aws", version: "6.8.0" },
+  "aws/vpc": { source: "terraform-aws-modules/vpc/aws", version: "6.9.0" },
   "aws/route53": { source: "terraform-aws-modules/route53/aws", version: "6.5.1" },
   "aws/elasticache": { source: "terraform-aws-modules/elasticache/aws", version: "1.11.2" },
   "aws/cloudwatch": { source: "terraform-aws-modules/cloudwatch/aws", version: "5.7.3" },
   "aws/alb": { source: "terraform-aws-modules/alb/aws", version: "10.5.1" },
-  "aws/ecs": { source: "terraform-aws-modules/ecs/aws", version: "7.6.3" },
+  "aws/ecs": { source: "terraform-aws-modules/ecs/aws", version: "7.7.0" },
   "aws/ec2-instance": { source: "terraform-aws-modules/ec2-instance/aws", version: "6.4.1" }
 };
 
@@ -21937,7 +21937,7 @@ var PROVIDER_VERSIONS = {
   aws: {
     name: "aws",
     source: "hashicorp/aws",
-    version: "~> 6.73"
+    version: "~> 6.74"
   },
   gcp: {
     name: "google",
