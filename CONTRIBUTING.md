@@ -1,4 +1,4 @@
-# Contributing to Arkwarden Diagram
+# Contributing to ArkWarden Diagram
 
 Thank you for helping. This page is the process: setting up, checking a change, and getting it merged. By participating you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -12,7 +12,7 @@ Thank you for helping. This page is the process: setting up, checking a change, 
 
 ## Contributor License Agreement
 
-Contributions are accepted under the [Contributor License Agreement](CLA.md). Arkwarden Diagram is AGPL-3.0-only, and the project owner may also offer it under other licence terms. That only works if every contribution can be relicensed, which is the right the CLA grants. A DCO sign-off isn't enough: it says you had the right to submit the change, but grants no relicensing right.
+Contributions are accepted under the [Contributor License Agreement](CLA.md). ArkWarden Diagram is AGPL-3.0-only, and the project owner may also offer it under other licence terms. That only works if every contribution can be relicensed, which is the right the CLA grants. A DCO sign-off isn't enough: it says you had the right to submit the change, but grants no relicensing right.
 
 The `cla` workflow asks on your first pull request: comment
 
@@ -34,7 +34,7 @@ Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `style`, `ci`, `build`
 
 ## Setting up
 
-Arkwarden Diagram is a TypeScript monorepo (the engine, the CLI and the GitHub Action). It needs **Node 24** (`engines`, `.nvmrc`) and **npm**, not pnpm:
+ArkWarden Diagram is a TypeScript monorepo (the engine, the CLI and the GitHub Action). It needs **Node 24** (`engines`, `.nvmrc`) and **npm**, not pnpm:
 
 ```bash
 npm ci

@@ -1,13 +1,13 @@
-# Arkwarden Diagram
+# ArkWarden Diagram
 
-**Arkwarden Diagram** turns a plain-English brief, a Mermaid flowchart or `architecture-beta` diagram, or an architecture picture into reviewed
+**ArkWarden Diagram** turns a plain-English brief, a Mermaid flowchart or `architecture-beta` diagram, or an architecture picture into reviewed
 Terraform or OpenTofu, and reads Terraform back into a diagram, through one auditable internal model.
 This repository holds the TypeScript engine that does it, a command line over that engine, and a GitHub
 Action that keeps a repository's Terraform in line with a model file.
 
 > Licensed under [AGPL-3.0-only](./LICENSE). The JSON Schemas under [`schemas/`](schemas/) are Apache-2.0.
 >
-> A commercial licence is also available for organisations that cannot use Arkwarden Diagram under the AGPL, for example to embed it in a closed-source product or to run a modified version as a service without publishing the changes. Contact contact@arkwarden.io.
+> A commercial licence is also available for organisations that cannot use ArkWarden Diagram under the AGPL, for example to embed it in a closed-source product or to run a modified version as a service without publishing the changes. Contact contact@arkwarden.io.
 
 ## What is here
 
@@ -85,7 +85,7 @@ arkwarden-diagram generate --mermaid diagram.mmd --tofu -o out/                 
 arkwarden-diagram parse infra/ -o model.json                                                  # Terraform -> model
 arkwarden-diagram render model.json -o diagram.svg
 arkwarden-diagram explain model.json                                                          # plain-English description
-arkwarden-diagram graph graph.json -o estate.svg                                              # an existing estate, from Arkwarden Import
+arkwarden-diagram graph graph.json -o estate.svg                                              # an existing estate, from ArkWarden Import
 arkwarden-diagram verify bundle/ --key signer.pem                                             # offline receipt check
 ```
 
@@ -106,12 +106,12 @@ file's first line. Both go through the same registry: a service's label is match
 as a flowchart box's is, every edge becomes a connection you own, and a service that matches nothing
 stays on the diagram as a flagged generic component. Nothing is guessed and nothing is fetched.
 
-| Syntax | What Arkwarden Diagram does |
+| Syntax | What ArkWarden Diagram does |
 | --- | --- |
 | `service id(icon)[Title]` | A component. The title decides the kind; the icon never does. |
 | Icon `internet` | The model's internet node. |
 | Icons `cloud`, `database`, `disk`, `server` | Shape only, so the title decides. No warning. |
-| Any other icon (`logos:aws-lambda`, `aws:ec2`) | A flagged generic component, not matched by its title, with a warning. Arkwarden Diagram has no icon-to-resource map to trust, so it does not invent one. |
+| Any other icon (`logos:aws-lambda`, `aws:ec2`) | A flagged generic component, not matched by its title, with a warning. ArkWarden Diagram has no icon-to-resource map to trust, so it does not invent one. |
 | `group id(icon)[Title] (in parent)` | Read for nesting, then dropped with a warning: the model has no groups. Its services are kept. |
 | `junction id (in parent)` | Not a component. Every edge into it is joined to every edge out of it. A junction with edges on one side only joins nothing and warns. |
 | `a:R -- L:b`, `-->`, `<--` | An edge from the left operand to the right one (`<--` reverses it). `<-->` keeps one edge, left to right, and warns. The sides `L`/`R`/`T`/`B` are validated but only steer Mermaid's drawing. `a{group}` is accepted for a service in a group. |
@@ -187,7 +187,7 @@ When the graph is missing a field the layout still works:
 
 Findings are placed by what `graph/v1` can name: a resource by its `type` and `id`, or by its Terraform
 address when the graph keeps addresses (`redaction.addresses: plain`; a module call by `module.<name>`), a scope
-by its `account`. Arkwarden Import's `ocsf-findings` land on the account of the root they were found in.
+by its `account`. ArkWarden Import's `ocsf-findings` land on the account of the root they were found in.
 The same address recurs in every root, so a finding with only an address is placed when exactly one node
 has it, narrowed by the finding's `account`, `environment` and `root` when it names them (a node's `root` is the
 root it was generated in, so the same address in two roots of one environment, such as two regions, is told apart by it).
@@ -239,7 +239,7 @@ picture the delta leaves, then the level, then the focus). `graph/v1` has no att
 
 **Services and icons.** Each node has a `service` id from the engine's own table of Terraform resource types (`aws_db_instance` and `aws_rds_cluster` are `aws.rds`,
 `azurerm_mssql_server` is `azure.sql`, `google_container_cluster` is `gcp.gke`; 217 services: 110 AWS, 62 Azure, 45 Google Cloud, every type
-Arkwarden Import can import included, which `tests/graph-services.test.ts` checks). `serviceOf(type)` returns the id, a name and a category; a type the table does not know
+ArkWarden Import can import included, which `tests/graph-services.test.ts` checks). `serviceOf(type)` returns the id, a name and a category; a type the table does not know
 falls back to `<cloud>.<category>` (`aws.data`). `listServices()` lists the table, so an app can map each id to the icon it draws. The engine ships **no vendor art**:
 a card shows the engine's own glyph of its category (`CATEGORY_GLYPHS`), unless the caller passes `icon: (node) => ({ href } | { symbol } | undefined)` to `layoutGraphDocument`,
 `layoutGraphView` or `renderGraphSvg`; the answer is carried on the layout node (`icon`) and drawn as an `<image>` or a `<use href="#symbol">` (a symbol must be defined in the page that
@@ -282,7 +282,7 @@ on the AGPL, and they are generated (`npm run schemas:gen`), not hand-written.
 | `node scripts/release-cli.ts version [<tag>]` | The CLI's version; with a tag, fails unless the tag names it (the release workflow's gate) |
 | `npm run build:action` | Rebuild the committed Action bundle (`action/dist/index.mjs`) |
 | `npm run schemas:gen` / `schemas:check` | Write / verify `schemas/*.schema.json` |
-| `npm run validate:emit` | The generated-Terraform gate: `fmt`, `validate`, tflint, trivy and checkov over every brief and template, then Arkwarden Refactor's assess |
+| `npm run validate:emit` | The generated-Terraform gate: `fmt`, `validate`, tflint, trivy and checkov over every brief and template, then ArkWarden Refactor's assess |
 | `npm run check:modules` | Check every pinned module call against its published interface |
 | `npm run refresh:providers` | Refresh the pinned provider and module versions the emitter writes (patch and minor releases on the major each is on; `refresh-pins.yml` runs it weekly and opens a pull request) |
 

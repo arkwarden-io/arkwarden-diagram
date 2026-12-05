@@ -1,4 +1,4 @@
-name: Install the Arkwarden Diagram CLI
+name: Install the ArkWarden Diagram CLI
 description: >-
   Downloads a released arkwarden-diagram CLI (one .mjs file) from this repository's GitHub releases, checks it against the
   SHA-256 you pin, optionally verifies its build provenance, and puts an `arkwarden-diagram` command on PATH. Needs Node.js 24

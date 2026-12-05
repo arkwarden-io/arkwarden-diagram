@@ -6,7 +6,7 @@
  *
  * checkov and trivy are blocking: a finding fails the document it is in. Some of
  * what they flag is not a defect in the emitter but a decision the plan's owner
- * makes, or a rule that cannot hold for the shape Arkwarden Diagram emits. Those, and
+ * makes, or a rule that cannot hold for the shape ArkWarden Diagram emits. Those, and
  * only those, are listed here — each with the reason it was accepted, which the
  * gate prints with every run so the list stays reviewable. Anything that is a
  * real gap is fixed in the emitter instead, and is NOT listed.

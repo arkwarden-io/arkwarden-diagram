@@ -38,7 +38,7 @@ import {
 import { layoutGraph } from "../packages/engine/src/graph/layout.ts";
 
 /**
- * The Graph renderer: Arkwarden Import's graph/v1 document in, a deterministic diagram out.
+ * The Graph renderer: ArkWarden Import's graph/v1 document in, a deterministic diagram out.
  * The goldens in tests/fixtures/graph/golden are the diagrams themselves; regenerate them
  * with `UPDATE_GOLDEN=1 npm test` and read the diff before committing it.
  */
@@ -101,7 +101,7 @@ describe("graph/v1 schema", () => {
   ) as object;
   const validate = ajv.compile(jsonSchema);
 
-  it("is vendored unchanged from Arkwarden Import, with its licence", () => {
+  it("is vendored unchanged from ArkWarden Import, with its licence", () => {
     assert.match(readFileSync(new URL("../REUSE.toml", import.meta.url), "utf8"), /schemas\/vendor\/\*\*[\s\S]*Apache-2\.0/);
     assert.equal((jsonSchema as { $id: string }).$id, "https://arkwarden-io.github.io/arkwarden-import/schemas/graph-v1.schema.json");
   });
@@ -163,7 +163,7 @@ describe("graph/v1 schema", () => {
   it("reads JSON text, and says so when it is not JSON or not a graph", () => {
     assert.equal(parseGraphDocument(JSON.stringify(small)).nodes.length, small.nodes.length);
     assert.throws(() => parseGraphDocument("{"), GraphDocumentError);
-    assert.throws(() => parseGraphDocument("{}"), /not an Arkwarden Import graph\/v1 document:\n.*schema/);
+    assert.throws(() => parseGraphDocument("{}"), /not an ArkWarden Import graph\/v1 document:\n.*schema/);
     const many = { ...small, nodes: Array.from({ length: 9 }, () => ({ kind: "resource" })) };
     assert.throws(() => parseGraphDocument(many), /\.\.\. and \d+ more/);
   });
@@ -824,7 +824,7 @@ describe("findings", () => {
     assert.equal(v.nodes.filter((n) => n.findings).length, 1);
   });
 
-  it("places an account's findings on its scope, which is where Arkwarden Import's gate findings land", () => {
+  it("places an account's findings on its scope, which is where ArkWarden Import's gate findings land", () => {
     const v = view(medium, { findings: [{ severity: "medium", title: "G5 scanners", account: "210987654321" }] });
     assert.equal(v.groups.find((g) => g.label.endsWith("210987654321"))?.findings?.count, 1);
     assert.equal(v.groups.find((g) => g.label.endsWith("123456789012"))?.findings, null);
@@ -938,7 +938,7 @@ describe("findings", () => {
     assert.match(mermaid, /classDef high /);
   });
 
-  it("reads Arkwarden Import's OCSF findings: one per failed check, on the root's account", () => {
+  it("reads ArkWarden Import's OCSF findings: one per failed check, on the root's account", () => {
     const ocsf = {
       schema: "arkwarden-import/ocsf-findings/v1",
       run_id: "6f1c9d3e-0a52-5b8e-9c47-2d1f3a5b7c90",
@@ -955,7 +955,7 @@ describe("findings", () => {
     assert.equal(view(small, { findings: findingsFromOcsf(ocsf) }).findings?.unplaced, 1);
   });
 
-  it("reads a review's findings, from a findings list or Arkwarden Refactor's introduced_findings", () => {
+  it("reads a review's findings, from a findings list or ArkWarden Refactor's introduced_findings", () => {
     const list = { findings: [{ severity: "medium", rule_id: "CKV_AWS_1", resource: "aws_s3_bucket.logs" }, { severity: "info", title: "note", type: "aws_vpc", id: "vpc-1", account: "1" }] };
     assert.deepEqual(findingsFromReview(list), [
       { severity: "medium", title: "CKV_AWS_1", address: "aws_s3_bucket.logs" },

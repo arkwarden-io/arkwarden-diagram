@@ -69,9 +69,9 @@ export type EvidenceReceipt = {
   engine: EngineKind;
   resourceCount: number;
   /** The engine, the provider, and every registry module the plan calls at its
-   *  exact pinned version — code Arkwarden Diagram did not write is named, not implied. */
+   *  exact pinned version — code ArkWarden Diagram did not write is named, not implied. */
   sbom: SbomEntry[];
-  /** Components on the diagram that generation left out because Arkwarden Diagram cannot
+  /** Components on the diagram that generation left out because ArkWarden Diagram cannot
    *  build them on this cloud. Empty when the whole diagram was built. */
   omitted: string[];
   /** The plain-English description the approver was shown at the gate. */
@@ -85,7 +85,7 @@ export type EvidenceReceipt = {
    * artefacts.
    *
    * `scanners` is deliberately empty here and that is the point of recording it.
-   * Arkwarden Diagram scans nothing at generation time — the plan is checked by the emit
+   * ArkWarden Diagram scans nothing at generation time — the plan is checked by the emit
    * gate before release and by whatever the customer runs in their own pipeline
    * — and before this field a receipt had no way to SAY that. An absent section
    * would be ambiguous; an empty list is a statement.

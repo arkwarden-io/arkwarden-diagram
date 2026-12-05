@@ -1,6 +1,6 @@
 # Security Policy
 
-Arkwarden Diagram turns plain English, Mermaid flowcharts and architecture diagrams into reviewed Terraform through
+ArkWarden Diagram turns plain English, Mermaid flowcharts and architecture diagrams into reviewed Terraform through
 one auditable internal model, and checks evidence receipts offline. This repository is the engine, the
 command line and the GitHub Action. It runs no hosted service. The engine is deterministic by default: it
 needs no model credentials, and any model call goes through a port the host binds. We take vulnerabilities in

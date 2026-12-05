@@ -15,7 +15,7 @@ import {
  *
  * Runs on WebCrypto: recompute the hash from the model and plan in the bundle,
  * compare it to the receipt, then check the Ed25519 signature against a public key
- * the caller trusts (`trustedKeys`). Nothing here contacts Arkwarden Diagram, which is the
+ * the caller trusts (`trustedKeys`). Nothing here contacts ArkWarden Diagram, which is the
  * only way the claim "an auditor can check this without us" is actually true. A key
  * carried inside the bundle proves nothing by itself: whoever can alter the bundle can
  * replace it, so without a trusted key the result is never `ok`, unless the caller

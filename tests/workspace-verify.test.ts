@@ -281,7 +281,7 @@ describe("receipt provenance", () => {
     assert.deepEqual(
       receipt.provenance.scanners,
       [],
-      "Arkwarden Diagram runs no scanner at generation time, and the bundle has to be able to say so",
+      "ArkWarden Diagram runs no scanner at generation time, and the bundle has to be able to say so",
     );
   });
 

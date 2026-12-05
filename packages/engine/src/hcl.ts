@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * A small, dependency-free HCL reader and writer for the subset Arkwarden Diagram needs:
+ * A small, dependency-free HCL reader and writer for the subset ArkWarden Diagram needs:
  * blocks with labels, attributes, nested blocks, and enough expression awareness to
  * find `type.name.attr` references.
  *

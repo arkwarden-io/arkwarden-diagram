@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with the Arkwarden Diagram engine, CLI, GitHub Action or schemas.
+description: Report a problem with the ArkWarden Diagram engine, CLI, GitHub Action or schemas.
 labels: ["bug"]
 body:
   - type: markdown

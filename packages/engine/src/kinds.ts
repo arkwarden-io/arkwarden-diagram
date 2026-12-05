@@ -84,7 +84,7 @@ export type EmitRef = { type: string; name: string };
 export type NetworkRefs = { vpcId: string; publicSubnets: string; privateSubnets: string };
 
 /** `module "<name>"` with a pinned registry source, the inputs, and nothing else —
- *  the shape Arkwarden Diagram prefers wherever a maintained module exists for the kind.
+ *  the shape ArkWarden Diagram prefers wherever a maintained module exists for the kind.
  *  `subdir` selects a submodule of the same pinned release (`//modules/service`). */
 function moduleBlock(
   key: ModuleKey,
@@ -245,13 +245,13 @@ export type CloudSpec = {
 };
 
 /**
- * What a kind needs on a cloud Arkwarden Diagram reads but does not generate: the resource
+ * What a kind needs on a cloud ArkWarden Diagram reads but does not generate: the resource
  * types that reverse-map to it, how to tell it from a kind that shares one, and what an
  * inspector value reads back as. No `emit`, so such a cloud has no Terraform to write.
  */
 export type ReadSpec = Pick<CloudSpec, "type" | "matches" | "matchBlock" | "read" | "moduleSource" | "moduleMatches">;
 
-/** A Google Cloud kind's spec: what it reads back from, and, when Arkwarden Diagram builds it, how. */
+/** A Google Cloud kind's spec: what it reads back from, and, when ArkWarden Diagram builds it, how. */
 type GcpSpec = ReadSpec & Partial<Omit<CloudSpec, keyof ReadSpec>>;
 
 /** A hostname the plan's own DNS zone publishes, and where that zone's records go. */
@@ -1130,7 +1130,7 @@ function frontDoorSecurityPolicies(slug: string, domainKeys: readonly string[]):
 
 /* ------------------------------------------------------------------ kinds -- */
 
-/** The registry modules a Google Cloud file's module call reverse-maps through: sources only, since Arkwarden Diagram pins and writes no Google module. */
+/** The registry modules a Google Cloud file's module call reverse-maps through: sources only, since ArkWarden Diagram pins and writes no Google module. */
 const GCP_MODULES = {
   dns: "terraform-google-modules/cloud-dns/google",
   loadBalancer: "terraform-google-modules/lb-http/google",

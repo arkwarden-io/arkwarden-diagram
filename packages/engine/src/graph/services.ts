@@ -15,7 +15,7 @@
  *
  * A type the table does not know falls back to its provider plus a category read off the words of the type
  * (`aws.data`, `gcp.network`, `other.compute`), and says so (`known: false`). `tests/graph-services.test.ts` holds
- * every type Arkwarden Import's catalogue can import to a row of this table.
+ * every type ArkWarden Import's catalogue can import to a row of this table.
  */
 
 export const GRAPH_CATEGORIES = ["network", "compute", "storage", "identity", "data", "other"] as const;

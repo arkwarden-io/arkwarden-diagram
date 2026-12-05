@@ -1,5 +1,5 @@
 <!--
-Thanks for contributing to Arkwarden Diagram! Keep the diff minimal and scoped to one
+Thanks for contributing to ArkWarden Diagram! Keep the diff minimal and scoped to one
 concern. The PR-validation check requires a filled-in description.
 -->
 
