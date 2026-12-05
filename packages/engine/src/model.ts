@@ -24,7 +24,7 @@ export type NodeCategory = (typeof NODE_CATEGORIES)[number];
 export const CLOUDS = ["azure", "aws", "gcp"] as const;
 export type Cloud = (typeof CLOUDS)[number];
 
-/** The clouds Arkwarden Diagram writes Terraform for: what `generate`, a brief and a picture can target. */
+/** The clouds ArkWarden Diagram writes Terraform for: what `generate`, a brief and a picture can target. */
 export const GENERATED_CLOUDS = ["azure", "aws", "gcp"] as const;
 export type GeneratedCloud = (typeof GENERATED_CLOUDS)[number];
 

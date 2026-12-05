@@ -4,7 +4,7 @@
 import { z } from "zod";
 
 /**
- * Arkwarden Import's `graph/v1` document: the resources an import took over, the module
+ * ArkWarden Import's `graph/v1` document: the resources an import took over, the module
  * calls they sit in, and the references between them. Names, paths, attributes and
  * values are not in it, which is why a diagram of it can be shared.
  *
@@ -125,7 +125,7 @@ export function parseGraphDocument(input: unknown): GraphDocument {
   }
   const parsed = graphDocumentSchema.safeParse(value);
   if (!parsed.success) {
-    throw new GraphDocumentError(`not an Arkwarden Import graph/v1 document:\n${describeIssues(parsed.error)}`);
+    throw new GraphDocumentError(`not an ArkWarden Import graph/v1 document:\n${describeIssues(parsed.error)}`);
   }
   return parsed.data;
 }

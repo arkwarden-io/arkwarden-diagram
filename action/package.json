@@ -1,7 +1,7 @@
 {
   "name": "@arkwarden/diagram-action",
   "version": "0.1.0",
-  "description": "A GitHub Action that keeps a repository's Terraform in line with an Arkwarden Diagram model file. One committed bundle, no runtime dependencies.",
+  "description": "A GitHub Action that keeps a repository's Terraform in line with an ArkWarden Diagram model file. One committed bundle, no runtime dependencies.",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",

@@ -119,7 +119,7 @@ export function parseTerraform(source: string): ParseResult {
 
   // Resolve every resource and module block to a kind, keeping what we could not
   // translate. A module resolves by its registry source, the way a resource does by
-  // its type — so Arkwarden Diagram's own module-based output reads back to the same model.
+  // its type — so ArkWarden Diagram's own module-based output reads back to the same model.
   type Resolved = { block: HclBlock; type: string; name: string; kind: string };
   const resolved: Resolved[] = [];
   const untranslated: string[] = [];

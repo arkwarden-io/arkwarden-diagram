@@ -22,7 +22,7 @@ Commands:
   generate  a brief (--prompt) or Mermaid flowchart (--mermaid) to Terraform files + model.json
   parse     Terraform (a directory or .tf files) to model.json
   render    model.json to an SVG diagram
-  graph     an Arkwarden Import graph/v1 document to an SVG or Mermaid diagram of the estate
+  graph     an ArkWarden Import graph/v1 document to an SVG or Mermaid diagram of the estate
   explain   model.json to a plain-English description
   verify    check an evidence receipt offline, optionally with its detached signature
 

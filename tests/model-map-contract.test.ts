@@ -4,15 +4,15 @@
 /**
  * Managed-model map contract (contracts/model-map.json).
  *
- * Arkwarden Diagram decides which models a managed turn may ask for
+ * ArkWarden Diagram decides which models a managed turn may ask for
  * (`MANAGED_MODEL_IDS`); the EU gateway decides which Bedrock id each one runs as
  * (its `bedrock_model_map`). A model asked for with no key over there is answered
  * by the gateway's DEFAULT model under the name the caller asked for, and metered
  * at the default's rate — silently. Nothing spans the two repos, so this fixture
  * does: a copy of the gateway's own map, kept by hand (see AGENTS.md). These tests check
- * Arkwarden Diagram's side of it.
+ * ArkWarden Diagram's side of it.
  *
- * Arkwarden Diagram sends the BARE id (`claude-sonnet-5-5`); the gateway resolves a bare
+ * ArkWarden Diagram sends the BARE id (`claude-sonnet-5-5`); the gateway resolves a bare
  * name through its `anthropic/` key, so that is the mapping asserted here.
  */
 import assert from "node:assert/strict";

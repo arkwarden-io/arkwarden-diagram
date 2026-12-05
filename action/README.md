@@ -101,7 +101,7 @@ What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUE
 | --- | --- | --- |
 | `model` | `diagram.json` | Path to the model file, relative to the workspace. Its `cloud` field picks `aws`, `azure` or `gcp`; without one, `azure`. |
 | `terraform-dir` | `infra/` | Directory holding the generated Terraform, relative to the workspace. |
-| `mode` | `check` | `check` regenerates in memory and fails, printing a unified diff and one error annotation per file, when a generated file differs or is missing. `write` writes the regenerated files. Only the files Arkwarden Diagram generates are compared or written; anything else in the directory is left alone. Line endings are not compared. |
+| `mode` | `check` | `check` regenerates in memory and fails, printing a unified diff and one error annotation per file, when a generated file differs or is missing. `write` writes the regenerated files. Only the files ArkWarden Diagram generates are compared or written; anything else in the directory is left alone. Line endings are not compared. |
 | `comment` | `true` | On a `pull_request` run, post or update one sticky comment (found by an HTML marker, and only if a bot wrote it). Ignored on other events. |
 | `signing-key` | none | Ed25519 private key to sign the receipt with. |
 | `control-plane-url` | none | Address of a control plane to upload the bundle to after the check; see above. Needs `id-token: write`. |

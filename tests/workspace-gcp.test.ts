@@ -251,7 +251,7 @@ resource "google_pubsub_topic" "events" { name = "e" }
 resource "google_service_account" "a" { account_id = "a" }
 resource "google_dns_managed_zone" "z" { name = "z" }
 `;
-    // Google Cloud is read only: it never outvotes a cloud Arkwarden Diagram generates for.
+    // Google Cloud is read only: it never outvotes a cloud ArkWarden Diagram generates for.
     assert.equal(read(AWS + moreGoogle).cloud, "aws");
     assert.equal(read(`${AWS}${moreGoogle}${moreGoogle.replaceAll('"a"', '"b"').replaceAll('"z"', '"y"')}`).cloud, "aws");
     assert.equal(read(`resource "azurerm_redis_cache" "c" {}\n${moreGoogle}`).cloud, "azure");

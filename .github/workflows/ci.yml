@@ -52,7 +52,7 @@ jobs:
 
   # The generated-Terraform gate: every brief and template, every generated cloud, through
   # terraform fmt/init/validate, the three scanners (tflint/trivy/checkov run in
-  # their pinned containers here — the runner has Docker), and Arkwarden Refactor's own
+  # their pinned containers here — the runner has Docker), and ArkWarden Refactor's own
   # assess, then every module call against its published interface. This is
   # the check that the engine's output is Terraform a reviewer can apply; it
   # needs the registry, so it is its own job and does not gate the unit tests.
@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-latest
     # Forty documents' worth of work: twenty `terraform init`s (the Azure ones
     # fetch twenty Verified Modules each), three container scanners, and one
-    # Arkwarden Refactor assess per document. The gate caches providers within a run;
+    # ArkWarden Refactor assess per document. The gate caches providers within a run;
     # this is the ceiling for a cold one, not the expected time.
     timeout-minutes: 45
     permissions:

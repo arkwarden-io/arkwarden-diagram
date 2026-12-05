@@ -1,4 +1,4 @@
-# Arkwarden Diagram Contributor License Agreement (CLA)
+# ArkWarden Diagram Contributor License Agreement (CLA)
 
 By submitting a contribution to this project (for example, by opening a pull
 request), You agree to the following terms for any past and future
@@ -12,7 +12,7 @@ Contributions.
 - **"Contribution"**: any original work of authorship, including any
   modifications or additions to existing work, that You intentionally submit to
   the project for inclusion.
-- **"Project Owner"**: the maintainer of Arkwarden Diagram, currently Gabriel Ignat.
+- **"Project Owner"**: the maintainer of ArkWarden Diagram, currently Gabriel Ignat.
 
 ## 2. Copyright licence
 

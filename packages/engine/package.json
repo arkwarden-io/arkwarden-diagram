@@ -1,7 +1,7 @@
 {
   "name": "@arkwarden/diagram-engine",
   "version": "0.2.0",
-  "description": "The Arkwarden Diagram generation engine: diagram model, Terraform/OpenTofu emitter, HCL parser, verifier and evidence receipts. Pure functions; models, signing and logging come in through ports.",
+  "description": "The ArkWarden Diagram generation engine: diagram model, Terraform/OpenTofu emitter, HCL parser, verifier and evidence receipts. Pure functions; models, signing and logging come in through ports.",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",

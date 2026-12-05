@@ -88,7 +88,7 @@ describe("arkwarden-diagram graph", () => {
     assert.equal(mermaid.stdout, renderGraphMermaid(projectGraph(doc(environments))));
   });
 
-  it("lays findings over the graph, from Arkwarden Import's OCSF export or a findings list", async () => {
+  it("lays findings over the graph, from ArkWarden Import's OCSF export or a findings list", async () => {
     writeFileSync(
       join(scratch, "findings.json"),
       JSON.stringify({ findings: [{ severity: "high", title: "wildcard", type: "aws_iam_role", id: "web-role" }] }),
@@ -135,9 +135,9 @@ describe("arkwarden-diagram graph", () => {
     writeFileSync(join(scratch, "bad.json"), JSON.stringify({ schema: "arkwarden-import/graph/v1" }));
     const bad = await cli("graph", "bad.json");
     assert.equal(bad.code, 1);
-    assert.match(bad.stderr, /bad\.json: not an Arkwarden Import graph\/v1 document/);
+    assert.match(bad.stderr, /bad\.json: not an ArkWarden Import graph\/v1 document/);
     const badBase = await cli("graph", small, "--base", "bad.json");
-    assert.match(badBase.stderr, /bad\.json: not an Arkwarden Import/);
+    assert.match(badBase.stderr, /bad\.json: not an ArkWarden Import/);
     writeFileSync(join(scratch, "worse.json"), JSON.stringify({ findings: [{ severity: "urgent" }] }));
     const badFindings = await cli("graph", small, "--findings", "worse.json");
     assert.equal(badFindings.code, 1);
@@ -148,7 +148,7 @@ describe("arkwarden-diagram graph", () => {
     const help = await cli("graph", "--help");
     assert.equal(help.code, 0);
     assert.match(help.stdout, /Usage: arkwarden-diagram graph <graph\.json>/);
-    assert.match((await cli("--help")).stdout, /graph {5}an Arkwarden Import graph\/v1 document/);
+    assert.match((await cli("--help")).stdout, /graph {5}an ArkWarden Import graph\/v1 document/);
   });
 });
 

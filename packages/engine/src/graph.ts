@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 /**
- * Draw an existing estate from Arkwarden Import's `graph/v1` document, as an SVG, a draw.io file or a Mermaid
+ * Draw an existing estate from ArkWarden Import's `graph/v1` document, as an SVG, a draw.io file or a Mermaid
  * flowchart, optionally against an earlier graph and with findings laid over it. Pure and
  * deterministic: the same document gives the same bytes, in whatever order it lists its
  * nodes. `layoutGraphDocument` / `layoutGraphView` return the picture as plain data

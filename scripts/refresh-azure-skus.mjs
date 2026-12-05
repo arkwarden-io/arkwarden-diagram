@@ -16,7 +16,7 @@
  *
  *   npm run refresh:azure-skus
  *
- * Region data is kept only for SKUs Arkwarden Diagram emits or documents a clean price-list
+ * Region data is kept only for SKUs ArkWarden Diagram emits or documents a clean price-list
  * name for; every other SKU is checked for validity alone. The file is left alone (its
  * date included) when the data did not change, so a run with nothing new leaves the tree clean.
  */

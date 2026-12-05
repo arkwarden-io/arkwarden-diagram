@@ -18,7 +18,7 @@
  *                          once into a cache shared by the run)
  *   trivy config           misconfiguration scan over the generated plan
  *   checkov                policy scan over the generated plan
- *   arkwarden assess       Arkwarden Refactor's own scorecard — the native rules plus the
+ *   arkwarden assess       ArkWarden Refactor's own scorecard — the native rules plus the
  *                          Cyber Essentials / NCSC crosswalk — over every document
  *                          at once, the way it would score a customer's repo
  *
@@ -558,9 +558,9 @@ for (const item of cases) {
 /* -------------------------------------------------------- arkwarden assess -- */
 
 /**
- * Arkwarden Refactor's scorecard over the generated plans. This is the reuse that
- * matters: the scanner Arkwarden sells is a CLI, deterministic and offline, and
- * it maps what it finds to the compliance vocabulary Arkwarden Diagram's customers are
+ * ArkWarden Refactor's scorecard over the generated plans. This is the reuse that
+ * matters: the scanner ArkWarden sells is a CLI, deterministic and offline, and
+ * it maps what it finds to the compliance vocabulary ArkWarden Diagram's customers are
  * audited in.
  *
  * ONE DOCUMENT AT A TIME, for two reasons that turned out to be the same reason.
@@ -572,7 +572,7 @@ for (const item of cases) {
  * Scoring each document on its own is both the honest unit and the fast one.
  *
  * It reads `scan/`, the copy Terraform never initialised, so the subject is
- * Arkwarden Diagram's output rather than the module sources `init` vendored beside it.
+ * ArkWarden Diagram's output rather than the module sources `init` vendored beside it.
  *
  * Critical, high and medium concerns fail the document they are in. Low and info
  * are reported only. The CLI lists at most ten concerns per document, so the

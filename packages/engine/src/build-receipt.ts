@@ -23,7 +23,7 @@ import {
 } from "./terraform.ts";
 
 /**
- * The signed evidence receipt Arkwarden Diagram emits when a reviewer confirms the gate.
+ * The signed evidence receipt ArkWarden Diagram emits when a reviewer confirms the gate.
  *
  * The `content_hash` is a real SHA-256 over the canonical model plus the generated
  * plan; `signature` is a detached Ed25519 signature over that hash, present only
