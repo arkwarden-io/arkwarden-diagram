@@ -251,7 +251,7 @@ describe("arkwarden-diagram parse, render and explain", () => {
       writeFileSync(join(dir, "model.json"), JSON.stringify({ ...model, cloud: "aws" }));
       const result = await cli(["explain", join(dir, "model.json")]);
       assert.equal(result.code, 0, result.stderr);
-      assert.equal(result.stdout, `${explainModel(model, "aws", emitTerraform(model, "aws").regionLabel)}\n`);
+      assert.equal(result.stdout, `${explainModel(model, "aws")}\n`);
     }
   });
 
@@ -266,7 +266,7 @@ describe("arkwarden-diagram parse, render and explain", () => {
 
     const explained = await cli(["explain", out]);
     assert.equal(explained.code, 0, explained.stderr);
-    assert.match(explained.stdout, /^This design targets Google Cloud in London \(europe-west2\)/);
+    assert.match(explained.stdout, /^This design targets Google Cloud\. /);
 
     const rendered = await cli(["render", out, "-o", join(dir, "diagram.svg")]);
     assert.equal(rendered.code, 0, rendered.stderr);

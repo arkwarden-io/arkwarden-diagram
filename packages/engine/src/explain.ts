@@ -28,6 +28,9 @@ import {
  * source of the facts.
  */
 
+/** Kinds that receive requests from the public internet when they are the first hop. */
+const PUBLIC_ENTRY_KINDS: ReadonlySet<string> = new Set(["dns", "front-door", "load-balancer", "static-site"]);
+
 const CLOUD_LABEL: Record<Cloud, string> = { azure: "Azure", aws: "AWS", gcp: "Google Cloud" };
 
 const CATEGORY_ORDER: NodeCategory[] = [
@@ -77,7 +80,7 @@ const whenConditional = (edge: { access?: EdgeAccess | undefined; conditional?: 
  * Describe the model in plain English. Pure and deterministic, so it is unit-testable
  * and can be regenerated identically when verifying a receipt.
  */
-export function explainModel(model: InfraModel, cloud: Cloud, regionLabel: string): string {
+export function explainModel(model: InfraModel, cloud: Cloud, regionLabel?: string): string {
   const resources = resourceNodes(model);
   if (resources.length === 0) {
     return "This workspace has no infrastructure yet. Describe what you need, or paste existing Terraform, and the description will appear here.";
@@ -86,7 +89,7 @@ export function explainModel(model: InfraModel, cloud: Cloud, regionLabel: strin
   const paragraphs: string[] = [];
 
   paragraphs.push(
-    `This design targets ${CLOUD_LABEL[cloud]} in ${regionLabel}. It has ${resources.length} ${
+    `This design targets ${CLOUD_LABEL[cloud]}${regionLabel ? ` in ${regionLabel}` : ""}. It has ${resources.length} ${
       resources.length === 1 ? "component" : "components"
     }${model.topology === "manual" ? ", with connections you set by hand" : ""}.`,
   );
@@ -109,9 +112,17 @@ export function explainModel(model: InfraModel, cloud: Cloud, regionLabel: strin
       current = node.id;
       if (path.length > 6) break;
     }
-    if (path.length > 0) {
+    const [first, ...rest] = path;
+    const firstNode = byId.get(model.edges.find((e) => e.source === internet.id)?.target ?? "");
+    if (first !== undefined && firstNode && PUBLIC_ENTRY_KINDS.has(firstNode.kind)) {
       paragraphs.push(
         `Requests arrive from the public internet and pass through ${humanList(path)}.`,
+      );
+    } else if (first !== undefined) {
+      // The internet node is drawn in front of whatever nothing else points at,
+      // which says nothing of whether it is public, so no such claim is made.
+      paragraphs.push(
+        `The path starts at ${first}${rest.length > 0 ? ` and passes through ${humanList(rest)}` : ""}.`,
       );
     }
   }

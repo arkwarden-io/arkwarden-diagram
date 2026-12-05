@@ -24631,6 +24631,7 @@ function providerFor(cloud) {
 }
 
 // ../packages/engine/src/explain.ts
+var PUBLIC_ENTRY_KINDS = /* @__PURE__ */ new Set(["dns", "front-door", "load-balancer", "static-site"]);
 var CLOUD_LABEL = { azure: "Azure", aws: "AWS", gcp: "Google Cloud" };
 var CATEGORY_ORDER = [
   "compute",
@@ -24668,7 +24669,7 @@ function explainModel(model, cloud, regionLabel) {
   }
   const paragraphs = [];
   paragraphs.push(
-    `This design targets ${CLOUD_LABEL[cloud]} in ${regionLabel}. It has ${resources.length} ${resources.length === 1 ? "component" : "components"}${model.topology === "manual" ? ", with connections you set by hand" : ""}.`
+    `This design targets ${CLOUD_LABEL[cloud]}${regionLabel ? ` in ${regionLabel}` : ""}. It has ${resources.length} ${resources.length === 1 ? "component" : "components"}${model.topology === "manual" ? ", with connections you set by hand" : ""}.`
   );
   const byId2 = new Map(model.nodes.map((n) => [n.id, n]));
   const internet = model.nodes.find((n) => n.kind === "internet");
@@ -24686,9 +24687,15 @@ function explainModel(model, cloud, regionLabel) {
       current = node2.id;
       if (path.length > 6) break;
     }
-    if (path.length > 0) {
+    const [first, ...rest] = path;
+    const firstNode = byId2.get(model.edges.find((e) => e.source === internet.id)?.target ?? "");
+    if (first !== void 0 && firstNode && PUBLIC_ENTRY_KINDS.has(firstNode.kind)) {
       paragraphs.push(
         `Requests arrive from the public internet and pass through ${humanList(path)}.`
+      );
+    } else if (first !== void 0) {
+      paragraphs.push(
+        `The path starts at ${first}${rest.length > 0 ? ` and passes through ${humanList(rest)}` : ""}.`
       );
     }
   }
