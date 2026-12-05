@@ -61,8 +61,8 @@ env:
   # Pinning the TOOL matters: a SHA-pinned setup-trivy still installs
   # floating-latest without it, which is what made the March 2026
   # backdoored-trivy window exploitable. Each install is verified below.
-  TRIVY_VERSION: v0.74.0
-  SEMGREP_VERSION: 1.168.0
+  TRIVY_VERSION: v0.76.2
+  SEMGREP_VERSION: 1.186.0
 
 jobs:
   # ── PR gates ────────────────────────────────────────────────────────────────
