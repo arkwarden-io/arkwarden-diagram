@@ -17,7 +17,7 @@ and what still needs confirming. Deterministic, the same text the review gate sh
 
 Options:
   --cloud aws|azure|gcp  override the cloud the model file names (default: azure)
-  --json                 print the description with its cloud, region and omissions
+  --json                 print the description with its cloud and omissions
   -h, --help             show this help
 `;
 
@@ -40,12 +40,15 @@ export async function explain(argv: string[], io: Io): Promise<number> {
 
   const { model, cloud: documentCloud } = readModel(io, path);
   const cloud = parseCloud(values.cloud) ?? documentCloud ?? DEFAULT_CLOUD;
-  const { region, regionLabel } = emitTerraform(model, cloud);
-  const explanation = explainModel(model, cloud, regionLabel);
+  // Emitting the plan refuses values that cannot be used, as the review gate
+  // does. A model file doesn't say where it runs (one parsed from Terraform
+  // keeps no region), so the region a generated plan defaults to is not stated.
+  emitTerraform(model, cloud);
+  const explanation = explainModel(model, cloud);
 
   if (values.json) {
     const { omitted } = assessFeasibility(model, cloud);
-    io.out(`${JSON.stringify({ cloud, region, regionLabel, explanation, omitted }, null, 2)}\n`);
+    io.out(`${JSON.stringify({ cloud, explanation, omitted }, null, 2)}\n`);
   } else {
     io.out(`${explanation}\n`);
   }

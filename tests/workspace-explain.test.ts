@@ -7,7 +7,7 @@ import { describe, it } from "node:test";
 import { assembleModel, composeFromPrompt } from "@arkwarden/diagram-engine/engine";
 import { explainModel } from "@arkwarden/diagram-engine/explain";
 import { addNode, removeNodes, setNodeAttribute } from "@arkwarden/diagram-engine/inspector";
-import { EMPTY_MODEL } from "@arkwarden/diagram-engine/model";
+import { EMPTY_MODEL, type InfraModel } from "@arkwarden/diagram-engine/model";
 import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 
 const WEB_PROMPT = "A web app with a Postgres database and Redis cache";
@@ -19,6 +19,24 @@ describe("explainModel", () => {
     assert.match(text, /targets Azure in UK South/);
     assert.match(text, /Requests arrive from the public internet/);
     assert.match(text, /Front Door/);
+  });
+
+  it("claims neither a region nor public ingress it was not given", () => {
+    const internet = { id: "internet", category: "edge", kind: "internet", label: "Internet", flag: null } as const;
+    const queue = { id: "orders", category: "network", kind: "queue", label: "orders", flag: null } as const;
+    const worker = { id: "worker", category: "compute", kind: "functions", label: "worker", flag: null } as const;
+    const model: InfraModel = {
+      nodes: [internet, queue, worker],
+      edges: [
+        { id: "internet->orders", source: "internet", target: "orders", origin: "derived" },
+        { id: "orders->worker", source: "orders", target: "worker", origin: "user" },
+      ],
+      topology: "manual",
+    };
+    const text = explainModel(model, "aws");
+    assert.match(text, /^This design targets AWS\. /);
+    assert.doesNotMatch(text, /London|public internet/);
+    assert.match(text, /The path starts at orders and passes through worker\./);
   });
 
   it("names what still needs confirming, rather than glossing over it", () => {
