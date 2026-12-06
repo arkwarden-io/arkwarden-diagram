@@ -17,7 +17,7 @@ Use GitHub's private vulnerability reporting for this repository
 - steps to reproduce (a proof-of-concept if possible),
 - affected component (engine, CLI, Action or schema) and version or commit.
 
-We aim to acknowledge within **2 business days** and to agree a remediation timeline after triage. Please give us
+We aim to acknowledge within **3 working days** and to agree a remediation timeline after triage. Please give us
 a reasonable window to fix and release before any public disclosure (coordinated disclosure).
 
 ## Safe harbour
