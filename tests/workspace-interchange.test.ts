@@ -160,3 +160,69 @@ describe("parseMermaid", () => {
     assert.ok(out.files.some((f) => f.name === "main.tf" && f.content.includes("azurerm_")));
   });
 });
+
+describe("parseMermaid on hostile lines", () => {
+  // Each line is 100,000 characters of the shape that used to make the pattern backtrack:
+  // a stroke, a node opener or a comment marker followed by a long run of whitespace.
+  // The old patterns took tens of seconds at 4,000; the scanners read the line in one pass.
+  const SPACES = " ".repeat(100_000);
+  const hostile: Array<[string, string]> = [
+    ["a stroke and spaces", `a --${SPACES}`],
+    ["a stroke, a label and spaces", `a -- x${SPACES}`],
+    ["an equals stroke and spaces", `a ==${SPACES}`],
+    ["spaces between nodes", `a${SPACES}b`],
+    ["spaces before an arrow that never comes", `a${SPACES}-`],
+    ["an opener and spaces", `a[${SPACES}`],
+    ["an opener, spaces and a closer", `a[${SPACES}]${SPACES}x`],
+    ["a dotted arrow with no end", `a -${".".repeat(100_000)}`],
+    ["a pipe label that never closes", `a --> ${SPACES}|x`],
+    ["a comment marker among carriage returns", `${"%%\r".repeat(33_000)}`],
+    ["repeated strokes", "a -- ".repeat(4_000)],
+  ];
+
+  for (const [name, line] of hostile) {
+    it(`parses ${name} in well under 100 ms`, () => {
+      const source = `flowchart LR\n${line}\nok --> done\n`;
+      // Best of three, so a busy CI host cannot fail a linear parse; a quadratic one is seconds on every run.
+      let best = Number.POSITIVE_INFINITY;
+      for (let run = 0; run < 3; run++) {
+        const started = performance.now();
+        const res = parseMermaid(source);
+        best = Math.min(best, performance.now() - started);
+        assert.equal(res.ok, true);
+      }
+      assert.ok(best < 100, `took ${best.toFixed(1)} ms`);
+    });
+  }
+
+  it("still reads the lines around a hostile one", () => {
+    const { model } = ok(`flowchart LR\na --${SPACES}\ndb[(Postgres database)] --> web[Web app]\n`);
+    assert.ok(model.nodes.some((n) => n.kind === "postgres"));
+  });
+});
+
+describe("parseMermaid edge syntax", () => {
+  const APP_TO_DB = "app-service->postgres";
+  const edges = (source: string) => ok(source).model.edges.filter((e) => e.origin !== "derived").map((e) => e.id);
+
+  it("reads labels between the strokes and in pipes", () => {
+    for (const arrow of ["-- reads from -->", "== reads from ==>", "-->|reads|"]) {
+      assert.deepEqual(edges(`flowchart LR\nweb[Web app] ${arrow} db[(Postgres)]`), [APP_TO_DB]);
+    }
+  });
+
+  it("reads dotted, thick and bidirectional arrows and chains", () => {
+    for (const arrow of ["-.->", "==>", "<-->", "-..->", "---"]) {
+      assert.deepEqual(edges(`flowchart LR\nweb[Web app] ${arrow} db[(Postgres)]`), [APP_TO_DB]);
+    }
+    // A chain is one edge per hop; the first hop lands on the internet node the importer already derives.
+    assert.deepEqual(edges("flowchart LR\nweb[Web app] --> cache[(Redis cache)] --> db[(Postgres)]"), [
+      "app-service->redis-cache",
+      "redis-cache->postgres",
+    ]);
+  });
+
+  it("drops a trailing comment", () => {
+    assert.deepEqual(edges("flowchart LR\nweb[Web app] --> db[(Postgres)] %% note"), [APP_TO_DB]);
+  });
+});
