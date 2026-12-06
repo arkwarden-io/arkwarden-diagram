@@ -1,4 +1,4 @@
-name: Diagram
+name: ArkWarden Diagram
 description: Keep a repository's Terraform in line with a diagram model file, and show what a pull request changes in the model.
 author: arkwarden-io
 
