@@ -7,7 +7,7 @@ author: arkwarden-io
 
 branding:
   icon: download
-  color: green
+  color: orange
 
 inputs:
   version:
