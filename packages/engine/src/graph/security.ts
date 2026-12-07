@@ -3,7 +3,7 @@
 
 import { edgeKindOf } from "./edge-kinds.ts";
 import { restrict } from "./levels.ts";
-import type { GraphView, ViewNode } from "./view.ts";
+import { type GraphView, isAccessKind, type ViewNode } from "./view.ts";
 
 /**
  * The Security view: only the identity and security resources of the picture, and the resources one reference away from
@@ -18,6 +18,10 @@ import type { GraphView, ViewNode } from "./view.ts";
  * graph/v1 carries no edge kind, so a reference is named from the types at its two ends (see `edgeKindOf` in `edge-kinds.ts`), and
  * a reference that names nothing stays a plain `reference`. Where a glue resource that joins two others (a policy attachment, a
  * security group association) was folded away, `normalize.ts` has already drawn its two sides to each other with the kind of the glue.
+ *
+ * A document that says who can reach what adds principal cards and access lines (`can-assume`, `can-read`, `can-write`; only this view
+ * has them). A principal is a subject, and is drawn only when an access line ends at it. Both ends of an access line are drawn, whatever they
+ * are: a resource that acts as a principal and the resource it reaches are not identity resources, so they are the cards next to one.
  */
 
 /** Security types that the service table files with the network, not with identity. */
@@ -56,14 +60,22 @@ export function securityView(view: GraphView): GraphView {
   for (const edge of view.edges) {
     if (subjects.has(edge.from) && !subjects.has(edge.to) && card.has(edge.to)) adjacent.add(edge.to);
     if (subjects.has(edge.to) && !subjects.has(edge.from) && card.has(edge.from)) adjacent.add(edge.from);
+    if (isAccessKind(edge.kind)) {
+      for (const end of [edge.from, edge.to]) if (!subjects.has(end) && card.has(end)) adjacent.add(end);
+    }
   }
   const keep = new Set([...subjects, ...adjacent]);
   const types = new Map(view.nodes.map((n) => [n.id, n.type]));
   const edges = view.edges
-    .filter((e) => keep.has(e.from) && keep.has(e.to) && (subjects.has(e.from) || subjects.has(e.to)))
+    .filter((e) => keep.has(e.from) && keep.has(e.to) && (subjects.has(e.from) || subjects.has(e.to) || isAccessKind(e.kind)))
     .map((e) => (e.kind === "reference" ? { ...e, kind: edgeKindOf(types.get(e.from) ?? "", types.get(e.to) ?? "") } : e));
+  // A principal that no line ends at has nothing to say.
+  const reached = new Set(edges.flatMap((e) => [e.from, e.to]));
+  const principals = new Set(view.nodes.filter((n) => n.principal !== undefined).map((n) => n.id));
+  for (const id of principals) if (!reached.has(id)) keep.delete(id);
+  for (const id of subjects) if (!keep.has(id)) subjects.delete(id);
   const kept = restrict(view, keep);
-  const dropped = view.nodes.filter((n) => !keep.has(n.id));
+  const dropped = view.nodes.filter((n) => !keep.has(n.id) && !principals.has(n.id));
   return {
     ...view,
     view: "security",

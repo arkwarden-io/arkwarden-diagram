@@ -5,11 +5,14 @@ import { type FindingTally, mergeTallies } from "./findings.ts";
 import { compareText } from "./normalize.ts";
 import { serviceLabel } from "./services.ts";
 import {
+  type AccessBasis,
+  type AccessConfidence,
   type EdgeKind,
   type EdgeStatus,
   type FocusOptions,
   GRAPH_LEVELS,
   type GraphCategory,
+  isAccessKind,
   type GraphLevel,
   type GraphStatus,
   type GraphView,
@@ -48,6 +51,9 @@ function combineEdgeStatus(statuses: readonly EdgeStatus[]): EdgeStatus {
   const first = statuses[0] ?? "unchanged";
   return statuses.every((s) => s === first) ? first : "changed";
 }
+
+/** Least sure first: what several lines learned in different ways are as sure as. */
+const LEAST_SURE: readonly AccessConfidence[] = ["inferred", "computed", "observed"];
 
 /** The one value all of them have, or undefined when they differ. */
 function shared(values: readonly (string | undefined)[]): string | undefined {
@@ -102,7 +108,7 @@ function fold(view: GraphView, level: "overview" | "services", plans: readonly (
   }
 
   const place = new Map(nodes.map((n, i) => [n.id, i]));
-  const lines = new Map<string, { from: string; to: string; count: number; statuses: EdgeStatus[]; kinds: EdgeKind[] }>();
+  const lines = new Map<string, { from: string; to: string; count: number; statuses: EdgeStatus[]; kinds: EdgeKind[]; bases: (AccessBasis | undefined)[]; confidences: AccessConfidence[] }>();
   for (const edge of view.edges) {
     const from = cardOf.get(edge.from);
     const to = cardOf.get(edge.to);
@@ -113,15 +119,31 @@ function fold(view: GraphView, level: "overview" | "services", plans: readonly (
       continue;
     }
     const key = `${from}${SEPARATOR}${to}`;
-    const line = lines.get(key) ?? { from, to, count: 0, statuses: [], kinds: [] };
+    const line = lines.get(key) ?? { from, to, count: 0, statuses: [], kinds: [], bases: [], confidences: [] };
     line.count += edge.count;
     line.statuses.push(edge.status);
     line.kinds.push(edge.kind);
+    line.bases.push(edge.basis);
+    if (edge.confidence !== undefined) line.confidences.push(edge.confidence);
     lines.set(key, line);
   }
   const edges: ViewEdge[] = [...lines.values()]
     .sort((a, b) => (place.get(a.from) ?? 0) - (place.get(b.from) ?? 0) || (place.get(a.to) ?? 0) - (place.get(b.to) ?? 0))
-    .map((line) => ({ from: line.from, to: line.to, status: combineEdgeStatus(line.statuses), count: line.count, kind: shared(line.kinds) as EdgeKind | undefined ?? "reference" }));
+    .map((line): ViewEdge => {
+      const kind = shared(line.kinds) as EdgeKind | undefined ?? "reference";
+      // An access line that stands for several keeps the code they share, and is as sure as the least sure of them.
+      const basis = isAccessKind(kind) ? (shared(line.bases) as AccessBasis | undefined) : undefined;
+      const confidence = isAccessKind(kind) ? LEAST_SURE.find((c) => line.confidences.includes(c)) : undefined;
+      return {
+        from: line.from,
+        to: line.to,
+        status: combineEdgeStatus(line.statuses),
+        count: line.count,
+        kind,
+        ...(basis !== undefined && { basis }),
+        ...(confidence !== undefined && { confidence }),
+      };
+    });
   return { nodes, edges };
 }
 

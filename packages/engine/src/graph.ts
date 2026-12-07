@@ -8,7 +8,8 @@
  * nodes. `layoutGraphDocument` / `layoutGraphView` return the picture as plain data
  * (`diagram.graph-layout/v3`: rectangles, routes, badges) for a viewer that draws it itself;
  * the SVG is drawn from it. `level` (overview, services, detailed) and `focus` choose how much is drawn, and `view` (default, network, security) what it is about; `icon` lets a caller that
- * has the clouds' icons put them on the cards (the engine ships none). `serviceOf` maps a Terraform type to a service id.
+ * has the clouds' icons put them on the cards (the engine ships none). A document that says who can reach what (principal nodes and
+ * `can_assume`, `can_read` and `can_write` edges) has them drawn in the `security` view alone, as `can-assume`, `can-read` and `can-write` lines. `serviceOf` maps a Terraform type to a service id.
  * See AGENTS.md's "Graph rendering".
  */
 
@@ -42,7 +43,15 @@ export {
 export { renderGraphMermaid } from "./graph/mermaid.ts";
 export { networkRoleOf } from "./graph/network.ts";
 export { MAX_GRAPH_NODES, type ProjectOptions, projectGraph } from "./graph/project.ts";
-export { type GraphDocument, GraphDocumentError, graphDocumentSchema, parseGraphDocument } from "./graph/schema.ts";
+export {
+  ACCESS_BASES,
+  ACCESS_CONFIDENCES,
+  type GraphDocument,
+  GraphDocumentError,
+  graphDocumentSchema,
+  parseGraphDocument,
+  PRINCIPAL_KINDS,
+} from "./graph/schema.ts";
 export {
   categoryOfType,
   GRAPH_CATEGORIES,
@@ -55,6 +64,10 @@ export {
 } from "./graph/services.ts";
 export { renderGraphSvg } from "./graph/svg.ts";
 export {
+  ACCESS_EDGE_KINDS,
+  type AccessBasis,
+  type AccessConfidence,
+  type AccessEdgeKind,
   EDGE_KINDS,
   type EdgeKind,
   type FocusOptions,
@@ -67,6 +80,7 @@ export {
   type GraphView,
   type GraphViewKind,
   MAX_FOCUS_HOPS,
+  type PrincipalKind,
   UNPLACED_MODES,
   type UnplacedMode,
   type ViewAggregate,
