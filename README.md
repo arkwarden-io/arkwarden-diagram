@@ -292,3 +292,7 @@ Biome handles linting only (its formatter is off): match the surrounding style b
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow and [`SECURITY.md`](SECURITY.md) for
 responsible disclosure.
+
+## Trade marks
+
+ArkWarden™ is a trade mark of ArkWarden Ltd. Terraform is a trademark of HashiCorp, Inc. OpenTofu is a trademark of The Linux Foundation. AWS is a trademark of Amazon.com, Inc. or its affiliates. Azure is a trademark of Microsoft Corporation. Google Cloud is a trademark of Google LLC. GitHub is a trademark of GitHub, Inc. Other names are trademarks of their owners. ArkWarden is not affiliated with, endorsed by or sponsored by any of them; their names are used only to say what the software works with.
