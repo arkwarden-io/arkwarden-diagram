@@ -6,13 +6,12 @@ import { diffNormal } from "./diff.ts";
 import { DEFAULT_GLUE, type GlueRule } from "./glue.ts";
 import { atLevel, collapseOutside, cutView, focusView, GraphViewError } from "./levels.ts";
 import { inferPlacement, networkView, type Placement } from "./network.ts";
-import { compareText, type NormalGraph, type NormalNode, normalizeGraph } from "./normalize.ts";
+import { compareText, type NormalEdge, type NormalGraph, type NormalNode, normalizeGraph } from "./normalize.ts";
 import type { GraphDocument } from "./schema.ts";
 import { securityView } from "./security.ts";
 import { serviceOf } from "./services.ts";
 import {
   EDGE_KINDS,
-  type EdgeKind,
   type EdgeStatus,
   type FocusOptions,
   GRAPH_VIEWS,
@@ -87,6 +86,9 @@ export type ProjectOptions = {
   /** Turn a Terraform address into the type and ID graph/v1 names a resource by, for an address the graph itself does not keep or does not tell apart. */
   resolveAddress?: (address: string) => { type: string; id: string; account?: string } | undefined;
 };
+
+/** Plain code-unit order, except that no account (a principal outside the estate's accounts) comes last. */
+const compareAccount = (a: string, b: string) => (a === "" ? 1 : 0) - (b === "" ? 1 : 0) || compareText(a, b);
 
 const PROVIDER_NAME = { aws: "AWS account", azure: "Azure subscription", google: "Google Cloud project" } as const;
 
@@ -187,8 +189,10 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   if (!UNPLACED_MODES.includes(unplacedMode)) throw new GraphViewError(`unplaced must be one of ${UNPLACED_MODES.join(", ")}`);
   const glue = options.glue === undefined ? DEFAULT_GLUE : options.glue;
   const bridge = { bridge: kind === "security" ? EDGE_KINDS : kind === "network" ? (["applied"] as const) : [] };
-  const head = normalizeGraph(doc, glue, bridge);
-  const base = options.base ? normalizeGraph(options.base, glue, bridge) : undefined;
+  // Who can reach what is the Security view's alone: the other views draw no principal and no access line.
+  const read = { ...bridge, access: kind === "security" };
+  const head = normalizeGraph(doc, glue, read);
+  const base = options.base ? normalizeGraph(options.base, glue, read) : undefined;
   const diff = base ? diffNormal(base, head) : undefined;
 
   // Everything in either graph, with what became of it.
@@ -200,7 +204,7 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   }
   for (const node of diff?.nodes.removed ?? []) entries.set(node.key, { node, status: "removed" });
 
-  const edges = new Map<string, { from: string; to: string; status: EdgeStatus; kind?: EdgeKind }>();
+  const edges = new Map<string, NormalEdge & { status: EdgeStatus }>();
   for (const [key, edge] of head.edges) edges.set(key, { ...edge, status: base && !base.edges.has(key) ? "added" : "unchanged" });
   for (const [key, edge] of base?.edges ?? []) if (!head.edges.has(key)) edges.set(key, { ...edge, status: "removed" });
 
@@ -255,7 +259,7 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   };
   /** The one order of the picture: scope, environment, module path, address, root, key. */
   const byPlace = (a: string, b: string) =>
-    compareText(accountOf(a), accountOf(b)) ||
+    compareAccount(accountOf(a), accountOf(b)) ||
     compareText(environmentOf(a) ?? "", environmentOf(b) ?? "") ||
     compareText(modulePathOf(a), modulePathOf(b)) ||
     compareText(entries.get(a)?.node.placeAddress ?? "", entries.get(b)?.node.placeAddress ?? "") ||
@@ -265,7 +269,8 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   // A module call is a box; it gets a card only if a line ends at it or it changed.
   const moduleKeys = [...shown.keys()].filter((key) => shown.get(key)?.node.kind === "module").sort(compareText);
   const cardKeys = new Set(moduleKeys.filter((key) => touched.has(key) || shown.get(key)?.status !== "unchanged"));
-  const resourceKeys = [...shown.keys()].filter((key) => shown.get(key)?.node.kind === "resource").sort(compareText);
+  // A principal is drawn as a card like a resource (only the Security view has any).
+  const resourceKeys = [...shown.keys()].filter((key) => shown.get(key)?.node.kind !== "module").sort(compareText);
   const containerOf = (key: string) => {
     const container = shown.get(key)?.node.container;
     return container !== undefined && entries.has(container) ? container : undefined;
@@ -273,7 +278,7 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   const usedModules = new Set([...cardKeys, ...resourceKeys.map(containerOf).filter((c): c is string => c !== undefined)]);
   const boxModules = [...entries.keys()].filter((key) => usedModules.has(key) && entries.get(key)?.node.kind === "module").sort(byPlace);
 
-  const accounts = [...new Set([...resourceKeys, ...boxModules].map(accountOf))].sort(compareText);
+  const accounts = [...new Set([...resourceKeys, ...boxModules].map(accountOf))].sort(compareAccount);
   // An environment box sits in a scope, around the module boxes and the resources of that root
   // that are not in a module box. Where a graph names no environment there are none.
   const inEnvironment = [...boxModules, ...resourceKeys.filter((key) => containerOf(key) === undefined)];
@@ -286,7 +291,7 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   const groups: ViewGroup[] = accounts.map((account, i) => ({
     id: `g${i}`,
     kind: "scope",
-    label: `${PROVIDER_NAME[doc.cloud]} ${account}`,
+    label: account === "" ? "external principals" : `${PROVIDER_NAME[doc.cloud]} ${account}`,
     parent: null,
     status: "unchanged",
     findings: tally(placement.onAccount.get(account) ?? []),
@@ -338,6 +343,20 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
     const container = containerOf(key);
     const isCard = n.kind === "module";
     const group = (isCard ? moduleId.get(key) : container === undefined ? undefined : moduleId.get(container)) ?? boxOf(n.account, n.environment) ?? "";
+    if (n.kind === "principal" && n.principal !== undefined) {
+      nodes.push({
+        id,
+        group,
+        type: "principal",
+        label: n.id === undefined ? n.principal : shortId(n.id, head.idsHashed),
+        service: "graph.principal",
+        category: "identity",
+        principal: n.principal,
+        status: entry.status,
+        findings: null,
+      });
+      continue;
+    }
     const service = isCard ? undefined : serviceOf(n.type ?? "");
     nodes.push({
       id,
@@ -357,10 +376,18 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
     .flatMap((e) => {
       const from = nodeId.get(e.from);
       const to = nodeId.get(e.to);
-      return from !== undefined && to !== undefined ? [{ from, to, status: e.status, kind: e.kind ?? "reference", at: [nodeIndex.get(e.from) ?? 0, nodeIndex.get(e.to) ?? 0] as const }] : [];
+      return from !== undefined && to !== undefined ? [{ ...e, from, to, kind: e.kind ?? "reference", at: [nodeIndex.get(e.from) ?? 0, nodeIndex.get(e.to) ?? 0] as const }] : [];
     })
     .sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1])
-    .map(({ from, to, status, kind: edgeKind }): ViewEdge => ({ from, to, status, count: 1, kind: edgeKind }));
+    .map(({ from, to, status, kind: edgeKind, basis, confidence }): ViewEdge => ({
+      from,
+      to,
+      status,
+      count: 1,
+      kind: edgeKind,
+      ...(basis !== undefined && { basis }),
+      ...(confidence !== undefined && { confidence }),
+    }));
 
   const hiddenCounts = new Map<string, number>();
   for (const n of head.hidden) hiddenCounts.set(n.type ?? "", (hiddenCounts.get(n.type ?? "") ?? 0) + 1);

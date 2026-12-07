@@ -36,7 +36,7 @@ SPDX-FileCopyrightText = "Copyright 2026 Gabriel Ignat"
 SPDX-License-Identifier = "Apache-2.0"
 
 # ArkWarden Import's graph/v1 JSON Schema, copied unchanged from
-# arkwarden-io/arkwarden-import schemas/graph-v1.schema.json at commit 6988dfa4 (see
+# arkwarden-io/arkwarden-import schemas/graph-v1.schema.json at commit 262c0c92 (see
 # schemas/vendor/arkwarden-import/README.md). It is Apache-2.0 there, so it stays so here;
 # `arkwarden-diagram graph` reads documents written against it.
 [[annotations]]

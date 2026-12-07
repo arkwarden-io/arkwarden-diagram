@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import type { FindingTally, Severity } from "./findings.ts";
-import type { GraphDocument } from "./schema.ts";
+import type { AccessBasis, AccessConfidence, GraphDocument, PrincipalKind } from "./schema.ts";
 import type { GraphCategory } from "./services.ts";
 
 /** The shape of a picture before it is drawn (see project.ts, which builds it). Types only, so the code that reshapes a view can import them without importing the code that builds one. */
 
-export type { GraphCategory };
+export type { AccessBasis, AccessConfidence, GraphCategory, PrincipalKind };
 
 export type GraphStatus = "unchanged" | "added" | "removed" | "changed" | "context";
 /** An edge that stands for several references says `changed` when they did not all change the same way. */
@@ -35,10 +35,19 @@ export type FocusOptions = {
 /**
  * How a reference reads where the Security view knows: a workload that runs as an identity, a resource that a key encrypts, a secret
  * it uses, a security group or WAF that protects it, a role and its policy, a grant. `reference` is every other reference, and every
- * reference in the other views. graph/v1 carries no edge kind, so the kind is read off the two resource types.
+ * reference in the other views. graph/v1 carries no kind on a reference, so the kind is read off the two resource types.
+ *
+ * `can-assume`, `can-read` and `can-write` are the other kind of line: access that a producer of the document says (graph/v1's
+ * `can_assume`, `can_read` and `can_write` edges), from a principal, or a resource acting as one, to what it may assume, read or write.
+ * They are drawn in the Security view only, and carry `basis` and `confidence`.
  */
-export const EDGE_KINDS = ["reference", "runs-as", "encrypted-by", "secret", "protected-by", "policy", "member", "grant", "allow", "applied"] as const;
+export const EDGE_KINDS = ["reference", "runs-as", "encrypted-by", "secret", "protected-by", "policy", "member", "grant", "allow", "applied", "can-assume", "can-read", "can-write"] as const;
 export type EdgeKind = (typeof EDGE_KINDS)[number];
+
+/** The kinds that are access a document says, not a reference the configuration writes. */
+export const ACCESS_EDGE_KINDS = ["can-assume", "can-read", "can-write"] as const satisfies readonly EdgeKind[];
+export type AccessEdgeKind = (typeof ACCESS_EDGE_KINDS)[number];
+export const isAccessKind = (kind: EdgeKind): kind is AccessEdgeKind => (ACCESS_EDGE_KINDS as readonly string[]).includes(kind);
 
 /** What kind of gateway a network resource is, in the Network view. */
 export const GATEWAY_KINDS = ["internet", "nat", "vpn", "transit", "peering", "loadbalancer", "firewall", "endpoint", "interconnect", "bastion", "router"] as const;
@@ -77,6 +86,8 @@ export type ViewNode = {
   gateway?: GatewayKind;
   /** The Security view only: `subject` is an identity or security resource, `adjacent` one that refers to one or is referred to by one. */
   relation?: "subject" | "adjacent";
+  /** A principal card (`type` `principal`, category `identity`, the Security view only): what kind of principal it is. */
+  principal?: PrincipalKind;
 };
 
 /** What a card of the Overview or Services level stands for, so that a viewer can expand it. */
@@ -102,6 +113,10 @@ export type ViewEdge = {
   count: number;
   /** What the reference means, where the view knows; `reference` for a line that stands for references of different kinds. */
   kind: EdgeKind;
+  /** An access line (`can-assume`, `can-read`, `can-write`): the producer's code for the policy, binding or assignment behind it; absent when the line stands for several with different ones. */
+  basis?: AccessBasis;
+  /** An access line: how it was learned. A line that stands for several is as sure as the least sure of them. */
+  confidence?: AccessConfidence;
 };
 
 export type GraphView = {

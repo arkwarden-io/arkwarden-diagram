@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { drawioIconStyle } from "./drawio-shapes.ts";
-import { EDGE_LABELS } from "./edge-kinds.ts";
+import { edgeWords } from "./edge-kinds.ts";
 import { type Box, layoutGraph, type LayoutOptions } from "./layout.ts";
 import { kindOf } from "./layout-view.ts";
 import { GRAPH_CATEGORIES } from "./services.ts";
-import { CATEGORY_COLOUR, EDGE_STYLE, GROUP_STYLE, INK, MUTED, STATUS_STYLE } from "./svg.ts";
+import { CATEGORY_COLOUR, edgeLine, GROUP_STYLE, INK, MUTED, STATUS_STYLE } from "./svg.ts";
 import { CARD_KIND_CHARS, CARD_LABEL_CHARS, clipMiddle, footerLines, headerLines } from "./text.ts";
 import type { GraphView, ViewGroup, ViewNode } from "./view.ts";
 
@@ -164,8 +164,8 @@ export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}):
     for (const group of view.groups) if (group.parent === null) emit(group);
 
     view.edges.forEach((edge, i) => {
-      const line = EDGE_STYLE[edge.status];
-      const words = [EDGE_LABELS[edge.kind], edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
+      const line = edgeLine(edge);
+      const words = [edgeWords(edge.kind, edge.confidence), edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
       const css = style({
         curved: 1,
         endArrow: "block",

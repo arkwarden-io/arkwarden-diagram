@@ -271,10 +271,11 @@ const AZURE: readonly Row[] = [
   ["azure.arm", "Azure resource", "other", ["azapi_*"]],
 ];
 
-/** What is drawn that is no cloud service: a module call's card and the summary card of a group. No Terraform type maps to them. */
+/** What is drawn that is no cloud service: a module call's card, the summary card of a group and a principal's card (Security view). No Terraform type maps to them. */
 const STRUCTURE: readonly Row[] = [
   ["terraform.module", "Module call", "other", []],
   ["terraform.group", "Group", "other", []],
+  ["graph.principal", "Principal", "identity", []],
 ];
 
 const ROWS: readonly Row[] = [...AWS, ...GCP, ...AZURE, ...STRUCTURE];

@@ -1,10 +1,10 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { EdgeKind } from "./view.ts";
+import type { AccessConfidence, EdgeKind } from "./view.ts";
 
 /** The words a line of this kind is drawn with; a plain reference has none. */
-export const EDGE_LABELS: Readonly<Record<EdgeKind, string | undefined>> = {
+const EDGE_LABELS: Readonly<Record<EdgeKind, string | undefined>> = {
   reference: undefined,
   "runs-as": "runs as",
   "encrypted-by": "encrypted by",
@@ -15,7 +15,19 @@ export const EDGE_LABELS: Readonly<Record<EdgeKind, string | undefined>> = {
   grant: "grants",
   allow: "allows",
   applied: "applied to",
+  "can-assume": "can assume",
+  "can-read": "can read",
+  "can-write": "can write",
 };
+
+/**
+ * The words a line is drawn with: its kind's, and `inferred` after an access line that was inferred, so that what the dashes of the
+ * SVG say is said in words too. A line of a reference kind, or an observed or computed access line, has the kind's words alone.
+ */
+export function edgeWords(kind: EdgeKind, confidence?: AccessConfidence): string | undefined {
+  const words = EDGE_LABELS[kind];
+  return words !== undefined && confidence === "inferred" ? `${words} (inferred)` : words;
+}
 
 /**
  * What a reference means, read off the Terraform types at its two ends, for the Security view. graph/v1 carries no edge kind, and
