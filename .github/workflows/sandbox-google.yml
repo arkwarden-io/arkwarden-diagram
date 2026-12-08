@@ -147,6 +147,7 @@ jobs:
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_wrapper: false
+          terraform_version: "1.17.3" # newest release before the 5 Dec 2026 HashiCorp breach
 
       # A credentials file for the service account: a workload identity federation configuration that
       # trades the job's GitHub ID token, which it fetches again when it needs to, for the account's
