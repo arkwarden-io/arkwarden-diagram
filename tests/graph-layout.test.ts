@@ -208,7 +208,7 @@ describe("graph layout", () => {
 
 describe("the SVG is drawn from the layout", () => {
   const rects = (svg: string, rx: number) =>
-    [...svg.matchAll(new RegExp(`<rect x="(-?[\\d.]+)" y="(-?[\\d.]+)" width="([\\d.]+)" height="([\\d.]+)" rx="${rx}"`, "g"))].map((m) => ({
+    [...svg.matchAll(new RegExp(`<rect x="(-?[\\d.]+)" y="(-?[\\d.]+)" width="([\\d.]+)" height="([\\d.]+)" rx="${rx}" fill="(?!#000000)`, "g"))].map((m) => ({
       x: Number(m[1]),
       y: Number(m[2]),
       width: Number(m[3]),
@@ -227,12 +227,12 @@ describe("the SVG is drawn from the layout", () => {
       const view = projectGraph(doc, options);
       const layout = layoutGraphView(view);
       const svg = renderGraphSvg(view);
-      assert.deepEqual(rects(svg, 9), layout.nodes.map(pick), `${name}: cards`);
-      assert.deepEqual(rects(svg, 12), layout.groups.map(pick), `${name}: boxes`);
+      assert.deepEqual(rects(svg, 10), layout.nodes.map(pick), `${name}: cards`);
+      assert.deepEqual(rects(svg, 16), layout.groups.map(pick), `${name}: boxes`);
       const starts = [...svg.matchAll(/<path d="M (-?[\d.]+) (-?[\d.]+)[^"]*" fill="none"/g)].map((m) => [Number(m[1]), Number(m[2])]);
       assert.deepEqual(starts, layout.edges.filter((e) => e.points.length >= 2).map((e) => [e.points[0]?.x, e.points[0]?.y]), `${name}: routes`);
       // The canvas is the layout's, or wider where a note under the picture needs the room.
-      const wanted = Math.ceil(Math.max(layout.width, 360, ...layout.footer.map((line) => 48 + line.length * 6.2)));
+      const wanted = Math.ceil(Math.max(layout.width, 360, ...layout.footer.map((line) => 48 + line.length * 6)));
       assert.ok(svg.includes(`width="${wanted}"`), `${name}: canvas`);
     }
   });
@@ -247,7 +247,7 @@ describe("the SVG is drawn from the layout", () => {
       assert.ok(svg.includes(`>${node.label.length > 24 ? `${node.label.slice(0, 12)}…${node.label.slice(-11)}` : node.label}</text>`), node.label);
     }
     for (const line of [...layout.header, ...layout.footer]) assert.ok(svg.includes(`>${line}</text>`), line);
-    assert.equal(layout.top, 2 * 18 + 6);
+    assert.equal(layout.top, 32 + 24 + 18, "a title, a line under it, and room above the picture");
     assert.ok(layout.nodes.every((n) => n.y >= layout.top));
   });
 });
@@ -414,8 +414,8 @@ describe("graph layout levels and icons", () => {
     const card = overview.nodes.find((n) => n.kind.startsWith("module"));
     assert.equal(card?.kind, "module · 3 resources");
     assert.match(card?.title ?? "", /^s3-bucket\/aws 4\.1\.0: 3 resources; storage 2, other 1/);
-    assert.equal(card?.height, 84, "a summary card has room for its counts");
-    assert.ok(overview.nodes.filter((n) => n.aggregate !== undefined).every((n) => n.height === 84));
+    assert.equal(card?.height, 108, "a summary card has room for its counts");
+    assert.ok(overview.nodes.filter((n) => n.aggregate !== undefined).every((n) => n.height === 108));
     assert.ok(overview.footer.some((line) => line.startsWith("Overview:")));
 
     const focus = layoutGraphDocument(medium, { focus: { node: "n25", hops: 1 } });
@@ -486,7 +486,7 @@ describe("graph layout levels and icons", () => {
   it("draws the engine's own glyph of the category without a resolver, and no image", () => {
     const svg = renderGraphSvg(projectGraph(medium));
     assert.ok(!svg.includes("<image") && !svg.includes("<use"), "the engine ships no vendor art");
-    const glyphs = svg.match(/<g transform="translate\(\d+ \d+\)" fill="none" stroke="#[0-9a-f]{6}"/g) ?? [];
+    const glyphs = svg.match(/<g transform="translate\([\d.]+ [\d.]+\) scale\(0.75\)" fill="none" stroke="#[0-9a-f]{6}"/g) ?? [];
     assert.equal(glyphs.length, projectGraph(medium).nodes.length, "one on each card");
     for (const category of ["network", "compute", "storage", "identity", "data", "other"] as const) assert.ok(CATEGORY_GLYPHS[category].length > 20);
   });
@@ -499,7 +499,7 @@ describe("graph layout levels and icons", () => {
     assert.equal((svg.match(/<image /g) ?? []).length, 1);
     assert.ok(svg.includes('href="https://icons.example/ec2.svg?a=1&amp;b=&lt;2&gt;"'), "escaped once");
     assert.equal((svg.match(/<use href="#i-iam"/g) ?? []).length, 2);
-    const glyphs = (svg.match(/<g transform="translate/g) ?? []).length;
+    const glyphs = (svg.match(/<g transform="translate\([\d.]+ [\d.]+\) scale\(0.75\)"/g) ?? []).length;
     assert.equal(glyphs, view.nodes.length - 3, "a card with an icon has no glyph");
     assert.ok(!svg.includes("<script"));
   });

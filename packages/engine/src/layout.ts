@@ -4,9 +4,11 @@
 import dagre from "dagre";
 
 import type { InfraModel } from "./model.ts";
+import { CARD_HEIGHT, CARD_WIDTH } from "./theme.ts";
 
-export const NODE_WIDTH = 172;
-export const NODE_HEIGHT = 62;
+/** The size of a card of the model: the theme's card, so every picture and a viewer that places these cards agree. */
+export const NODE_WIDTH = CARD_WIDTH;
+export const NODE_HEIGHT = CARD_HEIGHT;
 
 export type Position = { x: number; y: number };
 

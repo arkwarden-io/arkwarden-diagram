@@ -20368,6 +20368,19 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 
+// ../packages/engine/src/theme.ts
+var ACCENT_LINE = "#e8915c";
+var CATEGORY_TINT = {
+  network: "#6aa8ff",
+  compute: "#a78bfa",
+  data: "#2dd4bf",
+  storage: "#f87171",
+  identity: "#fbbf24",
+  observability: "#f472b6",
+  other: "#9aa3b2",
+  edge: "#9aa3b2"
+};
+
 // ../packages/engine/src/model.ts
 var NODE_CATEGORIES = [
   "compute",
@@ -20409,11 +20422,11 @@ var modelNodeSchema = external_exports.object({
 var EDGE_ORIGINS = ["derived", "user"];
 var EDGE_ACCESS = ["runs-as", "read", "write", "admin", "unscoped"];
 var EDGE_ACCESS_META = {
-  "runs-as": { label: "runs as", phrase: "runs as", color: "#665e4f", dash: "4 3" },
-  read: { label: "read", phrase: "can read", color: "#2563eb" },
-  write: { label: "write", phrase: "can write to", color: "#b45309" },
-  admin: { label: "admin", phrase: "has admin access to", color: "#b91c1c" },
-  unscoped: { label: "unscoped", phrase: "has unscoped access to", color: "#b91c1c", dash: "6 3" }
+  "runs-as": { label: "runs as", phrase: "runs as", color: "#a1a1ad", dash: "2 4" },
+  read: { label: "read", phrase: "can read", color: "#6aa8ff" },
+  write: { label: "write", phrase: "can write to", color: ACCENT_LINE },
+  admin: { label: "admin", phrase: "has admin access to", color: "#ff6b7a" },
+  unscoped: { label: "unscoped", phrase: "has unscoped access to", color: "#ff6b7a", dash: "6 3" }
 };
 function edgeAccessLabel(edge) {
   const label = EDGE_ACCESS_META[edge.access].label;
@@ -20457,42 +20470,42 @@ var modelDocumentSchema = infraModelSchema.extend({
 var CATEGORY_META = {
   compute: {
     label: "Compute",
-    color: "#047857",
+    color: CATEGORY_TINT.compute,
     text: "text-cat-compute",
     bg: "bg-cat-compute-bg",
     border: "border-cat-compute"
   },
   network: {
     label: "Network",
-    color: "#2563eb",
+    color: CATEGORY_TINT.network,
     text: "text-cat-network",
     bg: "bg-cat-network-bg",
     border: "border-cat-network"
   },
   storage: {
     label: "Storage",
-    color: "#7c3aed",
+    color: CATEGORY_TINT.storage,
     text: "text-cat-storage",
     bg: "bg-cat-storage-bg",
     border: "border-cat-storage"
   },
   identity: {
     label: "Identity",
-    color: "#b45309",
+    color: CATEGORY_TINT.identity,
     text: "text-cat-security",
     bg: "bg-cat-security-bg",
     border: "border-cat-security"
   },
   observability: {
     label: "Observability",
-    color: "#0e7490",
+    color: CATEGORY_TINT.observability,
     text: "text-cat-observability",
     bg: "bg-cat-observability-bg",
     border: "border-cat-observability"
   },
   edge: {
     label: "Edge",
-    color: "#665e4f",
+    color: CATEGORY_TINT.edge,
     text: "text-cat-neutral",
     bg: "bg-cat-neutral-bg",
     border: "border-cat-neutral"

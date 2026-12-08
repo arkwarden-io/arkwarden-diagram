@@ -1,110 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2830" height="362" viewBox="0 0 2830 362">
-<rect width="2830" height="362" fill="#faf8f4"/>
-<path d="M 758 86 C 758 116, 434 116, 434 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 434 208 C 434 238, 434 238, 434 268" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 1406 86 C 1406 116, 1986 116, 1986 146" fill="none" stroke="#665e4f" stroke-width="2" stroke-dasharray="4 3"/><rect x="1671" y="108" width="50" height="14" rx="3" fill="#faf8f4"/><text x="1696" y="119" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#665e4f">runs as</text><path d="M 1406 86 C 1406 116, 1554 116, 1554 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 1406 86 C 1406 116, 1770 116, 1770 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 1406 86 C 1406 116, 1338 116, 1338 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 1406 86 C 1406 116, 660 116, 660 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 1848 86 C 1848 116, 2418 116, 2418 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 1848 86 C 1848 116, 984 116, 984 146" fill="none" stroke="#665e4f" stroke-width="2" stroke-dasharray="4 3"/><rect x="1391" y="108" width="50" height="14" rx="3" fill="#faf8f4"/><text x="1416" y="119" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#665e4f">runs as</text><path d="M 1848 86 C 1848 116, 2202 116, 2202 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 1848 86 C 1848 116, 1770 116, 1770 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 974 86 C 974 116, 660 116, 660 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 974 86 C 974 116, 984 116, 984 146" fill="none" stroke="#665e4f" stroke-width="2" stroke-dasharray="4 3"/><rect x="954" y="108" width="50" height="14" rx="3" fill="#faf8f4"/><text x="979" y="119" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#665e4f">runs as</text><path d="M 542 86 C 542 116, 660 116, 660 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/><path d="M 542 86 C 542 116, 984 116, 984 146" fill="none" stroke="#665e4f" stroke-width="2" stroke-dasharray="4 3"/><rect x="738" y="108" width="50" height="14" rx="3" fill="#faf8f4"/><text x="763" y="119" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#665e4f">runs as</text><path d="M 110 86 C 110 116, 660 116, 660 146" fill="none" stroke="#dad3c4" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="4026" height="464" viewBox="0 0 4026 464">
+<defs><pattern id="dm-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#24242b"/></pattern></defs>
+<rect width="4026" height="464" fill="#0b0b0d"/>
+<rect width="4026" height="464" fill="url(#dm-grid)"/>
+<path d="M 1080 120 C 1080 150, 618 150, 618 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 618 276 C 618 306, 618 306, 618 336" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 2004 120 C 2004 150, 2814 150, 2814 180" fill="none" stroke="#a1a1ad" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/><path d="M 2004 120 C 2004 150, 2198 150, 2198 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 2004 120 C 2004 150, 2506 150, 2506 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 2004 120 C 2004 150, 1890 150, 1890 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 2004 120 C 2004 150, 936 150, 936 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 2630 120 C 2630 150, 3430 150, 3430 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 2630 120 C 2630 150, 1398 150, 1398 180" fill="none" stroke="#a1a1ad" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/><path d="M 2630 120 C 2630 150, 3122 150, 3122 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 2630 120 C 2630 150, 2506 150, 2506 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 1388 120 C 1388 150, 936 150, 936 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 1388 120 C 1388 150, 1398 150, 1398 180" fill="none" stroke="#a1a1ad" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/><path d="M 772 120 C 772 150, 936 150, 936 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M 772 120 C 772 150, 1398 150, 1398 180" fill="none" stroke="#a1a1ad" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/><path d="M 156 120 C 156 150, 936 150, 936 180" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
 <g>
-  <rect x="672" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#665e4f" stroke-width="1.5"/>
-  <circle cx="684" cy="42" r="3" fill="#665e4f"/>
-  <text x="694" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#665e4f" letter-spacing="0.5">EDGE</text>
-  <text x="684" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Internet</text>
+<rect x="948" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="948" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="962" y="38" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(969 45) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1006" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Internet</text>
+<text x="962" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Where traffic comes from</text>
+<text x="962" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">internet</text>
 </g><g>
-  <rect x="240" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-  <circle cx="252" cy="42" r="3" fill="#b45309"/>
-  <text x="262" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#b45309" letter-spacing="0.5">IDENTITY</text>
-  <text x="252" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Project</text>
+<rect x="332" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="332" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="346" y="38" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(353 45) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="390" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Project</text>
+<text x="346" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Access and secrets</text>
+<text x="346" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">project</text>
 </g><g>
-  <rect x="574" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <circle cx="586" cy="164" r="3" fill="#2563eb"/>
-  <text x="596" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.5">NETWORK</text>
-  <text x="586" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Virtual Network</text>
+<rect x="804" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="804" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="818" y="194" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(825 201) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="862" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Virtual Network</text>
+<text x="818" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Network and traffic</text>
+<text x="818" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">vnet</text>
 </g><g>
-  <rect x="348" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <circle cx="360" cy="164" r="3" fill="#2563eb"/>
-  <text x="370" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.5">NETWORK</text>
-  <text x="360" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">DNS Zone</text>
+<rect x="486" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="486" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="500" y="194" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(507 201) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="544" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">DNS Zone</text>
+<text x="500" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Network and traffic</text>
+<text x="500" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">dns</text>
 </g><g>
-  <rect x="348" y="268" width="172" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <circle cx="360" cy="286" r="3" fill="#2563eb"/>
-  <text x="370" y="289" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.5">NETWORK</text>
-  <text x="360" y="312" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Load Balancer</text>
+<rect x="486" y="338" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="486" y="336" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="500" y="350" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(507 357) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="544" y="371" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Load Balancer</text>
+<text x="500" y="404" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Network and traffic</text>
+<text x="500" y="421" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">load-balancer</text>
 </g><g>
-  <rect x="1900" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-  <circle cx="1912" cy="164" r="3" fill="#b45309"/>
-  <text x="1922" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#b45309" letter-spacing="0.5">IDENTITY</text>
-  <text x="1912" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Managed Identity</text>
+<rect x="2682" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2682" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2696" y="194" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(2703 201) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="2740" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Managed Identity</text>
+<text x="2696" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Access and secrets</text>
+<text x="2696" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">entra-id</text>
 </g><g>
-  <rect x="898" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-  <circle cx="910" cy="164" r="3" fill="#b45309"/>
-  <text x="920" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#b45309" letter-spacing="0.5">IDENTITY</text>
-  <text x="910" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Managed Identity</text>
+<rect x="1266" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1266" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1280" y="194" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(1287 201) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1324" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Managed Identity</text>
+<text x="1280" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Access and secrets</text>
+<text x="1280" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">entra-id</text>
 </g><g>
-  <rect x="1320" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-  <circle cx="1332" cy="42" r="3" fill="#047857"/>
-  <text x="1342" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.5">COMPUTE</text>
-  <text x="1332" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Containers</text>
+<rect x="1872" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1872" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1886" y="38" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1893 45) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1930" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Containers</text>
+<text x="1886" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Runs your code</text>
+<text x="1886" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">containers</text>
 </g><g>
-  <rect x="1762" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-  <circle cx="1774" cy="42" r="3" fill="#047857"/>
-  <text x="1784" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.5">COMPUTE</text>
-  <text x="1774" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Functions</text>
+<rect x="2498" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2498" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2512" y="38" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(2519 45) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="2556" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Functions</text>
+<text x="2512" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Runs your code</text>
+<text x="2512" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">functions</text>
 </g><g>
-  <rect x="888" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-  <circle cx="900" cy="42" r="3" fill="#047857"/>
-  <text x="910" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.5">COMPUTE</text>
-  <text x="900" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Kubernetes Cluster</text>
+<rect x="1256" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1256" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1270" y="38" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1277 45) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1314" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Kubernetes Cluster</text>
+<text x="1270" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Runs your code</text>
+<text x="1270" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">kubernetes</text>
 </g><g>
-  <rect x="456" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-  <circle cx="468" cy="42" r="3" fill="#047857"/>
-  <text x="478" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.5">COMPUTE</text>
-  <text x="468" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Virtual Machine</text>
+<rect x="640" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="640" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="654" y="38" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(661 45) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="698" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Virtual Machine</text>
+<text x="654" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Runs your code</text>
+<text x="654" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">virtual-machine</text>
 </g><g>
-  <rect x="1468" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <circle cx="1480" cy="164" r="3" fill="#7c3aed"/>
-  <text x="1490" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#7c3aed" letter-spacing="0.5">STORAGE</text>
-  <text x="1480" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">PostgreSQL</text>
+<rect x="2066" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2066" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2080" y="194" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(2087 201) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="2124" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">PostgreSQL</text>
+<text x="2080" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Stores data</text>
+<text x="2080" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">postgres</text>
 </g><g>
-  <rect x="24" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <circle cx="36" cy="42" r="3" fill="#7c3aed"/>
-  <text x="46" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#7c3aed" letter-spacing="0.5">STORAGE</text>
-  <text x="36" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Cache for Redis</text>
+<rect x="24" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="24" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="38" y="38" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(45 45) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="82" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Cache for Redis</text>
+<text x="38" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Stores data</text>
+<text x="38" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">redis-cache</text>
 </g><g>
-  <rect x="2116" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <circle cx="2128" cy="164" r="3" fill="#7c3aed"/>
-  <text x="2138" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#7c3aed" letter-spacing="0.5">STORAGE</text>
-  <text x="2128" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Object Storage</text>
+<rect x="2990" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2990" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="3004" y="194" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(3011 201) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="3048" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Object Storage</text>
+<text x="3004" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Stores data</text>
+<text x="3004" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">object-storage</text>
 </g><g>
-  <rect x="2332" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <circle cx="2344" cy="164" r="3" fill="#7c3aed"/>
-  <text x="2354" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#7c3aed" letter-spacing="0.5">STORAGE</text>
-  <text x="2344" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Object Storage</text>
+<rect x="3298" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="3298" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="3312" y="194" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(3319 201) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="3356" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Object Storage</text>
+<text x="3312" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Stores data</text>
+<text x="3312" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">object-storage</text>
 </g><g>
-  <rect x="1978" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-  <circle cx="1990" cy="42" r="3" fill="#047857"/>
-  <text x="2000" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.5">COMPUTE</text>
-  <text x="1990" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Static Site</text>
+<rect x="2806" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2806" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2820" y="38" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(2827 45) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="2864" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Static Site</text>
+<text x="2820" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Runs your code</text>
+<text x="2820" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">static-site</text>
 </g><g>
-  <rect x="1684" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-  <circle cx="1696" cy="164" r="3" fill="#2563eb"/>
-  <text x="1706" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.5">NETWORK</text>
-  <text x="1696" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Message Queue</text>
+<rect x="2374" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2374" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2388" y="194" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2395 201) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2432" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Message Queue</text>
+<text x="2388" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Network and traffic</text>
+<text x="2388" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">queue</text>
 </g><g>
-  <rect x="1252" y="146" width="172" height="62" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-  <circle cx="1264" cy="164" r="3" fill="#b45309"/>
-  <text x="1274" y="167" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#b45309" letter-spacing="0.5">IDENTITY</text>
-  <text x="1264" y="190" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Secret Store</text>
+<rect x="1758" y="182" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1758" y="180" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1772" y="194" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(1779 201) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1816" y="215" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Secret Store</text>
+<text x="1772" y="248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Access and secrets</text>
+<text x="1772" y="265" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">key-vault</text>
 </g><g>
-  <rect x="2194" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-  <circle cx="2206" cy="42" r="3" fill="#7c3aed"/>
-  <text x="2216" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#7c3aed" letter-spacing="0.5">STORAGE</text>
-  <text x="2206" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Data Warehouse</text>
+<rect x="3114" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="3114" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="3128" y="38" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(3135 45) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="3172" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Data Warehouse</text>
+<text x="3128" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Stores data</text>
+<text x="3128" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">data-warehouse</text>
 </g><g>
-  <rect x="2410" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
-  <circle cx="2422" cy="42" r="3" fill="#0e7490"/>
-  <text x="2432" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#0e7490" letter-spacing="0.5">OBSERVABILITY</text>
-  <text x="2422" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">Monitoring</text>
+<rect x="3422" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="3422" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="3436" y="38" width="32" height="32" rx="8" fill="#382331" stroke="#60344e" stroke-width="1"/><g transform="translate(3443 45) scale(0.75)" fill="none" stroke="#f472b6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></g>
+<text x="3480" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">Monitoring</text>
+<text x="3436" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Metrics and logs</text>
+<text x="3436" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">monitoring</text>
 </g><g>
-  <rect x="2626" y="24" width="172" height="62" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-  <circle cx="2638" cy="42" r="3" fill="#665e4f"/>
-  <text x="2648" y="45" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="600" fill="#665e4f" letter-spacing="0.5">EDGE</text>
-  <text x="2638" y="68" font-family="'JetBrains Mono',monospace" font-size="12" font-weight="700" fill="#211d16">google_pubsub_subscrip</text>
+<rect x="3730" y="26" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="3730" y="24" width="264" height="96" rx="10" fill="#141418" stroke="#e5a93b" stroke-width="1.5"/>
+<rect x="3744" y="38" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(3751 45) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="3788" y="59" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">google_pubsub_subscript…</text>
+<text x="3744" y="92" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Untranslated block</text>
+<text x="3744" y="109" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">external</text><g><title>This google_pubsub_subscription is not the one a plan writes for its queue, so it is drawn on its own: where it delivers (a push endpoint, a filter) is not read.</title><circle cx="3978" cy="40" r="8" fill="#e5a93b"/><text x="3978" y="44" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#0b0b0d">!</text></g>
 </g>
+<circle cx="1080" cy="120" r="2.5" fill="#6a6a76"/><circle cx="618" cy="180" r="2.5" fill="#6a6a76"/><circle cx="618" cy="276" r="2.5" fill="#6a6a76"/><circle cx="618" cy="336" r="2.5" fill="#6a6a76"/><circle cx="2004" cy="120" r="2.5" fill="#a1a1ad"/><circle cx="2814" cy="180" r="2.5" fill="#a1a1ad"/><circle cx="2004" cy="120" r="2.5" fill="#6a6a76"/><circle cx="2198" cy="180" r="2.5" fill="#6a6a76"/><circle cx="2004" cy="120" r="2.5" fill="#6a6a76"/><circle cx="2506" cy="180" r="2.5" fill="#6a6a76"/><circle cx="2004" cy="120" r="2.5" fill="#6a6a76"/><circle cx="1890" cy="180" r="2.5" fill="#6a6a76"/><circle cx="2004" cy="120" r="2.5" fill="#6a6a76"/><circle cx="936" cy="180" r="2.5" fill="#6a6a76"/><circle cx="2630" cy="120" r="2.5" fill="#6a6a76"/><circle cx="3430" cy="180" r="2.5" fill="#6a6a76"/><circle cx="2630" cy="120" r="2.5" fill="#a1a1ad"/><circle cx="1398" cy="180" r="2.5" fill="#a1a1ad"/><circle cx="2630" cy="120" r="2.5" fill="#6a6a76"/><circle cx="3122" cy="180" r="2.5" fill="#6a6a76"/><circle cx="2630" cy="120" r="2.5" fill="#6a6a76"/><circle cx="2506" cy="180" r="2.5" fill="#6a6a76"/><circle cx="1388" cy="120" r="2.5" fill="#6a6a76"/><circle cx="936" cy="180" r="2.5" fill="#6a6a76"/><circle cx="1388" cy="120" r="2.5" fill="#a1a1ad"/><circle cx="1398" cy="180" r="2.5" fill="#a1a1ad"/><circle cx="772" cy="120" r="2.5" fill="#6a6a76"/><circle cx="936" cy="180" r="2.5" fill="#6a6a76"/><circle cx="772" cy="120" r="2.5" fill="#a1a1ad"/><circle cx="1398" cy="180" r="2.5" fill="#a1a1ad"/><circle cx="156" cy="120" r="2.5" fill="#6a6a76"/><circle cx="936" cy="180" r="2.5" fill="#6a6a76"/><g><rect x="2700.8" y="156.1" width="58" height="18" rx="9" fill="#0b0b0d" stroke="#a1a1ad" stroke-width="1"/><text x="2729.8" y="168.6" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a1a1ad">runs as</text></g><g><rect x="1497.1" y="156.1" width="58" height="18" rx="9" fill="#0b0b0d" stroke="#a1a1ad" stroke-width="1"/><text x="1526.1" y="168.6" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a1a1ad">runs as</text></g><g><rect x="1368" y="156.1" width="58" height="18" rx="9" fill="#0b0b0d" stroke="#a1a1ad" stroke-width="1"/><text x="1397" y="168.6" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a1a1ad">runs as</text></g><g><rect x="1303.9" y="156.1" width="58" height="18" rx="9" fill="#0b0b0d" stroke="#a1a1ad" stroke-width="1"/><text x="1332.9" y="168.6" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a1a1ad">runs as</text></g>
 </svg>

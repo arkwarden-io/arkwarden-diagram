@@ -443,7 +443,7 @@ describe("drawing typed edges", () => {
     const svg = modelToSvg(model);
     assert.match(svg, />runs as</);
     assert.match(svg, />unscoped</);
-    assert.match(svg, /stroke="#b91c1c" stroke-width="2" stroke-dasharray="6 3"/);
+    assert.match(svg, /stroke="#ff6b7a" stroke-width="2" stroke-dasharray="6 3"/);
     assert.equal(modelToSvg(model), svg);
     const plain = modelToSvg({ ...model, edges: model.edges.map((e) => ({ id: e.id, source: e.source, target: e.target, origin: e.origin })) });
     assert.doesNotMatch(plain, /<text[^>]*>(runs as|unscoped)</);

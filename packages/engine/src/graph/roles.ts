@@ -1,0 +1,162 @@
+// Copyright 2026 Gabriel Ignat
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import type { GatewayKind, GraphCategory, PrincipalKind } from "./view.ts";
+
+/**
+ * The one line of plain English under a card's name: what the thing is for. The graph carries a resource type and a
+ * service id and nothing about what a resource does, so the words come from the service (the table below, this
+ * project's own wording) and fall back to the category. A card never says more than the type does: a database
+ * is "Managed database", never "Source of truth". A viewer that draws the layout itself calls {@link roleOf} with the
+ * `service`, `category`, `gateway` and `principal` of a layout node and gets the same words the SVG writes.
+ */
+
+const CATEGORY_ROLE: Readonly<Record<GraphCategory, string>> = {
+  network: "Network and traffic",
+  compute: "Runs your code",
+  storage: "Stores files and volumes",
+  identity: "Access and secrets",
+  data: "Managed data service",
+  other: "Supporting resource",
+};
+
+const SERVICE_ROLE: Readonly<Record<string, string>> = {
+  "terraform.module": "A call of a reusable module",
+  "terraform.group": "A group of resources",
+  "aws.vpc": "Private network",
+  "aws.securitygroup": "Firewall rules for a resource",
+  "aws.privatelink": "Private connection to a service",
+  "aws.transitgateway": "Hub joining networks",
+  "aws.vpn": "Encrypted link to a site",
+  "aws.directconnect": "Dedicated link to a site",
+  "aws.route53": "DNS names and routing",
+  "aws.cloudfront": "Content delivery network",
+  "aws.elb": "Spreads traffic over targets",
+  "aws.apigateway": "Front door for APIs",
+  "aws.waf": "Filters web requests",
+  "aws.ec2": "Virtual servers",
+  "aws.autoscaling": "Grows and shrinks a fleet",
+  "aws.lambda": "Functions without servers",
+  "aws.ecs": "Runs containers",
+  "aws.eks": "Managed Kubernetes",
+  "aws.s3": "Object storage",
+  "aws.ebs": "Block volumes for servers",
+  "aws.efs": "Shared file system",
+  "aws.ecr": "Container image registry",
+  "aws.backup": "Scheduled backups",
+  "aws.iam": "Who may do what",
+  "aws.kms": "Encryption keys",
+  "aws.secretsmanager": "Stores secrets",
+  "aws.acm": "TLS certificates",
+  "aws.cognito": "User sign-in",
+  "aws.rds": "Managed relational database",
+  "aws.dynamodb": "Key-value database",
+  "aws.elasticache": "In-memory cache",
+  "aws.redshift": "Data warehouse",
+  "aws.opensearch": "Search and analytics",
+  "aws.kinesis": "Streaming data",
+  "aws.msk": "Managed Kafka",
+  "aws.sns": "Publishes notifications",
+  "aws.sqs": "Message queue",
+  "aws.eventbridge": "Routes events",
+  "aws.cloudwatch": "Metrics, logs and alarms",
+  "aws.cloudtrail": "Audit log of API calls",
+  "aws.codepipeline": "Delivery pipeline",
+  "aws.codebuild": "Builds your code",
+  "gcp.compute": "Virtual machines",
+  "gcp.disk": "Block volumes for machines",
+  "gcp.vpc": "Private network",
+  "gcp.router": "Routes traffic between networks",
+  "gcp.nat": "Outbound internet for private hosts",
+  "gcp.loadbalancing": "Spreads traffic over backends",
+  "gcp.armor": "Filters web requests",
+  "gcp.dns": "DNS names and routing",
+  "gcp.cdn": "Content delivery network",
+  "gcp.gke": "Managed Kubernetes",
+  "gcp.run": "Runs containers",
+  "gcp.functions": "Functions without servers",
+  "gcp.appengine": "Managed app platform",
+  "gcp.storage": "Object storage",
+  "gcp.artifactregistry": "Container and package registry",
+  "gcp.iam": "Who may do what",
+  "gcp.kms": "Encryption keys",
+  "gcp.secretmanager": "Stores secrets",
+  "gcp.sql": "Managed relational database",
+  "gcp.bigquery": "Data warehouse",
+  "gcp.redis": "In-memory cache",
+  "gcp.spanner": "Global relational database",
+  "gcp.bigtable": "Wide-column database",
+  "gcp.firestore": "Document database",
+  "gcp.pubsub": "Messaging between services",
+  "gcp.monitoring": "Metrics and alerts",
+  "gcp.logging": "Collects logs",
+  "azure.vm": "Virtual machines",
+  "azure.aks": "Managed Kubernetes",
+  "azure.containerapps": "Runs containers",
+  "azure.appservice": "Hosts web apps",
+  "azure.functions": "Functions without servers",
+  "azure.vnet": "Private network",
+  "azure.nsg": "Firewall rules for a subnet",
+  "azure.nic": "Network card for a machine",
+  "azure.publicip": "Address reachable from the internet",
+  "azure.natgateway": "Outbound internet for private hosts",
+  "azure.lb": "Spreads traffic over backends",
+  "azure.appgateway": "Web traffic router and firewall",
+  "azure.firewall": "Filters network traffic",
+  "azure.frontdoor": "Global entry point and CDN",
+  "azure.dns": "DNS names and routing",
+  "azure.privatedns": "DNS inside the network",
+  "azure.privatelink": "Private connection to a service",
+  "azure.bastion": "Admin access without public IPs",
+  "azure.apim": "Front door for APIs",
+  "azure.storage": "Files, blobs and queues",
+  "azure.disk": "Block volumes for machines",
+  "azure.acr": "Container image registry",
+  "azure.keyvault": "Keys, secrets and certificates",
+  "azure.rbac": "Who may do what",
+  "azure.managedidentity": "Identity for a workload",
+  "azure.entra": "Directory and sign-in",
+  "azure.sql": "Managed relational database",
+  "azure.postgres": "Managed PostgreSQL",
+  "azure.mysql": "Managed MySQL",
+  "azure.cosmosdb": "Global document database",
+  "azure.redis": "In-memory cache",
+  "azure.eventhub": "Streaming data",
+  "azure.servicebus": "Message queue",
+  "azure.eventgrid": "Routes events",
+  "azure.resourcegroup": "Folder for related resources",
+  "azure.monitor": "Metrics and alerts",
+  "azure.loganalytics": "Collects and queries logs",
+};
+
+const GATEWAY_ROLE: Readonly<Record<GatewayKind, string>> = {
+  internet: "Door to the internet",
+  nat: "Outbound internet for private hosts",
+  vpn: "Encrypted link to a site",
+  transit: "Hub joining networks",
+  peering: "Link between two networks",
+  loadbalancer: "Spreads traffic over targets",
+  firewall: "Filters network traffic",
+  endpoint: "Private connection to a service",
+  interconnect: "Dedicated link to a site",
+  bastion: "Admin access without public IPs",
+  router: "Routes traffic between networks",
+};
+
+const PRINCIPAL_ROLE: Readonly<Record<PrincipalKind, string>> = {
+  account: "Everyone in an account",
+  role: "Role that can be assumed",
+  user: "A person's login",
+  group: "A group of users",
+  service_account: "Identity for a workload",
+  domain: "Everyone at a domain",
+  public: "Anyone on the internet",
+  other: "Another principal",
+};
+
+/** What a node is for, in a few plain words; always some, so a card is never one line shorter than its neighbour. */
+export function roleOf(node: { service: string; category: GraphCategory; gateway?: GatewayKind | undefined; principal?: PrincipalKind | undefined }): string {
+  if (node.principal !== undefined) return PRINCIPAL_ROLE[node.principal];
+  if (node.gateway !== undefined) return GATEWAY_ROLE[node.gateway];
+  return SERVICE_ROLE[node.service] ?? CATEGORY_ROLE[node.category];
+}

@@ -77,6 +77,15 @@ export function footerLines(view: GraphView): string[] {
   return lines;
 }
 
+/** Where the header's lines sit: the baseline of each, and the room they take above the picture (`top`). A title is large; a summary line under it or alone is small. */
+export function headerRows(view: GraphView): { ys: number[]; top: number } {
+  const lines = headerLines(view);
+  if (lines.length === 0) return { ys: [], top: 0 };
+  const titled = view.title !== undefined && view.title !== "";
+  const ys = lines.map((_, i) => (titled ? (i === 0 ? 32 : 32 + i * 24) : 24 + i * 18));
+  return { ys, top: (ys[ys.length - 1] ?? 0) + (titled ? 18 : 12) };
+}
+
 export function headerLines(view: GraphView): string[] {
   const lines: string[] = [];
   if (view.title) lines.push(view.title);

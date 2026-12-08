@@ -1,41 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="616" height="440" viewBox="0 0 616 440" role="img" aria-labelledby="tg-title tg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="556" viewBox="0 0 720 556" role="img" aria-labelledby="tg-title tg-desc">
 <title id="tg-title">Infrastructure graph</title>
 <desc id="tg-desc">3 resources in 3 groups, 2 references.</desc>
-<defs><marker id="tg-arrow-unchanged" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a8a090"/></marker><marker id="tg-arrow-added" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="tg-arrow-removed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker><marker id="tg-arrow-changed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker></defs>
-<rect width="616" height="440" fill="#faf8f4"/>
-<text x="24" y="24" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="400" fill="#665e4f">Resources +1 -0 ~0, references +2 -0</text>
-<g><rect x="24" y="48" width="568" height="296" rx="12" fill="#f6f3ec" stroke="#cfc7b4" stroke-width="1.25"/>
-<text x="36" y="63" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#665e4f">AWS account 123456789012</text>
+<defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#24242b"/></pattern></defs>
+<rect width="720" height="556" fill="#0b0b0d"/>
+<rect width="720" height="556" fill="url(#tg-grid)"/>
+<text x="24" y="24" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#8d8d99">Resources +1 -0 ~0, references +2 -0</text>
+<g><rect x="24" y="60" width="672" height="400" rx="16" fill="#0e0e11" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(40 70) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="60" y="81" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">AWS account 123456789012</text>
 </g>
-<g><rect x="38" y="84" width="540" height="246" rx="12" fill="#f1ede2" stroke="#c9bfa6" stroke-width="1.25" stroke-dasharray="2 3"/>
-<text x="50" y="99" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#665e4f">environment prod</text>
+<g><rect x="42" y="110" width="636" height="332" rx="16" fill="#111114" stroke="#33333b" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(58 120) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></g><text x="78" y="131" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">environment prod</text>
 </g>
-<g><rect x="312" y="120" width="252" height="112" rx="12" fill="#efe9da" stroke="#c4baa0" stroke-width="1.25" stroke-dasharray="6 4"/>
-<text x="324" y="135" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#665e4f">module terraform-aws-modules…</text>
+<g><rect x="360" y="160" width="300" height="164" rx="16" fill="#141418" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(376 170) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="396" y="181" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/vpc…</text>
 </g>
-<path d="M 164 254 L 438 218" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#tg-arrow-added)"/>
-<path d="M 164 182 Q 164 218 164 236 L 164 254" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#tg-arrow-added)"/>
+<path d="M 192 328 L 510 306" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"/>
+<path d="M 192 256 Q 192 292 192 310 L 192 328" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"/>
 <g><title>aws_db_instance db-prod, region eu-west-1, added</title>
-<rect x="52" y="254" width="224" height="62" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
-<rect x="52" y="264" width="4" height="42" rx="2" fill="#be185d"/>
-<text x="66" y="278" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#be185d" letter-spacing="0.3">aws_db_instance</text>
-<text x="66" y="300" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">db-prod</text><g transform="translate(240 282)" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g><circle cx="52" cy="254" r="8" fill="#15803d"/><text x="52" y="258" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#ffffff">+</text>
+<rect x="60" y="330" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="60" y="328" width="264" height="96" rx="10" fill="#10241b" stroke="#3ecf8e" stroke-width="1"/>
+<rect x="74" y="342" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(81 349) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="118" y="363" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">db-prod</text>
+<text x="74" y="396" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed relational database</text>
+<text x="74" y="413" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_db_instance</text><circle cx="60" cy="328" r="8" fill="#3ecf8e"/><text x="60" y="332" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" fill="#0b0b0d">+</text>
 </g>
-<g opacity="0.55"><title>aws_ecs_service svc-prod, region eu-west-1, context</title>
-<rect x="52" y="120" width="224" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-<rect x="52" y="130" width="4" height="42" rx="2" fill="#047857"/>
-<text x="66" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.3">aws_ecs_service</text>
-<text x="66" y="166" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">svc-prod</text><g transform="translate(240 148)" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></g>
+<g opacity="0.65"><title>aws_ecs_service svc-prod, region eu-west-1, context</title>
+<rect x="60" y="162" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="60" y="160" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="74" y="174" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(81 181) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="118" y="195" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">svc-prod</text>
+<text x="74" y="228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Runs containers</text>
+<text x="74" y="245" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_ecs_service</text>
 </g>
-<g opacity="0.55"><title>aws_subnet subnet-prod, region eu-west-1, context</title>
-<rect x="326" y="156" width="224" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-<rect x="326" y="166" width="4" height="42" rx="2" fill="#2563eb"/>
-<text x="340" y="180" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.3">aws_subnet</text>
-<text x="340" y="202" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">subnet-prod</text><g transform="translate(514 184)" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5M12 12l-5.2 5M12 12l5.2 5"/></g>
+<g opacity="0.65"><title>aws_subnet subnet-prod, region eu-west-1, context</title>
+<rect x="378" y="212" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="378" y="210" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="392" y="224" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(399 231) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="436" y="245" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">subnet-prod</text>
+<text x="392" y="278" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
+<text x="392" y="295" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_subnet</text>
 </g>
-<text x="24" y="384" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#665e4f">Delta view: what changed, and the resources one reference away from it.</text>
-<text x="24" y="400" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#665e4f">2 glue resources hidden: aws_iam_role_policy_attachment x2.</text>
-<rect x="24" y="415" width="10" height="10" rx="2" fill="#15803d"/><text x="39" y="424" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#665e4f">+ added</text>
-<rect x="96.4" y="415" width="10" height="10" rx="2" fill="#b91c1c"/><text x="111.4" y="424" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#665e4f">- removed</text>
-<rect x="181.2" y="415" width="10" height="10" rx="2" fill="#b45309"/><text x="196.2" y="424" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#665e4f">~ changed</text>
+<circle cx="192" cy="328" r="2.5" fill="#3ecf8e"/>
+<circle cx="510" cy="306" r="2.5" fill="#3ecf8e"/>
+<circle cx="192" cy="256" r="2.5" fill="#3ecf8e"/>
+<circle cx="192" cy="328" r="2.5" fill="#3ecf8e"/>
+<text x="24" y="500" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">Delta view: what changed, and the resources one reference away from it.</text>
+<text x="24" y="516" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">2 glue resources hidden: aws_iam_role_policy_attachment x2.</text>
+<rect x="24" y="531" width="10" height="10" rx="3" fill="#3ecf8e"/><text x="40" y="540" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">+ added</text>
+<rect x="98" y="531" width="10" height="10" rx="3" fill="#f26d6d"/><text x="114" y="540" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">- removed</text>
+<rect x="184" y="531" width="10" height="10" rx="3" fill="#e5a93b"/><text x="200" y="540" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">~ changed</text>
 </svg>

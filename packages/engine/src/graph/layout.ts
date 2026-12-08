@@ -3,7 +3,7 @@
 
 import dagre from "dagre";
 
-import { NODE_HEIGHT } from "../layout.ts";
+import { CARD_HEIGHT as THEME_CARD_HEIGHT, CARD_WIDTH as THEME_CARD_WIDTH } from "../theme.ts";
 import type { GraphView } from "./view.ts";
 
 /**
@@ -46,19 +46,19 @@ export const DEFAULT_ASPECT = 1.6;
 export const MIN_ASPECT = 0.5;
 export const MAX_ASPECT = 4;
 
-/** The width and height of a resource's card: room for 36 characters of its type and 24 of its name. */
-const CARD_WIDTH = 224;
-const CARD_HEIGHT = NODE_HEIGHT;
-/** A summary card of the Overview level has a row of counts under its name. */
-const SUMMARY_CARD_HEIGHT = 84;
+/** The width and height of a resource's card (the theme's): room for 36 characters of its type and 24 of its name. */
+const CARD_WIDTH = THEME_CARD_WIDTH;
+const CARD_HEIGHT = THEME_CARD_HEIGHT;
+/** A summary card of the Overview level has a hairline and a row of counts under its name. */
+const SUMMARY_CARD_HEIGHT = 108;
 
 const MARGIN = 24;
 /** The room inside a VPC or subnet box with nothing placed in it. */
 const EMPTY_BOX_WIDTH = 140;
 const EMPTY_BOX_HEIGHT = 8;
 /** Room above the first thing in a box, for its label. */
-export const HEADER = 22;
-const PAD = 14;
+export const HEADER = 32;
+const PAD = 18;
 const NODE_GAP = 40;
 const RANK_GAP = 72;
 /** Between two blocks of a box, in a row and between rows: room for a line to run in. */
@@ -360,8 +360,8 @@ export function layoutGraph(view: GraphView, top = 0, options: LayoutOptions = {
     if (blocks.length === 0 && edgeRow === undefined) {
       // A VPC or a subnet with nothing placed in it is still drawn: it is a box for a resource, not only a place for others.
       if (!resourceBoxes.has(id)) return undefined;
-      // Wide enough for its heading (about 6.6 pixels a character, and room for a findings marker).
-      const heading = Math.ceil((view.groups.find((g) => g.id === id)?.label.length ?? 0) * 6.6 + 56);
+      // Wide enough for its heading (about 6.6 pixels a character, the mark before it, and room for a findings marker).
+      const heading = Math.ceil((view.groups.find((g) => g.id === id)?.label.length ?? 0) * 6.6 + 76);
       const empty: Block = { ...emptyPlaced(), width: Math.max(2 * PAD + EMPTY_BOX_WIDTH, heading), height: 2 * PAD + HEADER + EMPTY_BOX_HEIGHT };
       empty.groups.set(id, { x: 0, y: 0, width: empty.width, height: empty.height });
       return empty;

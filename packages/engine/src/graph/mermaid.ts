@@ -3,7 +3,6 @@
 
 import { edgeWords } from "./edge-kinds.ts";
 import { kindOf } from "./layout-view.ts";
-import { ACCESS_STYLE } from "./svg.ts";
 import { type EdgeStatus, type GraphStatus, type GraphView, isAccessKind, type ViewEdge, type ViewGroup, type ViewNode } from "./view.ts";
 
 /**
@@ -32,6 +31,13 @@ const CLASS_STYLE: Record<string, string> = {
   low: "stroke:#a16207,stroke-width:3px",
   info: "stroke:#475569,stroke-width:3px",
 };
+
+/** The colour and width of an access line in Mermaid: GitHub draws the flowchart on a page of either colour, so these stay the mid-tone colours that hold on both, not the dark theme's. */
+const ACCESS_STYLE = {
+  "can-assume": { stroke: "#6d28d9", width: 2 },
+  "can-read": { stroke: "#0e7490", width: 2 },
+  "can-write": { stroke: "#c2410c", width: 2.5 },
+} as const;
 
 const LINK: Record<EdgeStatus, { arrow: string; style?: string }> = {
   unchanged: { arrow: "-->" },

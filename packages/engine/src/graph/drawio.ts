@@ -6,8 +6,9 @@ import { edgeWords } from "./edge-kinds.ts";
 import { type Box, layoutGraph, type LayoutOptions } from "./layout.ts";
 import { kindOf } from "./layout-view.ts";
 import { GRAPH_CATEGORIES } from "./services.ts";
-import { CATEGORY_COLOUR, edgeLine, GROUP_STYLE, INK, MUTED, STATUS_STYLE } from "./svg.ts";
-import { CARD_KIND_CHARS, CARD_LABEL_CHARS, clipMiddle, footerLines, headerLines } from "./text.ts";
+import { BORDER, CANVAS, TEXT, TEXT_MUTED, TEXT_ROLE } from "../theme.ts";
+import { edgeLine, GROUP_STYLE, STATUS_STYLE } from "./svg.ts";
+import { CARD_KIND_CHARS, CARD_LABEL_CHARS, clipMiddle, footerLines, headerLines, headerRows } from "./text.ts";
 import type { GraphView, ViewGroup, ViewNode } from "./view.ts";
 
 /**
@@ -78,7 +79,7 @@ function groupCell(group: ViewGroup, box: Box, parent: Box | undefined): string 
   const dash = status.dash ?? plainDash;
   const css = style({
     rounded: 1,
-    arcSize: 6,
+    arcSize: 8,
     whiteSpace: "wrap",
     container: 1,
     collapsible: 0,
@@ -89,7 +90,7 @@ function groupCell(group: ViewGroup, box: Box, parent: Box | undefined): string 
     spacingTop: 2,
     fontSize: 11,
     fontStyle: 1,
-    fontColor: MUTED,
+    fontColor: TEXT_MUTED,
     fillColor: status.stroke ? status.fill : plainFill,
     strokeColor: status.stroke ?? plainStroke,
     dashed: dash ? 1 : undefined,
@@ -103,17 +104,17 @@ function nodeCell(node: ViewNode, box: Box, parent: Box): string {
   const icon = iconStyleOf(node);
   const css = style({
     rounded: 1,
-    arcSize: 12,
+    arcSize: 10,
     whiteSpace: "wrap",
     align: "left",
     verticalAlign: "middle",
     spacingLeft: icon === undefined ? 12 : ICON_SIZE + 20,
     fontSize: icon === undefined ? 11 : 10,
     fontStyle: node.status === "removed" ? 9 : 1,
-    fontColor: node.status === "removed" ? MUTED : INK,
+    fontColor: node.status === "removed" ? TEXT_ROLE : TEXT,
     fillColor: status.fill,
-    strokeColor: status.stroke ?? CATEGORY_COLOUR[node.category],
-    strokeWidth: 1.5,
+    strokeColor: status.stroke ?? BORDER,
+    strokeWidth: 1,
     dashed: status.dash ? 1 : undefined,
     dashPattern: status.dash,
     opacity: node.status === "context" ? 55 : undefined,
@@ -131,7 +132,7 @@ function textCell(id: string, text: string, x: number, y: number, width: number,
     whiteSpace: "wrap",
     fontSize: emphasis ? 14 : 10,
     fontStyle: emphasis ? 1 : 0,
-    fontColor: emphasis ? INK : MUTED,
+    fontColor: emphasis ? TEXT : TEXT_MUTED,
     strokeColor: "none",
     fillColor: "none",
   });
@@ -140,7 +141,7 @@ function textCell(id: string, text: string, x: number, y: number, width: number,
 
 export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}): string {
   const head = headerLines(view);
-  const top = head.length * 18 + (head.length > 0 ? 6 : 0);
+  const top = headerRows(view).top;
   const layout = view.nodes.length === 0 ? undefined : layoutGraph(view, top, options);
   const foot = footerLines(view);
   const width = Math.ceil(Math.max(layout?.width ?? 0, 360)) - 48;
@@ -168,13 +169,17 @@ export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}):
       const words = [edgeWords(edge.kind, edge.confidence), edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
       const css = style({
         curved: 1,
-        endArrow: "block",
+        startArrow: "oval",
+        startFill: 1,
+        startSize: 4,
+        endArrow: "oval",
         endFill: 1,
+        endSize: 4,
         strokeColor: line.stroke,
         strokeWidth: line.width,
         dashed: line.dash ? 1 : undefined,
         dashPattern: line.dash,
-        ...(words !== "" && { fontSize: 10, fontStyle: 1, fontColor: INK, labelBackgroundColor: "#faf8f4" }),
+        ...(words !== "" && { fontSize: 10, fontStyle: 1, fontColor: TEXT_ROLE, labelBackgroundColor: CANVAS }),
       });
       const waypoints = (layout.edges[i] ?? []).slice(1, -1);
       const points = waypoints.length === 0 ? "" : `<Array as="points">${waypoints.map((p) => `<mxPoint x="${p.x}" y="${p.y}"/>`).join("")}</Array>`;
@@ -192,7 +197,7 @@ export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}):
   return [
     `<mxfile>`,
     `  <diagram id="diagram-graph" name="${attr(name)}">`,
-    `    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">`,
+    `    <mxGraphModel dx="0" dy="0" background="${CANVAS}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">`,
     `      <root>`,
     `        <mxCell id="0"/>`,
     `        <mxCell id="1" parent="0"/>`,

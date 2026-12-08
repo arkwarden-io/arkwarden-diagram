@@ -55,6 +55,7 @@ surface) and ships TypeScript source. The CLI and the Action import it in-proces
   `tests/helpers/receipt.ts` binds a test `Signer` the way a host would. The engine has its own
   `tsc` project (`typecheck:engine`: Node only, no DOM).
 
+- **One dark look** (`theme.ts`). Colours, fonts, radii and the card size live there and in no renderer: `draw.ts` (canvas, card, pill) and `graph/svg.ts`, `diagram-svg.ts` and `graph/drawio.ts` read them. `tests/theme.test.ts` holds every text colour to 4.5 to 1 on the surfaces, so a new colour goes through it. Never draw a status the data does not hold (no "running" dot) and keep line style, not colour alone, for edge kinds. Mermaid is the exception: it keeps mid-tone colours of its own.
 - **Typed edges** (`iam.ts`, read by `parse.ts`). An edge may carry `access`: `runs-as` (a workload to the role or identity in
   its `role`, `task_role_arn`, `iam_instance_profile` or `identity_ids`), `read`/`write`/`admin` (an identity to a drawn resource its
   policy or role assignment names, by the strongest action or role there) or `unscoped` (to the conceptual `any-resource` node:

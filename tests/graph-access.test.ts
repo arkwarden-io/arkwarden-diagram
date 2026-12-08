@@ -347,15 +347,17 @@ describe("drawing access lines", () => {
 
   it("draws each kind in a colour of its own, with its words, and an inferred line dashed", () => {
     const svg = renderGraphSvg(view);
-    for (const [kind, colour] of [["can-assume", "#6d28d9"], ["can-read", "#0e7490"], ["can-write", "#c2410c"]] as const) {
-      assert.match(svg, new RegExp(`<marker id="tg-arrow-${kind}"[^>]*><path[^>]*fill="${colour}"`));
-      assert.match(svg, new RegExp(`stroke="${colour}"[^>]*marker-end="url\\(#tg-arrow-${kind}\\)"`));
+    for (const colour of ["#a78bfa", "#5eb6f5", "#e8915c"]) {
+      assert.match(svg, new RegExp(`<path d="[^"]*" fill="none" stroke="${colour}"`), "the line");
+      assert.match(svg, new RegExp(`<circle [^>]*r="2.5" fill="${colour}"/>`), "its round ends");
     }
+    assert.match(svg, /stroke="#a78bfa" stroke-width="2" stroke-dasharray="1.5 4.5"/, "assuming is dotted");
+    assert.match(svg, /stroke="#e8915c" stroke-width="2.75" stroke-linecap/, "writing is the thickest line, in the brand accent lifted to read on the dark");
     assert.match(svg, />can assume</);
     assert.match(svg, />can read</);
     assert.match(svg, />can write</);
     assert.match(svg, />can read \(inferred\)</, "what the dashes say is said in words too");
-    const dashed = [...svg.matchAll(/<path d="[^"]*" fill="none" stroke="#0e7490" stroke-width="2" stroke-dasharray="6 4" marker-end/g)];
+    const dashed = [...svg.matchAll(/<path d="[^"]*" fill="none" stroke="#5eb6f5" stroke-width="1.75" stroke-dasharray="6 4" stroke-linecap/g)];
     assert.equal(dashed.length, 1, "only the inferred line is dashed");
     assert.match(svg, />dashed: inferred</);
     assert.match(svg, /<title>can read, iam_lens_public<\/title>/);
@@ -365,16 +367,16 @@ describe("drawing access lines", () => {
   it("keeps a comparison readable: an added access line is green, a removed one red and dashed", () => {
     const base = parseGraphDocument(document([...resources, ...principals], [...references, ...access.slice(0, 3)]));
     const added = renderGraphSvg(sec(rich, { base }));
-    assert.match(added, /stroke="#15803d" stroke-width="2" marker-end="url\(#tg-arrow-added\)"/);
+    assert.match(added, /stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"\/>/);
     const removed = renderGraphSvg(sec(base, { base: rich }));
-    assert.match(removed, /stroke="#b91c1c" stroke-width="2" stroke-dasharray="5 4" marker-end="url\(#tg-arrow-removed\)"/);
+    assert.match(removed, /stroke="#f26d6d" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"\/>/);
   });
 
   it("writes the words and the colour in the draw.io file, dashed when inferred", () => {
     const xml = renderGraphDrawio(view);
-    assert.match(xml, /value="can assume"[^>]*strokeColor=#6d28d9/);
-    assert.match(xml, /value="can write"[^>]*strokeColor=#c2410c;strokeWidth=2.5/);
-    assert.match(xml, /value="can read \(inferred\)"[^>]*strokeColor=#0e7490;strokeWidth=2;dashed=1;dashPattern=6 4/);
+    assert.match(xml, /value="can assume"[^>]*strokeColor=#a78bfa/);
+    assert.match(xml, /value="can write"[^>]*strokeColor=#e8915c;strokeWidth=2.75/);
+    assert.match(xml, /value="can read \(inferred\)"[^>]*strokeColor=#5eb6f5;strokeWidth=1.75;dashed=1;dashPattern=6 4/);
     assert.match(xml, /principal · public/);
   });
 
@@ -395,6 +397,6 @@ describe("drawing access lines", () => {
       assert.equal(renderGraphMermaid(a), renderGraphMermaid(b));
     }
     const quiet = renderGraphSvg(sec(plain));
-    assert.ok(!/tg-arrow-can-|dashed: inferred|principal/.test(quiet));
+    assert.ok(!/<path d="M[^"]*" fill="none" stroke="#(a78bfa|5eb6f5|e8915c)"|dashed: inferred|principal/.test(quiet));
   });
 });

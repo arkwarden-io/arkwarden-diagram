@@ -40,6 +40,7 @@
     "./receipt-schema": "./src/receipt-schema.ts",
     "./samples": "./src/samples.ts",
     "./templates": "./src/templates.ts",
+    "./theme": "./src/theme.ts",
     "./terraform": "./src/terraform.ts",
     "./translate": "./src/translate.ts",
     "./verify": "./src/verify.ts",

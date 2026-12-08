@@ -80,9 +80,9 @@ describe("renderGraphDrawio", () => {
       return m?.slice(1).map(Number) as [number, number, number, number];
     };
     const [nx, ny, nw, nh] = box("n0");
-    assert.deepEqual([nw, nh], [224, 62]);
-    // The container is padded 14 around its cards and has 22 for its heading above them.
-    assert.ok(nx >= 14 && ny >= 36, `card at ${nx},${ny}`);
+    assert.deepEqual([nw, nh], [264, 96]);
+    // The container is padded 18 around its cards and has 32 for its heading above them.
+    assert.ok(nx >= 18 && ny >= 50, `card at ${nx},${ny}`);
   });
 
   it("gives the same bytes for the same view, and every reference lands on a cell", () => {

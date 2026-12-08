@@ -3,6 +3,8 @@
 
 import { z } from "zod";
 
+import { ACCENT_LINE, CATEGORY_TINT } from "./theme.ts";
+
 /**
  * The internal model — the single auditable representation every mode flows
  * through. Chat, diagram and Terraform are three projections of this one shape,
@@ -88,11 +90,11 @@ export type EdgeAccess = (typeof EDGE_ACCESS)[number];
 /** How each access type is worded and coloured wherever an edge is drawn. `unscoped` and `admin`
  *  share a colour; the wording (and `dash`, where the renderer draws one) tells them apart. */
 export const EDGE_ACCESS_META: Record<EdgeAccess, { label: string; phrase: string; color: string; dash?: string }> = {
-  "runs-as": { label: "runs as", phrase: "runs as", color: "#665e4f", dash: "4 3" },
-  read: { label: "read", phrase: "can read", color: "#2563eb" },
-  write: { label: "write", phrase: "can write to", color: "#b45309" },
-  admin: { label: "admin", phrase: "has admin access to", color: "#b91c1c" },
-  unscoped: { label: "unscoped", phrase: "has unscoped access to", color: "#b91c1c", dash: "6 3" },
+  "runs-as": { label: "runs as", phrase: "runs as", color: "#a1a1ad", dash: "2 4" },
+  read: { label: "read", phrase: "can read", color: "#6aa8ff" },
+  write: { label: "write", phrase: "can write to", color: ACCENT_LINE },
+  admin: { label: "admin", phrase: "has admin access to", color: "#ff6b7a" },
+  unscoped: { label: "unscoped", phrase: "has unscoped access to", color: "#ff6b7a", dash: "6 3" },
 };
 
 /** The word an edge's access type is drawn with: the type, "conditional" when its grant is behind a condition, and the level some grant gives without one. Fixed wording, never text from the file. */
@@ -165,49 +167,49 @@ export const modelDocumentSchema = infraModelSchema.extend({
 
 export const EMPTY_MODEL: InfraModel = { nodes: [], edges: [], topology: "derived" };
 
-/** Category presentation — colours match the node-category legend in globals.css. */
+/** Category presentation: `color` is the category's tint in the theme (the icon tile and the legend); the Tailwind class names are the web app's own. */
 export const CATEGORY_META: Record<
   NodeCategory,
   { label: string; color: string; text: string; bg: string; border: string }
 > = {
   compute: {
     label: "Compute",
-    color: "#047857",
+    color: CATEGORY_TINT.compute,
     text: "text-cat-compute",
     bg: "bg-cat-compute-bg",
     border: "border-cat-compute",
   },
   network: {
     label: "Network",
-    color: "#2563eb",
+    color: CATEGORY_TINT.network,
     text: "text-cat-network",
     bg: "bg-cat-network-bg",
     border: "border-cat-network",
   },
   storage: {
     label: "Storage",
-    color: "#7c3aed",
+    color: CATEGORY_TINT.storage,
     text: "text-cat-storage",
     bg: "bg-cat-storage-bg",
     border: "border-cat-storage",
   },
   identity: {
     label: "Identity",
-    color: "#b45309",
+    color: CATEGORY_TINT.identity,
     text: "text-cat-security",
     bg: "bg-cat-security-bg",
     border: "border-cat-security",
   },
   observability: {
     label: "Observability",
-    color: "#0e7490",
+    color: CATEGORY_TINT.observability,
     text: "text-cat-observability",
     bg: "bg-cat-observability-bg",
     border: "border-cat-observability",
   },
   edge: {
     label: "Edge",
-    color: "#665e4f",
+    color: CATEGORY_TINT.edge,
     text: "text-cat-neutral",
     bg: "bg-cat-neutral-bg",
     border: "border-cat-neutral",
