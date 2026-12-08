@@ -10,7 +10,7 @@ import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 
 // Plain .mjs ops script helpers, deliberately untyped like their peers in scripts/.
-import { newestOnLine, renderModuleFile, renderProviderFile } from "../scripts/lib/pins.mjs";
+import { isHeldPin, newestOnLine, renderModuleFile, renderProviderFile } from "../scripts/lib/pins.mjs";
 
 // REUSE-IgnoreStart: the generated header, as text, not this file's licence.
 const HEADER = "// Copyright 2026 Gabriel Ignat\n// SPDX-License-Identifier: AGPL-3.0-only\n\n";
@@ -67,6 +67,15 @@ describe("generated source files", () => {
       const committed = await readFile(new URL(`../packages/engine/src/${name}`, import.meta.url), "utf8");
       assert.ok(committed.startsWith(HEADER), `${name} lost its header`);
       assert.ok(render("2026-01-01", []).startsWith(HEADER));
+    }
+  });
+});
+
+describe("isHeldPin", () => {
+  it("holds an exact version and nothing else", () => {
+    assert.equal(isHeldPin("6.75.0"), true);
+    for (const range of ["~> 6.75", ">= 6.75.0", "6.75", "~> 6.75.0", "6.75.0-beta.1", ""]) {
+      assert.equal(isHeldPin(range), false, range);
     }
   });
 });

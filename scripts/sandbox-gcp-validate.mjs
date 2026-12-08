@@ -61,9 +61,9 @@ export const PLAN_IDS = ["gcp-data", "gcp-platform", "gcp-site", "gcp-serverless
 
 /** The providers a plan may require, by name: the exact `source` and `version` strings, and no others. */
 export const ALLOWED_PROVIDERS = {
-  google: { source: "hashicorp/google", version: "~> 8.12" },
-  "google-beta": { source: "hashicorp/google-beta", version: "~> 8.12" },
-  archive: { source: "hashicorp/archive", version: "~> 2.8" },
+  google: { source: "hashicorp/google", version: "8.12.0" },
+  "google-beta": { source: "hashicorp/google-beta", version: "8.12.0" },
+  archive: { source: "hashicorp/archive", version: "2.8.1" },
 };
 
 /**

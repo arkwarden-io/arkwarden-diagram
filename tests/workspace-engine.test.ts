@@ -129,7 +129,7 @@ describe("emitTerraform", () => {
   it("pins the provider version from the generated version file, not a literal", () => {
     const { model } = composeFromPrompt(WEB_PROMPT);
     const out = emitTerraform(model, "azure");
-    assert.match(out.providerVersion, /^~> \d+\.\d+$/);
+    assert.match(out.providerVersion, /^\d+\.\d+\.\d+$/);
     assert.ok(out.files[0]?.content.includes(`version = "${out.providerVersion}"`));
   });
 
