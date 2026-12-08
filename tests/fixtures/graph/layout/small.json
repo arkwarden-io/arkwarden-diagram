@@ -6,8 +6,8 @@
   "view": "default",
   "focus": null,
   "compared": false,
-  "width": 848,
-  "height": 526,
+  "width": 904,
+  "height": 508,
   "top": 0,
   "cut": null,
   "header": [],
@@ -28,25 +28,25 @@
       },
       "x": 24,
       "y": 24,
-      "width": 800,
-      "height": 478
+      "width": 856,
+      "height": 460
     },
     {
       "id": "g1",
       "kind": "module",
       "label": "module terraform-aws-modules/vpc/aws",
       "detail": "5.13.0",
-      "heading": "module terraform-aws-modules/vpc/aws 5.13.0",
+      "heading": "module terraform-aws-modules/…",
       "parent": "g0",
       "status": "unchanged",
       "badges": {
         "change": null,
         "findings": null
       },
-      "x": 298,
-      "y": 60,
-      "width": 512,
-      "height": 246
+      "x": 38,
+      "y": 66,
+      "width": 276,
+      "height": 404
     }
   ],
   "nodes": [
@@ -63,10 +63,10 @@
         "change": null,
         "findings": null
       },
-      "x": 572,
-      "y": 96,
-      "width": 224,
-      "height": 62
+      "x": 52,
+      "y": 368,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n1",
@@ -81,10 +81,10 @@
         "change": null,
         "findings": null
       },
-      "x": 38,
-      "y": 426,
-      "width": 224,
-      "height": 62
+      "x": 342,
+      "y": 354,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n2",
@@ -99,10 +99,10 @@
         "change": null,
         "findings": null
       },
-      "x": 38,
-      "y": 194,
-      "width": 224,
-      "height": 62
+      "x": 342,
+      "y": 210,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n3",
@@ -118,10 +118,10 @@
         "change": null,
         "findings": null
       },
-      "x": 38,
-      "y": 60,
-      "width": 224,
-      "height": 62
+      "x": 480,
+      "y": 66,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n4",
@@ -137,10 +137,10 @@
         "change": null,
         "findings": null
       },
-      "x": 38,
-      "y": 292,
-      "width": 224,
-      "height": 62
+      "x": 618,
+      "y": 210,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n5",
@@ -156,10 +156,10 @@
         "change": null,
         "findings": null
       },
-      "x": 312,
-      "y": 96,
-      "width": 224,
-      "height": 62
+      "x": 52,
+      "y": 108,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n6",
@@ -175,10 +175,10 @@
         "change": null,
         "findings": null
       },
-      "x": 312,
-      "y": 230,
-      "width": 224,
-      "height": 62
+      "x": 52,
+      "y": 252,
+      "width": 248,
+      "height": 88
     }
   ],
   "edges": [
@@ -191,12 +191,12 @@
       "count": 1,
       "points": [
         {
-          "x": 150,
-          "y": 256
+          "x": 464,
+          "y": 298
         },
         {
-          "x": 150,
-          "y": 426
+          "x": 464,
+          "y": 354
         }
       ]
     },
@@ -209,20 +209,28 @@
       "count": 1,
       "points": [
         {
-          "x": 150,
-          "y": 60
+          "x": 480,
+          "y": 128
         },
         {
-          "x": 150,
-          "y": 48
+          "x": 312,
+          "y": 128
         },
         {
-          "x": 684,
-          "y": 48
-        },
-        {
-          "x": 684,
+          "x": 312,
           "y": 96
+        },
+        {
+          "x": 40,
+          "y": 96
+        },
+        {
+          "x": 40,
+          "y": 384
+        },
+        {
+          "x": 52,
+          "y": 384
         }
       ]
     },
@@ -235,12 +243,12 @@
       "count": 1,
       "points": [
         {
-          "x": 150,
-          "y": 122
+          "x": 576,
+          "y": 154
         },
         {
-          "x": 150,
-          "y": 194
+          "x": 576,
+          "y": 210
         }
       ]
     },
@@ -253,12 +261,12 @@
       "count": 1,
       "points": [
         {
-          "x": 150,
-          "y": 122
+          "x": 632,
+          "y": 154
         },
         {
-          "x": 150,
-          "y": 292
+          "x": 632,
+          "y": 210
         }
       ]
     },
@@ -271,20 +279,12 @@
       "count": 1,
       "points": [
         {
-          "x": 262,
-          "y": 91
+          "x": 480,
+          "y": 128
         },
         {
-          "x": 287,
-          "y": 91
-        },
-        {
-          "x": 287,
-          "y": 127
-        },
-        {
-          "x": 312,
-          "y": 127
+          "x": 300,
+          "y": 128
         }
       ]
     },
@@ -297,12 +297,24 @@
       "count": 1,
       "points": [
         {
-          "x": 150,
-          "y": 292
+          "x": 632,
+          "y": 298
         },
         {
-          "x": 424,
-          "y": 292
+          "x": 632,
+          "y": 448
+        },
+        {
+          "x": 312,
+          "y": 448
+        },
+        {
+          "x": 312,
+          "y": 320
+        },
+        {
+          "x": 300,
+          "y": 320
         }
       ]
     },
@@ -315,16 +327,12 @@
       "count": 1,
       "points": [
         {
-          "x": 424,
-          "y": 158
+          "x": 176,
+          "y": 196
         },
         {
-          "x": 424,
-          "y": 194
-        },
-        {
-          "x": 424,
-          "y": 230
+          "x": 176,
+          "y": 252
         }
       ]
     }

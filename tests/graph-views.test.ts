@@ -542,7 +542,7 @@ describe("view: security", () => {
       assert.equal((svg.match(/stroke-width="3" opacity="0.3"/g) ?? []).length, 2, "a halo on each card with findings");
       assert.match(svg, /Security: 6 identity and security resources and 5 next to them \(fainter\); \d+ other resources not drawn, with 1 finding on them/);
       assert.equal((renderGraphSvg(view).match(/stroke-width="3" opacity="0.3"/g) ?? []).length, 0);
-      assert.equal((svg.match(/opacity="0.6"/g) ?? []).length, 5, "the cards that are only next to a subject are fainter");
+      assert.equal((svg.match(/opacity="0.72"/g) ?? []).length, 5, "the cards that are only next to a subject are fainter");
       const layout = layoutGraphDocument(AWS, { findings, view: "security" });
       assert.equal(layout.nodes.find((n) => n.label === "sg")?.badges.findings?.count, 1);
       assert.equal(layout.nodes.find((n) => n.label === "web")?.relation, "adjacent");

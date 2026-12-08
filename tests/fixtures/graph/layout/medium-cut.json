@@ -6,8 +6,8 @@
   "view": "default",
   "focus": null,
   "compared": false,
-  "width": 588,
-  "height": 456,
+  "width": 932,
+  "height": 480,
   "top": 0,
   "cut": {
     "maxNodes": 6,
@@ -33,32 +33,32 @@
       },
       "x": 24,
       "y": 24,
-      "width": 540,
-      "height": 408
+      "width": 884,
+      "height": 432
     },
     {
       "id": "g2",
       "kind": "module",
       "label": "module terraform-aws-modules/s3-bucket/aws",
       "detail": "4.1.0",
-      "heading": "module terraform-aws-modules…",
+      "heading": "module terraform-aws-modules/…",
       "parent": "g0",
       "status": "unchanged",
       "badges": {
         "change": null,
         "findings": null
       },
-      "x": 38,
-      "y": 306,
-      "width": 252,
-      "height": 112
+      "x": 618,
+      "y": 66,
+      "width": 276,
+      "height": 144
     },
     {
       "id": "g3",
       "kind": "module",
       "label": "module terraform-aws-modules/vpc/aws",
       "detail": "5.13.0",
-      "heading": "module terraform-aws-modules…",
+      "heading": "module terraform-aws-modules/…",
       "parent": "g0",
       "status": "unchanged",
       "badges": {
@@ -66,9 +66,9 @@
         "findings": null
       },
       "x": 38,
-      "y": 60,
-      "width": 252,
-      "height": 210
+      "y": 66,
+      "width": 276,
+      "height": 260
     }
   ],
   "nodes": [
@@ -85,10 +85,10 @@
         "change": null,
         "findings": null
       },
-      "x": 52,
-      "y": 342,
-      "width": 224,
-      "height": 62
+      "x": 632,
+      "y": 108,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n1",
@@ -104,9 +104,9 @@
         "findings": null
       },
       "x": 52,
-      "y": 96,
-      "width": 224,
-      "height": 62
+      "y": 108,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n2",
@@ -122,10 +122,10 @@
         "change": null,
         "findings": null
       },
-      "x": 326,
-      "y": 60,
-      "width": 224,
-      "height": 62
+      "x": 342,
+      "y": 66,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n3",
@@ -141,10 +141,10 @@
         "change": null,
         "findings": null
       },
-      "x": 326,
-      "y": 194,
-      "width": 224,
-      "height": 62
+      "x": 342,
+      "y": 210,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n4",
@@ -161,9 +161,9 @@
         "findings": null
       },
       "x": 52,
-      "y": 194,
-      "width": 224,
-      "height": 62
+      "y": 224,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n5",
@@ -178,10 +178,10 @@
         "change": null,
         "findings": null
       },
-      "x": 326,
-      "y": 306,
-      "width": 224,
-      "height": 62
+      "x": 38,
+      "y": 354,
+      "width": 248,
+      "height": 88
     }
   ],
   "edges": [
@@ -194,16 +194,12 @@
       "count": 1,
       "points": [
         {
-          "x": 438,
-          "y": 122
+          "x": 464,
+          "y": 154
         },
         {
-          "x": 438,
-          "y": 158
-        },
-        {
-          "x": 438,
-          "y": 194
+          "x": 464,
+          "y": 210
         }
       ]
     }

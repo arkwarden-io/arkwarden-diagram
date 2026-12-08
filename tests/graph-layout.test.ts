@@ -208,7 +208,7 @@ describe("graph layout", () => {
 
 describe("the SVG is drawn from the layout", () => {
   const rects = (svg: string, rx: number) =>
-    [...svg.matchAll(new RegExp(`<rect x="(-?[\\d.]+)" y="(-?[\\d.]+)" width="([\\d.]+)" height="([\\d.]+)" rx="${rx}"`, "g"))].map((m) => ({
+    [...svg.matchAll(new RegExp(`<rect x="(-?[\\d.]+)" y="(-?[\\d.]+)" width="([\\d.]+)" height="([\\d.]+)" rx="${rx}" fill="(?!#000000)`, "g"))].map((m) => ({
       x: Number(m[1]),
       y: Number(m[2]),
       width: Number(m[3]),
@@ -227,12 +227,18 @@ describe("the SVG is drawn from the layout", () => {
       const view = projectGraph(doc, options);
       const layout = layoutGraphView(view);
       const svg = renderGraphSvg(view);
-      assert.deepEqual(rects(svg, 9), layout.nodes.map(pick), `${name}: cards`);
-      assert.deepEqual(rects(svg, 12), layout.groups.map(pick), `${name}: boxes`);
+      assert.deepEqual(rects(svg, 10), layout.nodes.map(pick), `${name}: cards`);
+      assert.deepEqual(rects(svg, 16), layout.groups.map(pick), `${name}: boxes`);
       const starts = [...svg.matchAll(/<path d="M (-?[\d.]+) (-?[\d.]+)[^"]*" fill="none"/g)].map((m) => [Number(m[1]), Number(m[2])]);
-      assert.deepEqual(starts, layout.edges.filter((e) => e.points.length >= 2).map((e) => [e.points[0]?.x, e.points[0]?.y]), `${name}: routes`);
+      // A trunk that lines share is drawn once, so a path may start part-way along its line; every path starts on some line of the layout.
+      const onLine = ([x, y]: number[]) => layout.edges.some((e) => e.points.some((p, i) => {
+        const q = e.points[i + 1];
+        return q !== undefined && x >= Math.min(p.x, q.x) - 1 && x <= Math.max(p.x, q.x) + 1 && y >= Math.min(p.y, q.y) - 1 && y <= Math.max(p.y, q.y) + 1;
+      }));
+      assert.ok(starts.length <= layout.edges.filter((e) => e.points.length >= 2).length, `${name}: routes`);
+      assert.ok(starts.every((s) => onLine(s as number[])), `${name}: routes start on a line`);
       // The canvas is the layout's, or wider where a note under the picture needs the room.
-      const wanted = Math.ceil(Math.max(layout.width, 360, ...layout.footer.map((line) => 48 + line.length * 6.2)));
+      const wanted = Math.ceil(Math.max(layout.width, 360, ...layout.footer.map((line) => 48 + line.length * 6)));
       assert.ok(svg.includes(`width="${wanted}"`), `${name}: canvas`);
     }
   });
@@ -247,7 +253,7 @@ describe("the SVG is drawn from the layout", () => {
       assert.ok(svg.includes(`>${node.label.length > 24 ? `${node.label.slice(0, 12)}…${node.label.slice(-11)}` : node.label}</text>`), node.label);
     }
     for (const line of [...layout.header, ...layout.footer]) assert.ok(svg.includes(`>${line}</text>`), line);
-    assert.equal(layout.top, 2 * 18 + 6);
+    assert.equal(layout.top, 32 + 24 + 18, "a title, a line under it, and room above the picture");
     assert.ok(layout.nodes.every((n) => n.y >= layout.top));
   });
 });
@@ -414,8 +420,8 @@ describe("graph layout levels and icons", () => {
     const card = overview.nodes.find((n) => n.kind.startsWith("module"));
     assert.equal(card?.kind, "module · 3 resources");
     assert.match(card?.title ?? "", /^s3-bucket\/aws 4\.1\.0: 3 resources; storage 2, other 1/);
-    assert.equal(card?.height, 84, "a summary card has room for its counts");
-    assert.ok(overview.nodes.filter((n) => n.aggregate !== undefined).every((n) => n.height === 84));
+    assert.equal(card?.height, 96, "a summary card has room for its counts");
+    assert.ok(overview.nodes.filter((n) => n.aggregate !== undefined).every((n) => n.height === 96));
     assert.ok(overview.footer.some((line) => line.startsWith("Overview:")));
 
     const focus = layoutGraphDocument(medium, { focus: { node: "n25", hops: 1 } });
@@ -486,7 +492,7 @@ describe("graph layout levels and icons", () => {
   it("draws the engine's own glyph of the category without a resolver, and no image", () => {
     const svg = renderGraphSvg(projectGraph(medium));
     assert.ok(!svg.includes("<image") && !svg.includes("<use"), "the engine ships no vendor art");
-    const glyphs = svg.match(/<g transform="translate\(\d+ \d+\)" fill="none" stroke="#[0-9a-f]{6}"/g) ?? [];
+    const glyphs = svg.match(/<g transform="translate\([\d.]+ [\d.]+\) scale\(0.75\)" fill="none" stroke="#[0-9a-f]{6}"/g) ?? [];
     assert.equal(glyphs.length, projectGraph(medium).nodes.length, "one on each card");
     for (const category of ["network", "compute", "storage", "identity", "data", "other"] as const) assert.ok(CATEGORY_GLYPHS[category].length > 20);
   });
@@ -499,7 +505,7 @@ describe("graph layout levels and icons", () => {
     assert.equal((svg.match(/<image /g) ?? []).length, 1);
     assert.ok(svg.includes('href="https://icons.example/ec2.svg?a=1&amp;b=&lt;2&gt;"'), "escaped once");
     assert.equal((svg.match(/<use href="#i-iam"/g) ?? []).length, 2);
-    const glyphs = (svg.match(/<g transform="translate/g) ?? []).length;
+    const glyphs = (svg.match(/<g transform="translate\([\d.]+ [\d.]+\) scale\(0.75\)"/g) ?? []).length;
     assert.equal(glyphs, view.nodes.length - 3, "a card with an icon has no glyph");
     assert.ok(!svg.includes("<script"));
   });
@@ -577,5 +583,65 @@ describe("schemas/graph-layout.v3.schema.json", () => {
     assert.ok(!accepts(mutate((c) => { c.edges[0].kind = "iam"; })));
     assert.ok(!accepts(mutate((c) => { c.groups[0].kind = "region"; })));
     assert.ok(!accepts(mutate((c) => { c.cut = { maxNodes: 5, nodes: 0, edges: 0 }; })));
+  });
+});
+
+describe("the routing of lines", () => {
+  const strips = (layout: GraphLayoutView) => layout.groups.map((g) => ({ x: g.x, y: g.y, width: Math.min(g.width, 40 + g.heading.length * 6.6), height: 22 }));
+  const cases = [
+    ["medium, security", medium, { view: "security" as const }],
+    ["medium, network", medium, { view: "network" as const }],
+    ["azure", docs.azure as GraphDocument, {}],
+  ] as const;
+  const laid = new Map<string, GraphLayoutView>();
+  const layoutOf = (name: string, doc: GraphDocument, options: LayoutViewOptions & { view?: "security" | "network" }): GraphLayoutView => {
+    const known = laid.get(name);
+    if (known !== undefined) return known;
+    const made = layoutGraphDocument(doc, options);
+    laid.set(name, made);
+    return made;
+  };
+
+  it("runs every line along the grid, from the edge of one card to the edge of another", () => {
+    for (const [name, doc, options] of cases) {
+      const layout = layoutOf(name, doc, options);
+      const by = new Map(layout.nodes.map((n) => [n.id, n]));
+      for (const edge of layout.edges) {
+        edge.points.forEach((p, i) => {
+          const q = edge.points[i + 1];
+          if (q !== undefined) assert.ok(p.x === q.x || p.y === q.y, `${name}: ${edge.source} to ${edge.target} has a slanted run`);
+        });
+        for (const [p, id] of [[edge.points[0], edge.source], [edge.points[edge.points.length - 1], edge.target]] as const) {
+          const b = by.get(id);
+          if (p === undefined || b === undefined) continue;
+          const onSide = (p.x === b.x || p.x === b.x + b.width ? p.y >= b.y && p.y <= b.y + b.height : false) || (p.y === b.y || p.y === b.y + b.height ? p.x >= b.x && p.x <= b.x + b.width : false);
+          assert.ok(onSide, `${name}: a line of ${id} ends off the card's edge`);
+        }
+      }
+    }
+  });
+
+  it("never runs a line through a box's heading", () => {
+    for (const [name, doc, options] of cases) {
+      const layout = layoutOf(name, doc, options);
+      const walls = strips(layout);
+      for (const edge of layout.edges) {
+        edge.points.forEach((p, i) => {
+          const q = edge.points[i + 1];
+          if (q === undefined) return;
+          const [x0, x1, y0, y1] = [Math.min(p.x, q.x), Math.max(p.x, q.x), Math.min(p.y, q.y), Math.max(p.y, q.y)];
+          for (const w of walls) assert.ok(!(x1 > w.x + 2 && x0 < w.x + w.width && y1 > w.y + 2 && y0 < w.y + w.height), `${name}: ${edge.source} to ${edge.target} crosses a heading`);
+        });
+      }
+    }
+  });
+
+  it("spreads the ends of lines along a card's side and draws a shared trunk once", () => {
+    const layout = layoutOf("azure", docs.azure as GraphDocument, {});
+    const ends = new Map<string, number>();
+    for (const edge of layout.edges) for (const p of [edge.points[0], edge.points[edge.points.length - 1]]) if (p !== undefined) ends.set(`${p.x},${p.y}`, (ends.get(`${p.x},${p.y}`) ?? 0) + 1);
+    assert.ok(new Set(ends.values()).size >= 1 && ends.size > layout.edges.length, "ends do not all stack on one point");
+    const svg = renderGraphSvg(projectGraph(docs.azure as GraphDocument));
+    assert.ok((svg.match(/stroke-dasharray="5 5" stroke-linecap="round"\/>/g) ?? []).length <= layout.edges.length);
   });
 });

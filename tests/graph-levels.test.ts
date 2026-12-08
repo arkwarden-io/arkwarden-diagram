@@ -210,7 +210,7 @@ describe("level with a comparison", () => {
     const line = view.edges.find((e) => e.count === 3);
     assert.equal(line?.status, "changed");
     assert.equal(projectGraph(head, { base, level: "detailed" }).edges.filter((e) => e.status === "added").length, 1);
-    assert.match(renderGraphSvg(view), /marker id="tg-arrow-changed"/);
+    assert.match(renderGraphSvg(view), /stroke="#e5a93b" stroke-width="2" stroke-linecap="round"\/>/);
     assert.match(renderGraphMermaid(view), /==>\|"×3"\|/);
     assert.match(renderGraphDrawio(view), /value="×3"/);
   });

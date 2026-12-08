@@ -1,182 +1,280 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1352" height="868" viewBox="0 0 1352 868" role="img" aria-labelledby="tg-title tg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1428" height="992" viewBox="0 0 1428 992" role="img" aria-labelledby="tg-title tg-desc">
 <title id="tg-title">Infrastructure graph</title>
 <desc id="tg-desc">21 resources in 1 group, 28 references.</desc>
-<defs><marker id="tg-arrow-unchanged" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a8a090"/></marker><marker id="tg-arrow-added" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="tg-arrow-removed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker><marker id="tg-arrow-changed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker></defs>
-<rect width="1352" height="868" fill="#faf8f4"/>
-<g><rect x="24" y="24" width="1304" height="772" rx="12" fill="#f6f3ec" stroke="#cfc7b4" stroke-width="1.25"/>
-<text x="36" y="39" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" fill="#665e4f">Azure subscription 5b3c1d52-7e0a-4f6b-9a8d-2c4e6f801a37</text>
+<defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#24242b"/></pattern></defs>
+<rect width="1428" height="992" fill="#0b0b0d"/>
+<rect width="1428" height="992" fill="url(#tg-grid)"/>
+<g><rect x="24" y="24" width="1380" height="896" rx="16" fill="#0d0d10" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(38 32) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="58" y="43" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">Azure subscription 5b3c1d52-7e0a-4f6b-9a8d-2c4e6f801a37</text>
 </g>
-<path d="M 414 550 Q 414 586 282 586 Q 150 586 150 604 L 150 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 414 550 L 414 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 414 550 Q 414 611 480 611 Q 546 611 546 665.5 L 546 720" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 414 550 Q 414 586 678 586 Q 942 586 942 604 L 942 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 354 L 414 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 354 L 678 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 150 122 L 150 292" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 150 122 Q 150 207 282 207 Q 414 207 414 249.5 L 414 292" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 546 220 Q 546 458 480 458 Q 414 458 414 473 L 414 488" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 546 220 L 546 720" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 546 220 Q 546 458 612 458 Q 678 458 678 473 L 678 488" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 546 220 Q 546 557 612 557 Q 678 557 678 589.5 L 678 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 546 220 Q 546 361 744 361 Q 942 361 942 375.5 L 942 390" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 414 354 L 678 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 414 452 L 678 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 122 L 150 390" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 122 L 150 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 122 Q 942 285 744 285 Q 546 285 546 502.5 L 546 720" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 122 L 414 390" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 122 L 678 390" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 122 L 942 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 122 L 678 488" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 942 122 L 678 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 414 122 L 414 292" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 678 122 L 678 292" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 678 122 L 150 622" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 678 122 Q 678 207 810 207 Q 942 207 942 249.5 L 942 292" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
-<path d="M 678 122 L 942 390" fill="none" stroke="#a8a090" stroke-width="1.5" marker-end="url(#tg-arrow-unchanged)"/>
+<path d="M 314 632 L 282 632 Q 272 632 272 642 L 272 702" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 440 646 L 440 702" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 562 632 L 565 632 Q 568 632 568 635 L 568 818" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 568 808 L 450 808 Q 440 808 440 818 L 440 902 Q 440 912 450 912 L 870 912 Q 880 912 880 902 L 880 790" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 866 400 L 857 400 Q 848 400 848 409 L 848 414 Q 848 424 838 424 L 306 424 Q 296 424 296 434 L 296 711 Q 296 720 305 720 L 314 720" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 848 424 L 848 715 Q 848 720 843 720 L 838 720" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 160 154 L 160 326" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 286 136 L 295 136 Q 304 136 304 145 L 304 339 Q 304 344 309 344 L 314 344" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 568 270 L 568 573 Q 568 576 565 576 L 562 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 568 544 L 846 544 Q 856 544 856 554 L 856 822 Q 856 832 846 832 L 700 832" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 568 576 L 590 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 584 576 L 584 717 Q 584 720 587 720 L 590 720" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 856 544 L 873 544 Q 880 544 880 537 L 880 530" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 314 400 L 309 400 Q 304 400 304 405 L 304 542 Q 304 552 314 552 L 848 552" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 544 530 L 544 552" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1114 136 L 1117 136 Q 1120 136 1120 139 L 1120 422 Q 1120 432 1110 432 L 277 432 Q 272 432 272 437 L 272 442" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 880 66 L 880 57 Q 880 48 871 48 L 612 48 Q 608 48 608 52 L 608 52 Q 608 56 604 56 L 42 56 Q 32 56 32 66 L 32 717 Q 32 720 35 720 L 38 720" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 856 432 L 856 544" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 544 432 L 544 442" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 824 432 L 824 442" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1120 432 L 1120 717 Q 1120 720 1117 720 L 1114 720" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 856 576 L 838 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 440 154 L 440 326" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 712 154 L 712 326" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 608 66 L 608 56" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 838 136 L 847 136 Q 856 136 856 145 L 856 339 Q 856 344 861 344 L 866 344" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 824 66 L 824 61 Q 824 56 829 56 L 1118 56 Q 1128 56 1128 66 L 1128 449 Q 1128 456 1121 456 L 1114 456" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
 <g><title>Monitor ×14: 14 resources; azurerm_monitor_diagnostic_setting 8, azurerm_application_insights 6, region westeurope</title>
-<rect x="302" y="488" width="224" height="62" rx="9" fill="#ffffff" stroke="#665e4f" stroke-width="1.5"/>
-<rect x="302" y="498" width="4" height="42" rx="2" fill="#665e4f"/>
-<text x="316" y="512" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#665e4f" letter-spacing="0.3">azurerm_monitor_di…c_setting +1 more</text>
-<text x="316" y="534" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Monitor ×14</text><g transform="translate(490 516)" fill="none" stroke="#665e4f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<rect x="314" y="560" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="314" y="558" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="328" y="572" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(335 579) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="372" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Monitor ×14</text>
+<text x="328" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Metrics and alerts</text>
+<text x="328" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_monitor_di…c_setting +1 more</text>
 </g>
 <g><title>azurerm_container_registry plat-acr, region westeurope</title>
-<rect x="566" y="292" width="224" height="62" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-<rect x="566" y="302" width="4" height="42" rx="2" fill="#7c3aed"/>
-<text x="580" y="316" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#7c3aed" letter-spacing="0.3">azurerm_container_registry</text>
-<text x="580" y="338" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">plat-acr</text><g transform="translate(754 320)" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="4.5" rx="1"/><rect x="4" y="9.75" width="16" height="4.5" rx="1"/><rect x="4" y="15.5" width="16" height="4.5" rx="1"/><path d="M7 6.25h.01M7 12h.01M7 17.75h.01"/></g>
+<rect x="590" y="328" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="590" y="326" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="604" y="340" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(611 347) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="648" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">plat-acr</text>
+<text x="604" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Container image registry</text>
+<text x="604" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_container_registry</text>
 </g>
 <g><title>azurerm_cosmosdb_account plat-cosmos, region westeurope</title>
-<rect x="38" y="390" width="224" height="62" rx="9" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/>
-<rect x="38" y="400" width="4" height="42" rx="2" fill="#be185d"/>
-<text x="52" y="414" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#be185d" letter-spacing="0.3">azurerm_cosmosdb_account</text>
-<text x="52" y="436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">plat-cosmos</text><g transform="translate(226 418)" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<rect x="38" y="444" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="38" y="442" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="52" y="456" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(59 463) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="96" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">plat-cosmos</text>
+<text x="52" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Global multi-model database</text>
+<text x="52" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_cosmosdb_account</text>
 </g>
 <g><title>azurerm_key_vault plat-kv, region westeurope</title>
-<rect x="38" y="622" width="224" height="62" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-<rect x="38" y="632" width="4" height="42" rx="2" fill="#b45309"/>
-<text x="52" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#b45309" letter-spacing="0.3">azurerm_key_vault</text>
-<text x="52" y="668" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">plat-kv</text><g transform="translate(226 650)" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<rect x="38" y="704" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="38" y="702" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="52" y="716" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(59 723) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="96" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">plat-kv</text>
+<text x="52" y="764" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Keys, secrets and certificates</text>
+<text x="52" y="780" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_key_vault</text>
 </g>
 <g><title>azurerm_kubernetes_cluster plat-aks, region westeurope</title>
-<rect x="830" y="292" width="224" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-<rect x="830" y="302" width="4" height="42" rx="2" fill="#047857"/>
-<text x="844" y="316" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.3">azurerm_kubernetes_cluster</text>
-<text x="844" y="338" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">plat-aks</text><g transform="translate(1018 320)" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></g>
+<rect x="866" y="328" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="866" y="326" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="880" y="340" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(887 347) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="924" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">plat-aks</text>
+<text x="880" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed Kubernetes</text>
+<text x="880" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_kubernetes_cluster</text>
 </g>
 <g><title>Virtual Machines ×2: 2 resources; azurerm_linux_virtual_machine 2, region westeurope</title>
-<rect x="38" y="60" width="224" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-<rect x="38" y="70" width="4" height="42" rx="2" fill="#047857"/>
-<text x="52" y="84" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.3">azurerm_linux_virtual_machine</text>
-<text x="52" y="106" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Virtual Machines ×2</text><g transform="translate(226 88)" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></g>
+<rect x="38" y="68" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="38" y="66" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="52" y="80" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(59 87) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="96" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Virtual Machines ×2</text>
+<text x="52" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual machines</text>
+<text x="52" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_linux_virtual_machine</text>
 </g>
 <g><title>App Service ×12: 12 resources; azurerm_linux_web_app 6, azurerm_service_plan 6, region westeurope</title>
-<rect x="434" y="158" width="224" height="62" rx="9" fill="#ffffff" stroke="#047857" stroke-width="1.5"/>
-<rect x="434" y="168" width="4" height="42" rx="2" fill="#047857"/>
-<text x="448" y="182" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#047857" letter-spacing="0.3">azurerm_linux_web_app +1 more</text>
-<text x="448" y="204" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">App Service ×12</text><g transform="translate(622 186)" fill="none" stroke="#047857" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></g>
+<rect x="452" y="184" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="452" y="182" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="466" y="196" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(473 203) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="510" y="216" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">App Service ×12</text>
+<text x="466" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Hosts web apps</text>
+<text x="466" y="260" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_linux_web_app +1 more</text>
 </g>
 <g><title>azurerm_log_analytics_workspace core-law, region westeurope</title>
-<rect x="302" y="622" width="224" height="62" rx="9" fill="#ffffff" stroke="#665e4f" stroke-width="1.5"/>
-<rect x="302" y="632" width="4" height="42" rx="2" fill="#665e4f"/>
-<text x="316" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#665e4f" letter-spacing="0.3">azurerm_log_analytics_workspace</text>
-<text x="316" y="668" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">core-law</text><g transform="translate(490 650)" fill="none" stroke="#665e4f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<rect x="314" y="704" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="314" y="702" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="328" y="716" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(335 723) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="372" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">core-law</text>
+<text x="328" y="764" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Collects and queries logs</text>
+<text x="328" y="780" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_log_analytics_workspace</text>
 </g>
 <g><title>Managed Disks ×2: 2 resources; azurerm_managed_disk 2, region westeurope</title>
-<rect x="38" y="292" width="224" height="62" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-<rect x="38" y="302" width="4" height="42" rx="2" fill="#7c3aed"/>
-<text x="52" y="316" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#7c3aed" letter-spacing="0.3">azurerm_managed_disk</text>
-<text x="52" y="338" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Managed Disks ×2</text><g transform="translate(226 320)" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="4.5" rx="1"/><rect x="4" y="9.75" width="16" height="4.5" rx="1"/><rect x="4" y="15.5" width="16" height="4.5" rx="1"/><path d="M7 6.25h.01M7 12h.01M7 17.75h.01"/></g>
+<rect x="38" y="328" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="38" y="326" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="52" y="340" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(59 347) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="96" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Managed Disks ×2</text>
+<text x="52" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Block volumes for machines</text>
+<text x="52" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_managed_disk</text>
 </g>
 <g><title>SQL Database ×12: 12 resources; azurerm_mssql_database 6, azurerm_mssql_server 6, region westeurope</title>
-<rect x="434" y="720" width="224" height="62" rx="9" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/>
-<rect x="434" y="730" width="4" height="42" rx="2" fill="#be185d"/>
-<text x="448" y="744" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#be185d" letter-spacing="0.3">azurerm_mssql_database +1 more</text>
-<text x="448" y="766" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">SQL Database ×12</text><g transform="translate(622 748)" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<rect x="452" y="820" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="452" y="818" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="466" y="832" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(473 839) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="510" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">SQL Database ×12</text>
+<text x="466" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed relational database</text>
+<text x="466" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_mssql_database +1 more</text>
 </g>
 <g><title>Network Interface ×2: 2 resources; azurerm_network_interface 2, region westeurope</title>
-<rect x="302" y="292" width="224" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-<rect x="302" y="302" width="4" height="42" rx="2" fill="#2563eb"/>
-<text x="316" y="316" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.3">azurerm_network_interface</text>
-<text x="316" y="338" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Network Interface ×2</text><g transform="translate(490 320)" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5M12 12l-5.2 5M12 12l5.2 5"/></g>
+<rect x="314" y="328" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="314" y="326" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="328" y="340" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(335 347) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="372" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Network Interface ×2</text>
+<text x="328" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Network card for a machine</text>
+<text x="328" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_network_interface</text>
 </g>
 <g><title>azurerm_network_security_group core-nsg, region westeurope</title>
-<rect x="1090" y="60" width="224" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-<rect x="1090" y="70" width="4" height="42" rx="2" fill="#2563eb"/>
-<text x="1104" y="84" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.3">azurerm_network_security_group</text>
-<text x="1104" y="106" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">core-nsg</text><g transform="translate(1278 88)" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5M12 12l-5.2 5M12 12l5.2 5"/></g>
+<rect x="1142" y="68" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1142" y="66" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1156" y="80" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1163 87) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1200" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">core-nsg</text>
+<text x="1156" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a subnet or card</text>
+<text x="1156" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_network_security_group</text>
 </g>
 <g><title>Private DNS ×2: 2 resources; azurerm_private_dns_zone 1, azurerm_private_dns_zone_virtual_network_link 1, region westeurope</title>
-<rect x="302" y="390" width="224" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-<rect x="302" y="400" width="4" height="42" rx="2" fill="#2563eb"/>
-<text x="316" y="414" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.3">azurerm_private_dns_zone +1 more</text>
-<text x="316" y="436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Private DNS ×2</text><g transform="translate(490 418)" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5M12 12l-5.2 5M12 12l5.2 5"/></g>
+<rect x="314" y="444" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="314" y="442" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="328" y="456" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(335 463) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="372" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Private DNS ×2</text>
+<text x="328" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">DNS inside the network</text>
+<text x="328" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_private_dns_zone +1 more</text>
 </g>
 <g><title>Private Link ×16: 16 resources; azurerm_private_endpoint 16, region westeurope</title>
-<rect x="830" y="60" width="224" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-<rect x="830" y="70" width="4" height="42" rx="2" fill="#2563eb"/>
-<text x="844" y="84" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.3">azurerm_private_endpoint</text>
-<text x="844" y="106" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Private Link ×16</text><g transform="translate(1018 88)" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5M12 12l-5.2 5M12 12l5.2 5"/></g>
+<rect x="866" y="68" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="866" y="66" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="880" y="80" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(887 87) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="924" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Private Link ×16</text>
+<text x="880" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private connection to a service</text>
+<text x="880" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_private_endpoint</text>
 </g>
 <g><title>Public IP ×2: 2 resources; azurerm_public_ip 2, region westeurope</title>
-<rect x="302" y="60" width="224" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-<rect x="302" y="70" width="4" height="42" rx="2" fill="#2563eb"/>
-<text x="316" y="84" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.3">azurerm_public_ip</text>
-<text x="316" y="106" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Public IP ×2</text><g transform="translate(490 88)" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5M12 12l-5.2 5M12 12l5.2 5"/></g>
+<rect x="314" y="68" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="314" y="66" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="328" y="80" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(335 87) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="372" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Public IP ×2</text>
+<text x="328" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Address reachable from the internet</text>
+<text x="328" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_public_ip</text>
 </g>
 <g><title>azurerm_redis_cache plat-redis, region westeurope</title>
-<rect x="566" y="390" width="224" height="62" rx="9" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/>
-<rect x="566" y="400" width="4" height="42" rx="2" fill="#be185d"/>
-<text x="580" y="414" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#be185d" letter-spacing="0.3">azurerm_redis_cache</text>
-<text x="580" y="436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">plat-redis</text><g transform="translate(754 418)" fill="none" stroke="#be185d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<rect x="590" y="444" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="590" y="442" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="604" y="456" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(611 463) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="648" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">plat-redis</text>
+<text x="604" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">In-memory cache</text>
+<text x="604" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_redis_cache</text>
 </g>
 <g><title>Role assignment ×7: 7 resources; azurerm_role_assignment 7, region westeurope</title>
-<rect x="566" y="60" width="224" height="62" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-<rect x="566" y="70" width="4" height="42" rx="2" fill="#b45309"/>
-<text x="580" y="84" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#b45309" letter-spacing="0.3">azurerm_role_assignment</text>
-<text x="580" y="106" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Role assignment ×7</text><g transform="translate(754 88)" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<rect x="590" y="68" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="590" y="66" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="604" y="80" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(611 87) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="648" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Role assignment ×7</text>
+<text x="604" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Grants a role to an identity</text>
+<text x="604" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_role_assignment</text>
 </g>
 <g><title>azurerm_servicebus_namespace plat-sb, region westeurope</title>
-<rect x="830" y="622" width="224" height="62" rx="9" fill="#ffffff" stroke="#665e4f" stroke-width="1.5"/>
-<rect x="830" y="632" width="4" height="42" rx="2" fill="#665e4f"/>
-<text x="844" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#665e4f" letter-spacing="0.3">azurerm_servicebus_namespace</text>
-<text x="844" y="668" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">plat-sb</text><g transform="translate(1018 650)" fill="none" stroke="#665e4f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<rect x="866" y="704" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="866" y="702" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="880" y="716" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(887 723) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="924" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">plat-sb</text>
+<text x="880" y="764" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Queues and topics for messages</text>
+<text x="880" y="780" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_servicebus_namespace</text>
 </g>
 <g><title>Storage account ×12: 12 resources; azurerm_storage_account 6, azurerm_storage_container 6, region westeurope</title>
-<rect x="566" y="488" width="224" height="62" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
-<rect x="566" y="498" width="4" height="42" rx="2" fill="#7c3aed"/>
-<text x="580" y="512" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#7c3aed" letter-spacing="0.3">azurerm_storage_account +1 more</text>
-<text x="580" y="534" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Storage account ×12</text><g transform="translate(754 516)" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="4.5" rx="1"/><rect x="4" y="9.75" width="16" height="4.5" rx="1"/><rect x="4" y="15.5" width="16" height="4.5" rx="1"/><path d="M7 6.25h.01M7 12h.01M7 17.75h.01"/></g>
+<rect x="590" y="560" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="590" y="558" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="604" y="572" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(611 579) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="648" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Storage account ×12</text>
+<text x="604" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Files, blobs and queues</text>
+<text x="604" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_storage_account +1 more</text>
 </g>
 <g><title>Virtual Network ×5: 5 resources; azurerm_subnet 4, azurerm_virtual_network 1, region westeurope</title>
-<rect x="566" y="622" width="224" height="62" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
-<rect x="566" y="632" width="4" height="42" rx="2" fill="#2563eb"/>
-<text x="580" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#2563eb" letter-spacing="0.3">azurerm_subnet +1 more</text>
-<text x="580" y="668" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Virtual Network ×5</text><g transform="translate(754 650)" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5M12 12l-5.2 5M12 12l5.2 5"/></g>
+<rect x="590" y="704" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="590" y="702" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="604" y="716" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(611 723) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="648" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Virtual Network ×5</text>
+<text x="604" y="764" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual network and subnets</text>
+<text x="604" y="780" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_subnet +1 more</text>
 </g>
 <g><title>Managed Identity ×6: 6 resources; azurerm_user_assigned_identity 6, region westeurope</title>
-<rect x="830" y="390" width="224" height="62" rx="9" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
-<rect x="830" y="400" width="4" height="42" rx="2" fill="#b45309"/>
-<text x="844" y="414" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="600" fill="#b45309" letter-spacing="0.3">azurerm_user_assigned_identity</text>
-<text x="844" y="436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="#211d16">Managed Identity ×6</text><g transform="translate(1018 418)" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<rect x="866" y="444" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="866" y="442" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="880" y="456" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(887 463) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="924" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">Managed Identity ×6</text>
+<text x="880" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Identity for a workload</text>
+<text x="880" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">azurerm_user_assigned_identity</text>
 </g>
-<g><title>14 references</title><rect x="399.4" y="578" width="29.2" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="414" y="590" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×14</text></g>
-<g><title>6 references</title><rect x="468.6" y="603" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="480" y="615" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>2 references</title><rect x="138.6" y="199" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="150" y="211" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×2</text></g>
-<g><title>2 references</title><rect x="270.6" y="199" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="282" y="211" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×2</text></g>
-<g><title>6 references</title><rect x="468.6" y="450" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="480" y="462" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>6 references</title><rect x="534.6" y="462" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="546" y="474" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>6 references</title><rect x="600.6" y="450" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="612" y="462" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>6 references</title><rect x="600.6" y="549" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="612" y="561" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>6 references</title><rect x="732.6" y="353" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="744" y="365" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>2 references</title><rect x="534.6" y="480" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="546" y="492" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×2</text></g>
-<g><title>6 references</title><rect x="732.6" y="277" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="744" y="289" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>16 references</title><rect x="663.4" y="248" width="29.2" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="678" y="260" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×16</text></g>
-<g><title>6 references</title><rect x="798.6" y="297" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="810" y="309" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>16 references</title><rect x="795.4" y="364" width="29.2" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="810" y="376" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×16</text></g>
-<g><title>2 references</title><rect x="402.6" y="199" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="414" y="211" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×2</text></g>
-<g><title>6 references</title><rect x="402.6" y="364" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="414" y="376" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<g><title>6 references</title><rect x="798.6" y="248" width="22.8" height="16" rx="8" fill="#faf8f4" stroke="#a8a090" stroke-width="1"/><text x="810" y="260" text-anchor="middle" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" fill="#211d16">×6</text></g>
-<text x="24" y="836" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#665e4f">Services: one card per service in a box, with its number of resources; a line carries the number of references between two cards.</text>
-<text x="24" y="852" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#665e4f">4 glue resources hidden: azurerm_subnet_network_security_group_association x4.</text>
+<circle cx="314" cy="632" r="2.5" fill="#868693"/>
+<circle cx="272" cy="702" r="2.5" fill="#868693"/>
+<circle cx="440" cy="646" r="2.5" fill="#868693"/>
+<circle cx="440" cy="702" r="2.5" fill="#868693"/>
+<circle cx="562" cy="632" r="2.5" fill="#868693"/>
+<circle cx="568" cy="818" r="2.5" fill="#868693"/>
+<circle cx="562" cy="632" r="2.5" fill="#868693"/>
+<circle cx="880" cy="790" r="2.5" fill="#868693"/>
+<circle cx="866" cy="400" r="2.5" fill="#868693"/>
+<circle cx="314" cy="720" r="2.5" fill="#868693"/>
+<circle cx="866" cy="400" r="2.5" fill="#868693"/>
+<circle cx="838" cy="720" r="2.5" fill="#868693"/>
+<circle cx="160" cy="154" r="2.5" fill="#868693"/>
+<circle cx="160" cy="326" r="2.5" fill="#868693"/>
+<circle cx="286" cy="136" r="2.5" fill="#868693"/>
+<circle cx="314" cy="344" r="2.5" fill="#868693"/>
+<circle cx="568" cy="270" r="2.5" fill="#868693"/>
+<circle cx="562" cy="576" r="2.5" fill="#868693"/>
+<circle cx="568" cy="270" r="2.5" fill="#868693"/>
+<circle cx="700" cy="832" r="2.5" fill="#868693"/>
+<circle cx="568" cy="270" r="2.5" fill="#868693"/>
+<circle cx="590" cy="576" r="2.5" fill="#868693"/>
+<circle cx="568" cy="270" r="2.5" fill="#868693"/>
+<circle cx="590" cy="720" r="2.5" fill="#868693"/>
+<circle cx="568" cy="270" r="2.5" fill="#868693"/>
+<circle cx="880" cy="530" r="2.5" fill="#868693"/>
+<circle cx="314" cy="400" r="2.5" fill="#868693"/>
+<circle cx="838" cy="720" r="2.5" fill="#868693"/>
+<circle cx="544" cy="530" r="2.5" fill="#868693"/>
+<circle cx="838" cy="720" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="136" r="2.5" fill="#868693"/>
+<circle cx="272" cy="442" r="2.5" fill="#868693"/>
+<circle cx="880" cy="66" r="2.5" fill="#868693"/>
+<circle cx="38" cy="720" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="136" r="2.5" fill="#868693"/>
+<circle cx="700" cy="832" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="136" r="2.5" fill="#868693"/>
+<circle cx="544" cy="442" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="136" r="2.5" fill="#868693"/>
+<circle cx="824" cy="442" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="136" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="720" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="136" r="2.5" fill="#868693"/>
+<circle cx="838" cy="576" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="136" r="2.5" fill="#868693"/>
+<circle cx="838" cy="720" r="2.5" fill="#868693"/>
+<circle cx="440" cy="154" r="2.5" fill="#868693"/>
+<circle cx="440" cy="326" r="2.5" fill="#868693"/>
+<circle cx="712" cy="154" r="2.5" fill="#868693"/>
+<circle cx="712" cy="326" r="2.5" fill="#868693"/>
+<circle cx="608" cy="66" r="2.5" fill="#868693"/>
+<circle cx="38" cy="720" r="2.5" fill="#868693"/>
+<circle cx="838" cy="136" r="2.5" fill="#868693"/>
+<circle cx="866" cy="344" r="2.5" fill="#868693"/>
+<circle cx="824" cy="66" r="2.5" fill="#868693"/>
+<circle cx="1114" cy="456" r="2.5" fill="#868693"/>
+<g><title>14 references</title><rect x="423" y="665" width="34" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="440" y="677.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×14</text></g>
+<g><title>6 references</title><rect x="554" y="623" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="568" y="635.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>2 references</title><rect x="146" y="231" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="160" y="243.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×2</text></g>
+<g><title>2 references</title><rect x="290" y="231" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="304" y="243.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×2</text></g>
+<g><title>6 references</title><rect x="554" y="567" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="568" y="579.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>6 references</title><rect x="842" y="535" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="856" y="547.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>6 references</title><rect x="554" y="567" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="568" y="579.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>6 references</title><rect x="570" y="567" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="584" y="579.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>6 references</title><rect x="710" y="535" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="724" y="547.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>2 references</title><rect x="562" y="543" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="576" y="555.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×2</text></g>
+<g><title>6 references</title><rect x="974" y="423" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="988" y="435.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>16 references</title><rect x="1103" y="423" width="34" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="1120" y="435.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×16</text></g>
+<g><title>6 references</title><rect x="974" y="423" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="988" y="435.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>16 references</title><rect x="967" y="423" width="34" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="984" y="435.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×16</text></g>
+<g><title>2 references</title><rect x="426" y="231" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="440" y="243.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×2</text></g>
+<g><title>6 references</title><rect x="18" y="47" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="32" y="59.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<g><title>6 references</title><rect x="1114" y="47" width="28" height="18" rx="9" fill="#0b0b0d" stroke="#2b2b33" stroke-width="1"/><text x="1128" y="59.5" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" font-weight="500" fill="#a9a9b5">×6</text></g>
+<text x="24" y="960" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">Services: one card per service in a box, with its number of resources; a line carries the number of references between two cards.</text>
+<text x="24" y="976" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">4 glue resources hidden: azurerm_subnet_network_security_group_association x4.</text>
 </svg>

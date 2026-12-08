@@ -237,6 +237,12 @@ picture the delta leaves, then the level, then the focus). `graph/v1` has no att
   A glue resource that joins two others (an IAM policy attachment, a group membership, a Google IAM binding, a security group association) is still hidden, but its two sides are drawn to each other with the kind of the glue. The engine's typed access edges
   (`runs-as`, read, write, admin) live in the architecture model, not in `graph/v1`, so they are not used here.
 
+**Look.** Every picture is drawn in one dark theme (no light variant), whose colours, fonts, radii and card size are the tokens of
+[`packages/engine/src/theme.ts`](packages/engine/src/theme.ts) (`@arkwarden/diagram-engine/theme`): a near-black dotted canvas, cards with an icon tile tinted by category, a bold name, one line of plain English
+for what the resource is for (`roleOf(node)`, from the service table, then the category) and its type in monospace, dashed boxes with a small mark and a monospace label, and thin dashed lines with round ends. The graph and the model know what a
+comparison found and what the configuration says, never whether a resource is running, so a card has no status dot; a comparison is a `+`, `-` or `~` and a colour, an access line keeps its own line style (dotted to assume, plain to read, thick to write)
+as well as its words, and the brand accent marks the focused card and the write line. Mermaid keeps its own mid-tone colours because the page it lands on may be of either colour. A viewer that places the layout itself takes its colours from the same module.
+
 **Services and icons.** Each node has a `service` id from the engine's own table of Terraform resource types (`aws_db_instance` and `aws_rds_cluster` are `aws.rds`,
 `azurerm_mssql_server` is `azure.sql`, `google_container_cluster` is `gcp.gke`; 217 services: 110 AWS, 62 Azure, 45 Google Cloud, every type
 ArkWarden Import can import included, which `tests/graph-services.test.ts` checks). `serviceOf(type)` returns the id, a name and a category; a type the table does not know

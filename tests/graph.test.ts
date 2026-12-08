@@ -405,7 +405,7 @@ describe("placement", () => {
     const layout = layoutGraph(v);
     for (const [i, edge] of v.edges.entries()) assert.ok((layout.edges[i] ?? []).length >= 2, `${edge.from} -> ${edge.to} is routed`);
     const svg = renderGraphSvg(v);
-    assert.equal(svg.split('marker-end="url(#tg-arrow-').length - 1, v.edges.length);
+    assert.equal(svg.split('stroke-linecap="round"/>').length - 1, v.edges.length);
   });
 
   it("hides glue, and joins the line through it, as it does without environments", () => {
@@ -932,7 +932,7 @@ describe("findings", () => {
 
   it("draws a marker with the count, in the severity's colour, with the breakdown in its title", () => {
     const svg = renderGraphSvg(view(small, { findings: [roleFinding, { ...roleFinding, severity: "critical", title: "worse" }] }));
-    assert.match(svg, /<title>2 findings: 1 critical, 1 high<\/title><rect[^>]*fill="#7f1d1d"/);
+    assert.match(svg, /<title>2 findings: 1 critical, 1 high<\/title><rect[^>]*fill="#ff5b78"/);
     const mermaid = renderGraphMermaid(view(small, { findings: [roleFinding] }));
     assert.match(mermaid, /web-role \[1 high\]/);
     assert.match(mermaid, /classDef high /);

@@ -55,6 +55,7 @@ surface) and ships TypeScript source. The CLI and the Action import it in-proces
   `tests/helpers/receipt.ts` binds a test `Signer` the way a host would. The engine has its own
   `tsc` project (`typecheck:engine`: Node only, no DOM).
 
+- **One dark look** (`theme.ts`). Colours, fonts, radii and the card size live there and in no renderer: `draw.ts` (canvas, card, pill) and `graph/svg.ts`, `diagram-svg.ts` and `graph/drawio.ts` read them. `tests/theme.test.ts` holds every text colour to 4.5 to 1 on the surfaces, so a new colour goes through it. Never draw a status the data does not hold (no "running" dot) and keep line style, not colour alone, for edge kinds. Mermaid is the exception: it keeps mid-tone colours of its own.
 - **Typed edges** (`iam.ts`, read by `parse.ts`). An edge may carry `access`: `runs-as` (a workload to the role or identity in
   its `role`, `task_role_arn`, `iam_instance_profile` or `identity_ids`), `read`/`write`/`admin` (an identity to a drawn resource its
   policy or role assignment names, by the strongest action or role there) or `unscoped` (to the conceptual `any-resource` node:
@@ -195,7 +196,7 @@ the CLI, so its output is a contract.
   the cards of a box that refer to each other are a dagre cluster, a card that refers to none is a block of one, and a box's blocks (clusters,
   lone cards, inner boxes) are shelf-packed toward an `aspect` (width over height, default 1.6, bounds `MIN_ASPECT`..`MAX_ASPECT`, a RangeError outside them;
   `arkwarden-diagram graph --aspect`), tallest first with the view's order as the tie-break. The inner boxes are tried at a few shapes and the best picture is kept.
-  A line between two cards of one box is the cluster's own route; every other line is routed in `route` through the gaps between cards.
+  Every line is then routed once all is placed, by `graph/ortho.ts`: a grid search (dagre has no ports or orthogonal edges, and the engine's npm allowlist keeps ELK out) with the cards and the heading text of each box as walls, a cost for each bend, crossing and track shared with an unrelated line, and a discount for running along a line that shares its source or target, so shared ends become one trunk. Lines leave and enter a card straight out of a side, on a slot along it, so the ends spread. `graph/paths.ts` draws them with rounded corners and draws a shared stretch once. A line the search cannot find in its budget keeps the older gap router `route`.
 - **Levels, focus and the service table.** The view types are in `graph/view.ts` (types only, so `levels.ts` can reshape a view without importing `project.ts`: the import cycle rule). `projectGraph` builds the detailed
   view (delta already applied), then `atLevel` folds it (`services`: per box, per service id; `overview`: a box with no box inside becomes a summary card, a scope or a box with boxes inside stays a box with a card for what is directly in it),
   then `focusView` keeps a node and its neighbours, then `cutView` cuts, so the 1000-card cap is of what is drawn. A folded card is `a<n>` and carries `aggregate.ids`: ids of the detailed view of the same options. A card of one

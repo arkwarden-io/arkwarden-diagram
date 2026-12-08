@@ -23,7 +23,8 @@ export {
   SEVERITIES,
 } from "./graph/findings.ts";
 export { DEFAULT_GLUE, type GlueRule } from "./graph/glue.ts";
-export { CATEGORY_GLYPHS } from "./graph/glyphs.ts";
+export { CATEGORY_GLYPHS, GROUP_GLYPHS, glyphOf } from "./graph/glyphs.ts";
+export { roleOf } from "./graph/roles.ts";
 export type { IconQuery, IconRef, IconResolver } from "./graph/icons.ts";
 export { DEFAULT_ASPECT, type LayoutOptions as GraphLayoutOptions, MAX_ASPECT, MIN_ASPECT } from "./graph/layout.ts";
 export { renderGraphDrawio } from "./graph/drawio.ts";
@@ -62,7 +63,7 @@ export {
   serviceLabel,
   serviceOf,
 } from "./graph/services.ts";
-export { renderGraphSvg } from "./graph/svg.ts";
+export { ACCESS_STYLE, GROUP_STYLE, renderGraphSvg } from "./graph/svg.ts";
 export {
   ACCESS_EDGE_KINDS,
   type AccessBasis,

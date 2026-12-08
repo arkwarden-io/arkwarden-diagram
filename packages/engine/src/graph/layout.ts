@@ -3,7 +3,8 @@
 
 import dagre from "dagre";
 
-import { NODE_HEIGHT } from "../layout.ts";
+import { CARD_HEIGHT as THEME_CARD_HEIGHT, CARD_WIDTH as THEME_CARD_WIDTH } from "../theme.ts";
+import { routeOrthogonal } from "./ortho.ts";
 import type { GraphView } from "./view.ts";
 
 /**
@@ -46,23 +47,22 @@ export const DEFAULT_ASPECT = 1.6;
 export const MIN_ASPECT = 0.5;
 export const MAX_ASPECT = 4;
 
-/** The width and height of a resource's card: room for 36 characters of its type and 24 of its name. */
-const CARD_WIDTH = 224;
-const CARD_HEIGHT = NODE_HEIGHT;
-/** A summary card of the Overview level has a row of counts under its name. */
-const SUMMARY_CARD_HEIGHT = 84;
+/** The width and height of a resource's card (the theme's): room for 36 characters of its type and 24 of its name. */
+const CARD_WIDTH = THEME_CARD_WIDTH;
+const CARD_HEIGHT = THEME_CARD_HEIGHT;
+/** A summary card of the Overview level has a hairline and a row of counts under its name. */
+const SUMMARY_CARD_HEIGHT = 96;
 
 const MARGIN = 24;
-/** The room inside a VPC or subnet box with nothing placed in it. */
-const EMPTY_BOX_WIDTH = 140;
-const EMPTY_BOX_HEIGHT = 8;
+/** A VPC or subnet box with nothing placed in it is only as wide as its heading and one line tall: it keeps its place and takes little. */
+const EMPTY_BOX_HEIGHT = 0;
 /** Room above the first thing in a box, for its label. */
-export const HEADER = 22;
+export const HEADER = 28;
 const PAD = 14;
-const NODE_GAP = 40;
-const RANK_GAP = 72;
+const NODE_GAP = 28;
+const RANK_GAP = 56;
 /** Between two blocks of a box, in a row and between rows: room for a line to run in. */
-const BLOCK_GAP = 36;
+const BLOCK_GAP = 28;
 /** What the shape asked of the boxes inside is, over the shape asked of the picture, tried in this order. */
 const INNER_SHAPES = [1, 0.7, 0.5, 1.4, 0.35, 2];
 /** The widths a cluster is wrapped to, over the width the picture's cards fill at the aspect asked for; undefined is not wrapped. */
@@ -272,10 +272,11 @@ function route(a: Box, b: Box, cards: readonly Box[]): Point[] {
       const mid = (lo + hi) / 2;
       for (const shift of SHIFTS) {
         const [start, end] = [{ x: ax + shift, y: from }, { x: bx + shift, y: to }];
-        yield [start, end];
+        // Down from one card, across in the gap and down into the other (the drawing rounds the corners) before a diagonal: short curves in a gap read better than a long slant over boxes.
         for (let step = 0; step <= (hi - lo) / 2 - CLEARANCE; step += 8) {
           for (const y of step === 0 ? [mid] : [mid - step, mid + step]) yield [start, { x: start.x, y }, { x: end.x, y }, end];
         }
+        yield [start, end];
       }
       return;
     }
@@ -360,9 +361,9 @@ export function layoutGraph(view: GraphView, top = 0, options: LayoutOptions = {
     if (blocks.length === 0 && edgeRow === undefined) {
       // A VPC or a subnet with nothing placed in it is still drawn: it is a box for a resource, not only a place for others.
       if (!resourceBoxes.has(id)) return undefined;
-      // Wide enough for its heading (about 6.6 pixels a character, and room for a findings marker).
-      const heading = Math.ceil((view.groups.find((g) => g.id === id)?.label.length ?? 0) * 6.6 + 56);
-      const empty: Block = { ...emptyPlaced(), width: Math.max(2 * PAD + EMPTY_BOX_WIDTH, heading), height: 2 * PAD + HEADER + EMPTY_BOX_HEIGHT };
+      // Wide enough for its heading (about 6.6 pixels a character, the mark before it, and room for a findings marker).
+      const heading = Math.ceil((view.groups.find((g) => g.id === id)?.label.length ?? 0) * 6.6 + 76);
+      const empty: Block = { ...emptyPlaced(), width: heading, height: HEADER + 10 + EMPTY_BOX_HEIGHT };
       empty.groups.set(id, { x: 0, y: 0, width: empty.width, height: empty.height });
       return empty;
     }
@@ -406,8 +407,20 @@ export function layoutGraph(view: GraphView, top = 0, options: LayoutOptions = {
   const nodes = new Map([...placed.nodes].map(([id, b]) => [id, { ...b, x: round(b.x), y: round(b.y) }]));
   const groups = new Map([...placed.groups].map(([id, b]) => [id, { ...b, x: round(b.x), y: round(b.y) }]));
   const cards = [...nodes.values()];
+  // Heading text of a box is a wall: no line may cross it.
+  const walls = view.groups.flatMap((g) => {
+    const box = groups.get(g.id);
+    if (box === undefined) return [];
+    const chars = Math.min(g.label.length + (g.detail ? g.detail.length + 1 : 0) + (g.status === "unchanged" || g.status === "context" ? 0 : g.status.length + 3), Math.max(12, Math.floor((box.width - 76) / 6.6)));
+    const strip = { x: box.x, y: box.y, width: Math.min(box.width, Math.ceil(40 + chars * 6.6)), height: HEADER };
+    return g.findings === null ? [strip] : [strip, { x: box.x + box.width - 48, y: box.y, width: 48, height: HEADER }];
+  });
+  const outer = [...groups.values()];
+  const bounds = outer.length === 0 ? undefined : { x: Math.min(...outer.map((b) => b.x)), y: Math.min(...outer.map((b) => b.y)), width: 0, height: 0 };
+  const [right, bottom] = [Math.max(0, ...outer.map((b) => b.x + b.width)), Math.max(0, ...outer.map((b) => b.y + b.height))];
+  const routed = routeOrthogonal({ cards: nodes, walls, edges: view.edges, ...(bounds === undefined ? {} : { within: { ...bounds, width: right - bounds.x, height: bottom - bounds.y } }) });
   const edges = view.edges.map((edge, i) => {
-    const line = placed.edges.get(i);
+    const line = routed[i] ?? placed.edges.get(i);
     if (line !== undefined) return line;
     const [from, to] = [nodes.get(edge.from), nodes.get(edge.to)];
     return from && to ? route(from, to, cards) : [];

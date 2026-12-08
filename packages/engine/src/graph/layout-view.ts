@@ -10,7 +10,7 @@ import { layoutGraph, type LayoutOptions, type Point } from "./layout.ts";
 import { projectGraph, type ProjectOptions } from "./project.ts";
 import { ACCESS_BASES, ACCESS_CONFIDENCES, type GraphDocument, PRINCIPAL_KINDS } from "./schema.ts";
 import { GRAPH_CATEGORIES } from "./services.ts";
-import { cleanText, clip, footerLines, headerLines } from "./text.ts";
+import { cleanText, clip, footerLines, headerLines, headerRows } from "./text.ts";
 import { EDGE_KINDS, GATEWAY_KINDS, GRAPH_LEVELS, GRAPH_VIEWS, type GraphView, UNPLACED_MODES } from "./view.ts";
 
 /**
@@ -206,7 +206,7 @@ const change = (s: GraphView["nodes"][number]["status"]) => (s === "added" || s 
 function headingOf(group: GraphView["groups"][number], width: number): string {
   const changed = group.status === "unchanged" || group.status === "context" ? "" : ` [${group.status}]`;
   const full = `${text(group.label)}${group.detail ? ` ${text(group.detail)}` : ""}${changed}`;
-  return clip(full, Math.max(12, Math.floor((width - 56) / 6.6)));
+  return clip(full, Math.max(12, Math.floor((width - 76) / 6.6)));
 }
 
 export type LayoutViewOptions = LayoutOptions & {
@@ -238,7 +238,7 @@ function aggregateTitle(node: GraphView["nodes"][number], a: NonNullable<GraphVi
 /** Where everything of a {@link GraphView} sits, the boxes packed toward `options.aspect` (width over height; see {@link LayoutOptions}). */
 export function layoutGraphView(view: GraphView, options: LayoutViewOptions = {}): GraphLayoutView {
   const header = headerLines(view).map((line) => text(line, LINE_LIMIT));
-  const top = header.length * 18 + (header.length > 0 ? 6 : 0);
+  const top = headerRows(view).top;
   const layout = view.nodes.length === 0 ? undefined : layoutGraph(view, top, options);
 
   const groups: LayoutGroup[] = [];

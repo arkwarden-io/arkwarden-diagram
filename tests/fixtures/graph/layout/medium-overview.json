@@ -6,8 +6,8 @@
   "view": "default",
   "focus": null,
   "compared": false,
-  "width": 588,
-  "height": 458,
+  "width": 628,
+  "height": 476,
   "top": 0,
   "cut": null,
   "header": [],
@@ -36,8 +36,8 @@
       },
       "x": 24,
       "y": 24,
-      "width": 252,
-      "height": 410
+      "width": 276,
+      "height": 428
     },
     {
       "id": "g1",
@@ -50,10 +50,10 @@
         "change": null,
         "findings": null
       },
-      "x": 312,
+      "x": 328,
       "y": 24,
-      "width": 252,
-      "height": 290
+      "width": 276,
+      "height": 304
     }
   ],
   "nodes": [
@@ -141,9 +141,9 @@
         "findings": null
       },
       "x": 38,
-      "y": 60,
-      "width": 224,
-      "height": 84
+      "y": 66,
+      "width": 248,
+      "height": 96
     },
     {
       "id": "a1",
@@ -203,10 +203,10 @@
         "change": null,
         "findings": null
       },
-      "x": 326,
-      "y": 60,
-      "width": 224,
-      "height": 84
+      "x": 342,
+      "y": 66,
+      "width": 248,
+      "height": 96
     },
     {
       "id": "a2",
@@ -253,9 +253,9 @@
         "findings": null
       },
       "x": 38,
-      "y": 216,
-      "width": 224,
-      "height": 84
+      "y": 218,
+      "width": 248,
+      "height": 96
     },
     {
       "id": "a3",
@@ -332,9 +332,9 @@
         }
       },
       "x": 38,
-      "y": 336,
-      "width": 224,
-      "height": 84
+      "y": 342,
+      "width": 248,
+      "height": 96
     },
     {
       "id": "a4",
@@ -381,10 +381,10 @@
         "change": null,
         "findings": null
       },
-      "x": 326,
-      "y": 216,
-      "width": 224,
-      "height": 84
+      "x": 342,
+      "y": 218,
+      "width": 248,
+      "height": 96
     }
   ],
   "edges": [
@@ -397,12 +397,12 @@
       "count": 4,
       "points": [
         {
-          "x": 150,
-          "y": 144
+          "x": 160,
+          "y": 162
         },
         {
-          "x": 150,
-          "y": 216
+          "x": 160,
+          "y": 218
         }
       ]
     },
@@ -415,12 +415,20 @@
       "count": 10,
       "points": [
         {
-          "x": 150,
+          "x": 38,
           "y": 144
         },
         {
-          "x": 150,
-          "y": 336
+          "x": 32,
+          "y": 144
+        },
+        {
+          "x": 32,
+          "y": 360
+        },
+        {
+          "x": 38,
+          "y": 360
         }
       ]
     },
@@ -433,16 +441,12 @@
       "count": 3,
       "points": [
         {
-          "x": 438,
-          "y": 144
+          "x": 464,
+          "y": 162
         },
         {
-          "x": 438,
-          "y": 180
-        },
-        {
-          "x": 438,
-          "y": 216
+          "x": 464,
+          "y": 218
         }
       ]
     }
