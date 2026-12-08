@@ -244,6 +244,17 @@ describe("arkwarden-diagram parse, render and explain", () => {
     assert.equal(readFileSync(join(dir, "diagram.svg"), "utf8"), `${modelToSvg(model)}\n`);
   });
 
+  it("renders the light picture with --theme light and refuses another theme", async () => {
+    const model = templateModel(WORKSPACE_TEMPLATES[0] as (typeof WORKSPACE_TEMPLATES)[number]);
+    const dir = fresh("render-light");
+    writeFileSync(join(dir, "model.json"), JSON.stringify(model));
+    const result = await cli(["render", join(dir, "model.json"), "--theme", "light", "-o", join(dir, "light.svg")]);
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(readFileSync(join(dir, "light.svg"), "utf8"), `${modelToSvg(model, { theme: "light" })}\n`);
+    assert.notEqual(modelToSvg(model, { theme: "light" }), modelToSvg(model));
+    assert.equal((await cli(["render", join(dir, "model.json"), "--theme", "sepia"])).code, 2);
+  });
+
   it("explains every template as the review gate does", async () => {
     for (const template of WORKSPACE_TEMPLATES) {
       const model = templateModel(template);

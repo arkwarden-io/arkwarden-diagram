@@ -121,6 +121,19 @@ describe("check mode", () => {
     assert.equal(read(ws, "infra/main.tf"), read(fixture, "infra/main.tf"), "check never writes to the terraform directory");
   });
 
+  it("writes the picture of the model beside the bundle, dark by default and light when asked, without it being part of the bundle", async () => {
+    const dark = workspace();
+    const result = action(dark);
+    assert.equal(result.outputs["diagram-path"], "_diagram/diagram.svg");
+    assert.ok(read(dark, "_diagram/diagram.svg").includes("#0b0b0d"));
+    assert.equal((await verify([join(dark, "_diagram"), "--allow-unsigned"])).code, 0, "the picture does not disturb the receipt");
+    const light = workspace();
+    assert.equal(action(light, { theme: "light" }).status, 0);
+    const svg = read(light, "_diagram/diagram.svg");
+    assert.ok(svg.includes("#f7f5f1") && !svg.includes("#0b0b0d"));
+    assert.equal(JSON.parse(read(light, "_diagram/receipt.json")).contentHash, JSON.parse(read(dark, "_diagram/receipt.json")).contentHash, "the theme is not in the receipt");
+  });
+
   it("fails on drift, prints the unified diff, annotates the file and leaves it untouched", () => {
     const ws = workspace();
     const drifted = `${read(ws, "infra/main.tf")}\nresource "aws_s3_bucket" "rogue" {}\n`;
@@ -248,6 +261,7 @@ describe("refusals and seams", () => {
     }
     assert.match(action(workspace(), { mode: "apply" }).stdout, /mode must be "check" or "write"/);
     assert.match(action(workspace(), { comment: "yes" }).stdout, /comment must be/);
+    assert.match(action(workspace(), { theme: "sepia" }).stdout, /theme must be "dark" or "light"/);
   });
 
   it("never follows a symlink a pull request commits, for reads or writes", () => {

@@ -122,8 +122,16 @@ describe("arkwarden-diagram graph", () => {
     assert.notEqual((await cli("graph", medium, "--aspect", "3")).stdout, (await cli("graph", medium)).stdout);
   });
 
+  it("draws in the light theme with --theme light, in the SVG and the draw.io file, and dark by default", async () => {
+    assert.equal((await cli("graph", medium, "--theme", "light")).stdout, `${renderGraphSvg(projectGraph(doc(medium)), { theme: "light" })}\n`);
+    assert.equal((await cli("graph", medium, "--theme", "light", "-f", "drawio")).stdout, renderGraphDrawio(projectGraph(doc(medium)), { theme: "light" }));
+    assert.equal((await cli("graph", medium, "--theme", "dark")).stdout, (await cli("graph", medium)).stdout);
+    assert.notEqual((await cli("graph", medium, "--theme", "light")).stdout, (await cli("graph", medium)).stdout);
+    assert.equal((await cli("graph", medium, "--theme", "light", "-f", "mermaid")).stdout, (await cli("graph", medium, "-f", "mermaid")).stdout, "Mermaid is neutral");
+  });
+
   it("exits 2 on bad arguments", async () => {
-    for (const args of [["graph"], ["graph", small, medium], ["graph", small, "--format", "png"], ["graph", small, "--delta"], ["graph", small, "--nope"], ["graph", small, "--aspect", "wide"], ["graph", small, "--aspect", ""], ["graph", small, "--aspect", "0.1"], ["graph", small, "--aspect", "9"]]) {
+    for (const args of [["graph"], ["graph", small, medium], ["graph", small, "--format", "png"], ["graph", small, "--delta"], ["graph", small, "--nope"], ["graph", small, "--aspect", "wide"], ["graph", small, "--aspect", ""], ["graph", small, "--aspect", "0.1"], ["graph", small, "--aspect", "9"], ["graph", small, "--theme", "sepia"], ["graph", small, "--theme", ""]]) {
       const result = await cli(...args);
       assert.equal(result.code, 2, args.join(" "));
       assert.match(result.stderr, /^arkwarden-diagram: /);

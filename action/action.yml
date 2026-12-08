@@ -28,6 +28,12 @@ inputs:
       flowchart, a summary table and the receipt hash. Needs pull-requests: write.
     required: false
     default: "true"
+  theme:
+    description: >-
+      The look of the picture of the model the Action writes to _diagram/diagram.svg: dark or light. The
+      comment's Mermaid diagram is drawn by GitHub and does not follow it.
+    required: false
+    default: dark
   signing-key:
     description: >-
       Optional Ed25519 private key (PKCS#8 PEM, or the PEM base64-encoded), from a secret. When set,
@@ -59,6 +65,8 @@ outputs:
     description: Workspace-relative path of the evidence receipt (_diagram/receipt.json). The bundle beside it verifies with arkwarden-diagram verify.
   content-hash:
     description: The receipt's content hash (sha256:...) over the model and the generated Terraform.
+  diagram-path:
+    description: Workspace-relative path of the picture of the model (_diagram/diagram.svg), drawn in the theme input's look. It is not part of the signed bundle.
   snapshot-id:
     description: The id the control plane kept the uploaded bundle under; empty when nothing was uploaded.
 

@@ -7,6 +7,7 @@ import { relative, sep } from "node:path";
 import { checkAzureSkus } from "@arkwarden/diagram-engine/azure-sku";
 import { buildEvidenceReceipt } from "@arkwarden/diagram-engine/build-receipt";
 import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
+import { modelToSvg } from "@arkwarden/diagram-engine/diagram-svg";
 import { resourceNodes } from "@arkwarden/diagram-engine/model";
 import { buildBundle } from "@arkwarden/diagram-engine/receipt";
 import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
@@ -27,6 +28,9 @@ import { ActionError, createWorkflow, type Host, type Workflow } from "./workflo
 
 /** Where the receipt bundle goes, under the workspace: for `arkwarden-diagram verify` and upload-artifact. */
 const BUNDLE_DIR = "_diagram";
+
+/** The picture of the model, written beside the bundle's files but not part of the bundle: the receipt does not record it and an upload does not carry it. */
+const DIAGRAM_FILE = "diagram.svg";
 
 /** The one event whose model can be an approved one, so the only one the bundle is uploaded from (and then only on the default branch). */
 const UPLOAD_EVENT = "push";
@@ -85,7 +89,7 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
     nodeVersion: process.version,
   });
   const bundleFiles = buildBundle(receipt, model, terraform.files, attestation);
-  replaceDirectory(root, bundleDir, bundleFiles);
+  replaceDirectory(root, bundleDir, [...bundleFiles, { name: DIAGRAM_FILE, content: `${modelToSvg(model, { theme: inputs.theme })}\n` }]);
   const receiptPath = `${BUNDLE_DIR}/receipt.json`;
 
   const feasibility = assessFeasibility(model, cloud);
@@ -136,6 +140,7 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
   workflow.setOutput("changed", String(changed));
   workflow.setOutput("receipt-path", receiptPath);
   workflow.setOutput("content-hash", receipt.contentHash);
+  workflow.setOutput("diagram-path", `${BUNDLE_DIR}/${DIAGRAM_FILE}`);
   workflow.log(`receipt ${receipt.contentHash} (${receipt.signed ? "signed" : "unsigned"}) written to ${receiptPath}`);
 
   if (inputs.mode === "write") {

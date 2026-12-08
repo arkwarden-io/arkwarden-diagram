@@ -1074,3 +1074,29 @@ describe("goldens", () => {
     golden("medium-findings.svg", `${renderGraphSvg(view(medium, { findings }))}\n`);
   });
 });
+
+describe("light goldens", () => {
+  const light = { theme: "light" } as const;
+
+  it("draws the medium estate as a network and as who can reach what, in the light theme", () => {
+    golden("light-aws-medium-network.svg", `${renderGraphSvg(view(medium, { view: "network" }), light)}\n`);
+    golden("light-aws-medium-security.svg", `${renderGraphSvg(view(medium, { view: "security" }), light)}\n`);
+  });
+
+  it("draws the Azure estate in detail and the Google Cloud estate, in the light theme", () => {
+    golden("light-azure-detailed.svg", `${renderGraphSvg(view(azure), light)}\n`);
+    golden("light-gcp.svg", `${renderGraphSvg(view(gcp, { title: "orders" }), light)}\n`);
+    golden("light-gcp.drawio", renderGraphDrawio(view(gcp, { title: "orders" }), light));
+  });
+
+  it("draws what changed between two small estates, in the light theme", () => {
+    golden("light-small-diff.svg", `${renderGraphSvg(view(small, { base: smallBase }), light)}\n`);
+  });
+
+  it("draws the light pictures from a shuffled document in the same bytes", () => {
+    for (const seed of [11, 12]) {
+      assert.equal(`${renderGraphSvg(view(shuffled(gcp, seed), { title: "orders" }), light)}\n`, readFileSync(fixture("golden/light-gcp.svg"), "utf8"), `light-gcp.svg, seed ${seed}`);
+      assert.equal(renderGraphDrawio(view(shuffled(gcp, seed), { title: "orders" }), light), readFileSync(fixture("golden/light-gcp.drawio"), "utf8"), `light-gcp.drawio, seed ${seed}`);
+    }
+  });
+});
