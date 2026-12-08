@@ -99,7 +99,7 @@ describe("the plan around the resources", () => {
   const { main, variables } = plan(model);
 
   it("pins the provider and says which project and region it works in", () => {
-    assert.match(main, /google = \{\n\s+source\s+= "hashicorp\/google"\n\s+version = "~> \d+\.\d+"/);
+    assert.match(main, /google = \{\n\s+source\s+= "hashicorp\/google"\n\s+version = "\d+\.\d+\.\d+"/);
     assert.match(main, /provider "google" \{\n\s+project\s+= var\.project_id\n\s+region\s+= var\.region\n\s+default_labels = local\.labels/);
     assert.match(main, /required_version = ">= 1\.6, < 2\.0"/);
     assert.doesNotMatch(main, /google-beta|archive/);
