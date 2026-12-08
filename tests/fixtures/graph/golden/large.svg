@@ -1,613 +1,613 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3440" height="1988" viewBox="0 0 3440 1988" role="img" aria-labelledby="tg-title tg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="3132" height="1716" viewBox="0 0 3132 1716" role="img" aria-labelledby="tg-title tg-desc">
 <title id="tg-title">Infrastructure graph</title>
 <desc id="tg-desc">55 resources in 7 groups, 48 references.</desc>
 <defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#24242b"/></pattern></defs>
-<rect width="3440" height="1988" fill="#0b0b0d"/>
-<rect width="3440" height="1988" fill="url(#tg-grid)"/>
-<g><rect x="24" y="24" width="3392" height="936" rx="16" fill="#0e0e11" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(40 34) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="60" y="45" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">AWS account 123456789012</text>
+<rect width="3132" height="1716" fill="#0b0b0d"/>
+<rect width="3132" height="1716" fill="url(#tg-grid)"/>
+<g><rect x="24" y="24" width="3084" height="804" rx="16" fill="#0d0d10" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(38 32) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="58" y="43" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">AWS account 123456789012</text>
 </g>
-<g><rect x="24" y="996" width="2642" height="936" rx="16" fill="#0e0e11" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(40 1006) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="60" y="1017" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">AWS account 210987654321</text>
+<g><rect x="24" y="856" width="2404" height="804" rx="16" fill="#0d0d10" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(38 864) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="58" y="875" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">AWS account 210987654321</text>
 </g>
-<g><rect x="42" y="610" width="604" height="332" rx="16" fill="#141418" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(58 620) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="78" y="631" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/s3-bucket/aws 4.1.0</text>
+<g><rect x="38" y="526" width="552" height="288" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(52 534) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="72" y="545" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/s3-bucket/aws 4.1.0</text>
 </g>
-<g><rect x="682" y="610" width="1200" height="332" rx="16" fill="#141418" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(698 620) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="718" y="631" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/security-group/aws 5.1.2</text>
+<g><rect x="618" y="526" width="1104" height="288" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(632 534) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="652" y="545" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/security-group/aws 5.1.2</text>
 </g>
-<g><rect x="42" y="74" width="1536" height="500" rx="16" fill="#141418" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(58 84) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="78" y="95" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/vpc/aws 5.13.0</text>
+<g><rect x="38" y="66" width="1400" height="432" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(52 74) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="72" y="85" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/vpc/aws 5.13.0</text>
 </g>
-<g><rect x="42" y="1046" width="300" height="500" rx="16" fill="#141418" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(58 1056) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="78" y="1067" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/eks…</text>
+<g><rect x="38" y="898" width="276" height="432" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(52 906) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="72" y="917" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/…</text>
 </g>
-<g><rect x="42" y="1582" width="604" height="332" rx="16" fill="#141418" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(58 1592) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="78" y="1603" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/vpc/aws 5.13.0</text>
+<g><rect x="38" y="1358" width="552" height="288" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(52 1366) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="72" y="1377" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/vpc/aws 5.13.0</text>
 </g>
-<path d="M 3266 170 Q 3266 206 3266 224 L 3266 242" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1746 338 Q 1746 374 1984 407 L 2222 440" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1746 242 Q 1746 230 1131 230 Q 516 230 516 261 L 516 292" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2050 338 Q 2050 374 2136 398 L 2222 422" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2050 242 Q 2050 230 1435 230 Q 820 230 820 261 L 820 292" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2354 338 Q 2354 374 2354 392 L 2354 410" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2354 242 Q 2354 230 1739 230 Q 1124 230 1124 261 L 1124 292" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 192 388 Q 192 424 364 454.5 L 536 485" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2723 170 Q 2658 206 2658 224 L 2658 242" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2897 170 Q 2962 206 2962 224 L 2962 242" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2658 338 Q 2658 399 1663 399 Q 668 399 668 429.5 L 668 460" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2962 338 Q 2962 374 2724 407 L 2486 440" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2962 242 Q 2962 230 1739 230 Q 516 230 516 261 L 516 292" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 227 220 Q 192 256 192 274 L 192 292" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 319 220 Q 354 256 354 298 Q 354 340 354 382 Q 354 424 445 448.5 L 536 473" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 192 756 Q 192 792 224.5 810 L 257 828" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 496 756 Q 496 792 463.5 810 L 431 828" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 832 756 Q 832 792 832 810 L 832 828" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1132 756 Q 1132 792 1132 810 L 1132 828" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1432 756 Q 1432 792 1432 810 L 1432 828" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1732 756 Q 1732 792 1732 810 L 1732 828" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 3266 338 Q 3266 374 2876 410 L 2486 446" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 3266 338 Q 3266 399 1967 399 Q 668 399 668 429.5 L 668 460" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2222 458 Q 1511 458 1511 483 Q 1511 508 1155.5 508 L 800 508" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 516 388 Q 516 424 548.5 442 L 581 460" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 820 388 Q 820 424 787.5 442 L 755 460" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1124 388 Q 1124 424 962 454 L 800 484" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1428 388 Q 1428 424 1114 458.5 L 800 493" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1564 1310 Q 1564 1346 1564 1364 L 1564 1382" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 192 1360 Q 192 1396 192 1414 L 192 1432" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 192 1360 L 192 1632" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 192 1192 Q 192 1228 192 1246 L 192 1264" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2289 1142 Q 2354 1178 2386.5 1196 L 2419 1214" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2208 1142 Q 2212 1178 1954 1211.5 L 1696 1245" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2196 1142 Q 2192 1178 1640 1215.5 L 1088 1253" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2115 1142 Q 2050 1178 2082.5 1196 L 2115 1214" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1677 1142 Q 1746 1178 1778.5 1196 L 1811 1214" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1503 1142 Q 1442 1178 1468 1196 L 1494 1214" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1452 1132 Q 1290 1178 1189 1203.5 L 1088 1229" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1073 1142 Q 1138 1178 1164 1196 L 1190 1214" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 986 1142 Q 986 1178 1209 1210.5 L 1432 1243" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 899 1142 Q 834 1178 860 1196 L 886 1214" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 521 1142 Q 530 1178 525.5 1196 L 521 1214" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 510 1142 Q 510 1178 971 1214.5 L 1432 1251" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 499 1142 Q 490 1178 657 1208 L 824 1238" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 2516 1142 Q 2516 1178 2425 1202.5 L 2334 1227" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 192 1728 Q 192 1764 224.5 1782 L 257 1800" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 496 1728 Q 496 1764 463.5 1782 L 431 1800" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2970 154 Q 2970 182 2970 196 L 2970 210" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1590 298 Q 1590 326 1804 354 L 2018 382" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1590 210 Q 1590 198 1031 198 Q 472 198 472 225 L 472 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1866 298 Q 1866 326 1942 346 L 2018 366" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1866 210 Q 1866 198 1307 198 Q 748 198 748 225 L 748 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2142 298 Q 2142 326 2142 340 L 2142 354" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2142 210 Q 2142 198 1583 198 Q 1024 198 1024 225 L 1024 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 176 340 Q 176 368 331 393.5 L 486 419" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2472 154 Q 2418 182 2418 196 L 2418 210" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2640 154 Q 2694 182 2694 196 L 2694 210" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2418 298 Q 2418 347 1514 347 Q 610 347 610 371.5 L 610 396" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2694 298 Q 2694 326 2480 354 L 2266 382" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2694 210 Q 2694 198 1583 198 Q 472 198 472 225 L 472 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 205 196 Q 176 224 176 238 L 176 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 295 196 Q 324 224 324 260 Q 324 296 324 332 Q 324 368 405 388.5 L 486 409" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 176 656 Q 176 684 203 698 L 230 712" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 452 656 Q 452 684 425 698 L 398 712" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 756 656 Q 756 684 756 698 L 756 712" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1032 656 Q 1032 684 1032 698 L 1032 712" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1308 656 Q 1308 684 1308 698 L 1308 712" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1584 656 Q 1584 684 1584 698 L 1584 712" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2970 298 Q 2970 326 2618 356.5 L 2266 387" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2970 298 Q 2970 347 1790 347 Q 610 347 610 371.5 L 610 396" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2018 398 Q 1376 398 1376 419 Q 1376 440 1055 440 L 734 440" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 472 340 Q 472 368 499 382 L 526 396" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 748 340 Q 748 368 721 382 L 694 396" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1024 340 Q 1024 368 879 393 L 734 418" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1300 340 Q 1300 368 1017 397.5 L 734 427" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1422 1130 Q 1422 1158 1422 1172 L 1422 1186" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 176 1172 Q 176 1200 176 1214 L 176 1228" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 176 1172 Q 176 1286 176 1286 Q 176 1286 176 1343 L 176 1400" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 176 1028 Q 176 1056 176 1070 L 176 1084" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2088 986 Q 2142 1014 2169 1028 L 2196 1042" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2010 986 Q 2014 1014 1780 1042.5 L 1546 1071" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1998 986 Q 1994 1014 1494 1046 L 994 1078" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1920 986 Q 1866 1014 1893 1028 L 1920 1042" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1532 986 Q 1590 1014 1617 1028 L 1644 1042" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1364 986 Q 1314 1014 1335 1028 L 1356 1042" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1318 976 Q 1176 1014 1085 1035.5 L 994 1057" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 984 986 Q 1038 1014 1059 1028 L 1080 1042" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 900 986 Q 900 1014 1099 1041.5 L 1298 1069" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 816 986 Q 762 1014 783 1028 L 804 1042" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 478 986 Q 486 1014 482 1028 L 478 1042" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 466 986 Q 466 1014 882 1045.5 L 1298 1077" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 454 986 Q 446 1014 596 1039.5 L 746 1065" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2290 986 Q 2290 1014 2209 1034.5 L 2128 1055" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 176 1488 Q 176 1516 203 1530 L 230 1544" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 452 1488 Q 452 1516 425 1530 L 398 1544" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
 <g><title>aws_db_instance orders-db, region eu-west-1</title>
-<rect x="3134" y="76" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="3134" y="74" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="3148" y="88" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(3155 95) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
-<text x="3192" y="109" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-db</text>
-<text x="3148" y="142" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed relational database</text>
-<text x="3148" y="159" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_db_instance</text>
+<rect x="2846" y="68" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2846" y="66" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2860" y="80" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(2867 87) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="2904" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-db</text>
+<text x="2860" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed relational database</text>
+<text x="2860" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_db_instance</text>
 </g>
 <g><title>aws_iam_policy web-policy</title>
-<rect x="1918" y="612" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1918" y="610" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1932" y="624" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(1939 631) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
-<text x="1976" y="645" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">web-policy</text>
-<text x="1932" y="678" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Who may do what</text>
-<text x="1932" y="695" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_iam_policy</text>
+<rect x="1750" y="528" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1750" y="526" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1764" y="540" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(1771 547) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1808" y="560" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">web-policy</text>
+<text x="1764" y="588" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Permissions that can be granted</text>
+<text x="1764" y="604" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_iam_policy</text>
 </g>
 <g><title>aws_iam_role web-role</title>
-<rect x="2218" y="612" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2218" y="610" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2232" y="624" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(2239 631) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
-<text x="2276" y="645" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">web-role</text>
-<text x="2232" y="678" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Who may do what</text>
-<text x="2232" y="695" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_iam_role</text>
+<rect x="2026" y="528" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2026" y="526" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2040" y="540" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(2047 547) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="2084" y="560" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">web-role</text>
+<text x="2040" y="588" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Identity a workload can assume</text>
+<text x="2040" y="604" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_iam_role</text>
 </g>
 <g><title>aws_instance i-0abc0, region eu-west-1</title>
-<rect x="1614" y="244" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1614" y="242" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1628" y="256" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1635 263) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="1672" y="277" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">i-0abc0</text>
-<text x="1628" y="310" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual servers</text>
-<text x="1628" y="327" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_instance</text>
+<rect x="1466" y="212" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1466" y="210" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1480" y="224" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1487 231) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1524" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">i-0abc0</text>
+<text x="1480" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual server</text>
+<text x="1480" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_instance</text>
 </g>
 <g><title>aws_instance i-0abc1, region eu-west-1</title>
-<rect x="1918" y="244" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1918" y="242" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1932" y="256" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1939 263) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="1976" y="277" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">i-0abc1</text>
-<text x="1932" y="310" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual servers</text>
-<text x="1932" y="327" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_instance</text>
+<rect x="1742" y="212" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1742" y="210" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1756" y="224" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1763 231) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1800" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">i-0abc1</text>
+<text x="1756" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual server</text>
+<text x="1756" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_instance</text>
 </g>
 <g><title>aws_instance i-0abc2, region eu-west-1</title>
-<rect x="2222" y="244" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2222" y="242" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2236" y="256" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(2243 263) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="2280" y="277" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">i-0abc2</text>
-<text x="2236" y="310" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual servers</text>
-<text x="2236" y="327" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_instance</text>
+<rect x="2018" y="212" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2018" y="210" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2032" y="224" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(2039 231) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="2076" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">i-0abc2</text>
+<text x="2032" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual server</text>
+<text x="2032" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_instance</text>
 </g>
 <g><title>aws_internet_gateway igw-01, region eu-west-1</title>
-<rect x="60" y="294" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="60" y="292" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="74" y="306" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(81 313) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="118" y="327" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">igw-01</text>
-<text x="74" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="74" y="377" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_internet_gateway</text>
+<rect x="52" y="254" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="52" y="252" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="66" y="266" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(73 273) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="110" y="286" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">igw-01</text>
+<text x="66" y="314" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Door to the internet</text>
+<text x="66" y="330" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_internet_gateway</text>
 </g>
 <g><title>aws_lb_listener web-listener, region eu-west-1</title>
-<rect x="2678" y="76" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2678" y="74" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2692" y="88" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2699 95) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="2736" y="109" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">web-listener</text>
-<text x="2692" y="142" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Spreads traffic over targets</text>
-<text x="2692" y="159" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_lb_listener</text>
+<rect x="2432" y="68" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2432" y="66" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2446" y="80" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2453 87) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2490" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">web-listener</text>
+<text x="2446" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Accepts traffic on a port</text>
+<text x="2446" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_lb_listener</text>
 </g>
 <g><title>aws_lb_target_group web-tg, region eu-west-1</title>
-<rect x="2526" y="244" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2526" y="242" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2540" y="256" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2547 263) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="2584" y="277" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">web-tg</text>
-<text x="2540" y="310" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Spreads traffic over targets</text>
-<text x="2540" y="327" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_lb_target_group</text>
+<rect x="2294" y="212" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2294" y="210" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2308" y="224" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2315 231) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2352" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">web-tg</text>
+<text x="2308" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Targets a load balancer sends to</text>
+<text x="2308" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_lb_target_group</text>
 </g>
 <g><title>aws_lb web-lb, region eu-west-1</title>
-<rect x="2830" y="244" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2830" y="242" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2844" y="256" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2851 263) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="2888" y="277" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">web-lb</text>
-<text x="2844" y="310" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Spreads traffic over targets</text>
-<text x="2844" y="327" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_lb</text>
+<rect x="2570" y="212" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2570" y="210" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2584" y="224" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2591 231) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2628" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">web-lb</text>
+<text x="2584" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Spreads traffic over targets</text>
+<text x="2584" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_lb</text>
 </g>
 <g><title>aws_route_table rtb-01, region eu-west-1</title>
-<rect x="141" y="126" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="141" y="124" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="155" y="138" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(162 145) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="199" y="159" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">rtb-01</text>
-<text x="155" y="192" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="155" y="209" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_route_table</text>
+<rect x="126" y="110" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="126" y="108" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="140" y="122" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(147 129) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="184" y="142" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">rtb-01</text>
+<text x="140" y="170" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Routes traffic between subnets</text>
+<text x="140" y="186" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_route_table</text>
 </g>
 <g><title>aws_s3_bucket_public_access_block assets-bucket, region eu-west-1</title>
-<rect x="60" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="60" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="74" y="674" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(81 681) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
-<text x="118" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">assets-bucket</text>
-<text x="74" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
-<text x="74" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_s3_bucket_public_access_block</text>
+<rect x="52" y="570" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="52" y="568" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="66" y="582" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(73 589) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="110" y="602" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">assets-bucket</text>
+<text x="66" y="630" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
+<text x="66" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_s3_bucket_public_access_block</text>
 </g>
 <g><title>aws_s3_bucket_server_side_encryption_configuration assets-bucket, region eu-west-1</title>
-<rect x="364" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="364" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="378" y="674" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(385 681) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
-<text x="422" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">assets-bucket</text>
-<text x="378" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
-<text x="378" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_s3_bucket_serv…ion_configuration</text>
+<rect x="328" y="570" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="328" y="568" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="342" y="582" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(349 589) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="386" y="602" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">assets-bucket</text>
+<text x="342" y="630" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
+<text x="342" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_s3_bucket_serv…ion_configuration</text>
 </g>
 <g><title>aws_s3_bucket assets-bucket, region eu-west-1</title>
-<rect x="212" y="830" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="212" y="828" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="226" y="842" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(233 849) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
-<text x="270" y="863" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">assets-bucket</text>
-<text x="226" y="896" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
-<text x="226" y="913" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_s3_bucket</text>
+<rect x="190" y="714" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="190" y="712" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="204" y="726" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(211 733) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="248" y="746" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">assets-bucket</text>
+<text x="204" y="774" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
+<text x="204" y="790" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_s3_bucket</text>
 </g>
 <g><title>aws_security_group_rule rule-59, region eu-west-2</title>
-<rect x="700" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="700" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="714" y="674" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(721 681) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="758" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">rule-59</text>
-<text x="714" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="714" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group_rule</text>
+<rect x="632" y="570" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="632" y="568" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="646" y="582" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(653 589) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="690" y="602" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">rule-59</text>
+<text x="646" y="630" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="646" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group_rule</text>
 </g>
 <g><title>aws_security_group_rule rule-60, region eu-west-2</title>
-<rect x="1000" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1000" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1014" y="674" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1021 681) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1058" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">rule-60</text>
-<text x="1014" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="1014" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group_rule</text>
+<rect x="908" y="570" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="908" y="568" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="922" y="582" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(929 589) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="966" y="602" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">rule-60</text>
+<text x="922" y="630" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="922" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group_rule</text>
 </g>
 <g><title>aws_security_group_rule rule-61, region eu-west-2</title>
-<rect x="1300" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1300" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1314" y="674" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1321 681) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1358" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">rule-61</text>
-<text x="1314" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="1314" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group_rule</text>
+<rect x="1184" y="570" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1184" y="568" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1198" y="582" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1205 589) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1242" y="602" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">rule-61</text>
+<text x="1198" y="630" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="1198" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group_rule</text>
 </g>
 <g><title>aws_security_group_rule rule-62, region eu-west-2</title>
-<rect x="1600" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1600" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1614" y="674" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1621 681) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1658" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">rule-62</text>
-<text x="1614" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="1614" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group_rule</text>
+<rect x="1460" y="570" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1460" y="568" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1474" y="582" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1481 589) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1518" y="602" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">rule-62</text>
+<text x="1474" y="630" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="1474" y="646" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group_rule</text>
 </g>
 <g><title>aws_security_group sg-db, region eu-west-1</title>
-<rect x="3134" y="244" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="3134" y="242" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="3148" y="256" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(3155 263) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="3192" y="277" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">sg-db</text>
-<text x="3148" y="310" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="3148" y="327" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group</text>
+<rect x="2846" y="212" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2846" y="210" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2860" y="224" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2867 231) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2904" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">sg-db</text>
+<text x="2860" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="2860" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group</text>
 </g>
 <g><title>aws_security_group sg-mod-0, region eu-west-2</title>
-<rect x="700" y="830" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="700" y="828" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="714" y="842" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(721 849) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="758" y="863" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">sg-mod-0</text>
-<text x="714" y="896" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="714" y="913" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group</text>
+<rect x="632" y="714" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="632" y="712" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="646" y="726" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(653 733) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="690" y="746" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">sg-mod-0</text>
+<text x="646" y="774" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="646" y="790" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group</text>
 </g>
 <g><title>aws_security_group sg-mod-1, region eu-west-2</title>
-<rect x="1000" y="830" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1000" y="828" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1014" y="842" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1021 849) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1058" y="863" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">sg-mod-1</text>
-<text x="1014" y="896" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="1014" y="913" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group</text>
+<rect x="908" y="714" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="908" y="712" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="922" y="726" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(929 733) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="966" y="746" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">sg-mod-1</text>
+<text x="922" y="774" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="922" y="790" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group</text>
 </g>
 <g><title>aws_security_group sg-mod-2, region eu-west-2</title>
-<rect x="1300" y="830" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1300" y="828" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1314" y="842" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1321 849) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1358" y="863" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">sg-mod-2</text>
-<text x="1314" y="896" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="1314" y="913" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group</text>
+<rect x="1184" y="714" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1184" y="712" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1198" y="726" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1205 733) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1242" y="746" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">sg-mod-2</text>
+<text x="1198" y="774" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="1198" y="790" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group</text>
 </g>
 <g><title>aws_security_group sg-mod-3, region eu-west-2</title>
-<rect x="1600" y="830" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1600" y="828" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1614" y="842" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1621 849) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1658" y="863" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">sg-mod-3</text>
-<text x="1614" y="896" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="1614" y="913" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group</text>
+<rect x="1460" y="714" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1460" y="712" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1474" y="726" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1481 733) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1518" y="746" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">sg-mod-3</text>
+<text x="1474" y="774" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="1474" y="790" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group</text>
 </g>
 <g><title>aws_security_group sg-web, region eu-west-1</title>
-<rect x="2222" y="412" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2222" y="410" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2236" y="424" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2243 431) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="2280" y="445" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">sg-web</text>
-<text x="2236" y="478" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
-<text x="2236" y="495" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_security_group</text>
+<rect x="2018" y="356" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2018" y="354" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2032" y="368" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(2039 375) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2076" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">sg-web</text>
+<text x="2032" y="416" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Firewall rules for a resource</text>
+<text x="2032" y="432" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_security_group</text>
 </g>
 <g><title>aws_subnet subnet-0a0, region eu-west-1</title>
-<rect x="384" y="294" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="384" y="292" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="398" y="306" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(405 313) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="442" y="327" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">subnet-0a0</text>
-<text x="398" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="398" y="377" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_subnet</text>
+<rect x="348" y="254" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="348" y="252" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="362" y="266" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(369 273) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="406" y="286" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">subnet-0a0</text>
+<text x="362" y="314" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Slice of a network</text>
+<text x="362" y="330" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_subnet</text>
 </g>
 <g><title>aws_subnet subnet-0a1, region eu-west-1</title>
-<rect x="688" y="294" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="688" y="292" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="702" y="306" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(709 313) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="746" y="327" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">subnet-0a1</text>
-<text x="702" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="702" y="377" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_subnet</text>
+<rect x="624" y="254" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="624" y="252" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="638" y="266" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(645 273) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="682" y="286" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">subnet-0a1</text>
+<text x="638" y="314" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Slice of a network</text>
+<text x="638" y="330" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_subnet</text>
 </g>
 <g><title>aws_subnet subnet-0a2, region eu-west-1</title>
-<rect x="992" y="294" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="992" y="292" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1006" y="306" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1013 313) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1050" y="327" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">subnet-0a2</text>
-<text x="1006" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="1006" y="377" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_subnet</text>
+<rect x="900" y="254" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="900" y="252" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="914" y="266" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(921 273) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="958" y="286" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">subnet-0a2</text>
+<text x="914" y="314" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Slice of a network</text>
+<text x="914" y="330" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_subnet</text>
 </g>
 <g><title>aws_subnet subnet-0a3, region eu-west-1</title>
-<rect x="1296" y="294" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1296" y="292" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1310" y="306" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1317 313) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1354" y="327" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">subnet-0a3</text>
-<text x="1310" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="1310" y="377" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_subnet</text>
+<rect x="1176" y="254" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1176" y="252" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1190" y="266" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1197 273) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1234" y="286" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">subnet-0a3</text>
+<text x="1190" y="314" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Slice of a network</text>
+<text x="1190" y="330" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_subnet</text>
 </g>
 <g><title>aws_vpc vpc-0a1b2c3d, region eu-west-1</title>
-<rect x="536" y="462" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="536" y="460" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="550" y="474" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(557 481) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="594" y="495" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">vpc-0a1b2c3d</text>
-<text x="550" y="528" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="550" y="545" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_vpc</text>
+<rect x="486" y="398" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="486" y="396" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="500" y="410" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(507 417) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="544" y="430" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">vpc-0a1b2c3d</text>
+<text x="500" y="458" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
+<text x="500" y="474" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_vpc</text>
 </g>
 <g><title>aws_wafv2_web_acl edge-acl, region eu-west-2</title>
-<rect x="2518" y="612" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2518" y="610" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2532" y="624" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(2539 631) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
-<text x="2576" y="645" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">edge-acl</text>
-<text x="2532" y="678" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Filters web requests</text>
-<text x="2532" y="695" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_wafv2_web_acl</text>
+<rect x="2302" y="528" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2302" y="526" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2316" y="540" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(2323 547) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="2360" y="560" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">edge-acl</text>
+<text x="2316" y="588" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Filters web requests</text>
+<text x="2316" y="604" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_wafv2_web_acl</text>
 </g>
 <g><title>aws_acm_certificate edge-cert</title>
-<rect x="682" y="1584" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="682" y="1582" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="696" y="1596" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(703 1603) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
-<text x="740" y="1617" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">edge-cert</text>
-<text x="696" y="1650" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">TLS certificates</text>
-<text x="696" y="1667" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_acm_certificate</text>
+<rect x="618" y="1360" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="618" y="1358" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="632" y="1372" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(639 1379) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="676" y="1392" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">edge-cert</text>
+<text x="632" y="1420" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">TLS certificates</text>
+<text x="632" y="1436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_acm_certificate</text>
 </g>
 <g><title>aws_cloudfront_distribution edge-01</title>
-<rect x="982" y="1584" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="982" y="1582" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="996" y="1596" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1003 1603) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1040" y="1617" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">edge-01</text>
-<text x="996" y="1650" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Content delivery network</text>
-<text x="996" y="1667" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_cloudfront_distribution</text>
+<rect x="894" y="1360" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="894" y="1358" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="908" y="1372" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(915 1379) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="952" y="1392" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">edge-01</text>
+<text x="908" y="1420" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Content delivery network</text>
+<text x="908" y="1436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_cloudfront_distribution</text>
 </g>
 <g><title>aws_cloudwatch_log_group orders-fn-0, region us-east-1</title>
-<rect x="2374" y="1216" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2374" y="1214" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2388" y="1228" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(2395 1235) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
-<text x="2432" y="1249" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-fn-0</text>
-<text x="2388" y="1282" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Metrics, logs and alarms</text>
-<text x="2388" y="1299" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_cloudwatch_log_group</text>
+<rect x="2156" y="1044" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2156" y="1042" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2170" y="1056" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(2177 1063) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="2214" y="1076" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-fn-0</text>
+<text x="2170" y="1104" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Collects logs</text>
+<text x="2170" y="1120" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_cloudwatch_log_group</text>
 </g>
 <g><title>aws_cloudwatch_log_group orders-fn-1, region us-east-1</title>
-<rect x="1766" y="1216" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1766" y="1214" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1780" y="1228" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(1787 1235) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
-<text x="1824" y="1249" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-fn-1</text>
-<text x="1780" y="1282" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Metrics, logs and alarms</text>
-<text x="1780" y="1299" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_cloudwatch_log_group</text>
+<rect x="1604" y="1044" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1604" y="1042" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1618" y="1056" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(1625 1063) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="1662" y="1076" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-fn-1</text>
+<text x="1618" y="1104" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Collects logs</text>
+<text x="1618" y="1120" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_cloudwatch_log_group</text>
 </g>
 <g><title>aws_cloudwatch_log_group orders-fn-2, region us-east-1</title>
-<rect x="1128" y="1216" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1128" y="1214" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1142" y="1228" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(1149 1235) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
-<text x="1186" y="1249" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-fn-2</text>
-<text x="1142" y="1282" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Metrics, logs and alarms</text>
-<text x="1142" y="1299" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_cloudwatch_log_group</text>
+<rect x="1022" y="1044" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1022" y="1042" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1036" y="1056" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(1043 1063) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="1080" y="1076" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-fn-2</text>
+<text x="1036" y="1104" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Collects logs</text>
+<text x="1036" y="1120" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_cloudwatch_log_group</text>
 </g>
 <g><title>aws_cloudwatch_log_group orders-fn-3, region us-east-1</title>
-<rect x="378" y="1216" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="378" y="1214" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="392" y="1228" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(399 1235) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
-<text x="436" y="1249" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-fn-3</text>
-<text x="392" y="1282" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Metrics, logs and alarms</text>
-<text x="392" y="1299" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_cloudwatch_log_group</text>
+<rect x="342" y="1044" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="342" y="1042" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="356" y="1056" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(363 1063) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="400" y="1076" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-fn-3</text>
+<text x="356" y="1104" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Collects logs</text>
+<text x="356" y="1120" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_cloudwatch_log_group</text>
 </g>
 <g><title>aws_dynamodb_table orders, region us-east-1</title>
-<rect x="1432" y="1216" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1432" y="1214" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1446" y="1228" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(1453 1235) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
-<text x="1490" y="1249" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders</text>
-<text x="1446" y="1282" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Key-value database</text>
-<text x="1446" y="1299" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_dynamodb_table</text>
+<rect x="1298" y="1044" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1298" y="1042" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1312" y="1056" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(1319 1063) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="1356" y="1076" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders</text>
+<text x="1312" y="1104" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Key-value database</text>
+<text x="1312" y="1120" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_dynamodb_table</text>
 </g>
 <g><title>aws_eks_cluster prod-cluster, region us-east-1</title>
-<rect x="60" y="1266" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="60" y="1264" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="74" y="1278" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(81 1285) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="118" y="1299" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">prod-cluster</text>
-<text x="74" y="1332" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed Kubernetes</text>
-<text x="74" y="1349" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_eks_cluster</text>
+<rect x="52" y="1086" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="52" y="1084" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="66" y="1098" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(73 1105) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="110" y="1118" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">prod-cluster</text>
+<text x="66" y="1146" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed Kubernetes</text>
+<text x="66" y="1162" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_eks_cluster</text>
 </g>
 <g><title>aws_eks_node_group prod-ng, region us-east-1</title>
-<rect x="60" y="1098" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="60" y="1096" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="74" y="1110" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(81 1117) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="118" y="1131" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">prod-ng</text>
-<text x="74" y="1164" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed Kubernetes</text>
-<text x="74" y="1181" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_eks_node_group</text>
+<rect x="52" y="942" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="52" y="940" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="66" y="954" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(73 961) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="110" y="974" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">prod-ng</text>
+<text x="66" y="1002" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed Kubernetes</text>
+<text x="66" y="1018" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_eks_node_group</text>
 </g>
 <g><title>aws_elasticache_replication_group orders-cache, region us-east-1</title>
-<rect x="1282" y="1584" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1282" y="1582" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1296" y="1596" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(1303 1603) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
-<text x="1340" y="1617" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-cache</text>
-<text x="1296" y="1650" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">In-memory cache</text>
-<text x="1296" y="1667" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_elasticache_replication_group</text>
+<rect x="1170" y="1360" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1170" y="1358" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1184" y="1372" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(1191 1379) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="1228" y="1392" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-cache</text>
+<text x="1184" y="1420" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">In-memory cache</text>
+<text x="1184" y="1436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_elasticache_replication_group</text>
 </g>
 <g><title>aws_iam_role eks-cluster-role</title>
-<rect x="60" y="1434" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="60" y="1432" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="74" y="1446" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(81 1453) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
-<text x="118" y="1467" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">eks-cluster-role</text>
-<text x="74" y="1500" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Who may do what</text>
-<text x="74" y="1517" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_iam_role</text>
+<rect x="52" y="1230" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="52" y="1228" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="66" y="1242" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(73 1249) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="110" y="1262" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">eks-cluster-role</text>
+<text x="66" y="1290" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Identity a workload can assume</text>
+<text x="66" y="1306" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_iam_role</text>
 </g>
 <g><title>aws_iam_role lambda-exec, region us-east-1</title>
-<rect x="824" y="1216" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="824" y="1214" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="838" y="1228" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(845 1235) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
-<text x="882" y="1249" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">lambda-exec</text>
-<text x="838" y="1282" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Who may do what</text>
-<text x="838" y="1299" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_iam_role</text>
+<rect x="746" y="1044" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="746" y="1042" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="760" y="1056" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(767 1063) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="804" y="1076" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">lambda-exec</text>
+<text x="760" y="1104" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Identity a workload can assume</text>
+<text x="760" y="1120" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_iam_role</text>
 </g>
 <g><title>aws_kms_key orders-key, region us-east-1</title>
-<rect x="1432" y="1384" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1432" y="1382" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1446" y="1396" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(1453 1403) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
-<text x="1490" y="1417" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-key</text>
-<text x="1446" y="1450" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Encryption keys</text>
-<text x="1446" y="1467" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_kms_key</text>
+<rect x="1298" y="1188" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1298" y="1186" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1312" y="1200" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(1319 1207) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1356" y="1220" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-key</text>
+<text x="1312" y="1248" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Encryption keys</text>
+<text x="1312" y="1264" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_kms_key</text>
 </g>
 <g><title>aws_lambda_function orders-fn-0, region us-east-1</title>
-<rect x="2070" y="1048" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2070" y="1046" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2084" y="1060" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(2091 1067) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="2128" y="1081" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-fn-0</text>
-<text x="2084" y="1114" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Functions without servers</text>
-<text x="2084" y="1131" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_lambda_function</text>
+<rect x="1880" y="900" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1880" y="898" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1894" y="912" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1901 919) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1938" y="932" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-fn-0</text>
+<text x="1894" y="960" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Functions without servers</text>
+<text x="1894" y="976" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_lambda_function</text>
 </g>
 <g><title>aws_lambda_function orders-fn-1, region us-east-1</title>
-<rect x="1452" y="1048" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1452" y="1046" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1466" y="1060" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1473 1067) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="1510" y="1081" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-fn-1</text>
-<text x="1466" y="1114" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Functions without servers</text>
-<text x="1466" y="1131" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_lambda_function</text>
+<rect x="1318" y="900" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1318" y="898" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1332" y="912" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(1339 919) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1376" y="932" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-fn-1</text>
+<text x="1332" y="960" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Functions without servers</text>
+<text x="1332" y="976" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_lambda_function</text>
 </g>
 <g><title>aws_lambda_function orders-fn-2, region us-east-1</title>
-<rect x="854" y="1048" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="854" y="1046" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="868" y="1060" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(875 1067) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="912" y="1081" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-fn-2</text>
-<text x="868" y="1114" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Functions without servers</text>
-<text x="868" y="1131" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_lambda_function</text>
+<rect x="776" y="900" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="776" y="898" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="790" y="912" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(797 919) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="834" y="932" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-fn-2</text>
+<text x="790" y="960" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Functions without servers</text>
+<text x="790" y="976" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_lambda_function</text>
 </g>
 <g><title>aws_lambda_function orders-fn-3, region us-east-1</title>
-<rect x="378" y="1048" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="378" y="1046" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="392" y="1060" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(399 1067) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="436" y="1081" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-fn-3</text>
-<text x="392" y="1114" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Functions without servers</text>
-<text x="392" y="1131" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_lambda_function</text>
+<rect x="342" y="900" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="342" y="898" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="356" y="912" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(363 919) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="400" y="932" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-fn-3</text>
+<text x="356" y="960" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Functions without servers</text>
+<text x="356" y="976" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_lambda_function</text>
 </g>
 <g><title>aws_route53_record www.example.com</title>
-<rect x="1582" y="1584" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1582" y="1582" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1596" y="1596" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1603 1603) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1640" y="1617" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">www.example.com</text>
-<text x="1596" y="1650" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">DNS names and routing</text>
-<text x="1596" y="1667" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_route53_record</text>
+<rect x="1446" y="1360" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1446" y="1358" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1460" y="1372" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1467 1379) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1504" y="1392" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">www.example.com</text>
+<text x="1460" y="1420" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">DNS names and routing</text>
+<text x="1460" y="1436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_route53_record</text>
 </g>
 <g><title>aws_route53_zone example.com</title>
-<rect x="1882" y="1584" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="1882" y="1582" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="1896" y="1596" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1903 1603) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="1940" y="1617" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">example.com</text>
-<text x="1896" y="1650" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">DNS names and routing</text>
-<text x="1896" y="1667" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_route53_zone</text>
+<rect x="1722" y="1360" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1722" y="1358" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1736" y="1372" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(1743 1379) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1780" y="1392" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">example.com</text>
+<text x="1736" y="1420" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">DNS names and routing</text>
+<text x="1736" y="1436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_route53_zone</text>
 </g>
 <g><title>aws_s3_bucket orders-archive, region us-east-1</title>
-<rect x="2182" y="1584" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2182" y="1582" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2196" y="1596" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(2203 1603) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
-<text x="2240" y="1617" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-archive</text>
-<text x="2196" y="1650" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
-<text x="2196" y="1667" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_s3_bucket</text>
+<rect x="1998" y="1360" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1998" y="1358" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2012" y="1372" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(2019 1379) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="2056" y="1392" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-archive</text>
+<text x="2012" y="1420" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
+<text x="2012" y="1436" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_s3_bucket</text>
 </g>
 <g><title>aws_sns_topic orders-topic, region us-east-1</title>
-<rect x="2384" y="1048" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2384" y="1046" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2398" y="1060" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(2405 1067) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
-<text x="2442" y="1081" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-topic</text>
-<text x="2398" y="1114" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Publishes notifications</text>
-<text x="2398" y="1131" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_sns_topic</text>
+<rect x="2166" y="900" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="2166" y="898" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="2180" y="912" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(2187 919) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="2224" y="932" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-topic</text>
+<text x="2180" y="960" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Publishes notifications</text>
+<text x="2180" y="976" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_sns_topic</text>
 </g>
 <g><title>aws_sqs_queue orders-queue, region us-east-1</title>
-<rect x="2070" y="1216" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="2070" y="1214" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="2084" y="1228" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(2091 1235) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
-<text x="2128" y="1249" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-queue</text>
-<text x="2084" y="1282" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Message queue</text>
-<text x="2084" y="1299" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_sqs_queue</text>
+<rect x="1880" y="1044" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="1880" y="1042" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="1894" y="1056" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(1901 1063) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="1938" y="1076" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-queue</text>
+<text x="1894" y="1104" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Message queue</text>
+<text x="1894" y="1120" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_sqs_queue</text>
 </g>
 <g><title>aws_subnet subnet-0b0, region us-east-1</title>
-<rect x="60" y="1634" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="60" y="1632" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="74" y="1646" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(81 1653) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="118" y="1667" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">subnet-0b0</text>
-<text x="74" y="1700" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="74" y="1717" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_subnet</text>
+<rect x="52" y="1402" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="52" y="1400" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="66" y="1414" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(73 1421) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="110" y="1434" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">subnet-0b0</text>
+<text x="66" y="1462" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Slice of a network</text>
+<text x="66" y="1478" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_subnet</text>
 </g>
 <g><title>aws_subnet subnet-0b1, region us-east-1</title>
-<rect x="364" y="1634" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="364" y="1632" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="378" y="1646" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(385 1653) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="422" y="1667" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">subnet-0b1</text>
-<text x="378" y="1700" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="378" y="1717" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_subnet</text>
+<rect x="328" y="1402" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="328" y="1400" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="342" y="1414" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(349 1421) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="386" y="1434" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">subnet-0b1</text>
+<text x="342" y="1462" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Slice of a network</text>
+<text x="342" y="1478" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_subnet</text>
 </g>
 <g><title>aws_vpc vpc-0f9e8d7c, region us-east-1</title>
-<rect x="212" y="1802" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="212" y="1800" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="226" y="1814" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(233 1821) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="270" y="1835" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">vpc-0f9e8d7c</text>
-<text x="226" y="1868" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="226" y="1885" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">aws_vpc</text>
+<rect x="190" y="1546" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="190" y="1544" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="204" y="1558" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(211 1565) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="248" y="1578" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">vpc-0f9e8d7c</text>
+<text x="204" y="1606" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
+<text x="204" y="1622" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_vpc</text>
 </g>
-<circle cx="3266" cy="170" r="2.5" fill="#6a6a76"/>
-<circle cx="3266" cy="242" r="2.5" fill="#6a6a76"/>
-<circle cx="1746" cy="338" r="2.5" fill="#6a6a76"/>
-<circle cx="2222" cy="440" r="2.5" fill="#6a6a76"/>
-<circle cx="1746" cy="242" r="2.5" fill="#6a6a76"/>
-<circle cx="516" cy="292" r="2.5" fill="#6a6a76"/>
-<circle cx="2050" cy="338" r="2.5" fill="#6a6a76"/>
-<circle cx="2222" cy="422" r="2.5" fill="#6a6a76"/>
-<circle cx="2050" cy="242" r="2.5" fill="#6a6a76"/>
-<circle cx="820" cy="292" r="2.5" fill="#6a6a76"/>
-<circle cx="2354" cy="338" r="2.5" fill="#6a6a76"/>
-<circle cx="2354" cy="410" r="2.5" fill="#6a6a76"/>
-<circle cx="2354" cy="242" r="2.5" fill="#6a6a76"/>
-<circle cx="1124" cy="292" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="388" r="2.5" fill="#6a6a76"/>
-<circle cx="536" cy="485" r="2.5" fill="#6a6a76"/>
-<circle cx="2723" cy="170" r="2.5" fill="#6a6a76"/>
-<circle cx="2658" cy="242" r="2.5" fill="#6a6a76"/>
-<circle cx="2897" cy="170" r="2.5" fill="#6a6a76"/>
-<circle cx="2962" cy="242" r="2.5" fill="#6a6a76"/>
-<circle cx="2658" cy="338" r="2.5" fill="#6a6a76"/>
-<circle cx="668" cy="460" r="2.5" fill="#6a6a76"/>
-<circle cx="2962" cy="338" r="2.5" fill="#6a6a76"/>
-<circle cx="2486" cy="440" r="2.5" fill="#6a6a76"/>
-<circle cx="2962" cy="242" r="2.5" fill="#6a6a76"/>
-<circle cx="516" cy="292" r="2.5" fill="#6a6a76"/>
-<circle cx="227" cy="220" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="292" r="2.5" fill="#6a6a76"/>
-<circle cx="319" cy="220" r="2.5" fill="#6a6a76"/>
-<circle cx="536" cy="473" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="756" r="2.5" fill="#6a6a76"/>
-<circle cx="257" cy="828" r="2.5" fill="#6a6a76"/>
-<circle cx="496" cy="756" r="2.5" fill="#6a6a76"/>
-<circle cx="431" cy="828" r="2.5" fill="#6a6a76"/>
-<circle cx="832" cy="756" r="2.5" fill="#6a6a76"/>
-<circle cx="832" cy="828" r="2.5" fill="#6a6a76"/>
-<circle cx="1132" cy="756" r="2.5" fill="#6a6a76"/>
-<circle cx="1132" cy="828" r="2.5" fill="#6a6a76"/>
-<circle cx="1432" cy="756" r="2.5" fill="#6a6a76"/>
-<circle cx="1432" cy="828" r="2.5" fill="#6a6a76"/>
-<circle cx="1732" cy="756" r="2.5" fill="#6a6a76"/>
-<circle cx="1732" cy="828" r="2.5" fill="#6a6a76"/>
-<circle cx="3266" cy="338" r="2.5" fill="#6a6a76"/>
-<circle cx="2486" cy="446" r="2.5" fill="#6a6a76"/>
-<circle cx="3266" cy="338" r="2.5" fill="#6a6a76"/>
-<circle cx="668" cy="460" r="2.5" fill="#6a6a76"/>
-<circle cx="2222" cy="458" r="2.5" fill="#6a6a76"/>
-<circle cx="800" cy="508" r="2.5" fill="#6a6a76"/>
-<circle cx="516" cy="388" r="2.5" fill="#6a6a76"/>
-<circle cx="581" cy="460" r="2.5" fill="#6a6a76"/>
-<circle cx="820" cy="388" r="2.5" fill="#6a6a76"/>
-<circle cx="755" cy="460" r="2.5" fill="#6a6a76"/>
-<circle cx="1124" cy="388" r="2.5" fill="#6a6a76"/>
-<circle cx="800" cy="484" r="2.5" fill="#6a6a76"/>
-<circle cx="1428" cy="388" r="2.5" fill="#6a6a76"/>
-<circle cx="800" cy="493" r="2.5" fill="#6a6a76"/>
-<circle cx="1564" cy="1310" r="2.5" fill="#6a6a76"/>
-<circle cx="1564" cy="1382" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="1360" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="1432" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="1360" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="1632" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="1192" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="1264" r="2.5" fill="#6a6a76"/>
-<circle cx="2289" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="2419" cy="1214" r="2.5" fill="#6a6a76"/>
-<circle cx="2208" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="1696" cy="1245" r="2.5" fill="#6a6a76"/>
-<circle cx="2196" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="1088" cy="1253" r="2.5" fill="#6a6a76"/>
-<circle cx="2115" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="2115" cy="1214" r="2.5" fill="#6a6a76"/>
-<circle cx="1677" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="1811" cy="1214" r="2.5" fill="#6a6a76"/>
-<circle cx="1503" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="1494" cy="1214" r="2.5" fill="#6a6a76"/>
-<circle cx="1452" cy="1132" r="2.5" fill="#6a6a76"/>
-<circle cx="1088" cy="1229" r="2.5" fill="#6a6a76"/>
-<circle cx="1073" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="1190" cy="1214" r="2.5" fill="#6a6a76"/>
-<circle cx="986" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="1432" cy="1243" r="2.5" fill="#6a6a76"/>
-<circle cx="899" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="886" cy="1214" r="2.5" fill="#6a6a76"/>
-<circle cx="521" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="521" cy="1214" r="2.5" fill="#6a6a76"/>
-<circle cx="510" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="1432" cy="1251" r="2.5" fill="#6a6a76"/>
-<circle cx="499" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="824" cy="1238" r="2.5" fill="#6a6a76"/>
-<circle cx="2516" cy="1142" r="2.5" fill="#6a6a76"/>
-<circle cx="2334" cy="1227" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="1728" r="2.5" fill="#6a6a76"/>
-<circle cx="257" cy="1800" r="2.5" fill="#6a6a76"/>
-<circle cx="496" cy="1728" r="2.5" fill="#6a6a76"/>
-<circle cx="431" cy="1800" r="2.5" fill="#6a6a76"/>
-<text x="24" y="1972" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">9 glue resources hidden: aws_route_table_association x4, aws_lb_target_group_attachment x3, aws_iam_role_policy_attachment x1, aws_wafv2_web_acl_association x1.</text>
+<circle cx="2970" cy="154" r="2.5" fill="#868693"/>
+<circle cx="2970" cy="210" r="2.5" fill="#868693"/>
+<circle cx="1590" cy="298" r="2.5" fill="#868693"/>
+<circle cx="2018" cy="382" r="2.5" fill="#868693"/>
+<circle cx="1590" cy="210" r="2.5" fill="#868693"/>
+<circle cx="472" cy="252" r="2.5" fill="#868693"/>
+<circle cx="1866" cy="298" r="2.5" fill="#868693"/>
+<circle cx="2018" cy="366" r="2.5" fill="#868693"/>
+<circle cx="1866" cy="210" r="2.5" fill="#868693"/>
+<circle cx="748" cy="252" r="2.5" fill="#868693"/>
+<circle cx="2142" cy="298" r="2.5" fill="#868693"/>
+<circle cx="2142" cy="354" r="2.5" fill="#868693"/>
+<circle cx="2142" cy="210" r="2.5" fill="#868693"/>
+<circle cx="1024" cy="252" r="2.5" fill="#868693"/>
+<circle cx="176" cy="340" r="2.5" fill="#868693"/>
+<circle cx="486" cy="419" r="2.5" fill="#868693"/>
+<circle cx="2472" cy="154" r="2.5" fill="#868693"/>
+<circle cx="2418" cy="210" r="2.5" fill="#868693"/>
+<circle cx="2640" cy="154" r="2.5" fill="#868693"/>
+<circle cx="2694" cy="210" r="2.5" fill="#868693"/>
+<circle cx="2418" cy="298" r="2.5" fill="#868693"/>
+<circle cx="610" cy="396" r="2.5" fill="#868693"/>
+<circle cx="2694" cy="298" r="2.5" fill="#868693"/>
+<circle cx="2266" cy="382" r="2.5" fill="#868693"/>
+<circle cx="2694" cy="210" r="2.5" fill="#868693"/>
+<circle cx="472" cy="252" r="2.5" fill="#868693"/>
+<circle cx="205" cy="196" r="2.5" fill="#868693"/>
+<circle cx="176" cy="252" r="2.5" fill="#868693"/>
+<circle cx="295" cy="196" r="2.5" fill="#868693"/>
+<circle cx="486" cy="409" r="2.5" fill="#868693"/>
+<circle cx="176" cy="656" r="2.5" fill="#868693"/>
+<circle cx="230" cy="712" r="2.5" fill="#868693"/>
+<circle cx="452" cy="656" r="2.5" fill="#868693"/>
+<circle cx="398" cy="712" r="2.5" fill="#868693"/>
+<circle cx="756" cy="656" r="2.5" fill="#868693"/>
+<circle cx="756" cy="712" r="2.5" fill="#868693"/>
+<circle cx="1032" cy="656" r="2.5" fill="#868693"/>
+<circle cx="1032" cy="712" r="2.5" fill="#868693"/>
+<circle cx="1308" cy="656" r="2.5" fill="#868693"/>
+<circle cx="1308" cy="712" r="2.5" fill="#868693"/>
+<circle cx="1584" cy="656" r="2.5" fill="#868693"/>
+<circle cx="1584" cy="712" r="2.5" fill="#868693"/>
+<circle cx="2970" cy="298" r="2.5" fill="#868693"/>
+<circle cx="2266" cy="387" r="2.5" fill="#868693"/>
+<circle cx="2970" cy="298" r="2.5" fill="#868693"/>
+<circle cx="610" cy="396" r="2.5" fill="#868693"/>
+<circle cx="2018" cy="398" r="2.5" fill="#868693"/>
+<circle cx="734" cy="440" r="2.5" fill="#868693"/>
+<circle cx="472" cy="340" r="2.5" fill="#868693"/>
+<circle cx="526" cy="396" r="2.5" fill="#868693"/>
+<circle cx="748" cy="340" r="2.5" fill="#868693"/>
+<circle cx="694" cy="396" r="2.5" fill="#868693"/>
+<circle cx="1024" cy="340" r="2.5" fill="#868693"/>
+<circle cx="734" cy="418" r="2.5" fill="#868693"/>
+<circle cx="1300" cy="340" r="2.5" fill="#868693"/>
+<circle cx="734" cy="427" r="2.5" fill="#868693"/>
+<circle cx="1422" cy="1130" r="2.5" fill="#868693"/>
+<circle cx="1422" cy="1186" r="2.5" fill="#868693"/>
+<circle cx="176" cy="1172" r="2.5" fill="#868693"/>
+<circle cx="176" cy="1228" r="2.5" fill="#868693"/>
+<circle cx="176" cy="1172" r="2.5" fill="#868693"/>
+<circle cx="176" cy="1400" r="2.5" fill="#868693"/>
+<circle cx="176" cy="1028" r="2.5" fill="#868693"/>
+<circle cx="176" cy="1084" r="2.5" fill="#868693"/>
+<circle cx="2088" cy="986" r="2.5" fill="#868693"/>
+<circle cx="2196" cy="1042" r="2.5" fill="#868693"/>
+<circle cx="2010" cy="986" r="2.5" fill="#868693"/>
+<circle cx="1546" cy="1071" r="2.5" fill="#868693"/>
+<circle cx="1998" cy="986" r="2.5" fill="#868693"/>
+<circle cx="994" cy="1078" r="2.5" fill="#868693"/>
+<circle cx="1920" cy="986" r="2.5" fill="#868693"/>
+<circle cx="1920" cy="1042" r="2.5" fill="#868693"/>
+<circle cx="1532" cy="986" r="2.5" fill="#868693"/>
+<circle cx="1644" cy="1042" r="2.5" fill="#868693"/>
+<circle cx="1364" cy="986" r="2.5" fill="#868693"/>
+<circle cx="1356" cy="1042" r="2.5" fill="#868693"/>
+<circle cx="1318" cy="976" r="2.5" fill="#868693"/>
+<circle cx="994" cy="1057" r="2.5" fill="#868693"/>
+<circle cx="984" cy="986" r="2.5" fill="#868693"/>
+<circle cx="1080" cy="1042" r="2.5" fill="#868693"/>
+<circle cx="900" cy="986" r="2.5" fill="#868693"/>
+<circle cx="1298" cy="1069" r="2.5" fill="#868693"/>
+<circle cx="816" cy="986" r="2.5" fill="#868693"/>
+<circle cx="804" cy="1042" r="2.5" fill="#868693"/>
+<circle cx="478" cy="986" r="2.5" fill="#868693"/>
+<circle cx="478" cy="1042" r="2.5" fill="#868693"/>
+<circle cx="466" cy="986" r="2.5" fill="#868693"/>
+<circle cx="1298" cy="1077" r="2.5" fill="#868693"/>
+<circle cx="454" cy="986" r="2.5" fill="#868693"/>
+<circle cx="746" cy="1065" r="2.5" fill="#868693"/>
+<circle cx="2290" cy="986" r="2.5" fill="#868693"/>
+<circle cx="2128" cy="1055" r="2.5" fill="#868693"/>
+<circle cx="176" cy="1488" r="2.5" fill="#868693"/>
+<circle cx="230" cy="1544" r="2.5" fill="#868693"/>
+<circle cx="452" cy="1488" r="2.5" fill="#868693"/>
+<circle cx="398" cy="1544" r="2.5" fill="#868693"/>
+<text x="24" y="1700" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">9 glue resources hidden: aws_route_table_association x4, aws_lb_target_group_attachment x3, aws_iam_role_policy_attachment x1, aws_wafv2_web_acl_association x1.</text>
 </svg>

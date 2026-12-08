@@ -414,8 +414,8 @@ describe("graph layout levels and icons", () => {
     const card = overview.nodes.find((n) => n.kind.startsWith("module"));
     assert.equal(card?.kind, "module · 3 resources");
     assert.match(card?.title ?? "", /^s3-bucket\/aws 4\.1\.0: 3 resources; storage 2, other 1/);
-    assert.equal(card?.height, 108, "a summary card has room for its counts");
-    assert.ok(overview.nodes.filter((n) => n.aggregate !== undefined).every((n) => n.height === 108));
+    assert.equal(card?.height, 96, "a summary card has room for its counts");
+    assert.ok(overview.nodes.filter((n) => n.aggregate !== undefined).every((n) => n.height === 96));
     assert.ok(overview.footer.some((line) => line.startsWith("Overview:")));
 
     const focus = layoutGraphDocument(medium, { focus: { node: "n25", hops: 1 } });

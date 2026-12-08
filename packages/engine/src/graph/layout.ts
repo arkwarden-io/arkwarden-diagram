@@ -50,19 +50,18 @@ export const MAX_ASPECT = 4;
 const CARD_WIDTH = THEME_CARD_WIDTH;
 const CARD_HEIGHT = THEME_CARD_HEIGHT;
 /** A summary card of the Overview level has a hairline and a row of counts under its name. */
-const SUMMARY_CARD_HEIGHT = 108;
+const SUMMARY_CARD_HEIGHT = 96;
 
 const MARGIN = 24;
-/** The room inside a VPC or subnet box with nothing placed in it. */
-const EMPTY_BOX_WIDTH = 140;
-const EMPTY_BOX_HEIGHT = 8;
+/** A VPC or subnet box with nothing placed in it is only as wide as its heading and one line tall: it keeps its place and takes little. */
+const EMPTY_BOX_HEIGHT = 0;
 /** Room above the first thing in a box, for its label. */
-export const HEADER = 32;
-const PAD = 18;
-const NODE_GAP = 40;
-const RANK_GAP = 72;
+export const HEADER = 28;
+const PAD = 14;
+const NODE_GAP = 28;
+const RANK_GAP = 56;
 /** Between two blocks of a box, in a row and between rows: room for a line to run in. */
-const BLOCK_GAP = 36;
+const BLOCK_GAP = 28;
 /** What the shape asked of the boxes inside is, over the shape asked of the picture, tried in this order. */
 const INNER_SHAPES = [1, 0.7, 0.5, 1.4, 0.35, 2];
 /** The widths a cluster is wrapped to, over the width the picture's cards fill at the aspect asked for; undefined is not wrapped. */
@@ -272,10 +271,11 @@ function route(a: Box, b: Box, cards: readonly Box[]): Point[] {
       const mid = (lo + hi) / 2;
       for (const shift of SHIFTS) {
         const [start, end] = [{ x: ax + shift, y: from }, { x: bx + shift, y: to }];
-        yield [start, end];
+        // Down from one card, across in the gap and down into the other (the drawing rounds the corners) before a diagonal: short curves in a gap read better than a long slant over boxes.
         for (let step = 0; step <= (hi - lo) / 2 - CLEARANCE; step += 8) {
           for (const y of step === 0 ? [mid] : [mid - step, mid + step]) yield [start, { x: start.x, y }, { x: end.x, y }, end];
         }
+        yield [start, end];
       }
       return;
     }
@@ -362,7 +362,7 @@ export function layoutGraph(view: GraphView, top = 0, options: LayoutOptions = {
       if (!resourceBoxes.has(id)) return undefined;
       // Wide enough for its heading (about 6.6 pixels a character, the mark before it, and room for a findings marker).
       const heading = Math.ceil((view.groups.find((g) => g.id === id)?.label.length ?? 0) * 6.6 + 76);
-      const empty: Block = { ...emptyPlaced(), width: Math.max(2 * PAD + EMPTY_BOX_WIDTH, heading), height: 2 * PAD + HEADER + EMPTY_BOX_HEIGHT };
+      const empty: Block = { ...emptyPlaced(), width: heading, height: HEADER + 10 + EMPTY_BOX_HEIGHT };
       empty.groups.set(id, { x: 0, y: 0, width: empty.width, height: empty.height });
       return empty;
     }

@@ -12,8 +12,8 @@
     "of": 15
   },
   "compared": false,
-  "width": 1288,
-  "height": 580,
+  "width": 656,
+  "height": 624,
   "top": 0,
   "cut": null,
   "header": [],
@@ -36,42 +36,42 @@
       },
       "x": 24,
       "y": 24,
-      "width": 1240,
-      "height": 532
+      "width": 608,
+      "height": 576
     },
     {
       "id": "g2",
       "kind": "module",
       "label": "module terraform-aws-modules/s3-bucket/aws",
       "detail": "4.1.0",
-      "heading": "module terraform-aws-modules/s3-bucket/aws 4.1.0",
+      "heading": "module terraform-aws-modules/…",
       "parent": "g0",
       "status": "unchanged",
       "badges": {
         "change": null,
         "findings": null
       },
-      "x": 646,
-      "y": 74,
-      "width": 600,
-      "height": 164
+      "x": 38,
+      "y": 66,
+      "width": 276,
+      "height": 260
     },
     {
       "id": "g3",
       "kind": "module",
       "label": "module terraform-aws-modules/vpc/aws",
       "detail": "5.13.0",
-      "heading": "module terraform-aws-modules/vpc/aws 5.13.0",
+      "heading": "module terraform-aws-modules/…",
       "parent": "g0",
       "status": "unchanged",
       "badges": {
         "change": null,
         "findings": null
       },
-      "x": 42,
-      "y": 374,
-      "width": 600,
-      "height": 164
+      "x": 342,
+      "y": 66,
+      "width": 276,
+      "height": 260
     }
   ],
   "nodes": [
@@ -88,10 +88,10 @@
         "change": null,
         "findings": null
       },
-      "x": 664,
-      "y": 124,
-      "width": 264,
-      "height": 96
+      "x": 52,
+      "y": 108,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "n1",
@@ -106,10 +106,10 @@
         "change": null,
         "findings": null
       },
-      "x": 60,
-      "y": 424,
-      "width": 264,
-      "height": 96
+      "x": 356,
+      "y": 108,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "a1",
@@ -174,10 +174,10 @@
         "change": null,
         "findings": null
       },
-      "x": 360,
-      "y": 424,
-      "width": 264,
-      "height": 96
+      "x": 356,
+      "y": 224,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "a2",
@@ -222,10 +222,10 @@
         "change": null,
         "findings": null
       },
-      "x": 42,
-      "y": 242,
-      "width": 264,
-      "height": 96
+      "x": 38,
+      "y": 498,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "a3",
@@ -262,10 +262,10 @@
         "change": null,
         "findings": null
       },
-      "x": 194,
-      "y": 74,
-      "width": 264,
-      "height": 96
+      "x": 176,
+      "y": 354,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "a5",
@@ -306,10 +306,10 @@
         "change": null,
         "findings": null
       },
-      "x": 964,
-      "y": 124,
-      "width": 264,
-      "height": 96
+      "x": 52,
+      "y": 224,
+      "width": 248,
+      "height": 88
     },
     {
       "id": "a6",
@@ -346,10 +346,10 @@
         "change": null,
         "findings": null
       },
-      "x": 346,
-      "y": 242,
-      "width": 264,
-      "height": 96
+      "x": 314,
+      "y": 498,
+      "width": 248,
+      "height": 88
     }
   ],
   "edges": [
@@ -362,20 +362,20 @@
       "count": 2,
       "points": [
         {
-          "x": 458,
-          "y": 122
+          "x": 300,
+          "y": 354
         },
         {
-          "x": 561,
-          "y": 122
+          "x": 300,
+          "y": 275
         },
         {
-          "x": 561,
-          "y": 172
+          "x": 176,
+          "y": 275
         },
         {
-          "x": 664,
-          "y": 172
+          "x": 176,
+          "y": 196
         }
       ]
     },
@@ -388,20 +388,20 @@
       "count": 1,
       "points": [
         {
-          "x": 326,
-          "y": 170
+          "x": 300,
+          "y": 354
         },
         {
-          "x": 326,
-          "y": 345
+          "x": 300,
+          "y": 275
         },
         {
-          "x": 192,
-          "y": 345
+          "x": 480,
+          "y": 275
         },
         {
-          "x": 192,
-          "y": 424
+          "x": 480,
+          "y": 196
         }
       ]
     },
@@ -414,20 +414,20 @@
       "count": 2,
       "points": [
         {
-          "x": 326,
-          "y": 170
+          "x": 300,
+          "y": 354
         },
         {
-          "x": 326,
-          "y": 345
+          "x": 300,
+          "y": 333
         },
         {
-          "x": 492,
-          "y": 345
+          "x": 480,
+          "y": 333
         },
         {
-          "x": 492,
-          "y": 424
+          "x": 480,
+          "y": 312
         }
       ]
     },
@@ -440,16 +440,16 @@
       "count": 2,
       "points": [
         {
-          "x": 239,
-          "y": 170
+          "x": 216,
+          "y": 442
         },
         {
-          "x": 174,
-          "y": 206
+          "x": 162,
+          "y": 470
         },
         {
-          "x": 174,
-          "y": 242
+          "x": 162,
+          "y": 498
         }
       ]
     },
@@ -462,20 +462,20 @@
       "count": 1,
       "points": [
         {
-          "x": 326,
-          "y": 74
+          "x": 300,
+          "y": 354
         },
         {
-          "x": 326,
-          "y": 62
+          "x": 300,
+          "y": 333
         },
         {
-          "x": 1096,
-          "y": 62
+          "x": 176,
+          "y": 333
         },
         {
-          "x": 1096,
-          "y": 124
+          "x": 176,
+          "y": 312
         }
       ]
     },
@@ -488,16 +488,16 @@
       "count": 2,
       "points": [
         {
-          "x": 413,
-          "y": 170
+          "x": 384,
+          "y": 442
         },
         {
-          "x": 478,
-          "y": 206
+          "x": 438,
+          "y": 470
         },
         {
-          "x": 478,
-          "y": 242
+          "x": 438,
+          "y": 498
         }
       ]
     },
@@ -510,12 +510,20 @@
       "count": 2,
       "points": [
         {
-          "x": 478,
-          "y": 338
+          "x": 438,
+          "y": 498
         },
         {
-          "x": 492,
-          "y": 424
+          "x": 438,
+          "y": 405
+        },
+        {
+          "x": 480,
+          "y": 405
+        },
+        {
+          "x": 480,
+          "y": 312
         }
       ]
     }

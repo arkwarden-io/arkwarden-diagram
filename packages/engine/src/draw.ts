@@ -76,11 +76,11 @@ export function cardSvg(box: { x: number; y: number; width: number; height: numb
     `<rect x="${x}" y="${y + 2}" width="${width}" height="${height}" rx="${RADIUS_CARD}" fill="${LIFT}" opacity="0.35"/>`,
     `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${RADIUS_CARD}" fill="${look.fill ?? SURFACE}" stroke="${look.stroke ?? BORDER}" stroke-width="${look.strokeWidth ?? 1}"${look.dash ? ` stroke-dasharray="${look.dash}"` : ""}/>`,
     tileSvg(x + CARD_INSET, y + CARD_INSET, category, picture),
-    `<text x="${x + CARD_INSET + TILE_SIZE + 12}" y="${y + CARD_INSET + 21}" font-family="${FONT_SANS}" font-size="14" font-weight="700" fill="${TEXT}"${strike}>${esc(text.name)}</text>`,
-    `<text x="${x + CARD_INSET}" y="${y + 68}" font-family="${FONT_SANS}" font-size="12" fill="${TEXT_ROLE}">${esc(text.role)}</text>`,
+    `<text x="${x + CARD_INSET + TILE_SIZE + 12}" y="${y + CARD_INSET + 20}" font-family="${FONT_SANS}" font-size="13" font-weight="700" fill="${TEXT}"${strike}>${esc(text.name)}</text>`,
+    `<text x="${x + CARD_INSET}" y="${y + 62}" font-family="${FONT_SANS}" font-size="12" fill="${TEXT_ROLE}">${esc(text.role)}</text>`,
   ];
-  if (text.line) lines.push(`<text x="${x + CARD_INSET}" y="${y + 85}" font-family="${FONT_MONO}" font-size="10" font-weight="600" fill="${text.line.colour}">${esc(text.line.text)}</text>`);
-  else if (text.mono !== undefined) lines.push(`<text x="${x + CARD_INSET}" y="${y + 85}" font-family="${FONT_MONO}" font-size="10.5" fill="${TEXT_FAINT}">${esc(text.mono)}</text>`);
+  if (text.line) lines.push(`<text x="${x + CARD_INSET}" y="${y + 78}" font-family="${FONT_MONO}" font-size="10" font-weight="600" fill="${text.line.colour}">${esc(text.line.text)}</text>`);
+  else if (text.mono !== undefined) lines.push(`<text x="${x + CARD_INSET}" y="${y + 78}" font-family="${FONT_MONO}" font-size="10" fill="${TEXT_FAINT}">${esc(text.mono)}</text>`);
   return lines.join("\n");
 }
 

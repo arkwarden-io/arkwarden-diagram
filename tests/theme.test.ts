@@ -49,6 +49,12 @@ describe("a card says what a resource is for in plain words", () => {
     assert.equal(roleOf({ service: "graph.principal", category: "identity", principal: "public" }), "Anyone on the internet");
     const ec2 = serviceOf("aws_instance");
     assert.equal(roleOf({ service: ec2.id, category: ec2.category }), "Virtual servers");
+    const vpc = serviceOf("aws_vpc");
+    assert.equal(roleOf({ service: vpc.id, category: vpc.category }), "Virtual network and its parts", "a card of several types of the service says the service");
+    for (const [type, role] of [["aws_eip", "Fixed public IP address"], ["aws_route_table", "Routes traffic between subnets"], ["aws_subnet", "Slice of a network"], ["azurerm_route_table", "Routes traffic between subnets"]] as const) {
+      const s = serviceOf(type);
+      assert.equal(roleOf({ service: s.id, category: s.category, type }), role, type);
+    }
   });
 
   it("has a glyph for every category a card is tinted by and a mark for every kind of box", () => {

@@ -42,16 +42,19 @@ export const STATUS_STYLE: Record<GraphStatus, { stroke?: string; fill: string; 
   changed: { stroke: CHANGE.changed.stroke, fill: CHANGE.changed.fill, mark: "~" },
 };
 
-/** Stroke, fill and dash of a box that did not change: dashed and quiet, each level of the nesting a shade lighter than the canvas, a network, a subnet and the gateways a hint of their own hue. */
+/** Every box has the same flat near-black fill, a hair lighter than the canvas, and differs by its outline only: dashed and quiet, with a hint of hue for a network, a subnet and the gateways. */
+const FLAT_BOX = "#0d0d10";
+
+
 export const GROUP_STYLE: Record<ViewGroup["kind"], readonly [string, string, string]> = {
-  scope: ["#34343c", "#0e0e11", "6 5"],
-  environment: ["#33333b", "#111114", "6 5"],
-  module: ["#32323a", "#141418", "6 5"],
-  // The Network view: a network is a cool blue, a subnet inside it a green, the row of gateways a violet, and what is in no network a plain grey.
-  network: ["#2f4058", "#0d1118", "6 5"],
-  subnet: ["#2e4a3e", "#0f1512", "6 5"],
-  edge: ["#43365e", "#121019", "6 5"],
-  outside: ["#34343c", "#101013", "6 5"],
+  scope: ["#34343c", FLAT_BOX, "6 5"],
+  environment: ["#33333b", FLAT_BOX, "6 5"],
+  module: ["#32323a", FLAT_BOX, "6 5"],
+  // The Network view: the outline of a network is a cool blue, a subnet's a green, the row of gateways' a violet, and what is in no network a plain grey.
+  network: ["#34404f", FLAT_BOX, "6 5"],
+  subnet: ["#33433b", FLAT_BOX, "6 5"],
+  edge: ["#40384f", FLAT_BOX, "6 5"],
+  outside: ["#34343c", FLAT_BOX, "6 5"],
 };
 
 const EDGE_STYLE: Record<EdgeStatus, { stroke: string; width: number; dash?: string }> = {
@@ -128,7 +131,7 @@ function groupSvg(group: LayoutGroup): string {
   const dash = style.dash ?? plainDash;
   const right = group.x + group.width - 12;
   return `<g><rect x="${group.x}" y="${group.y}" width="${group.width}" height="${group.height}" rx="${RADIUS_GROUP}" fill="${fill}" stroke="${stroke}" stroke-width="1"${dash ? ` stroke-dasharray="${dash}"` : ""}/>
-${glyphSvg(GROUP_GLYPHS[group.kind], group.x + 16, group.y + 10, 14, TEXT_MUTED)}<text x="${group.x + 36}" y="${group.y + HEADER - 11}" font-family="${FONT_MONO}" font-size="11" fill="${TEXT_MUTED}">${esc(group.heading)}</text>${group.badges.findings ? marker(group.badges.findings, right, group.y + HEADER / 2) : ""}
+${glyphSvg(GROUP_GLYPHS[group.kind], group.x + 14, group.y + 8, 14, TEXT_MUTED)}<text x="${group.x + 34}" y="${group.y + HEADER - 9}" font-family="${FONT_MONO}" font-size="11" fill="${TEXT_MUTED}">${esc(group.heading)}</text>${group.badges.findings ? marker(group.badges.findings, right, group.y + HEADER / 2) : ""}
 </g>`;
 }
 
@@ -154,7 +157,7 @@ function pictureOf(node: LayoutNode): (cx: number, cy: number, ink: string) => s
 function chipsSvg(node: LayoutNode): string {
   const counts = node.aggregate?.byCategory ?? {};
   let x = node.x + CARD_INSET;
-  const y = node.y + node.height - 22;
+  const y = node.y + node.height - 20;
   const parts = GRAPH_CATEGORIES.flatMap((category) => {
     const n = counts[category];
     if (n === undefined) return [];
@@ -162,7 +165,7 @@ function chipsSvg(node: LayoutNode): string {
     x += 14 + String(n).length * 6.4 + 14;
     return [out];
   });
-  return `<path d="M ${node.x + 1} ${y - 12} H ${node.x + node.width - 1}" stroke="${BORDER}" stroke-width="1"/>${parts.join("")}`;
+  return `<path d="M ${node.x + 1} ${y - 10} H ${node.x + node.width - 1}" stroke="${BORDER}" stroke-width="1"/>${parts.join("")}`;
 }
 
 function nodeSvg(node: LayoutNode, security: boolean, focused: boolean): string {
@@ -186,7 +189,7 @@ function nodeSvg(node: LayoutNode, security: boolean, focused: boolean): string 
     {
       name: clipMiddle(node.label, CARD_LABEL_CHARS),
       // A summary card stands for no one service: what it holds is its role line.
-      role: overview ? clipMiddle(node.kind, CARD_KIND_CHARS) : roleOf(node),
+      role: overview ? clipMiddle(node.kind, CARD_KIND_CHARS) : roleOf({ ...node, type: node.kind }),
       ...(overview ? {} : { mono: clipMiddle(node.kind, CARD_KIND_CHARS) }),
       strike: node.status === "removed",
     },

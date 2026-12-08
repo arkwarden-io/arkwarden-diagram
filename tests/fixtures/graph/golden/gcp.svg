@@ -1,122 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="962" viewBox="0 0 1260 962" role="img" aria-labelledby="tg-title tg-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="850" viewBox="0 0 1152 850" role="img" aria-labelledby="tg-title tg-desc">
 <title id="tg-title">orders</title>
 <desc id="tg-desc">10 resources in 2 groups, 9 references.</desc>
 <defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#24242b"/></pattern></defs>
-<rect width="1260" height="962" fill="#0b0b0d"/>
-<rect width="1260" height="962" fill="url(#tg-grid)"/>
+<rect width="1152" height="850" fill="#0b0b0d"/>
+<rect width="1152" height="850" fill="url(#tg-grid)"/>
 <text x="24" y="32" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="22" font-weight="700" fill="#f4f4f6" letter-spacing="-0.3">orders</text>
-<g><rect x="24" y="74" width="1212" height="832" rx="16" fill="#0e0e11" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(40 84) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="60" y="95" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">Google Cloud project orders-prod-4f2a</text>
+<g><rect x="24" y="74" width="1104" height="720" rx="16" fill="#0d0d10" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(38 82) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="58" y="93" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">Google Cloud project orders-prod-4f2a</text>
 </g>
-<g><rect x="42" y="124" width="300" height="332" rx="16" fill="#141418" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
-<g transform="translate(58 134) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="78" y="145" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-google-modules/…</text>
+<g><rect x="38" y="116" width="276" height="288" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(52 124) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="72" y="135" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-google-modul…</text>
 </g>
-<path d="M 174 588 Q 174 624 260 648 L 346 672" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 782 492 Q 782 333 487 333 Q 192 333 192 301.5 L 192 270" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 695 588 Q 630 624 597.5 642 L 565 660" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 782 588 Q 782 624 782 642 L 782 660" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 914 576 Q 1086 624 1086 642 L 1086 660" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 192 270 Q 192 306 192 324 L 192 342" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 174 792 L 192 438" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 174 792 L 192 270" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 478 588 Q 478 624 478 642 L 478 660" fill="none" stroke="#6a6a76" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 162 520 Q 162 548 238 568 L 314 588" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 714 432 Q 714 291 445 291 Q 176 291 176 268.5 L 176 246" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 630 520 Q 576 548 549 562 L 522 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 714 520 Q 714 548 714 562 L 714 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 838 508 Q 990 548 990 562 L 990 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 176 246 Q 176 274 176 288 L 176 302" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 162 692 Q 162 541 169 541 Q 176 541 176 465.5 L 176 390" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 162 692 Q 162 469 169 469 Q 176 469 176 357.5 L 176 246" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 438 520 Q 438 548 438 562 L 438 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
 <g><title>google_bigquery_dataset orders_analytics, region europe-west2</title>
-<rect x="42" y="494" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="42" y="492" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="56" y="506" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(63 513) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
-<text x="100" y="527" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders_analytics</text>
-<text x="56" y="560" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Data warehouse</text>
-<text x="56" y="577" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_bigquery_dataset</text>
+<rect x="38" y="434" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="38" y="432" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="52" y="446" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(59 453) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="96" y="466" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders_analytics</text>
+<text x="52" y="494" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Data warehouse</text>
+<text x="52" y="510" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_bigquery_dataset</text>
 </g>
 <g><title>google_cloud_run_v2_service orders-api, region europe-west2</title>
-<rect x="650" y="494" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="650" y="492" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="664" y="506" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(671 513) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="708" y="527" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-api</text>
-<text x="664" y="560" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Runs containers</text>
-<text x="664" y="577" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_cloud_run_v2_service</text>
+<rect x="590" y="434" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="590" y="432" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="604" y="446" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(611 453) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="648" y="466" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-api</text>
+<text x="604" y="494" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Runs containers</text>
+<text x="604" y="510" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_cloud_run_v2_service</text>
 </g>
 <g><title>google_compute_network orders, region europe-west2</title>
-<rect x="60" y="344" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="60" y="342" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="74" y="356" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(81 363) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="118" y="377" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders</text>
-<text x="74" y="410" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="74" y="427" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_compute_network</text>
+<rect x="52" y="304" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="52" y="302" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="66" y="316" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(73 323) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="110" y="336" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders</text>
+<text x="66" y="364" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
+<text x="66" y="380" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_compute_network</text>
 </g>
 <g><title>google_compute_subnetwork orders-private, region europe-west2</title>
-<rect x="60" y="176" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="60" y="174" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="74" y="188" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(81 195) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
-<text x="118" y="209" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-private</text>
-<text x="74" y="242" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
-<text x="74" y="259" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_compute_subnetwork</text>
+<rect x="52" y="160" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="52" y="158" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="66" y="172" width="32" height="32" rx="8" fill="#222c3d" stroke="#314667" stroke-width="1"/><g transform="translate(73 179) scale(0.75)" fill="none" stroke="#6aa8ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="110" y="192" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-private</text>
+<text x="66" y="220" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Slice of a network</text>
+<text x="66" y="236" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_compute_subnetwork</text>
 </g>
 <g><title>google_container_cluster orders-batch, region europe-west2</title>
-<rect x="42" y="794" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="42" y="792" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="56" y="806" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(63 813) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
-<text x="100" y="827" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-batch</text>
-<text x="56" y="860" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed Kubernetes</text>
-<text x="56" y="877" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_container_cluster</text>
+<rect x="38" y="694" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="38" y="692" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="52" y="706" width="32" height="32" rx="8" fill="#2c273c" stroke="#463c65" stroke-width="1"/><g transform="translate(59 713) scale(0.75)" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="96" y="726" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-batch</text>
+<text x="52" y="754" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed Kubernetes</text>
+<text x="52" y="770" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_container_cluster</text>
 </g>
 <g><title>google_pubsub_subscription orders-events-worker, region europe-west2</title>
-<rect x="346" y="494" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="346" y="492" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="360" y="506" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(367 513) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
-<text x="404" y="527" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-events-worker</text>
-<text x="360" y="560" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Messaging between services</text>
-<text x="360" y="577" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_pubsub_subscription</text>
+<rect x="314" y="434" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="314" y="432" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="328" y="446" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(335 453) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="372" y="466" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-events-worker</text>
+<text x="328" y="494" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Messaging between services</text>
+<text x="328" y="510" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_pubsub_subscription</text>
 </g>
 <g><title>google_pubsub_topic orders-events, region europe-west2</title>
-<rect x="346" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="346" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="360" y="674" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(367 681) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
-<text x="404" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-events</text>
-<text x="360" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Messaging between services</text>
-<text x="360" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_pubsub_topic</text>
+<rect x="314" y="578" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="314" y="576" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="328" y="590" width="32" height="32" rx="8" fill="#292b31" stroke="#42454c" stroke-width="1"/><g transform="translate(335 597) scale(0.75)" fill="none" stroke="#9aa3b2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="372" y="610" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-events</text>
+<text x="328" y="638" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Messaging between services</text>
+<text x="328" y="654" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_pubsub_topic</text>
 </g>
 <g><title>google_service_account orders-api@orders-prod-…, region europe-west2</title>
-<rect x="650" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="650" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="664" y="674" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(671 681) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
-<text x="708" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-api@orders-prod-…</text>
-<text x="664" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Who may do what</text>
-<text x="664" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_service_account</text>
+<rect x="590" y="578" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="590" y="576" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="604" y="590" width="32" height="32" rx="8" fill="#392f1a" stroke="#634e1c" stroke-width="1"/><g transform="translate(611 597) scale(0.75)" fill="none" stroke="#fbbf24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="648" y="610" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-api@orders-prod-…</text>
+<text x="604" y="638" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Identity for a workload</text>
+<text x="604" y="654" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_service_account</text>
 </g>
 <g><title>google_sql_database_instance orders, region europe-west2</title>
-<rect x="954" y="662" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="954" y="660" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="968" y="674" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(975 681) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
-<text x="1012" y="695" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders</text>
-<text x="968" y="728" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed relational database</text>
-<text x="968" y="745" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_sql_database_instance</text>
+<rect x="866" y="578" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="866" y="576" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="880" y="590" width="32" height="32" rx="8" fill="#183333" stroke="#1d5551" stroke-width="1"/><g transform="translate(887 597) scale(0.75)" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="924" y="610" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders</text>
+<text x="880" y="638" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Managed relational database</text>
+<text x="880" y="654" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_sql_database_instance</text>
 </g>
 <g><title>google_storage_bucket orders-prod-4f2a-uploads, region europe-west2</title>
-<rect x="342" y="794" width="264" height="96" rx="10" fill="#000000" opacity="0.35"/>
-<rect x="342" y="792" width="264" height="96" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
-<rect x="356" y="806" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(363 813) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
-<text x="400" y="827" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" fill="#f4f4f6">orders-prod-4f2a-uploads</text>
-<text x="356" y="860" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
-<text x="356" y="877" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" fill="#8d8d99">google_storage_bucket</text>
+<rect x="314" y="694" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
+<rect x="314" y="692" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
+<rect x="328" y="706" width="32" height="32" rx="8" fill="#382326" stroke="#623436" stroke-width="1"/><g transform="translate(335 713) scale(0.75)" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="372" y="726" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#f4f4f6">orders-prod-4f2a-uploads</text>
+<text x="328" y="754" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
+<text x="328" y="770" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_storage_bucket</text>
 </g>
-<circle cx="174" cy="588" r="2.5" fill="#6a6a76"/>
-<circle cx="346" cy="672" r="2.5" fill="#6a6a76"/>
-<circle cx="782" cy="492" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="270" r="2.5" fill="#6a6a76"/>
-<circle cx="695" cy="588" r="2.5" fill="#6a6a76"/>
-<circle cx="565" cy="660" r="2.5" fill="#6a6a76"/>
-<circle cx="782" cy="588" r="2.5" fill="#6a6a76"/>
-<circle cx="782" cy="660" r="2.5" fill="#6a6a76"/>
-<circle cx="914" cy="576" r="2.5" fill="#6a6a76"/>
-<circle cx="1086" cy="660" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="270" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="342" r="2.5" fill="#6a6a76"/>
-<circle cx="174" cy="792" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="438" r="2.5" fill="#6a6a76"/>
-<circle cx="174" cy="792" r="2.5" fill="#6a6a76"/>
-<circle cx="192" cy="270" r="2.5" fill="#6a6a76"/>
-<circle cx="478" cy="588" r="2.5" fill="#6a6a76"/>
-<circle cx="478" cy="660" r="2.5" fill="#6a6a76"/>
-<text x="24" y="946" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">1 glue resource hidden: google_project_iam_member x1.</text>
+<circle cx="162" cy="520" r="2.5" fill="#868693"/>
+<circle cx="314" cy="588" r="2.5" fill="#868693"/>
+<circle cx="714" cy="432" r="2.5" fill="#868693"/>
+<circle cx="176" cy="246" r="2.5" fill="#868693"/>
+<circle cx="630" cy="520" r="2.5" fill="#868693"/>
+<circle cx="522" cy="576" r="2.5" fill="#868693"/>
+<circle cx="714" cy="520" r="2.5" fill="#868693"/>
+<circle cx="714" cy="576" r="2.5" fill="#868693"/>
+<circle cx="838" cy="508" r="2.5" fill="#868693"/>
+<circle cx="990" cy="576" r="2.5" fill="#868693"/>
+<circle cx="176" cy="246" r="2.5" fill="#868693"/>
+<circle cx="176" cy="302" r="2.5" fill="#868693"/>
+<circle cx="162" cy="692" r="2.5" fill="#868693"/>
+<circle cx="176" cy="390" r="2.5" fill="#868693"/>
+<circle cx="162" cy="692" r="2.5" fill="#868693"/>
+<circle cx="176" cy="246" r="2.5" fill="#868693"/>
+<circle cx="438" cy="520" r="2.5" fill="#868693"/>
+<circle cx="438" cy="576" r="2.5" fill="#868693"/>
+<text x="24" y="834" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">1 glue resource hidden: google_project_iam_member x1.</text>
 </svg>

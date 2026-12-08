@@ -37,8 +37,8 @@ export const ACCENT = "#b25522";
 export const ACCENT_LINE = "#e8915c";
 
 /** The line between two cards: thin, dashed, grey, and the round dots at its ends. */
-export const LINE = "#6a6a76";
-export const LINE_WIDTH = 1.25;
+export const LINE = "#868693";
+export const LINE_WIDTH = 1.35;
 export const LINE_DASH = "5 5";
 export const DOT_RADIUS = 2.5;
 
@@ -52,8 +52,8 @@ export const FONT_SANS = "Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI'
 export const FONT_MONO = "'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
 
 /** The size of a card of one resource and the room it gives its icon tile. Shared by the model's layout and the graph's. */
-export const CARD_WIDTH = 264;
-export const CARD_HEIGHT = 96;
+export const CARD_WIDTH = 248;
+export const CARD_HEIGHT = 88;
 export const TILE_SIZE = 32;
 /** The inset of everything on a card from its edge. */
 export const CARD_INSET = 14;

@@ -8,7 +8,7 @@ import type { GatewayKind, GraphCategory, PrincipalKind } from "./view.ts";
  * service id and nothing about what a resource does, so the words come from the service (the table below, this
  * project's own wording) and fall back to the category. A card never says more than the type does: a database
  * is "Managed database", never "Source of truth". A viewer that draws the layout itself calls {@link roleOf} with the
- * `service`, `category`, `gateway` and `principal` of a layout node and gets the same words the SVG writes.
+ * `service`, `category`, `gateway` and `principal` of a layout node, and its `kind` as `type` and gets the same words the SVG writes.
  */
 
 const CATEGORY_ROLE: Readonly<Record<GraphCategory, string>> = {
@@ -23,7 +23,7 @@ const CATEGORY_ROLE: Readonly<Record<GraphCategory, string>> = {
 const SERVICE_ROLE: Readonly<Record<string, string>> = {
   "terraform.module": "A call of a reusable module",
   "terraform.group": "A group of resources",
-  "aws.vpc": "Private network",
+  "aws.vpc": "Virtual network and its parts",
   "aws.securitygroup": "Firewall rules for a resource",
   "aws.privatelink": "Private connection to a service",
   "aws.transitgateway": "Hub joining networks",
@@ -31,7 +31,7 @@ const SERVICE_ROLE: Readonly<Record<string, string>> = {
   "aws.directconnect": "Dedicated link to a site",
   "aws.route53": "DNS names and routing",
   "aws.cloudfront": "Content delivery network",
-  "aws.elb": "Spreads traffic over targets",
+  "aws.elb": "Load balancer and its parts",
   "aws.apigateway": "Front door for APIs",
   "aws.waf": "Filters web requests",
   "aws.ec2": "Virtual servers",
@@ -65,8 +65,8 @@ const SERVICE_ROLE: Readonly<Record<string, string>> = {
   "aws.codebuild": "Builds your code",
   "gcp.compute": "Virtual machines",
   "gcp.disk": "Block volumes for machines",
-  "gcp.vpc": "Private network",
-  "gcp.router": "Routes traffic between networks",
+  "gcp.vpc": "VPC network and its parts",
+  "gcp.router": "Dynamic routing for a network",
   "gcp.nat": "Outbound internet for private hosts",
   "gcp.loadbalancing": "Spreads traffic over backends",
   "gcp.armor": "Filters web requests",
@@ -95,13 +95,13 @@ const SERVICE_ROLE: Readonly<Record<string, string>> = {
   "azure.containerapps": "Runs containers",
   "azure.appservice": "Hosts web apps",
   "azure.functions": "Functions without servers",
-  "azure.vnet": "Private network",
-  "azure.nsg": "Firewall rules for a subnet",
+  "azure.vnet": "Virtual network and subnets",
+  "azure.nsg": "Firewall rules for a subnet or card",
   "azure.nic": "Network card for a machine",
   "azure.publicip": "Address reachable from the internet",
   "azure.natgateway": "Outbound internet for private hosts",
   "azure.lb": "Spreads traffic over backends",
-  "azure.appgateway": "Web traffic router and firewall",
+  "azure.appgateway": "Web traffic load balancer",
   "azure.firewall": "Filters network traffic",
   "azure.frontdoor": "Global entry point and CDN",
   "azure.dns": "DNS names and routing",
@@ -119,14 +119,56 @@ const SERVICE_ROLE: Readonly<Record<string, string>> = {
   "azure.sql": "Managed relational database",
   "azure.postgres": "Managed PostgreSQL",
   "azure.mysql": "Managed MySQL",
-  "azure.cosmosdb": "Global document database",
+  "azure.cosmosdb": "Global multi-model database",
   "azure.redis": "In-memory cache",
   "azure.eventhub": "Streaming data",
-  "azure.servicebus": "Message queue",
+  "azure.servicebus": "Queues and topics for messages",
   "azure.eventgrid": "Routes events",
-  "azure.resourcegroup": "Folder for related resources",
+  "azure.resourcegroup": "Groups related resources",
   "azure.monitor": "Metrics and alerts",
   "azure.loganalytics": "Collects and queries logs",
+};
+
+/** What one resource type is for, where the service's words would be too wide (a route table is not "the network"). A type not here takes its service's. */
+const TYPE_ROLE: Readonly<Record<string, string>> = {
+  aws_vpc: "Private network",
+  aws_subnet: "Slice of a network",
+  aws_route_table: "Routes traffic between subnets",
+  aws_eip: "Fixed public IP address",
+  aws_internet_gateway: "Door to the internet",
+  aws_nat_gateway: "Outbound internet for private hosts",
+  aws_network_acl: "Stateless firewall for a subnet",
+  aws_lb: "Spreads traffic over targets",
+  aws_alb: "Spreads traffic over targets",
+  aws_lb_listener: "Accepts traffic on a port",
+  aws_lb_target_group: "Targets a load balancer sends to",
+  aws_instance: "Virtual server",
+  aws_key_pair: "Key for logging in",
+  aws_launch_template: "Template for new servers",
+  aws_db_instance: "Managed relational database",
+  aws_db_subnet_group: "Subnets a database may use",
+  aws_db_parameter_group: "Settings for a database",
+  aws_iam_role: "Identity a workload can assume",
+  aws_iam_policy: "Permissions that can be granted",
+  aws_iam_instance_profile: "Lets a server use a role",
+  aws_vpc_endpoint: "Private connection to a service",
+  google_compute_network: "Private network",
+  google_compute_subnetwork: "Slice of a network",
+  google_compute_firewall: "Firewall rule for a network",
+  google_compute_address: "Reserved IP address",
+  google_compute_instance: "Virtual machine",
+  google_service_account: "Identity for a workload",
+  azurerm_virtual_network: "Private network",
+  azurerm_subnet: "Slice of a virtual network",
+  azurerm_route_table: "Routes traffic between subnets",
+  azurerm_public_ip: "Address reachable from the internet",
+  azurerm_network_interface: "Network card for a machine",
+  azurerm_service_plan: "Compute capacity for web apps",
+  azurerm_role_assignment: "Grants a role to an identity",
+  azurerm_monitor_diagnostic_setting: "Sends logs and metrics to a store",
+  azurerm_application_insights: "Application performance monitoring",
+  azurerm_storage_container: "Blob container in a storage account",
+  aws_cloudwatch_log_group: "Collects logs",
 };
 
 const GATEWAY_ROLE: Readonly<Record<GatewayKind, string>> = {
@@ -155,8 +197,10 @@ const PRINCIPAL_ROLE: Readonly<Record<PrincipalKind, string>> = {
 };
 
 /** What a node is for, in a few plain words; always some, so a card is never one line shorter than its neighbour. */
-export function roleOf(node: { service: string; category: GraphCategory; gateway?: GatewayKind | undefined; principal?: PrincipalKind | undefined }): string {
+export function roleOf(node: { service: string; category: GraphCategory; type?: string | undefined; gateway?: GatewayKind | undefined; principal?: PrincipalKind | undefined }): string {
   if (node.principal !== undefined) return PRINCIPAL_ROLE[node.principal];
+  const byType = node.type === undefined ? undefined : TYPE_ROLE[node.type];
+  if (byType !== undefined) return byType;
   if (node.gateway !== undefined) return GATEWAY_ROLE[node.gateway];
   return SERVICE_ROLE[node.service] ?? CATEGORY_ROLE[node.category];
 }
