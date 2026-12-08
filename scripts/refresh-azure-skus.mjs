@@ -40,7 +40,7 @@ const PRICES = "https://prices.azure.com/api/retail/prices";
 const PRICES_VERSION = "2023-01-01-preview";
 const DOCS = "https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm";
 
-/** `~> 4.81` -> `v4.81.0`: the docs at the first release of the pinned minor. */
+/** `4.81.0` -> `v4.81.0`: the docs at the first release of the pinned minor. */
 const docsTag = `v${/\d+\.\d+/.exec(PROVIDER_VERSIONS.azure.version)?.[0]}.0`;
 
 async function getText(url) {

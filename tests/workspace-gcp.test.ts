@@ -308,7 +308,7 @@ describe("a Google Cloud model is read, drawn, explained and generated", () => {
   it("writes a plan on the google provider, from resources and no module", () => {
     const out = emitTerraform(model, "gcp");
     assert.equal(out.provider, "google");
-    assert.match(out.providerVersion, /^~> \d+\.\d+$/);
+    assert.match(out.providerVersion, /^\d+\.\d+\.\d+$/);
     assert.deepEqual(out.modules, []);
     assert.equal(out.regionLabel, "London (europe-west2)");
     assert.deepEqual(out.files.slice(0, 3).map((f) => f.name), ["main.tf", "variables.tf", "outputs.tf"]);

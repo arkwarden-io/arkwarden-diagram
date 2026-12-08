@@ -14,7 +14,7 @@ export const SAMPLE_TERRAFORM = `terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 4.81"
+      version = "4.81.0"
     }
   }
 }
