@@ -20,8 +20,9 @@
  *
  * Providers pin `~> major.minor` unless held: a provider whose pin in provider-versions.ts is
  * already an exact version (`6.75.0`, no `~>`) is left on it and never looked up. That is how a
- * provider is held back on a release by hand (aws is held on 6.75.0, published before the
- * 5 December 2026 HashiCorp breach, until HashiCorp confirms its signing keys are rotated).
+ * provider is held back on a release by hand (every hashicorp/* provider is held exactly at
+ * its newest release published before the 5 December 2026 HashiCorp breach, until HashiCorp
+ * confirms its signing keys are rotated).
  * Modules pin an EXACT version, because a module
  * call is code ArkWarden Diagram did not write and the evidence receipt records which.
  *

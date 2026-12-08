@@ -11,6 +11,11 @@ name: Refresh pins
 # Modules the emitter calls constrain it to < 5.0 / < 5.1, so a root on 5.x would not
 # initialise. Moving it is a decision about that module set, made by hand.
 #
+# HashiCorp breach (5 December 2026): every hashicorp/* provider in provider-versions.ts is held at
+# an exact release published before it, and the refresh leaves an exact pin alone (a held
+# provider is never looked up). Lifting the hold is a by-hand edit of that file, once HashiCorp
+# confirms its signing keys are rotated.
+#
 # Two jobs. `refresh` holds a read-only token and is the only one that installs or runs
 # repository code: it refreshes the pins, checks every module call against the module's
 # published interface (`npm run check:modules`), rebuilds the Action bundle, runs the

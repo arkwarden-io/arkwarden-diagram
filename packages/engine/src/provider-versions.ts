@@ -16,7 +16,7 @@ export const PROVIDER_VERSIONS: Record<"azure" | "aws" | "gcp" | "gcp-beta" | "a
   azure: {
     name: "azurerm",
     source: "hashicorp/azurerm",
-    version: "~> 4.81",
+    version: "4.81.0",
   },
   aws: {
     name: "aws",
@@ -26,17 +26,17 @@ export const PROVIDER_VERSIONS: Record<"azure" | "aws" | "gcp" | "gcp-beta" | "a
   gcp: {
     name: "google",
     source: "hashicorp/google",
-    version: "~> 8.12",
+    version: "8.12.0",
   },
   "gcp-beta": {
     name: "google-beta",
     source: "hashicorp/google-beta",
-    version: "~> 8.12",
+    version: "8.12.0",
   },
   archive: {
     name: "archive",
     source: "hashicorp/archive",
-    version: "~> 2.8",
+    version: "2.8.1",
   },
 };
 

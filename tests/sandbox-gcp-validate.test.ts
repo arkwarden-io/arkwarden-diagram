@@ -98,7 +98,7 @@ describe("the sandbox's check of the plans", () => {
       for (const [, name, version, constraint, hashes] of locked) {
         const provider = ALLOWED_PROVIDERS[name as keyof typeof ALLOWED_PROVIDERS];
         assert.equal(constraint, provider.version, `${id}: ${name}`);
-        const [major, minor] = (/^~> (\d+)\.(\d+)$/.exec(provider.version) ?? []).slice(1).map(Number);
+        const [major, minor] = (/^(\d+)\.(\d+)\.\d+$/.exec(provider.version) ?? []).slice(1).map(Number);
         const [lockedMajor, lockedMinor] = (version as string).split(".").map(Number);
         assert.ok(lockedMajor === major && (lockedMinor ?? 0) >= (minor ?? 0), `${id}: ${name} ${version} satisfies ${provider.version}`);
         assert.match(hashes ?? "", /"h1:[A-Za-z0-9+/=]+"/, `${id}: ${name} has a h1 hash`);
@@ -291,13 +291,13 @@ describe("the sandbox's check of the plans", () => {
     };
     bad('source  = "hashicorp/google"', 'source  = "evil/google"', /provider google must be exactly/);
     bad('source  = "hashicorp/google"', 'source  = "registry.terraform.io/hashicorp/google"', /provider google must be exactly/);
-    bad('version = "~> 8.12"', 'version = ">= 8.12"', /provider google must be exactly/);
-    bad('version = "~> 8.12"', 'version = "~> 8.12, != 8.12.1"', /provider google must be exactly/);
-    bad('version = "~> 8.12"', 'version = "~> 8.12"\n      configuration_aliases = [google.x]', /object of strings/);
+    bad('version = "8.12.0"', 'version = ">= 8.12"', /provider google must be exactly/);
+    bad('version = "8.12.0"', 'version = "8.12.0, != 8.12.1"', /provider google must be exactly/);
+    bad('version = "8.12.0"', 'version = "8.12.0"\n      configuration_aliases = [google.x]', /object of strings/);
     bad("google = {", "google = {\n      extra = \"x\"", /provider google must be exactly/);
     bad("google = {", 'http = {\n      source  = "hashicorp/http"\n      version = "~> 3.0"\n    }\n    google = {', /provider http is not allowed/);
     bad("google = {", 'external = {\n      source  = "hashicorp/external"\n      version = "~> 2.3"\n    }\n    google = {', /provider external is not allowed/);
-    bad("google = {", 'google = "~> 8.12"\n    google2 = {', /object of strings/);
+    bad("google = {", 'google = "8.12.0"\n    google2 = {', /object of strings/);
     bad('provider "google" {\n', 'provider "google" {\n  credentials = "x"\n', /a provider may set only/);
     bad('provider "google" {\n', 'provider "google" {\n  impersonate_service_account = "x@y.z"\n', /a provider may set only/);
     refusesAppended('provider "http" {\n}', /provider http is not configured here/);
