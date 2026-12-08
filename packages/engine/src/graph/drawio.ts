@@ -168,7 +168,8 @@ export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}):
       const line = edgeLine(edge);
       const words = [edgeWords(edge.kind, edge.confidence), edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
       const css = style({
-        curved: 1,
+        edgeStyle: "orthogonalEdgeStyle",
+        rounded: 1,
         startArrow: "oval",
         startFill: 1,
         startSize: 4,

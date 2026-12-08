@@ -11,15 +11,15 @@
 <g><rect x="38" y="116" width="276" height="288" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
 <g transform="translate(52 124) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="72" y="135" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-google-modul…</text>
 </g>
-<path d="M 162 520 Q 162 548 238 568 L 314 588" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 714 432 Q 714 291 445 291 Q 176 291 176 268.5 L 176 246" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 630 520 Q 576 548 549 562 L 522 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 714 520 Q 714 548 714 562 L 714 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 838 508 Q 990 548 990 562 L 990 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 176 246 Q 176 274 176 288 L 176 302" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 162 692 Q 162 541 169 541 Q 176 541 176 465.5 L 176 390" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 162 692 Q 162 469 169 469 Q 176 469 176 357.5 L 176 246" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 438 520 Q 438 548 438 562 L 438 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 272 520 L 272 582 Q 272 592 282 592 L 314 592" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 608 432 L 608 242 Q 608 232 598 232 L 300 232" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 590 504 L 578 504 Q 568 504 568 514 L 568 589 Q 568 592 565 592 L 562 592" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 712 520 L 712 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 838 504 L 870 504 Q 880 504 880 514 L 880 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 176 246 L 176 302" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 38 712 L 35 712 Q 32 712 32 709 L 32 386 Q 32 376 42 376 L 52 376" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 32 376 L 32 242 Q 32 232 42 232 L 52 232" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 440 520 L 440 576" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
 <g><title>google_bigquery_dataset orders_analytics, region europe-west2</title>
 <rect x="38" y="434" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
 <rect x="38" y="432" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
@@ -100,23 +100,23 @@
 <text x="328" y="754" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Object storage</text>
 <text x="328" y="770" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">google_storage_bucket</text>
 </g>
-<circle cx="162" cy="520" r="2.5" fill="#868693"/>
-<circle cx="314" cy="588" r="2.5" fill="#868693"/>
-<circle cx="714" cy="432" r="2.5" fill="#868693"/>
-<circle cx="176" cy="246" r="2.5" fill="#868693"/>
-<circle cx="630" cy="520" r="2.5" fill="#868693"/>
-<circle cx="522" cy="576" r="2.5" fill="#868693"/>
-<circle cx="714" cy="520" r="2.5" fill="#868693"/>
-<circle cx="714" cy="576" r="2.5" fill="#868693"/>
-<circle cx="838" cy="508" r="2.5" fill="#868693"/>
-<circle cx="990" cy="576" r="2.5" fill="#868693"/>
+<circle cx="272" cy="520" r="2.5" fill="#868693"/>
+<circle cx="314" cy="592" r="2.5" fill="#868693"/>
+<circle cx="608" cy="432" r="2.5" fill="#868693"/>
+<circle cx="300" cy="232" r="2.5" fill="#868693"/>
+<circle cx="590" cy="504" r="2.5" fill="#868693"/>
+<circle cx="562" cy="592" r="2.5" fill="#868693"/>
+<circle cx="712" cy="520" r="2.5" fill="#868693"/>
+<circle cx="712" cy="576" r="2.5" fill="#868693"/>
+<circle cx="838" cy="504" r="2.5" fill="#868693"/>
+<circle cx="880" cy="576" r="2.5" fill="#868693"/>
 <circle cx="176" cy="246" r="2.5" fill="#868693"/>
 <circle cx="176" cy="302" r="2.5" fill="#868693"/>
-<circle cx="162" cy="692" r="2.5" fill="#868693"/>
-<circle cx="176" cy="390" r="2.5" fill="#868693"/>
-<circle cx="162" cy="692" r="2.5" fill="#868693"/>
-<circle cx="176" cy="246" r="2.5" fill="#868693"/>
-<circle cx="438" cy="520" r="2.5" fill="#868693"/>
-<circle cx="438" cy="576" r="2.5" fill="#868693"/>
+<circle cx="38" cy="712" r="2.5" fill="#868693"/>
+<circle cx="52" cy="376" r="2.5" fill="#868693"/>
+<circle cx="38" cy="712" r="2.5" fill="#868693"/>
+<circle cx="52" cy="232" r="2.5" fill="#868693"/>
+<circle cx="440" cy="520" r="2.5" fill="#868693"/>
+<circle cx="440" cy="576" r="2.5" fill="#868693"/>
 <text x="24" y="834" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">1 glue resource hidden: google_project_iam_member x1.</text>
 </svg>

@@ -4,6 +4,7 @@
 import dagre from "dagre";
 
 import { CARD_HEIGHT as THEME_CARD_HEIGHT, CARD_WIDTH as THEME_CARD_WIDTH } from "../theme.ts";
+import { routeOrthogonal } from "./ortho.ts";
 import type { GraphView } from "./view.ts";
 
 /**
@@ -406,8 +407,20 @@ export function layoutGraph(view: GraphView, top = 0, options: LayoutOptions = {
   const nodes = new Map([...placed.nodes].map(([id, b]) => [id, { ...b, x: round(b.x), y: round(b.y) }]));
   const groups = new Map([...placed.groups].map(([id, b]) => [id, { ...b, x: round(b.x), y: round(b.y) }]));
   const cards = [...nodes.values()];
+  // Heading text of a box is a wall: no line may cross it.
+  const walls = view.groups.flatMap((g) => {
+    const box = groups.get(g.id);
+    if (box === undefined) return [];
+    const chars = Math.min(g.label.length + (g.detail ? g.detail.length + 1 : 0) + (g.status === "unchanged" || g.status === "context" ? 0 : g.status.length + 3), Math.max(12, Math.floor((box.width - 76) / 6.6)));
+    const strip = { x: box.x, y: box.y, width: Math.min(box.width, Math.ceil(40 + chars * 6.6)), height: HEADER };
+    return g.findings === null ? [strip] : [strip, { x: box.x + box.width - 48, y: box.y, width: 48, height: HEADER }];
+  });
+  const outer = [...groups.values()];
+  const bounds = outer.length === 0 ? undefined : { x: Math.min(...outer.map((b) => b.x)), y: Math.min(...outer.map((b) => b.y)), width: 0, height: 0 };
+  const [right, bottom] = [Math.max(0, ...outer.map((b) => b.x + b.width)), Math.max(0, ...outer.map((b) => b.y + b.height))];
+  const routed = routeOrthogonal({ cards: nodes, walls, edges: view.edges, ...(bounds === undefined ? {} : { within: { ...bounds, width: right - bounds.x, height: bottom - bounds.y } }) });
   const edges = view.edges.map((edge, i) => {
-    const line = placed.edges.get(i);
+    const line = routed[i] ?? placed.edges.get(i);
     if (line !== undefined) return line;
     const [from, to] = [nodes.get(edge.from), nodes.get(edge.to)];
     return from && to ? route(from, to, cards) : [];

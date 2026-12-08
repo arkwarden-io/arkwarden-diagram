@@ -1,6 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { linePaths } from "./paths.ts";
 import { cardSvg, canvasSvg, dotSvg, esc, glyphSvg, num, pillSvg } from "../draw.ts";
 import { ACCENT, ACCENT_LINE, BORDER, CATEGORY_TINT, CARD_INSET, CHANGE, FONT_MONO, FONT_SANS, LINE, LINE_DASH, LINE_WIDTH, ON_BRIGHT, RADIUS_CARD, RADIUS_GROUP, SEVERITY_TINT, SURFACE, TEXT, TEXT_MUTED, TEXT_ROLE } from "../theme.ts";
 import { SEVERITIES, type Severity } from "./findings.ts";
@@ -93,21 +94,6 @@ export function edgeLine(edge: { kind: EdgeKind; status: EdgeStatus; confidence?
     width: Math.max(kind.width, status.width),
     ...(dash !== undefined ? { dash } : {}),
   };
-}
-
-/** A smooth line through the points dagre routed, ending at the last one. */
-function curve(points: readonly Point[]): string {
-  const [first, ...rest] = points;
-  if (first === undefined || rest.length === 0) return "";
-  const mid = (a: Point, b: Point) => `${num((a.x + b.x) / 2)} ${num((a.y + b.y) / 2)}`;
-  let d = `M ${num(first.x)} ${num(first.y)}`;
-  for (let i = 1; i < points.length; i++) {
-    const at = points[i] as Point;
-    const next = points[i + 1];
-    if (next === undefined) d += ` L ${num(at.x)} ${num(at.y)}`;
-    else d += ` Q ${num(at.x)} ${num(at.y)} ${mid(at, next)}`;
-  }
-  return d;
 }
 
 function findingsTitle(tally: NonNullable<ViewNode["findings"]>): string {
@@ -260,8 +246,13 @@ export function renderGraphSvg(view: GraphView, options: LayoutViewOptions = {})
   const focus = view.focus?.node;
   if (!empty) {
     for (const group of layout.groups) parts.push(groupSvg(group));
-    for (const edge of layout.edges) {
-      const d = curve(edge.points);
+    const styles = layout.edges.map((edge) => {
+      const s = edgeLine(edge);
+      return `${s.stroke}|${s.width}|${s.dash ?? ""}`;
+    });
+    const paths = linePaths(layout.edges.map((edge) => edge.points), styles);
+    for (const [i, edge] of layout.edges.entries()) {
+      const d = paths[i] ?? "";
       if (d === "") continue;
       const s = edgeLine(edge);
       parts.push(`<path d="${d}" fill="none" stroke="${s.stroke}" stroke-width="${s.width}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""} stroke-linecap="round"/>`);

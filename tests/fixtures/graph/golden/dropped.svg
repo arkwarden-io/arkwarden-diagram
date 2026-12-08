@@ -19,20 +19,20 @@
 <g><rect x="632" y="484" width="276" height="260" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
 <g transform="translate(646 492) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="666" y="503" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/…</text>
 </g>
-<path d="M 176 340 Q 176 433 183 433 Q 190 433 190 479.5 L 190 526" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 314 196 Q 314 224 245 224 Q 176 224 176 238 L 176 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 314 196 Q 314 224 383 224 Q 452 224 452 238 L 452 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 314 196 Q 314 346 245 346 Q 176 346 176 357 L 176 368" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 314 196 Q 314 346 383 346 Q 452 346 452 357 L 452 368" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 314 196 Q 314 465 252 465 Q 190 465 190 495.5 L 190 526" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 452 456 Q 452 621 321 621 Q 190 621 190 631.5 L 190 642" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 756 340 Q 756 465 763 465 Q 770 465 770 495.5 L 770 526" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 894 196 Q 894 224 673 224 Q 452 224 452 238 L 452 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 894 196 Q 894 224 825 224 Q 756 224 756 238 L 756 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 894 196 Q 894 224 963 224 Q 1032 224 1032 238 L 1032 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 894 196 Q 894 282 894 282 Q 894 282 894 325 L 894 368" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 894 196 Q 894 361 832 361 Q 770 361 770 443.5 L 770 526" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 954 456 Q 954 621 892 621 Q 830 621 830 631.5 L 830 642" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 300 320 L 310 320 Q 320 320 320 330 L 320 541 Q 320 544 317 544 L 314 544" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 280 196 L 280 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 344 196 L 344 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 190 176 L 50 176 Q 40 176 40 186 L 40 378 Q 40 384 46 384 L 52 384" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 438 176 L 574 176 Q 584 176 584 186 L 584 380 Q 584 384 580 384 L 576 384" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 320 196 L 320 320" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 344 456 L 344 646 Q 344 656 334 656 L 314 656" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 632 320 L 628 320 Q 624 320 624 324 L 624 534 Q 624 544 634 544 L 646 544" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 770 176 L 634 176 Q 624 176 624 186 L 624 262 Q 624 272 614 272 L 576 272" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 864 196 L 864 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 896 196 L 896 266 Q 896 272 902 272 L 908 272" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 896 272 L 896 368" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 624 272 L 624 320" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 904 456 L 904 651 Q 904 656 899 656 L 894 656" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
 <g><title>aws_db_instance db-dev, region eu-west-1</title>
 <rect x="52" y="254" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
 <rect x="52" y="252" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
@@ -137,33 +137,33 @@
 <text x="660" y="704" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
 <text x="660" y="720" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_vpc</text>
 </g>
-<circle cx="176" cy="340" r="2.5" fill="#868693"/>
-<circle cx="190" cy="526" r="2.5" fill="#868693"/>
-<circle cx="314" cy="196" r="2.5" fill="#868693"/>
-<circle cx="176" cy="252" r="2.5" fill="#868693"/>
-<circle cx="314" cy="196" r="2.5" fill="#868693"/>
-<circle cx="452" cy="252" r="2.5" fill="#868693"/>
-<circle cx="314" cy="196" r="2.5" fill="#868693"/>
-<circle cx="176" cy="368" r="2.5" fill="#868693"/>
-<circle cx="314" cy="196" r="2.5" fill="#868693"/>
-<circle cx="452" cy="368" r="2.5" fill="#868693"/>
-<circle cx="314" cy="196" r="2.5" fill="#868693"/>
-<circle cx="190" cy="526" r="2.5" fill="#868693"/>
-<circle cx="452" cy="456" r="2.5" fill="#868693"/>
-<circle cx="190" cy="642" r="2.5" fill="#868693"/>
-<circle cx="756" cy="340" r="2.5" fill="#868693"/>
-<circle cx="770" cy="526" r="2.5" fill="#868693"/>
-<circle cx="894" cy="196" r="2.5" fill="#868693"/>
-<circle cx="452" cy="252" r="2.5" fill="#868693"/>
-<circle cx="894" cy="196" r="2.5" fill="#868693"/>
-<circle cx="756" cy="252" r="2.5" fill="#868693"/>
-<circle cx="894" cy="196" r="2.5" fill="#868693"/>
-<circle cx="1032" cy="252" r="2.5" fill="#868693"/>
-<circle cx="894" cy="196" r="2.5" fill="#868693"/>
-<circle cx="894" cy="368" r="2.5" fill="#868693"/>
-<circle cx="894" cy="196" r="2.5" fill="#868693"/>
-<circle cx="770" cy="526" r="2.5" fill="#868693"/>
-<circle cx="954" cy="456" r="2.5" fill="#868693"/>
-<circle cx="830" cy="642" r="2.5" fill="#868693"/>
+<circle cx="300" cy="320" r="2.5" fill="#868693"/>
+<circle cx="314" cy="544" r="2.5" fill="#868693"/>
+<circle cx="280" cy="196" r="2.5" fill="#868693"/>
+<circle cx="280" cy="252" r="2.5" fill="#868693"/>
+<circle cx="344" cy="196" r="2.5" fill="#868693"/>
+<circle cx="344" cy="252" r="2.5" fill="#868693"/>
+<circle cx="190" cy="176" r="2.5" fill="#868693"/>
+<circle cx="52" cy="384" r="2.5" fill="#868693"/>
+<circle cx="438" cy="176" r="2.5" fill="#868693"/>
+<circle cx="576" cy="384" r="2.5" fill="#868693"/>
+<circle cx="320" cy="196" r="2.5" fill="#868693"/>
+<circle cx="314" cy="544" r="2.5" fill="#868693"/>
+<circle cx="344" cy="456" r="2.5" fill="#868693"/>
+<circle cx="314" cy="656" r="2.5" fill="#868693"/>
+<circle cx="632" cy="320" r="2.5" fill="#868693"/>
+<circle cx="646" cy="544" r="2.5" fill="#868693"/>
+<circle cx="770" cy="176" r="2.5" fill="#868693"/>
+<circle cx="576" cy="272" r="2.5" fill="#868693"/>
+<circle cx="864" cy="196" r="2.5" fill="#868693"/>
+<circle cx="864" cy="252" r="2.5" fill="#868693"/>
+<circle cx="896" cy="196" r="2.5" fill="#868693"/>
+<circle cx="908" cy="272" r="2.5" fill="#868693"/>
+<circle cx="896" cy="196" r="2.5" fill="#868693"/>
+<circle cx="896" cy="368" r="2.5" fill="#868693"/>
+<circle cx="770" cy="176" r="2.5" fill="#868693"/>
+<circle cx="646" cy="544" r="2.5" fill="#868693"/>
+<circle cx="904" cy="456" r="2.5" fill="#868693"/>
+<circle cx="894" cy="656" r="2.5" fill="#868693"/>
 <text x="24" y="812" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">2 glue resources hidden: aws_iam_role_policy_attachment x2.</text>
 </svg>

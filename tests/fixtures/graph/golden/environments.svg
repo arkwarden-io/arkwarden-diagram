@@ -22,12 +22,12 @@
 <g><rect x="52" y="108" width="276" height="260" rx="16" fill="#0d0d10" stroke="#32323a" stroke-width="1" stroke-dasharray="6 5"/>
 <g transform="translate(66 116) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="86" y="127" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/…</text><g><title>1 finding: 1 low</title><rect x="306.5" y="114" width="19" height="16" rx="8" fill="#7dc8f5"/><text x="316" y="126" text-anchor="middle" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="700" fill="#0b0b0d">1</text></g>
 </g>
-<path d="M 480 196 Q 480 303 321 303 Q 162 303 162 356.5 L 162 410" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 480 196 Q 480 224 480 238 L 480 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 356 152 Q 335 152 335 173 Q 335 194 324.5 194 L 314 194" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 356 296 Q 335 296 335 303 Q 335 310 324.5 310 L 314 310" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 838 196 Q 784 224 784 238 L 784 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 1006 196 Q 1060 224 1060 238 L 1060 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 356 144 L 66 144 Q 56 144 56 154 L 56 410" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 480 196 L 480 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 356 168 L 314 168" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 356 296 L 314 296" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 888 196 L 888 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 952 196 L 952 252" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
 <g><title>aws_iam_role web-role, region eu-west-1</title>
 <rect x="38" y="412" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
 <rect x="38" y="410" width="248" height="88" rx="10" fill="#141418" stroke="#2b2b33" stroke-width="1"/>
@@ -100,18 +100,18 @@
 <text x="66" y="686" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Virtual server</text>
 <text x="66" y="702" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_instance</text>
 </g>
-<circle cx="480" cy="196" r="2.5" fill="#868693"/>
-<circle cx="162" cy="410" r="2.5" fill="#868693"/>
+<circle cx="356" cy="144" r="2.5" fill="#868693"/>
+<circle cx="56" cy="410" r="2.5" fill="#868693"/>
 <circle cx="480" cy="196" r="2.5" fill="#868693"/>
 <circle cx="480" cy="252" r="2.5" fill="#868693"/>
-<circle cx="356" cy="152" r="2.5" fill="#868693"/>
-<circle cx="314" cy="194" r="2.5" fill="#868693"/>
+<circle cx="356" cy="168" r="2.5" fill="#868693"/>
+<circle cx="314" cy="168" r="2.5" fill="#868693"/>
 <circle cx="356" cy="296" r="2.5" fill="#868693"/>
-<circle cx="314" cy="310" r="2.5" fill="#868693"/>
-<circle cx="838" cy="196" r="2.5" fill="#868693"/>
-<circle cx="784" cy="252" r="2.5" fill="#868693"/>
-<circle cx="1006" cy="196" r="2.5" fill="#868693"/>
-<circle cx="1060" cy="252" r="2.5" fill="#868693"/>
+<circle cx="314" cy="296" r="2.5" fill="#868693"/>
+<circle cx="888" cy="196" r="2.5" fill="#868693"/>
+<circle cx="888" cy="252" r="2.5" fill="#868693"/>
+<circle cx="952" cy="196" r="2.5" fill="#868693"/>
+<circle cx="952" cy="252" r="2.5" fill="#868693"/>
 <text x="24" y="780" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">1 glue resource hidden: aws_iam_role_policy_attachment x1.</text>
 <text x="24" y="796" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">Findings: 3 placed (1 high, 1 medium, 1 low), 1 not placed.</text>
 <rect x="24" y="811" width="10" height="10" rx="3" fill="#ff9a55"/><text x="40" y="820" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">high</text>

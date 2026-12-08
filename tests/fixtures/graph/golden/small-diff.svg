@@ -11,14 +11,14 @@
 <g><rect x="38" y="102" width="276" height="404" rx="16" fill="#2a210f" stroke="#e5a93b" stroke-width="1" stroke-dasharray="6 5"/>
 <g transform="translate(52 110) scale(0.583)" fill="none" stroke="#8d8d99" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></g><text x="72" y="121" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#8d8d99">module terraform-aws-modules/…</text>
 </g>
-<path d="M 466 334 Q 466 362 466 376 L 466 390" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 604 190 Q 604 297 390 297 Q 176 297 176 350.5 L 176 404" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"/>
-<path d="M 520 190 Q 466 218 466 232 L 466 246" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 688 190 Q 742 218 742 232 L 742 246" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"/>
-<path d="M 480 146 Q 390 146 390 167 Q 390 188 345 188 L 300 188" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
-<path d="M 162 534 Q 162 383 169 383 Q 176 383 176 307.5 L 176 232" fill="none" stroke="#f26d6d" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
-<path d="M 618 290 Q 459 290 459 311 Q 459 332 379.5 332 L 300 332" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"/>
-<path d="M 176 232 Q 176 260 176 274 L 176 288" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 464 334 L 464 390" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 480 160 L 330 160 Q 320 160 320 170 L 320 414 Q 320 424 310 424 L 300 424" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"/>
+<path d="M 576 190 L 576 246" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 632 190 L 632 246" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"/>
+<path d="M 480 160 L 300 160" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 38 552 L 35 552 Q 32 552 32 549 L 32 226 Q 32 216 42 216 L 52 216" fill="none" stroke="#f26d6d" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 632 334 L 632 478 Q 632 488 622 488 L 322 488 Q 312 488 312 478 L 312 366 Q 312 360 306 360 L 300 360" fill="none" stroke="#3ecf8e" stroke-width="2" stroke-linecap="round"/>
+<path d="M 176 232 L 176 288" fill="none" stroke="#868693" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
 <g><title>module call terraform-aws-modules/vpc/aws, changed</title>
 <rect x="52" y="406" width="248" height="88" rx="10" fill="#000000" opacity="0.35"/>
 <rect x="52" y="404" width="248" height="88" rx="10" fill="#2a210f" stroke="#e5a93b" stroke-width="1"/>
@@ -83,20 +83,20 @@
 <text x="66" y="350" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#a9a9b5">Private network</text>
 <text x="66" y="366" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#8d8d99">aws_vpc</text>
 </g>
-<circle cx="466" cy="334" r="2.5" fill="#868693"/>
-<circle cx="466" cy="390" r="2.5" fill="#868693"/>
-<circle cx="604" cy="190" r="2.5" fill="#3ecf8e"/>
-<circle cx="176" cy="404" r="2.5" fill="#3ecf8e"/>
-<circle cx="520" cy="190" r="2.5" fill="#868693"/>
-<circle cx="466" cy="246" r="2.5" fill="#868693"/>
-<circle cx="688" cy="190" r="2.5" fill="#3ecf8e"/>
-<circle cx="742" cy="246" r="2.5" fill="#3ecf8e"/>
-<circle cx="480" cy="146" r="2.5" fill="#868693"/>
-<circle cx="300" cy="188" r="2.5" fill="#868693"/>
-<circle cx="162" cy="534" r="2.5" fill="#f26d6d"/>
-<circle cx="176" cy="232" r="2.5" fill="#f26d6d"/>
-<circle cx="618" cy="290" r="2.5" fill="#3ecf8e"/>
-<circle cx="300" cy="332" r="2.5" fill="#3ecf8e"/>
+<circle cx="464" cy="334" r="2.5" fill="#868693"/>
+<circle cx="464" cy="390" r="2.5" fill="#868693"/>
+<circle cx="480" cy="160" r="2.5" fill="#3ecf8e"/>
+<circle cx="300" cy="424" r="2.5" fill="#3ecf8e"/>
+<circle cx="576" cy="190" r="2.5" fill="#868693"/>
+<circle cx="576" cy="246" r="2.5" fill="#868693"/>
+<circle cx="632" cy="190" r="2.5" fill="#3ecf8e"/>
+<circle cx="632" cy="246" r="2.5" fill="#3ecf8e"/>
+<circle cx="480" cy="160" r="2.5" fill="#868693"/>
+<circle cx="300" cy="160" r="2.5" fill="#868693"/>
+<circle cx="38" cy="552" r="2.5" fill="#f26d6d"/>
+<circle cx="52" cy="216" r="2.5" fill="#f26d6d"/>
+<circle cx="632" cy="334" r="2.5" fill="#3ecf8e"/>
+<circle cx="300" cy="360" r="2.5" fill="#3ecf8e"/>
 <circle cx="176" cy="232" r="2.5" fill="#868693"/>
 <circle cx="176" cy="288" r="2.5" fill="#868693"/>
 <text x="24" y="676" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#8d8d99">1 glue resource hidden: aws_iam_role_policy_attachment x1.</text>
