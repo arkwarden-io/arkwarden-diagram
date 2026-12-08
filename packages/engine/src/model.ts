@@ -3,7 +3,7 @@
 
 import { z } from "zod";
 
-import { ACCENT_LINE, CATEGORY_TINT } from "./theme.ts";
+import { THEMES } from "./theme.ts";
 
 /**
  * The internal model — the single auditable representation every mode flows
@@ -87,14 +87,18 @@ const EDGE_ORIGINS = ["derived", "user"] as const;
 const EDGE_ACCESS = ["runs-as", "read", "write", "admin", "unscoped"] as const;
 export type EdgeAccess = (typeof EDGE_ACCESS)[number];
 
+const DARK = THEMES.dark;
+
 /** How each access type is worded and coloured wherever an edge is drawn. `unscoped` and `admin`
- *  share a colour; the wording (and `dash`, where the renderer draws one) tells them apart. */
+ *  share a colour; the wording (and `dash`, where the renderer draws one) tells them apart. `color` is the
+ *  dark theme's; the renderers and a viewer that follows the page's mode take the colour from the theme
+ *  (`THEMES[mode].modelAccess`). */
 export const EDGE_ACCESS_META: Record<EdgeAccess, { label: string; phrase: string; color: string; dash?: string }> = {
-  "runs-as": { label: "runs as", phrase: "runs as", color: "#a1a1ad", dash: "2 4" },
-  read: { label: "read", phrase: "can read", color: "#6aa8ff" },
-  write: { label: "write", phrase: "can write to", color: ACCENT_LINE },
-  admin: { label: "admin", phrase: "has admin access to", color: "#ff6b7a" },
-  unscoped: { label: "unscoped", phrase: "has unscoped access to", color: "#ff6b7a", dash: "6 3" },
+  "runs-as": { label: "runs as", phrase: "runs as", color: DARK.modelAccess["runs-as"], dash: "2 4" },
+  read: { label: "read", phrase: "can read", color: DARK.modelAccess.read },
+  write: { label: "write", phrase: "can write to", color: DARK.modelAccess.write },
+  admin: { label: "admin", phrase: "has admin access to", color: DARK.modelAccess.admin },
+  unscoped: { label: "unscoped", phrase: "has unscoped access to", color: DARK.modelAccess.unscoped, dash: "6 3" },
 };
 
 /** The word an edge's access type is drawn with: the type, "conditional" when its grant is behind a condition, and the level some grant gives without one. Fixed wording, never text from the file. */
@@ -167,49 +171,49 @@ export const modelDocumentSchema = infraModelSchema.extend({
 
 export const EMPTY_MODEL: InfraModel = { nodes: [], edges: [], topology: "derived" };
 
-/** Category presentation: `color` is the category's tint in the theme (the icon tile and the legend); the Tailwind class names are the web app's own. */
+/** Category presentation: `color` is the category's tint in the dark theme (the icon tile and the legend; `THEMES[mode].categoryTint` has the other); the Tailwind class names are the web app's own. */
 export const CATEGORY_META: Record<
   NodeCategory,
   { label: string; color: string; text: string; bg: string; border: string }
 > = {
   compute: {
     label: "Compute",
-    color: CATEGORY_TINT.compute,
+    color: DARK.categoryTint.compute,
     text: "text-cat-compute",
     bg: "bg-cat-compute-bg",
     border: "border-cat-compute",
   },
   network: {
     label: "Network",
-    color: CATEGORY_TINT.network,
+    color: DARK.categoryTint.network,
     text: "text-cat-network",
     bg: "bg-cat-network-bg",
     border: "border-cat-network",
   },
   storage: {
     label: "Storage",
-    color: CATEGORY_TINT.storage,
+    color: DARK.categoryTint.storage,
     text: "text-cat-storage",
     bg: "bg-cat-storage-bg",
     border: "border-cat-storage",
   },
   identity: {
     label: "Identity",
-    color: CATEGORY_TINT.identity,
+    color: DARK.categoryTint.identity,
     text: "text-cat-security",
     bg: "bg-cat-security-bg",
     border: "border-cat-security",
   },
   observability: {
     label: "Observability",
-    color: CATEGORY_TINT.observability,
+    color: DARK.categoryTint.observability,
     text: "text-cat-observability",
     bg: "bg-cat-observability-bg",
     border: "border-cat-observability",
   },
   edge: {
     label: "Edge",
-    color: CATEGORY_TINT.edge,
+    color: DARK.categoryTint.edge,
     text: "text-cat-neutral",
     bg: "bg-cat-neutral-bg",
     border: "border-cat-neutral",

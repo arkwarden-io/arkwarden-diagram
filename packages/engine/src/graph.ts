@@ -63,7 +63,7 @@ export {
   serviceLabel,
   serviceOf,
 } from "./graph/services.ts";
-export { ACCESS_STYLE, GROUP_STYLE, renderGraphSvg } from "./graph/svg.ts";
+export { accessStyle, edgeLine, groupStyle, renderGraphSvg } from "./graph/svg.ts";
 export {
   ACCESS_EDGE_KINDS,
   type AccessBasis,

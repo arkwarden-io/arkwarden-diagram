@@ -1,0 +1,1268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2532" height="1700" viewBox="0 0 2532 1700" role="img" aria-labelledby="tg-title tg-desc">
+<title id="tg-title">Infrastructure graph</title>
+<desc id="tg-desc">102 resources in 1 group, 148 references.</desc>
+<defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#dcd7cd"/></pattern></defs>
+<rect width="2532" height="1700" fill="#f7f5f1"/>
+<rect width="2532" height="1700" fill="url(#tg-grid)"/>
+<g><rect x="24" y="24" width="2484" height="1620" rx="16" fill="#f2efe9" stroke="#cbc5b9" stroke-width="1" stroke-dasharray="6 5"/>
+<g transform="translate(38 32) scale(0.583)" fill="none" stroke="#6c645b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 .5 9.5z"/></g><text x="58" y="43" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="#6c645b">Azure subscription 5b3c1d52-7e0a-4f6b-9a8d-2c4e6f801a37</text>
+</g>
+<path d="M 562 888 L 565 888 Q 568 888 568 891 L 568 1437 Q 568 1440 565 1440 L 562 1440" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1160 906 L 1160 918 Q 1160 928 1150 928 L 568 928" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1418 952 L 1409 952 Q 1400 952 1400 943 L 1400 938 Q 1400 928 1390 928 L 1160 928" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2264 1022 L 2264 1031 Q 2264 1040 2255 1040 L 2250 1040 Q 2240 1040 2240 1050 L 2240 1372 Q 2240 1376 2244 1376 L 2244 1376 Q 2248 1376 2248 1380 L 2248 1412 Q 2248 1416 2244 1416 L 2244 1416 Q 2240 1416 2240 1420 L 2240 1550 Q 2240 1560 2230 1560 L 554 1560 Q 544 1560 544 1550 L 544 1514" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1114 1120 L 1117 1120 Q 1120 1120 1120 1123 L 1120 1366 Q 1120 1376 1110 1376 L 568 1376" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1928 1138 L 1928 1150 Q 1928 1160 1938 1160 L 1942 1160 Q 1952 1160 1952 1170 L 1952 1534 Q 1952 1544 1942 1544 L 544 1544" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 314 280 L 309 280 Q 304 280 304 285 L 304 732 Q 304 736 300 736 L 300 736 Q 296 736 296 740 L 296 1431 Q 296 1440 305 1440 L 314 1440" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 304 280 L 300 280 Q 296 280 296 284 L 296 736 M 296 832 L 286 832" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1376 66 L 1376 61 Q 1376 56 1381 56 L 2254 56 Q 2264 56 2264 66 L 2264 210" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1160 66 L 1160 61 Q 1160 56 1155 56 L 42 56 Q 32 56 32 66 L 32 341 Q 32 344 35 344 L 38 344" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1712 154 L 1712 190 Q 1712 200 1702 200 L 858 200 Q 848 200 848 210 L 848 339 Q 848 344 843 344 L 838 344" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1120 200 L 1120 341 Q 1120 344 1117 344 L 1114 344" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 590 280 L 587 280 Q 584 280 584 283 L 584 654 Q 584 664 594 664 L 702 664 Q 712 664 712 674 L 712 798 Q 712 808 702 808 L 594 808 Q 584 808 584 818 L 584 822 Q 584 832 574 832 L 562 832" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 712 808 L 712 818" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 838 280 L 847 280 Q 856 280 856 289 L 856 654 Q 856 664 866 664 L 974 664 Q 984 664 984 674 L 984 818" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 584 808 L 576 808 Q 568 808 568 816 L 568 888 M 568 912 L 314 912 Q 304 912 304 922 L 304 1179 Q 304 1184 309 1184 L 314 1184" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 584 832 L 584 1061 Q 584 1064 587 1064 L 590 1064" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 312 912 L 312 924 Q 312 928 308 928 L 304 928 M 304 1144 L 282 1144 Q 272 1144 272 1154 L 272 1166" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1114 280 L 1126 280 Q 1136 280 1136 290 L 1136 654 Q 1136 664 1146 664 L 1254 664 Q 1264 664 1264 674 L 1264 818" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1264 792 L 1422 792 Q 1432 792 1432 802 L 1432 818" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1136 424 L 1670 424 Q 1680 424 1680 434 L 1680 646 Q 1680 656 1690 656 L 1806 656 Q 1816 656 1816 666 L 1816 818" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1136 656 L 988 656 Q 984 656 984 660 L 984 664 M 984 768 L 866 768 Q 856 768 856 778 L 856 1150 Q 856 1160 866 1160 L 1157 1160 Q 1160 1160 1160 1163 L 1160 1166" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1136 664 L 1002 664 Q 992 664 992 674 L 992 798 Q 992 808 1002 808 L 1110 808 Q 1120 808 1120 818 L 1120 1030 Q 1120 1040 1110 1040 L 829 1040 Q 824 1040 824 1045 L 824 1050" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1264 768 L 1138 768 Q 1128 768 1128 778 L 1128 1044 Q 1128 1048 1124 1048 L 1124 1048 Q 1120 1048 1120 1052 L 1120 1120 M 1120 1144 L 834 1144 Q 824 1144 824 1154 L 824 1166" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1390 280 L 1399 280 Q 1408 280 1408 289 L 1408 500 Q 1408 504 1404 504 L 1404 504 Q 1400 504 1400 508 L 1400 654 Q 1400 664 1390 664 L 1282 664 Q 1272 664 1272 674 L 1272 798 Q 1272 808 1282 808 L 1390 808 Q 1400 808 1400 818 L 1400 928" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1408 432 L 1662 432 Q 1672 432 1672 442 L 1672 646 Q 1672 656 1662 656 L 1554 656 Q 1544 656 1544 666 L 1544 758 Q 1544 768 1554 768 L 1662 768 Q 1672 768 1672 778 L 1672 796 Q 1672 800 1676 800 L 1676 800 Q 1680 800 1680 804 L 1680 902 Q 1680 912 1690 912 L 1702 912 Q 1712 912 1712 922 L 1712 934" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1712 912 L 1974 912 Q 1984 912 1984 922 L 1984 934" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1400 952 L 1400 1022 Q 1400 1032 1410 1032 L 1678 1032 Q 1688 1032 1688 1042 L 1688 1134 Q 1688 1144 1698 1144 L 1702 1144 Q 1712 1144 1712 1154 L 1712 1166" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1400 1032 L 1400 1036 Q 1400 1040 1396 1040 L 1120 1040" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1544 768 L 1544 798 Q 1544 808 1554 808 L 1662 808 Q 1672 808 1672 818 L 1672 1181 Q 1672 1184 1669 1184 L 1666 1184" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1666 280 L 1673 280 Q 1680 280 1680 287 L 1680 412 Q 1680 416 1684 416 L 1684 416 Q 1688 416 1688 420 L 1688 420 Q 1688 424 1692 424 L 1942 424 Q 1952 424 1952 434 L 1952 500 Q 1952 504 1956 504 L 1956 504 Q 1960 504 1960 508 L 1960 526 Q 1960 536 1970 536 L 2222 536 Q 2232 536 2232 546 L 2232 656 Q 2232 664 2240 664 L 2240 664 Q 2248 664 2248 672 L 2248 804 Q 2248 808 2244 808 L 2244 808 Q 2240 808 2240 812 L 2240 902 Q 2240 912 2250 912 L 2254 912 Q 2264 912 2264 922 L 2264 934" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1432 210 L 1432 194 Q 1432 184 1422 184 L 586 184 Q 576 184 576 194 L 576 414 Q 576 424 566 424 L 316 424 Q 312 424 312 428 L 312 428 Q 312 432 308 432 L 42 432 Q 32 432 32 442 L 32 1061 Q 32 1064 35 1064 L 38 1064" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 304 656 L 308 656 Q 312 656 312 660 L 312 804 Q 312 808 308 808 L 308 808 Q 304 808 304 812 L 304 912 M 304 1032 L 319 1032 Q 328 1032 328 1041 L 328 1050" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1432 298 L 1432 310 Q 1432 320 1422 320 L 1408 320 M 1408 328 L 1404 328 Q 1400 328 1400 332 L 1400 504 M 1400 656 L 1276 656 Q 1272 656 1272 660 L 1272 664 M 1272 776 L 1264 776 Q 1256 776 1256 784 L 1256 790 Q 1256 800 1246 800 L 1146 800 Q 1136 800 1136 810 L 1136 1142 Q 1136 1152 1146 1152 L 1390 1152 Q 1400 1152 1400 1162 L 1400 1262 Q 1400 1272 1390 1272 L 1101 1272 Q 1096 1272 1096 1277 L 1096 1282" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1432 312 L 1138 312 Q 1128 312 1128 322 L 1128 388 Q 1128 392 1124 392 L 1124 392 Q 1120 392 1120 396 L 1120 664 M 1120 920 L 856 920" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1960 536 L 1960 646 Q 1960 656 1970 656 L 2086 656 Q 2096 656 2096 666 L 2096 798 Q 2096 808 2086 808 L 1970 808 Q 1960 808 1960 818 L 1960 1134 Q 1960 1144 1970 1144 L 1974 1144 Q 1984 1144 1984 1154 L 1984 1166" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1694 280 L 1691 280 Q 1688 280 1688 283 L 1688 416 M 1688 424 L 1688 654 Q 1688 664 1678 664 L 1544 664 M 1544 760 L 1540 760 Q 1536 760 1536 764 L 1536 764 Q 1536 768 1532 768 L 1410 768 Q 1400 768 1400 778 L 1400 808 M 1400 912 L 1152 912 Q 1144 912 1144 920 L 1144 928 M 1136 1024 L 1128 1024 M 1128 1032 L 1108 1032 Q 1104 1032 1104 1036 L 1104 1040 M 1096 1040 L 1096 1050" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1688 664 L 1816 664 M 1816 768 L 1690 768 Q 1680 768 1680 778 L 1680 800 M 1680 912 L 1680 1030 Q 1680 1040 1670 1040 L 1418 1040 Q 1408 1040 1408 1050 L 1408 1055 Q 1408 1064 1399 1064 L 1390 1064" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1680 1040 L 1680 1057 Q 1680 1064 1673 1064 L 1666 1064" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1688 768 L 1688 1032 M 1688 1144 L 1688 1293 Q 1688 1296 1691 1296 L 1694 1296" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1688 312 L 1432 312" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1928 210 L 1928 170 Q 1928 160 1938 160 L 1942 160 Q 1952 160 1952 150 L 1952 58 Q 1952 48 1942 48 L 50 48 Q 40 48 40 58 L 40 196 Q 40 200 36 200 L 32 200 M 32 344 L 32 432 M 32 1064 L 32 1262 Q 32 1272 42 1272 L 51 1272 Q 56 1272 56 1277 L 56 1282" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1970 280 L 1965 280 Q 1960 280 1960 285 L 1960 504 M 1960 656 L 1960 660 Q 1960 664 1964 664 L 2214 664 Q 2224 664 2224 674 L 2224 1030 Q 2224 1040 2214 1040 L 1933 1040 Q 1928 1040 1928 1045 L 1928 1050" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2218 280 L 2221 280 Q 2224 280 2224 283 L 2224 664 M 2224 1040 L 2224 1061 Q 2224 1064 2221 1064 L 2218 1064" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2224 1064 L 2246 1064" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2088 664 L 2088 758 Q 2088 768 2078 768 L 1970 768 Q 1960 768 1960 778 L 1960 808 M 1960 1144 L 1960 1291 Q 1960 1296 1965 1296 L 1970 1296" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1960 312 L 1688 312" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1960 432 L 2224 432 M 2224 912 L 2000 912 Q 1992 912 1992 920 L 1992 920 Q 1992 928 1984 928 L 1960 928 M 1960 1264 L 1700 1264 Q 1696 1264 1696 1268 L 1696 1268 Q 1696 1272 1692 1272 L 1688 1272 M 1688 1288 L 1680 1288 Q 1672 1288 1672 1296 L 1672 1366 Q 1672 1376 1662 1376 L 1379 1376 Q 1376 1376 1376 1373 L 1376 1370" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2200 906 L 2200 918 Q 2200 928 2210 928 L 2230 928 Q 2240 928 2240 938 L 2240 1040" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2232 928 L 2232 1558 Q 2232 1568 2222 1568 L 306 1568 Q 296 1568 296 1558 L 296 1501 Q 296 1496 291 1496 L 286 1496" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2272 906 L 2272 918 Q 2272 928 2262 928 L 2240 928" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2240 1136 L 2232 1136 M 2232 1264 L 1972 1264 Q 1968 1264 1968 1268 L 1968 1268 Q 1968 1272 1964 1272 L 1952 1272 M 1952 1376 L 1706 1376 Q 1696 1376 1696 1386 L 1696 1390 Q 1696 1400 1686 1400 L 826 1400 Q 816 1400 816 1410 L 816 1426" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 286 1008 L 296 1008" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 56 1022 L 56 1031 Q 56 1040 47 1040 L 32 1040 M 32 1272 L 32 1518 Q 32 1528 42 1528 L 873 1528 Q 880 1528 880 1521 L 880 1514" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 328 326 L 328 314 Q 328 304 318 304 L 304 304 M 304 280 L 304 170 Q 304 160 314 160 L 1912 160 Q 1920 160 1920 168 L 1920 168 Q 1920 176 1928 176 L 2230 176 Q 2240 176 2240 186 L 2240 808 M 2240 912 L 2240 928 M 2240 1264 L 2255 1264 Q 2264 1264 2264 1273 L 2264 1282" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 314 400 L 304 400 M 304 736 L 304 808 M 304 840 L 296 840" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 562 1008 L 568 1008" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 544 1022 L 544 1031 Q 544 1040 553 1040 L 566 1040 Q 576 1040 576 1050 L 576 1268 Q 576 1272 580 1272 L 580 1272 Q 584 1272 584 1276 L 584 1510 Q 584 1520 594 1520 L 1157 1520 Q 1160 1520 1160 1517 L 1160 1514" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 590 1008 L 568 1008" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 824 1022 L 824 1027 Q 824 1032 829 1032 L 838 1032 Q 848 1032 848 1042 L 848 1164 Q 848 1168 852 1168 L 852 1168 Q 856 1168 856 1172 L 856 1300 Q 856 1304 852 1304 L 852 1304 Q 848 1304 848 1308 L 848 1398 Q 848 1408 858 1408 L 1110 1408 Q 1120 1408 1120 1418 L 1120 1518 Q 1120 1528 1130 1528 L 1425 1528 Q 1432 1528 1432 1521 L 1432 1514" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1114 1008 L 1128 1008 M 1128 1048 L 1128 1116 Q 1128 1120 1124 1120 L 1120 1120 M 1120 1264 L 856 1264 M 856 1304 L 856 1376" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1096 1022 L 1096 1028 Q 1096 1032 1100 1032 L 1104 1032 M 1120 1040 L 1120 1048 M 1120 1056 L 1128 1056 M 1128 1120 L 1128 1134 Q 1128 1144 1138 1144 L 1398 1144 Q 1408 1144 1408 1154 L 1408 1254 Q 1408 1264 1418 1264 L 1670 1264 Q 1680 1264 1680 1274 L 1680 1398 Q 1680 1408 1690 1408 L 1975 1408 Q 1984 1408 1984 1417 L 1984 1426" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1160 934 L 1160 928" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1390 1008 L 1399 1008 Q 1408 1008 1408 1017 L 1408 1040 M 1408 1064 L 1408 1144 M 1408 1264 L 1408 1268 Q 1408 1272 1412 1272 L 1680 1272 M 1680 1304 L 1684 1304 Q 1688 1304 1688 1308 L 1688 1374 Q 1688 1384 1698 1384 L 2230 1384 Q 2240 1384 2240 1394 L 2240 1416 M 2240 1440 L 2246 1440" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 590 888 L 583 888 Q 576 888 576 895 L 576 1040 M 576 1272 L 576 1510 Q 576 1520 566 1520 L 275 1520 Q 272 1520 272 1517 L 272 1514" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1432 906 L 1432 918 Q 1432 928 1422 928 L 1418 928 Q 1408 928 1408 938 L 1408 1008 M 1408 1272 L 1408 1276 Q 1408 1280 1404 1280 L 1404 1280 Q 1400 1280 1400 1284 L 1400 1400" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1928 1022 L 1928 1027 Q 1928 1032 1933 1032 L 1942 1032 Q 1952 1032 1952 1042 L 1952 1160 M 1952 1304 L 1956 1304 Q 1960 1304 1960 1308 L 1960 1526 Q 1960 1536 1950 1536 L 1106 1536 Q 1096 1536 1096 1526 L 1096 1514" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 64 1138 L 64 1150 Q 64 1160 54 1160 L 32 1160 M 32 1520 L 256 1520 Q 264 1520 264 1528 L 264 1528 Q 264 1536 272 1536 L 1084 1536 Q 1088 1536 1088 1532 L 1088 1532 Q 1088 1528 1092 1528 L 1120 1528" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1376 1138 L 1376 1144 M 1408 1144 L 1412 1144 Q 1416 1144 1416 1148 L 1416 1152 Q 1416 1160 1424 1160 L 1670 1160 Q 1680 1160 1680 1170 L 1680 1264" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2218 1120 L 2240 1120 M 2240 1376 L 2240 1384" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 38 400 L 32 400 M 32 1264 L 574 1264 Q 584 1264 584 1254 L 584 1123 Q 584 1120 587 1120 L 590 1120" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1114 400 L 1120 400" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1376 326 L 1376 323 Q 1376 320 1379 320 L 1408 320 M 1432 320 L 1942 320 Q 1952 320 1952 310 L 1952 210 Q 1952 200 1962 200 L 2240 200 M 2240 1144 L 2254 1144 Q 2264 1144 2264 1154 L 2264 1166" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1142 400 L 1135 400 Q 1128 400 1128 407 L 1128 656 M 1136 656 L 1260 656 Q 1264 656 1264 660 L 1264 664 M 1248 768 L 1248 798 Q 1248 808 1238 808 L 1136 808 M 1136 1152 L 1136 1406 Q 1136 1416 1146 1416 L 1707 1416 Q 1712 1416 1712 1421 L 1712 1426" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1666 344 L 1669 344 Q 1672 344 1672 341 L 1672 216 Q 1672 208 1680 208 L 1680 208 Q 1688 208 1688 200 L 1688 178 Q 1688 168 1678 168 L 306 168 Q 296 168 296 178 L 296 280 M 296 424 L 32 424 M 32 1384 L 46 1384 Q 56 1384 56 1394 L 56 1426" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1648 326 L 1648 320 M 2240 800 L 2236 800 Q 2232 800 2232 804 L 2232 916 Q 2232 920 2236 920 L 2240 920" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1672 208 L 1672 200 Q 1672 192 1664 192 L 578 192 Q 568 192 568 202 L 568 646 Q 568 656 578 656 L 710 656 Q 720 656 720 666 L 720 798 Q 720 808 730 808 L 838 808 Q 848 808 848 818 L 848 1032 M 848 1168 L 848 1291 Q 848 1296 843 1296 L 838 1296" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1942 344 L 1947 344 Q 1952 344 1952 339 L 1952 320" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1952 272 L 1956 272 Q 1960 272 1960 268 L 1960 202 Q 1960 192 1950 192 L 1688 192 Q 1680 192 1680 184 L 1680 184 Q 1680 176 1672 176 L 570 176 Q 560 176 560 186 L 560 196 Q 560 200 564 200 L 568 200 M 568 656 L 568 660 Q 568 664 564 664 L 450 664 Q 440 664 440 674 L 440 734 Q 440 744 430 744 L 330 744 Q 320 744 320 754 L 320 804 Q 320 808 316 808 L 312 808" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1680 192 L 1672 192 M 1440 192 L 1440 176 M 568 176 L 568 192" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2218 400 L 2225 400 Q 2232 400 2232 407 L 2232 524 Q 2232 528 2236 528 L 2240 528 M 2240 656 L 2248 656 Q 2256 656 2256 664 L 2256 804 Q 2256 808 2252 808 L 2248 808 M 2248 912 L 2248 928" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2232 400 L 2240 400" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2218 344 L 2225 344 Q 2232 344 2232 337 L 2232 194 Q 2232 184 2222 184 L 1676 184 Q 1672 184 1672 188 L 1672 192 M 856 192 L 856 280 M 856 352 L 852 352 Q 848 352 848 356 L 848 646 Q 848 656 838 656 L 732 656 Q 728 656 728 660 L 728 660 Q 728 664 724 664 L 720 664" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2246 400 L 2240 400" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2264 414 L 2264 423 Q 2264 432 2255 432 L 2232 432 M 2232 528 L 2232 536 M 2232 664 L 2232 668 Q 2232 672 2228 672 L 2114 672 Q 2104 672 2104 682 L 2104 782 Q 2104 792 2094 792 L 1962 792 Q 1952 792 1952 802 L 1952 910 Q 1952 920 1942 920 L 1700 920 Q 1696 920 1696 924 L 1696 924 Q 1696 928 1692 928 L 1688 928 M 1688 1064 L 1680 1064 M 1672 1152 L 1408 1152 M 1408 1160 L 1379 1160 Q 1376 1160 1376 1163 L 1376 1166" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2246 344 L 2232 344" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 56 530 L 56 542 Q 56 552 46 552 L 32 552 M 56 1040 L 296 1040 M 296 1304 L 300 1304 Q 304 1304 304 1308 L 304 1528" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 272 530 L 272 533 Q 272 536 275 536 L 1640 536 Q 1648 536 1648 544 L 1648 544 Q 1648 552 1656 552 L 2224 552 M 2224 648 L 2232 648" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 562 512 L 584 512" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 720 768 L 838 768 Q 848 768 848 778 L 848 796 Q 848 800 852 800 L 856 800 M 856 912 L 1136 912 M 1136 1032 L 1400 1032" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 816 530 L 816 537 Q 816 544 823 544 L 1398 544 Q 1408 544 1408 554 L 1408 646 Q 1408 656 1418 656 L 1526 656 Q 1536 656 1536 666 L 1536 760 M 1536 768 L 1536 772 Q 1536 776 1540 776 L 1654 776 Q 1664 776 1664 786 L 1664 808 M 1672 1024 L 1688 1024 M 1688 1032 L 1916 1032 Q 1920 1032 1920 1036 L 1920 1036 Q 1920 1040 1924 1040 L 1928 1040 M 1952 1152 L 2212 1152 Q 2216 1152 2216 1156 L 2216 1156 Q 2216 1160 2220 1160 L 2240 1160" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 824 530 L 824 536 M 2224 552 L 2240 552" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 838 512 L 848 512 M 728 656 L 720 656" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1096 530 L 1096 536" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 880 530 L 880 542 Q 880 552 870 552 L 856 552 M 856 656 L 984 656 M 992 656 L 992 664 M 992 768 L 1110 768 Q 1120 768 1120 778 L 1120 796 Q 1120 800 1124 800 L 1128 800 M 1136 1128 L 1128 1128 M 1128 1144 L 1128 1433 Q 1128 1440 1135 1440 L 1142 1440" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 866 512 L 848 512" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1160 442 L 1160 437 Q 1160 432 1155 432 L 586 432 Q 576 432 576 442 L 576 534 Q 576 544 566 544 L 316 544 Q 312 544 312 548 L 312 548 Q 312 552 308 552 L 296 552 M 296 656 L 292 656 Q 288 656 288 660 L 288 804 Q 288 808 292 808 L 296 808 M 296 1192 L 300 1192 Q 304 1192 304 1196 L 304 1291 Q 304 1296 309 1296 L 314 1296" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1376 530 L 1376 536" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1648 530 L 1648 536" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1418 512 L 1413 512 Q 1408 512 1408 517 L 1408 544 M 1408 656 L 1408 660 Q 1408 664 1412 664 L 1536 664 M 1536 776 L 1536 798 Q 1536 808 1526 808 L 1418 808 Q 1408 808 1408 818 L 1408 928 M 1408 1280 L 1408 1291 Q 1408 1296 1413 1296 L 1418 1296" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1408 552 L 880 552 M 856 584 L 848 584" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1942 512 L 1947 512 Q 1952 512 1952 517 L 1952 654 Q 1952 664 1942 664 L 1834 664 Q 1824 664 1824 674 L 1824 766 Q 1824 776 1814 776 L 1706 776 Q 1696 776 1696 786 L 1696 804 Q 1696 808 1692 808 L 1688 808 M 1688 1072 L 1684 1072 Q 1680 1072 1680 1076 L 1680 1160 M 1680 1192 L 1676 1192 Q 1672 1192 1672 1196 L 1672 1288 M 1672 1376 L 1672 1437 Q 1672 1440 1669 1440 L 1666 1440" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1952 656 L 1960 656 M 2096 656 L 2240 656" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1712 530 L 1712 537 Q 1712 544 1705 544 L 1420 544 Q 1416 544 1416 548 L 1416 548 Q 1416 552 1412 552 L 1408 552" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2218 512 L 2240 512" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2200 530 L 2200 537 Q 2200 544 2207 544 L 2224 544 M 2216 656 L 2216 788 Q 2216 792 2220 792 L 2224 792 M 2224 1032 L 1960 1032 M 1960 1136 L 1952 1136 M 1952 1144 L 1728 1144 Q 1720 1144 1720 1152 L 1720 1152 Q 1720 1160 1712 1160 L 1680 1160 M 1416 1160 L 1408 1160" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1970 512 L 1960 512 M 1960 528 L 1952 528 M 1952 536 L 1712 536" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2264 530 L 2264 542 Q 2264 552 2254 552 L 2240 552 M 2232 672 L 2232 800 M 2232 920 L 2232 928 M 2232 1072 L 2228 1072 Q 2224 1072 2224 1076 L 2224 1300 Q 2224 1304 2228 1304 L 2232 1304 M 2232 1440 L 2218 1440" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2246 512 L 2240 512" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2192 552 L 2192 548 Q 2192 544 2188 544 L 1948 544 Q 1944 544 1944 540 L 1944 536" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 272 558 L 272 555 Q 272 552 275 552 L 296 552 M 312 552 L 584 552 Q 592 552 592 544 L 592 536" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 56 646 L 56 798 Q 56 808 46 808 L 32 808 M 32 1376 L 552 1376 Q 560 1376 560 1384 L 560 1384 Q 560 1392 568 1392 L 1684 1392 Q 1688 1392 1688 1388 L 1688 1384 M 1688 1352 L 1694 1352" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 272 646 L 272 651 Q 272 656 277 656 L 288 656 M 296 656 L 304 656 M 312 656 L 568 656" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 432 646 L 432 798 Q 432 808 442 808 L 568 808 M 568 1376 L 560 1376 M 552 1376 L 552 1406 Q 552 1416 542 1416 L 304 1416 M 304 1528 L 304 1566 Q 304 1576 314 1576 L 2254 1576 Q 2264 1576 2264 1566 L 2264 1514" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 544 558 L 544 552" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 544 646 L 544 656" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 824 558 L 824 536" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 712 646 L 712 664 M 712 768 L 586 768 Q 576 768 576 778 L 576 888 M 576 1448 L 572 1448 Q 568 1448 568 1452 L 568 1542 Q 568 1552 578 1552 L 2214 1552 Q 2224 1552 2224 1542 L 2224 1402 Q 2224 1392 2214 1392 L 2210 1392 Q 2200 1392 2200 1382 L 2200 1370" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 720 646 L 720 656" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 880 66 L 880 56" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1418 136 L 1409 136 Q 1400 136 1400 145 L 1400 320 M 1376 320 L 1099 320 Q 1096 320 1096 323 L 1096 326" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1096 558 L 1096 544 M 1536 656 L 1544 656 M 1648 656 L 1648 664 M 1816 760 L 1824 760 M 1824 768 L 1828 768 Q 1832 768 1832 772 L 1832 790 Q 1832 800 1842 800 L 2212 800 Q 2216 800 2216 804 L 2216 804 Q 2216 808 2220 808 L 2224 808 M 2224 1024 L 2232 1024 M 2232 1296 L 2246 1296" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 866 576 L 848 576 M 848 552 L 592 552 M 576 552 L 576 660 Q 576 664 572 664 L 568 664 M 440 664 L 50 664 Q 40 664 40 674 L 40 808 M 32 1144 L 46 1144 Q 56 1144 56 1154 L 56 1166" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1390 632 L 1408 632 M 2224 1032 L 2232 1032" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1264 646 L 1264 656" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1648 646 L 1648 656" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1544 646 L 1544 656" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 590 136 L 282 136 Q 272 136 272 146 L 272 210" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 544 136 L 544 210" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1824 646 L 1824 664 M 1832 800 L 1832 804 Q 1832 808 1836 808 L 1952 808 M 1952 920 L 1952 1032 M 1952 1376 L 2214 1376 Q 2224 1376 2224 1366 L 2224 1362 Q 2224 1352 2234 1352 L 2246 1352" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1824 776 L 1824 804 Q 1824 808 1828 808 L 1832 808 M 2224 1352 L 2224 1304 M 2224 1240 L 2218 1240" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2218 632 L 2232 632" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2096 646 L 2096 656 M 2096 776 L 1848 776 Q 1840 776 1840 784 L 1840 784 Q 1840 792 1832 792 L 1712 792 Q 1704 792 1704 800 L 1704 804 Q 1704 808 1700 808 L 1696 808 M 1688 808 L 1680 808 M 1680 904 L 1672 904 M 1672 912 L 1420 912 Q 1416 912 1416 916 L 1416 916 Q 1416 920 1412 920 L 1120 920 M 856 920 L 584 920 M 584 1056 L 576 1056 M 576 1256 L 568 1256 M 568 1272 L 277 1272 Q 272 1272 272 1277 L 272 1282" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2246 632 L 2232 632" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 2264 646 L 2264 804 Q 2264 808 2260 808 L 2256 808 M 2240 808 L 2232 808 M 2232 912 L 2224 912" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 452 744 L 440 744 M 320 744 L 304 744" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 856 762 L 856 768" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1136 762 L 1136 800 M 1400 1040 L 1400 1144 M 1416 1144 L 1688 1144" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1296 762 L 1296 790 Q 1296 800 1286 800 L 1256 800" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1688 762 L 1688 768" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1960 762 L 1960 768" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 272 906 L 272 918 Q 272 928 282 928 L 296 928 M 296 1000 L 304 1000 M 304 1144 L 552 1144 Q 560 1144 560 1152 L 560 1156 Q 560 1160 564 1160 L 568 1160 M 568 1384 L 814 1384 Q 824 1384 824 1394 L 824 1406 Q 824 1416 834 1416 L 1136 1416" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 1114 1240 L 1136 1240" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 824 1370 L 824 1384" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<path d="M 584 1264 L 584 1272" fill="none" stroke="#7b766e" stroke-width="1.35" stroke-dasharray="5 5" stroke-linecap="round"/>
+<g><title>azurerm_application_insights auth-ai, region westeurope</title>
+<rect x="314" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="832" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(335 839) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="372" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-ai</text>
+<text x="328" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Application performance monitoring</text>
+<text x="328" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_application_insights</text>
+</g>
+<g><title>azurerm_application_insights billing-ai, region westeurope</title>
+<rect x="1142" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="832" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(1163 839) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="1200" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-ai</text>
+<text x="1156" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Application performance monitoring</text>
+<text x="1156" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_application_insights</text>
+</g>
+<g><title>azurerm_application_insights mail-ai, region westeurope</title>
+<rect x="1418" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="948" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(1439 955) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="1476" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-ai</text>
+<text x="1432" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Application performance monitoring</text>
+<text x="1432" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_application_insights</text>
+</g>
+<g><title>azurerm_application_insights reports-ai, region westeurope</title>
+<rect x="2246" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="948" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(2267 955) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="2304" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-ai</text>
+<text x="2260" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Application performance monitoring</text>
+<text x="2260" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_application_insights</text>
+</g>
+<g><title>azurerm_application_insights search-ai, region westeurope</title>
+<rect x="866" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="1064" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(887 1071) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="924" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-ai</text>
+<text x="880" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Application performance monitoring</text>
+<text x="880" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_application_insights</text>
+</g>
+<g><title>azurerm_application_insights shop-ai, region westeurope</title>
+<rect x="1694" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="1064" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(1715 1071) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="1752" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-ai</text>
+<text x="1708" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Application performance monitoring</text>
+<text x="1708" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_application_insights</text>
+</g>
+<g><title>azurerm_container_registry plat-acr, region westeurope</title>
+<rect x="38" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="224" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(59 231) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="96" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-acr</text>
+<text x="52" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Container image registry</text>
+<text x="52" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_container_registry</text>
+</g>
+<g><title>azurerm_cosmosdb_account plat-cosmos, region westeurope</title>
+<rect x="314" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="1296" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(335 1303) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="372" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-cosmos</text>
+<text x="328" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Global multi-model database</text>
+<text x="328" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_cosmosdb_account</text>
+</g>
+<g><title>azurerm_key_vault plat-kv, region westeurope</title>
+<rect x="2246" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="1296" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(2267 1303) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="2304" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-kv</text>
+<text x="2260" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Keys, secrets and certificates</text>
+<text x="2260" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_key_vault</text>
+</g>
+<g><title>azurerm_kubernetes_cluster plat-aks, region westeurope</title>
+<rect x="314" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="224" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(335 231) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="372" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-aks</text>
+<text x="328" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed Kubernetes</text>
+<text x="328" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_kubernetes_cluster</text>
+</g>
+<g><title>azurerm_linux_virtual_machine build-vm, region westeurope</title>
+<rect x="1142" y="68" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="66" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="80" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1163 87) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1200" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">build-vm</text>
+<text x="1156" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Virtual machines</text>
+<text x="1156" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_linux_virtual_machine</text>
+</g>
+<g><title>azurerm_linux_virtual_machine jump-vm, region westeurope</title>
+<rect x="1694" y="68" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="66" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="80" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1715 87) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1752" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">jump-vm</text>
+<text x="1708" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Virtual machines</text>
+<text x="1708" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_linux_virtual_machine</text>
+</g>
+<g><title>azurerm_linux_web_app auth-web, region westeurope</title>
+<rect x="590" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="224" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(611 231) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="648" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-web</text>
+<text x="604" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Hosts web apps</text>
+<text x="604" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_linux_web_app</text>
+</g>
+<g><title>azurerm_linux_web_app billing-web, region westeurope</title>
+<rect x="866" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="224" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(887 231) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="924" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-web</text>
+<text x="880" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Hosts web apps</text>
+<text x="880" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_linux_web_app</text>
+</g>
+<g><title>azurerm_linux_web_app mail-web, region westeurope</title>
+<rect x="1142" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="224" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1163 231) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1200" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-web</text>
+<text x="1156" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Hosts web apps</text>
+<text x="1156" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_linux_web_app</text>
+</g>
+<g><title>azurerm_linux_web_app reports-web, region westeurope</title>
+<rect x="1418" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="224" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1439 231) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1476" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-web</text>
+<text x="1432" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Hosts web apps</text>
+<text x="1432" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_linux_web_app</text>
+</g>
+<g><title>azurerm_linux_web_app search-web, region westeurope</title>
+<rect x="1694" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="224" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1715 231) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1752" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-web</text>
+<text x="1708" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Hosts web apps</text>
+<text x="1708" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_linux_web_app</text>
+</g>
+<g><title>azurerm_linux_web_app shop-web, region westeurope</title>
+<rect x="1970" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="224" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1991 231) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="2028" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-web</text>
+<text x="1984" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Hosts web apps</text>
+<text x="1984" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_linux_web_app</text>
+</g>
+<g><title>azurerm_log_analytics_workspace core-law, region westeurope</title>
+<rect x="314" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="1440" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(335 1447) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="372" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-law</text>
+<text x="328" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Collects and queries logs</text>
+<text x="328" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_log_analytics_workspace</text>
+</g>
+<g><title>azurerm_managed_disk build-disk, region westeurope</title>
+<rect x="2246" y="212" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="210" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="224" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(2267 231) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="2304" y="244" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">build-disk</text>
+<text x="2260" y="272" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Block volumes for machines</text>
+<text x="2260" y="288" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_managed_disk</text>
+</g>
+<g><title>azurerm_managed_disk jump-disk, region westeurope</title>
+<rect x="590" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="340" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(611 347) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="648" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">jump-disk</text>
+<text x="604" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Block volumes for machines</text>
+<text x="604" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_managed_disk</text>
+</g>
+<g><title>azurerm_monitor_diagnostic_setting auth-sql-diag, region westeurope</title>
+<rect x="1970" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="832" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(1991 839) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="2028" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-sql-diag</text>
+<text x="1984" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Sends logs and metrics to a store</text>
+<text x="1984" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_monitor_diagnostic_setting</text>
+</g>
+<g><title>azurerm_monitor_diagnostic_setting billing-sql-diag, region westeurope</title>
+<rect x="2246" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="832" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(2267 839) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="2304" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-sql-diag</text>
+<text x="2260" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Sends logs and metrics to a store</text>
+<text x="2260" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_monitor_diagnostic_setting</text>
+</g>
+<g><title>azurerm_monitor_diagnostic_setting mail-sql-diag, region westeurope</title>
+<rect x="38" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="948" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(59 955) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="96" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-sql-diag</text>
+<text x="52" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Sends logs and metrics to a store</text>
+<text x="52" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_monitor_diagnostic_setting</text>
+</g>
+<g><title>azurerm_monitor_diagnostic_setting plat-kv-diag, region westeurope</title>
+<rect x="314" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="340" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(335 347) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="372" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-kv-diag</text>
+<text x="328" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Sends logs and metrics to a store</text>
+<text x="328" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_monitor_diagnostic_setting</text>
+</g>
+<g><title>azurerm_monitor_diagnostic_setting plat-sb-diag, region westeurope</title>
+<rect x="314" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="948" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(335 955) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="372" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-sb-diag</text>
+<text x="328" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Sends logs and metrics to a store</text>
+<text x="328" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_monitor_diagnostic_setting</text>
+</g>
+<g><title>azurerm_monitor_diagnostic_setting reports-sql-diag, region westeurope</title>
+<rect x="590" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="948" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(611 955) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="648" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-sql-diag</text>
+<text x="604" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Sends logs and metrics to a store</text>
+<text x="604" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_monitor_diagnostic_setting</text>
+</g>
+<g><title>azurerm_monitor_diagnostic_setting search-sql-diag, region westeurope</title>
+<rect x="866" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="948" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(887 955) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="924" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-sql-diag</text>
+<text x="880" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Sends logs and metrics to a store</text>
+<text x="880" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_monitor_diagnostic_setting</text>
+</g>
+<g><title>azurerm_monitor_diagnostic_setting shop-sql-diag, region westeurope</title>
+<rect x="1142" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="948" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(1163 955) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="1200" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-sql-diag</text>
+<text x="1156" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Sends logs and metrics to a store</text>
+<text x="1156" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_monitor_diagnostic_setting</text>
+</g>
+<g><title>azurerm_mssql_database auth-db, region westeurope</title>
+<rect x="590" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="832" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(611 839) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="648" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-db</text>
+<text x="604" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="604" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_database</text>
+</g>
+<g><title>azurerm_mssql_database billing-db, region westeurope</title>
+<rect x="1418" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="832" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(1439 839) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="1476" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-db</text>
+<text x="1432" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="1432" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_database</text>
+</g>
+<g><title>azurerm_mssql_database mail-db, region westeurope</title>
+<rect x="1694" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="948" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(1715 955) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="1752" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-db</text>
+<text x="1708" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="1708" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_database</text>
+</g>
+<g><title>azurerm_mssql_database reports-db, region westeurope</title>
+<rect x="38" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="1064" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(59 1071) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="96" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-db</text>
+<text x="52" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="52" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_database</text>
+</g>
+<g><title>azurerm_mssql_database search-db, region westeurope</title>
+<rect x="1142" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="1064" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(1163 1071) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="1200" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-db</text>
+<text x="1156" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="1156" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_database</text>
+</g>
+<g><title>azurerm_mssql_database shop-db, region westeurope</title>
+<rect x="1970" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="1064" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(1991 1071) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="2028" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-db</text>
+<text x="1984" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="1984" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_database</text>
+</g>
+<g><title>azurerm_mssql_server auth-sql, region westeurope</title>
+<rect x="38" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="1440" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(59 1447) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="96" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-sql</text>
+<text x="52" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="52" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_server</text>
+</g>
+<g><title>azurerm_mssql_server billing-sql, region westeurope</title>
+<rect x="590" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="1440" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(611 1447) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="648" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-sql</text>
+<text x="604" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="604" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_server</text>
+</g>
+<g><title>azurerm_mssql_server mail-sql, region westeurope</title>
+<rect x="866" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="1440" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(887 1447) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="924" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-sql</text>
+<text x="880" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="880" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_server</text>
+</g>
+<g><title>azurerm_mssql_server reports-sql, region westeurope</title>
+<rect x="1418" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="1440" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(1439 1447) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="1476" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-sql</text>
+<text x="1432" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="1432" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_server</text>
+</g>
+<g><title>azurerm_mssql_server search-sql, region westeurope</title>
+<rect x="1970" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="1440" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(1991 1447) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="2028" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-sql</text>
+<text x="1984" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="1984" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_server</text>
+</g>
+<g><title>azurerm_mssql_server shop-sql, region westeurope</title>
+<rect x="2246" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="1440" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(2267 1447) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="2304" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-sql</text>
+<text x="2260" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Managed relational database</text>
+<text x="2260" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_mssql_server</text>
+</g>
+<g><title>azurerm_network_interface build-nic, region westeurope</title>
+<rect x="38" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="340" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(59 347) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="96" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">build-nic</text>
+<text x="52" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Network card for a machine</text>
+<text x="52" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_network_interface</text>
+</g>
+<g><title>azurerm_network_interface jump-nic, region westeurope</title>
+<rect x="866" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="340" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(887 347) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="924" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">jump-nic</text>
+<text x="880" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Network card for a machine</text>
+<text x="880" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_network_interface</text>
+</g>
+<g><title>azurerm_network_security_group core-nsg, region westeurope</title>
+<rect x="38" y="1544" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="1542" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="1556" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(59 1563) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="96" y="1576" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-nsg</text>
+<text x="52" y="1604" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Firewall rules for a subnet or card</text>
+<text x="52" y="1620" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_network_security_group</text>
+</g>
+<g><title>azurerm_private_dns_zone_virtual_network_link core-dnslink, region westeurope</title>
+<rect x="1142" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="340" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1163 347) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1200" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-dnslink</text>
+<text x="1156" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">DNS inside the network</text>
+<text x="1156" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_dn…tual_network_link</text>
+</g>
+<g><title>azurerm_private_dns_zone core-dns, region westeurope</title>
+<rect x="2246" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="1180" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(2267 1187) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2304" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-dns</text>
+<text x="2260" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">DNS inside the network</text>
+<text x="2260" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_dns_zone</text>
+</g>
+<g><title>azurerm_private_endpoint auth-pe-sql, region westeurope</title>
+<rect x="1418" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="340" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1439 347) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1476" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-pe-sql</text>
+<text x="1432" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="1432" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint auth-pe-st, region westeurope</title>
+<rect x="1694" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="340" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1715 347) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1752" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-pe-st</text>
+<text x="1708" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="1708" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint billing-pe-sql, region westeurope</title>
+<rect x="1970" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="340" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1991 347) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2028" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-pe-sql</text>
+<text x="1984" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="1984" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint billing-pe-st, region westeurope</title>
+<rect x="2246" y="328" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="326" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="340" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(2267 347) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2304" y="360" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-pe-st</text>
+<text x="2260" y="388" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="2260" y="404" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint mail-pe-sql, region westeurope</title>
+<rect x="38" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(59 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="96" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-pe-sql</text>
+<text x="52" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="52" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint mail-pe-st, region westeurope</title>
+<rect x="314" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(335 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="372" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-pe-st</text>
+<text x="328" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="328" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint plat-pe-22, region westeurope</title>
+<rect x="590" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(611 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="648" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-pe-22</text>
+<text x="604" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="604" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint plat-pe-23, region westeurope</title>
+<rect x="866" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(887 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="924" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-pe-23</text>
+<text x="880" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="880" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint plat-pe-24, region westeurope</title>
+<rect x="1142" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1163 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1200" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-pe-24</text>
+<text x="1156" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="1156" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint plat-pe-25, region westeurope</title>
+<rect x="1418" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1439 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1476" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-pe-25</text>
+<text x="1432" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="1432" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint reports-pe-sql, region westeurope</title>
+<rect x="1694" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1715 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1752" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-pe-sql</text>
+<text x="1708" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="1708" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint reports-pe-st, region westeurope</title>
+<rect x="1970" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1991 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2028" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-pe-st</text>
+<text x="1984" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="1984" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint search-pe-sql, region westeurope</title>
+<rect x="2246" y="444" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="442" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="456" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(2267 463) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="2304" y="476" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-pe-sql</text>
+<text x="2260" y="504" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="2260" y="520" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint search-pe-st, region westeurope</title>
+<rect x="38" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="572" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(59 579) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="96" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-pe-st</text>
+<text x="52" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="52" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint shop-pe-sql, region westeurope</title>
+<rect x="314" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="572" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(335 579) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="372" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-pe-sql</text>
+<text x="328" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="328" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_private_endpoint shop-pe-st, region westeurope</title>
+<rect x="590" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="572" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(611 579) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="648" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-pe-st</text>
+<text x="604" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private connection to a service</text>
+<text x="604" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_private_endpoint</text>
+</g>
+<g><title>azurerm_public_ip build-pip, region westeurope</title>
+<rect x="866" y="68" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="66" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="80" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(887 87) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="924" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">build-pip</text>
+<text x="880" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Address reachable from the internet</text>
+<text x="880" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_public_ip</text>
+</g>
+<g><title>azurerm_public_ip jump-pip, region westeurope</title>
+<rect x="1418" y="68" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="66" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="80" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1439 87) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1476" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">jump-pip</text>
+<text x="1432" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Address reachable from the internet</text>
+<text x="1432" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_public_ip</text>
+</g>
+<g><title>azurerm_redis_cache plat-redis, region westeurope</title>
+<rect x="1418" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="1296" width="32" height="32" rx="8" fill="#e4f0ee" stroke="#b6d5d1" stroke-width="1"/><g transform="translate(1439 1303) scale(0.75)" fill="none" stroke="#0b7466" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
+<text x="1476" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-redis</text>
+<text x="1432" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">In-memory cache</text>
+<text x="1432" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_redis_cache</text>
+</g>
+<g><title>azurerm_role_assignment auth-kv, region westeurope</title>
+<rect x="866" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="572" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(887 579) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="924" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-kv</text>
+<text x="880" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Grants a role to an identity</text>
+<text x="880" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_role_assignment</text>
+</g>
+<g><title>azurerm_role_assignment billing-kv, region westeurope</title>
+<rect x="1142" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="572" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(1163 579) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1200" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-kv</text>
+<text x="1156" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Grants a role to an identity</text>
+<text x="1156" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_role_assignment</text>
+</g>
+<g><title>azurerm_role_assignment mail-kv, region westeurope</title>
+<rect x="1418" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="572" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(1439 579) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1476" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-kv</text>
+<text x="1432" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Grants a role to an identity</text>
+<text x="1432" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_role_assignment</text>
+</g>
+<g><title>azurerm_role_assignment plat-acrpull, region westeurope</title>
+<rect x="590" y="68" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="66" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="80" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(611 87) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="648" y="100" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-acrpull</text>
+<text x="604" y="128" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Grants a role to an identity</text>
+<text x="604" y="144" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_role_assignment</text>
+</g>
+<g><title>azurerm_role_assignment reports-kv, region westeurope</title>
+<rect x="1694" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="572" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(1715 579) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1752" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-kv</text>
+<text x="1708" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Grants a role to an identity</text>
+<text x="1708" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_role_assignment</text>
+</g>
+<g><title>azurerm_role_assignment search-kv, region westeurope</title>
+<rect x="1970" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="572" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(1991 579) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="2028" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-kv</text>
+<text x="1984" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Grants a role to an identity</text>
+<text x="1984" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_role_assignment</text>
+</g>
+<g><title>azurerm_role_assignment shop-kv, region westeurope</title>
+<rect x="2246" y="560" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="558" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="572" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(2267 579) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="2304" y="592" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-kv</text>
+<text x="2260" y="620" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Grants a role to an identity</text>
+<text x="2260" y="636" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_role_assignment</text>
+</g>
+<g><title>azurerm_service_plan auth-plan, region westeurope</title>
+<rect x="866" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="832" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(887 839) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="924" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-plan</text>
+<text x="880" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Compute capacity for web apps</text>
+<text x="880" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_service_plan</text>
+</g>
+<g><title>azurerm_service_plan billing-plan, region westeurope</title>
+<rect x="1694" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="832" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1715 839) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1752" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-plan</text>
+<text x="1708" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Compute capacity for web apps</text>
+<text x="1708" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_service_plan</text>
+</g>
+<g><title>azurerm_service_plan mail-plan, region westeurope</title>
+<rect x="1970" y="936" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="934" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="948" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1991 955) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="2028" y="968" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-plan</text>
+<text x="1984" y="996" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Compute capacity for web apps</text>
+<text x="1984" y="1012" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_service_plan</text>
+</g>
+<g><title>azurerm_service_plan reports-plan, region westeurope</title>
+<rect x="314" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="1064" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(335 1071) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="372" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-plan</text>
+<text x="328" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Compute capacity for web apps</text>
+<text x="328" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_service_plan</text>
+</g>
+<g><title>azurerm_service_plan search-plan, region westeurope</title>
+<rect x="1418" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="1064" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(1439 1071) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="1476" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-plan</text>
+<text x="1432" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Compute capacity for web apps</text>
+<text x="1432" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_service_plan</text>
+</g>
+<g><title>azurerm_service_plan shop-plan, region westeurope</title>
+<rect x="2246" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="2246" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="2260" y="1064" width="32" height="32" rx="8" fill="#efeaf9" stroke="#d3c7ed" stroke-width="1"/><g transform="translate(2267 1071) scale(0.75)" fill="none" stroke="#6b43c4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4C7 4 6 5 6 7v2.5C6 11 5 12 3.5 12 5 12 6 13 6 14.5V17c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2.5c0 1.5 1 2.5 2.5 2.5-1.5 0-2.5 1-2.5 2.5V17c0 2-1 3-3 3"/></g>
+<text x="2304" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-plan</text>
+<text x="2260" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Compute capacity for web apps</text>
+<text x="2260" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_service_plan</text>
+</g>
+<g><title>azurerm_servicebus_namespace plat-sb, region westeurope</title>
+<rect x="1142" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="1440" width="32" height="32" rx="8" fill="#edeeef" stroke="#ced0d4" stroke-width="1"/><g transform="translate(1163 1447) scale(0.75)" fill="none" stroke="#5b6370" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></g>
+<text x="1200" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">plat-sb</text>
+<text x="1156" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Queues and topics for messages</text>
+<text x="1156" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_servicebus_namespace</text>
+</g>
+<g><title>azurerm_storage_account authst, region westeurope</title>
+<rect x="314" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="314" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="328" y="1180" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(335 1187) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="372" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">authst</text>
+<text x="328" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Files, blobs and queues</text>
+<text x="328" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_account</text>
+</g>
+<g><title>azurerm_storage_account billingst, region westeurope</title>
+<rect x="1142" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="1180" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(1163 1187) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="1200" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billingst</text>
+<text x="1156" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Files, blobs and queues</text>
+<text x="1156" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_account</text>
+</g>
+<g><title>azurerm_storage_account mailst, region westeurope</title>
+<rect x="1694" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="1180" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(1715 1187) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="1752" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mailst</text>
+<text x="1708" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Files, blobs and queues</text>
+<text x="1708" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_account</text>
+</g>
+<g><title>azurerm_storage_account reportsst, region westeurope</title>
+<rect x="866" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="1296" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(887 1303) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="924" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reportsst</text>
+<text x="880" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Files, blobs and queues</text>
+<text x="880" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_account</text>
+</g>
+<g><title>azurerm_storage_account searchst, region westeurope</title>
+<rect x="1694" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="1296" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(1715 1303) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="1752" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">searchst</text>
+<text x="1708" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Files, blobs and queues</text>
+<text x="1708" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_account</text>
+</g>
+<g><title>azurerm_storage_account shopst, region westeurope</title>
+<rect x="1970" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="1296" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(1991 1303) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="2028" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shopst</text>
+<text x="1984" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Files, blobs and queues</text>
+<text x="1984" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_account</text>
+</g>
+<g><title>azurerm_storage_container auth-data, region westeurope</title>
+<rect x="452" y="676" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="452" y="674" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="466" y="688" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(473 695) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="510" y="708" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-data</text>
+<text x="466" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Blob container in a storage account</text>
+<text x="466" y="752" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_container</text>
+</g>
+<g><title>azurerm_storage_container billing-data, region westeurope</title>
+<rect x="728" y="676" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="728" y="674" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="742" y="688" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(749 695) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="786" y="708" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-data</text>
+<text x="742" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Blob container in a storage account</text>
+<text x="742" y="752" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_container</text>
+</g>
+<g><title>azurerm_storage_container mail-data, region westeurope</title>
+<rect x="1004" y="676" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1004" y="674" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1018" y="688" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(1025 695) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="1062" y="708" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-data</text>
+<text x="1018" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Blob container in a storage account</text>
+<text x="1018" y="752" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_container</text>
+</g>
+<g><title>azurerm_storage_container reports-data, region westeurope</title>
+<rect x="1280" y="676" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1280" y="674" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1294" y="688" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(1301 695) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="1338" y="708" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-data</text>
+<text x="1294" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Blob container in a storage account</text>
+<text x="1294" y="752" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_container</text>
+</g>
+<g><title>azurerm_storage_container search-data, region westeurope</title>
+<rect x="1556" y="676" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1556" y="674" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1570" y="688" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(1577 695) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="1614" y="708" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-data</text>
+<text x="1570" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Blob container in a storage account</text>
+<text x="1570" y="752" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_container</text>
+</g>
+<g><title>azurerm_storage_container shop-data, region westeurope</title>
+<rect x="1832" y="676" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1832" y="674" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1846" y="688" width="32" height="32" rx="8" fill="#f8e9e9" stroke="#ecc2c2" stroke-width="1"/><g transform="translate(1853 695) scale(0.75)" fill="none" stroke="#bf3434" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 12h.01M11 12h6"/></g>
+<text x="1890" y="708" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-data</text>
+<text x="1846" y="736" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Blob container in a storage account</text>
+<text x="1846" y="752" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_storage_container</text>
+</g>
+<g><title>azurerm_subnet core-snet-aks, region westeurope</title>
+<rect x="38" y="820" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="818" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="832" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(59 839) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="96" y="852" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-snet-aks</text>
+<text x="52" y="880" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Slice of a virtual network</text>
+<text x="52" y="896" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_subnet</text>
+</g>
+<g><title>azurerm_subnet core-snet-data, region westeurope</title>
+<rect x="866" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="866" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="880" y="1180" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(887 1187) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="924" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-snet-data</text>
+<text x="880" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Slice of a virtual network</text>
+<text x="880" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_subnet</text>
+</g>
+<g><title>azurerm_subnet core-snet-pe, region westeurope</title>
+<rect x="590" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="1296" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(611 1303) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="648" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-snet-pe</text>
+<text x="604" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Slice of a virtual network</text>
+<text x="604" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_subnet</text>
+</g>
+<g><title>azurerm_subnet core-snet-web, region westeurope</title>
+<rect x="590" y="1052" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="1050" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="1064" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(611 1071) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="648" y="1084" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-snet-web</text>
+<text x="604" y="1112" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Slice of a virtual network</text>
+<text x="604" y="1128" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_subnet</text>
+</g>
+<g><title>azurerm_user_assigned_identity auth-id, region westeurope</title>
+<rect x="38" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="1180" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(59 1187) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="96" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">auth-id</text>
+<text x="52" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Identity for a workload</text>
+<text x="52" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_user_assigned_identity</text>
+</g>
+<g><title>azurerm_user_assigned_identity billing-id, region westeurope</title>
+<rect x="590" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="590" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="604" y="1180" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(611 1187) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="648" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">billing-id</text>
+<text x="604" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Identity for a workload</text>
+<text x="604" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_user_assigned_identity</text>
+</g>
+<g><title>azurerm_user_assigned_identity mail-id, region westeurope</title>
+<rect x="1418" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1418" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1432" y="1180" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(1439 1187) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1476" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">mail-id</text>
+<text x="1432" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Identity for a workload</text>
+<text x="1432" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_user_assigned_identity</text>
+</g>
+<g><title>azurerm_user_assigned_identity reports-id, region westeurope</title>
+<rect x="1970" y="1168" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1970" y="1166" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1984" y="1180" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(1991 1187) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="2028" y="1200" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">reports-id</text>
+<text x="1984" y="1228" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Identity for a workload</text>
+<text x="1984" y="1244" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_user_assigned_identity</text>
+</g>
+<g><title>azurerm_user_assigned_identity search-id, region westeurope</title>
+<rect x="38" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="38" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="52" y="1296" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(59 1303) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="96" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">search-id</text>
+<text x="52" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Identity for a workload</text>
+<text x="52" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_user_assigned_identity</text>
+</g>
+<g><title>azurerm_user_assigned_identity shop-id, region westeurope</title>
+<rect x="1142" y="1284" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1142" y="1282" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1156" y="1296" width="32" height="32" rx="8" fill="#f3ede3" stroke="#ddceb3" stroke-width="1"/><g transform="translate(1163 1303) scale(0.75)" fill="none" stroke="#8f5a00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><circle cx="12" cy="10.5" r="2"/><path d="M12 12.5v3"/></g>
+<text x="1200" y="1316" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">shop-id</text>
+<text x="1156" y="1344" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Identity for a workload</text>
+<text x="1156" y="1360" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_user_assigned_identity</text>
+</g>
+<g><title>azurerm_virtual_network core-vnet, region westeurope</title>
+<rect x="1694" y="1428" width="248" height="88" rx="10" fill="#4a2f22" opacity="0.07"/>
+<rect x="1694" y="1426" width="248" height="88" rx="10" fill="#ffffff" stroke="#e3dfd6" stroke-width="1"/>
+<rect x="1708" y="1440" width="32" height="32" rx="8" fill="#e6edf8" stroke="#bccfec" stroke-width="1"/><g transform="translate(1715 1447) scale(0.75)" fill="none" stroke="#1f5fbf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></g>
+<text x="1752" y="1460" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#1d1814">core-vnet</text>
+<text x="1708" y="1488" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#585049">Private network</text>
+<text x="1708" y="1504" font-family="'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" fill="#6c645b">azurerm_virtual_network</text>
+</g>
+<circle cx="562" cy="888" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="1160" cy="906" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="1418" cy="952" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1022" r="2.5" fill="#7b766e"/>
+<circle cx="544" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="1120" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="1928" cy="1138" r="2.5" fill="#7b766e"/>
+<circle cx="544" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="286" cy="832" r="2.5" fill="#7b766e"/>
+<circle cx="1376" cy="66" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="210" r="2.5" fill="#7b766e"/>
+<circle cx="1160" cy="66" r="2.5" fill="#7b766e"/>
+<circle cx="38" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="154" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="154" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="832" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="712" cy="818" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="984" cy="818" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="1184" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="1064" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1264" cy="818" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1432" cy="818" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1816" cy="818" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1160" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1418" cy="952" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="934" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1984" cy="934" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1666" cy="1184" r="2.5" fill="#7b766e"/>
+<circle cx="1666" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="934" r="2.5" fill="#7b766e"/>
+<circle cx="1432" cy="210" r="2.5" fill="#7b766e"/>
+<circle cx="38" cy="1064" r="2.5" fill="#7b766e"/>
+<circle cx="1432" cy="210" r="2.5" fill="#7b766e"/>
+<circle cx="328" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="1432" cy="298" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="1282" r="2.5" fill="#7b766e"/>
+<circle cx="1432" cy="298" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="1666" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1984" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1694" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="1694" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="1064" r="2.5" fill="#7b766e"/>
+<circle cx="1694" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1666" cy="1064" r="2.5" fill="#7b766e"/>
+<circle cx="1694" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1694" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1694" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="1928" cy="210" r="2.5" fill="#7b766e"/>
+<circle cx="56" cy="1282" r="2.5" fill="#7b766e"/>
+<circle cx="1970" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1928" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="1064" r="2.5" fill="#7b766e"/>
+<circle cx="1970" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1064" r="2.5" fill="#7b766e"/>
+<circle cx="1970" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1970" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1970" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="1970" cy="280" r="2.5" fill="#7b766e"/>
+<circle cx="1376" cy="1370" r="2.5" fill="#7b766e"/>
+<circle cx="2200" cy="906" r="2.5" fill="#7b766e"/>
+<circle cx="544" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="2200" cy="906" r="2.5" fill="#7b766e"/>
+<circle cx="286" cy="1496" r="2.5" fill="#7b766e"/>
+<circle cx="2272" cy="906" r="2.5" fill="#7b766e"/>
+<circle cx="544" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="2272" cy="906" r="2.5" fill="#7b766e"/>
+<circle cx="816" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="286" cy="1008" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="56" cy="1022" r="2.5" fill="#7b766e"/>
+<circle cx="880" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="328" cy="326" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1282" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="400" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1008" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="544" cy="1022" r="2.5" fill="#7b766e"/>
+<circle cx="1160" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="1008" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1022" r="2.5" fill="#7b766e"/>
+<circle cx="1432" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="1008" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="1022" r="2.5" fill="#7b766e"/>
+<circle cx="1984" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="1160" cy="934" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="1008" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="888" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="1432" cy="906" r="2.5" fill="#7b766e"/>
+<circle cx="816" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="1928" cy="1022" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="64" cy="1138" r="2.5" fill="#7b766e"/>
+<circle cx="1432" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="1376" cy="1138" r="2.5" fill="#7b766e"/>
+<circle cx="1984" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="1120" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="38" cy="400" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="1120" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="400" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1050" r="2.5" fill="#7b766e"/>
+<circle cx="1376" cy="326" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1142" cy="400" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="1666" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="56" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="1648" cy="326" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1666" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1942" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1942" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="1184" r="2.5" fill="#7b766e"/>
+<circle cx="1942" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="400" r="2.5" fill="#7b766e"/>
+<circle cx="816" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="400" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="400" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="414" r="2.5" fill="#7b766e"/>
+<circle cx="1376" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="56" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="880" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="562" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="816" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1282" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="880" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="1142" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="866" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1160" cy="442" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1376" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1160" cy="442" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1648" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1418" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="1418" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1418" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1942" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="1666" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="1942" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="2200" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="1282" r="2.5" fill="#7b766e"/>
+<circle cx="1970" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="1440" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="512" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="530" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="558" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="56" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="1694" cy="1352" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="432" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1514" r="2.5" fill="#7b766e"/>
+<circle cx="544" cy="558" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="544" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="558" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="712" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="2200" cy="1370" r="2.5" fill="#7b766e"/>
+<circle cx="720" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="838" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="880" cy="66" r="2.5" fill="#7b766e"/>
+<circle cx="38" cy="344" r="2.5" fill="#7b766e"/>
+<circle cx="1418" cy="136" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="326" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="558" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="866" cy="576" r="2.5" fill="#7b766e"/>
+<circle cx="56" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1390" cy="632" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1264" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1648" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1544" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="1666" cy="1184" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="136" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="210" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="136" r="2.5" fill="#7b766e"/>
+<circle cx="544" cy="210" r="2.5" fill="#7b766e"/>
+<circle cx="1824" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1352" r="2.5" fill="#7b766e"/>
+<circle cx="1824" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="1240" r="2.5" fill="#7b766e"/>
+<circle cx="2218" cy="632" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="2096" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="1282" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="632" r="2.5" fill="#7b766e"/>
+<circle cx="2246" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="2264" cy="646" r="2.5" fill="#7b766e"/>
+<circle cx="1376" cy="1370" r="2.5" fill="#7b766e"/>
+<circle cx="452" cy="744" r="2.5" fill="#7b766e"/>
+<circle cx="314" cy="1184" r="2.5" fill="#7b766e"/>
+<circle cx="856" cy="762" r="2.5" fill="#7b766e"/>
+<circle cx="1160" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1136" cy="762" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="1166" r="2.5" fill="#7b766e"/>
+<circle cx="1296" cy="762" r="2.5" fill="#7b766e"/>
+<circle cx="1096" cy="1282" r="2.5" fill="#7b766e"/>
+<circle cx="1688" cy="762" r="2.5" fill="#7b766e"/>
+<circle cx="1694" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="1960" cy="762" r="2.5" fill="#7b766e"/>
+<circle cx="1970" cy="1296" r="2.5" fill="#7b766e"/>
+<circle cx="272" cy="906" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="1114" cy="1240" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="824" cy="1370" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="1426" r="2.5" fill="#7b766e"/>
+<circle cx="590" cy="1120" r="2.5" fill="#7b766e"/>
+<circle cx="1712" cy="1426" r="2.5" fill="#7b766e"/>
+<text x="24" y="1684" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#6c645b">4 glue resources hidden: azurerm_subnet_network_security_group_association x4.</text>
+</svg>

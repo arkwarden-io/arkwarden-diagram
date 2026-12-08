@@ -103,6 +103,7 @@ What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUE
 | `terraform-dir` | `infra/` | Directory holding the generated Terraform, relative to the workspace. |
 | `mode` | `check` | `check` regenerates in memory and fails, printing a unified diff and one error annotation per file, when a generated file differs or is missing. `write` writes the regenerated files. Only the files ArkWarden Diagram generates are compared or written; anything else in the directory is left alone. Line endings are not compared. |
 | `comment` | `true` | On a `pull_request` run, post or update one sticky comment (found by an HTML marker, and only if a bot wrote it). Ignored on other events. |
+| `theme` | `dark` | The look of the picture of the model written to `_diagram/diagram.svg`: `dark` or `light`. The Mermaid diagram in the comment is drawn by GitHub and keeps its own neutral colours either way. |
 | `signing-key` | none | Ed25519 private key to sign the receipt with. |
 | `control-plane-url` | none | Address of a control plane to upload the bundle to after the check; see above. Needs `id-token: write`. |
 | `control-plane-audience` | `arkwarden-import-api` | The audience the identity token is requested for. The control plane must accept it. |
@@ -115,11 +116,12 @@ What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUE
 | `changed` | `true` when `check` found drift, or `write` changed a file; otherwise `false`. |
 | `receipt-path` | `_diagram/receipt.json`, relative to the workspace. |
 | `content-hash` | The receipt's `sha256:` hash over the model and the generated Terraform. |
+| `diagram-path` | `_diagram/diagram.svg`, the picture of the model in the look the `theme` input names. |
 | `snapshot-id` | The id the control plane kept the uploaded bundle under; empty when nothing was uploaded. |
 
 ## The receipt bundle
 
-Every run writes `_diagram/` in the workspace: `receipt.json`, `model.json` and `plan/` (the generated files), plus `receipt.json.sig` and `signing-key.pem` (the public half) when signed. That is the layout `arkwarden-diagram verify` reads. The directory is replaced on each run, and it is meant for `actions/upload-artifact`, not for committing (the receipt carries a timestamp), so add `_diagram/` to `.gitignore`.
+Every run writes `_diagram/` in the workspace: `receipt.json`, `model.json` and `plan/` (the generated files), plus `receipt.json.sig` and `signing-key.pem` (the public half) when signed. That is the layout `arkwarden-diagram verify` reads. Beside them is `diagram.svg`, the model drawn as a standalone picture in the `theme` you chose; the receipt does not record it and an upload does not carry it. The directory is replaced on each run, and it is meant for `actions/upload-artifact`, not for committing (the receipt carries a timestamp), so add `_diagram/` to `.gitignore`.
 
 ## The pull-request comment
 

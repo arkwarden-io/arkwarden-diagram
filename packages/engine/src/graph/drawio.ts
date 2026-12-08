@@ -6,8 +6,8 @@ import { edgeWords } from "./edge-kinds.ts";
 import { type Box, layoutGraph, type LayoutOptions } from "./layout.ts";
 import { kindOf } from "./layout-view.ts";
 import { GRAPH_CATEGORIES } from "./services.ts";
-import { BORDER, CANVAS, TEXT, TEXT_MUTED, TEXT_ROLE } from "../theme.ts";
-import { edgeLine, GROUP_STYLE, STATUS_STYLE } from "./svg.ts";
+import { type Theme, type ThemeName, themeOf } from "../theme.ts";
+import { edgeLine, groupStyle, statusStyle } from "./svg.ts";
 import { CARD_KIND_CHARS, CARD_LABEL_CHARS, clipMiddle, footerLines, headerLines, headerRows } from "./text.ts";
 import type { GraphView, ViewGroup, ViewNode } from "./view.ts";
 
@@ -17,7 +17,7 @@ import type { GraphView, ViewGroup, ViewNode } from "./view.ts";
  * and the references as connectors between the cards. The positions are the ones the SVG
  * uses (`layoutGraph`), so the two pictures match; a card sits relative to its container
  * as draw.io expects, and a connector keeps the waypoints dagre routed it by. The bytes
- * depend only on the view.
+ * depend only on the view and the theme (dark by default, or light), whose colours it writes as the SVG does.
  *
  * A card whose service draw.io has a shape for (see `drawio-shapes.ts`) carries that shape as a small cell inside it, which
  * draw.io draws from its own AWS, Azure or Google Cloud library: the file holds the shape's name and no art.
@@ -58,8 +58,8 @@ function groupHeading(group: ViewGroup): string {
   return `${group.label}${group.detail ? ` ${group.detail}` : ""}${status}${findings}`;
 }
 
-function cardLabel(node: ViewNode): string {
-  const mark = STATUS_STYLE[node.status].mark;
+function cardLabel(theme: Theme, node: ViewNode): string {
+  const mark = statusStyle(theme)[node.status].mark;
   const findings = node.findings ? ` [${node.findings.count} ${node.findings.worst}]` : "";
   const counts = node.aggregate?.level === "overview" ? GRAPH_CATEGORIES.flatMap((c) => (node.aggregate?.byCategory[c] ? [`${c} ${node.aggregate.byCategory[c]}`] : [])).join(", ") : "";
   return `${mark ? `${mark} ` : ""}${clipMiddle(kindOf(node), CARD_KIND_CHARS)}\n${clipMiddle(node.label, CARD_LABEL_CHARS)}${findings}${counts ? `\n${counts}` : ""}`;
@@ -73,9 +73,9 @@ const ICON_SIZE = 32;
 const geometry = (box: Box, parent?: Box): string =>
   `<mxGeometry x="${box.x - (parent?.x ?? 0)}" y="${box.y - (parent?.y ?? 0)}" width="${box.width}" height="${box.height}" as="geometry"/>`;
 
-function groupCell(group: ViewGroup, box: Box, parent: Box | undefined): string {
-  const status = STATUS_STYLE[group.status];
-  const [plainStroke, plainFill, plainDash] = GROUP_STYLE[group.kind];
+function groupCell(theme: Theme, group: ViewGroup, box: Box, parent: Box | undefined): string {
+  const status = statusStyle(theme)[group.status];
+  const [plainStroke, plainFill, plainDash] = groupStyle(theme)[group.kind];
   const dash = status.dash ?? plainDash;
   const css = style({
     rounded: 1,
@@ -90,7 +90,7 @@ function groupCell(group: ViewGroup, box: Box, parent: Box | undefined): string 
     spacingTop: 2,
     fontSize: 11,
     fontStyle: 1,
-    fontColor: TEXT_MUTED,
+    fontColor: theme.textMuted,
     fillColor: status.stroke ? status.fill : plainFill,
     strokeColor: status.stroke ?? plainStroke,
     dashed: dash ? 1 : undefined,
@@ -99,8 +99,8 @@ function groupCell(group: ViewGroup, box: Box, parent: Box | undefined): string 
   return `<mxCell id="${attr(group.id)}" value="${attr(groupHeading(group))}" style="${css}" vertex="1" parent="${attr(group.parent ?? "1")}">${geometry(box, parent)}</mxCell>`;
 }
 
-function nodeCell(node: ViewNode, box: Box, parent: Box): string {
-  const status = STATUS_STYLE[node.status];
+function nodeCell(theme: Theme, node: ViewNode, box: Box, parent: Box): string {
+  const status = statusStyle(theme)[node.status];
   const icon = iconStyleOf(node);
   const css = style({
     rounded: 1,
@@ -111,35 +111,41 @@ function nodeCell(node: ViewNode, box: Box, parent: Box): string {
     spacingLeft: icon === undefined ? 12 : ICON_SIZE + 20,
     fontSize: icon === undefined ? 11 : 10,
     fontStyle: node.status === "removed" ? 9 : 1,
-    fontColor: node.status === "removed" ? TEXT_ROLE : TEXT,
+    fontColor: node.status === "removed" ? theme.textRole : theme.text,
     fillColor: status.fill,
-    strokeColor: status.stroke ?? BORDER,
+    strokeColor: status.stroke ?? theme.border,
     strokeWidth: 1,
     dashed: status.dash ? 1 : undefined,
     dashPattern: status.dash,
     opacity: node.status === "context" ? 55 : undefined,
   });
-  const card = `<mxCell id="${attr(node.id)}" value="${attr(cardLabel(node))}" style="${css}" vertex="1" parent="${attr(node.group)}">${geometry(box, parent)}</mxCell>`;
+  const card = `<mxCell id="${attr(node.id)}" value="${attr(cardLabel(theme, node))}" style="${css}" vertex="1" parent="${attr(node.group)}">${geometry(box, parent)}</mxCell>`;
   if (icon === undefined) return card;
   const shape = `<mxCell id="${attr(node.id)}-icon" value="" style="${icon}" vertex="1" parent="${attr(node.id)}"><mxGeometry x="10" y="${Math.round((box.height - ICON_SIZE) / 2)}" width="${ICON_SIZE}" height="${ICON_SIZE}" as="geometry"/></mxCell>`;
   return `${card}\n        ${shape}`;
 }
 
-function textCell(id: string, text: string, x: number, y: number, width: number, emphasis: boolean): string {
+function textCell(theme: Theme, id: string, text: string, x: number, y: number, width: number, emphasis: boolean): string {
   const css = style({
     align: "left",
     verticalAlign: "top",
     whiteSpace: "wrap",
     fontSize: emphasis ? 14 : 10,
     fontStyle: emphasis ? 1 : 0,
-    fontColor: emphasis ? TEXT : TEXT_MUTED,
+    fontColor: emphasis ? theme.text : theme.textMuted,
     strokeColor: "none",
     fillColor: "none",
   });
   return `<mxCell id="${id}" value="${attr(text)}" style="text;${css}" vertex="1" parent="1"><mxGeometry x="${x}" y="${y}" width="${width}" height="18" as="geometry"/></mxCell>`;
 }
 
-export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}): string {
+type GraphDrawioOptions = LayoutOptions & {
+  /** The colours the file is written in: `dark` (the default) or `light`. */
+  theme?: ThemeName;
+};
+
+export function renderGraphDrawio(view: GraphView, options: GraphDrawioOptions = {}): string {
+  const theme = themeOf(options.theme);
   const head = headerLines(view);
   const top = headerRows(view).top;
   const layout = view.nodes.length === 0 ? undefined : layoutGraph(view, top, options);
@@ -148,24 +154,24 @@ export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}):
 
   const cells: string[] = [];
   head.forEach((line, i) => {
-    cells.push(textCell(`h${i}`, line, 24, 20 + i * 18, width, i === 0 && view.title !== undefined));
+    cells.push(textCell(theme, `h${i}`, line, 24, 20 + i * 18, width, i === 0 && view.title !== undefined));
   });
 
   if (layout) {
     const emit = (group: ViewGroup) => {
       const box = layout.groups.get(group.id);
       if (box === undefined) return;
-      cells.push(groupCell(group, box, group.parent === null ? undefined : layout.groups.get(group.parent)));
+      cells.push(groupCell(theme, group, box, group.parent === null ? undefined : layout.groups.get(group.parent)));
       for (const child of view.groups) if (child.parent === group.id) emit(child);
       for (const node of view.nodes) {
         const at = layout.nodes.get(node.id);
-        if (node.group === group.id && at) cells.push(nodeCell(node, at, box));
+        if (node.group === group.id && at) cells.push(nodeCell(theme, node, at, box));
       }
     };
     for (const group of view.groups) if (group.parent === null) emit(group);
 
     view.edges.forEach((edge, i) => {
-      const line = edgeLine(edge);
+      const line = edgeLine(theme, edge);
       const words = [edgeWords(edge.kind, edge.confidence), edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
       const css = style({
         edgeStyle: "orthogonalEdgeStyle",
@@ -180,25 +186,25 @@ export function renderGraphDrawio(view: GraphView, options: LayoutOptions = {}):
         strokeWidth: line.width,
         dashed: line.dash ? 1 : undefined,
         dashPattern: line.dash,
-        ...(words !== "" && { fontSize: 10, fontStyle: 1, fontColor: TEXT_ROLE, labelBackgroundColor: CANVAS }),
+        ...(words !== "" && { fontSize: 10, fontStyle: 1, fontColor: theme.textRole, labelBackgroundColor: theme.canvas }),
       });
       const waypoints = (layout.edges[i] ?? []).slice(1, -1);
       const points = waypoints.length === 0 ? "" : `<Array as="points">${waypoints.map((p) => `<mxPoint x="${p.x}" y="${p.y}"/>`).join("")}</Array>`;
       cells.push(`<mxCell id="e${i}" value="${attr(words)}" style="${css}" edge="1" source="${attr(edge.from)}" target="${attr(edge.to)}" parent="1"><mxGeometry relative="1" as="geometry">${points}</mxGeometry></mxCell>`);
     });
   } else {
-    cells.push(textCell("empty", view.mode === "delta" ? "No changes." : "No resources to draw.", 24, top + 24, width, false));
+    cells.push(textCell(theme, "empty", view.mode === "delta" ? "No changes." : "No resources to draw.", 24, top + 24, width, false));
   }
   const bottom = (layout?.height ?? top + 56) + 4;
   foot.forEach((line, i) => {
-    cells.push(textCell(`f${i}`, line, 24, bottom + i * 16, width, false));
+    cells.push(textCell(theme, `f${i}`, line, 24, bottom + i * 16, width, false));
   });
 
   const name = view.title ?? "Infrastructure graph";
   return [
     `<mxfile>`,
     `  <diagram id="diagram-graph" name="${attr(name)}">`,
-    `    <mxGraphModel dx="0" dy="0" background="${CANVAS}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">`,
+    `    <mxGraphModel dx="0" dy="0" background="${theme.canvas}" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" math="0" shadow="0">`,
     `      <root>`,
     `        <mxCell id="0"/>`,
     `        <mxCell id="1" parent="0"/>`,

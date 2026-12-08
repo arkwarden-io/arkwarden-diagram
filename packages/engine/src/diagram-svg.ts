@@ -7,21 +7,21 @@ import { clip } from "./graph/text.ts";
 import { KIND_LABELS } from "./kinds.ts";
 import { layoutPositions, NODE_HEIGHT, NODE_WIDTH } from "./layout.ts";
 import { type CATEGORY_META, EDGE_ACCESS_META, type EdgeAccess, edgeAccessLabel, type InfraModel, selfAccessLabel } from "./model.ts";
-import { BORDER, CHANGE, FONT_SANS, LINE, LINE_DASH, LINE_WIDTH, ON_BRIGHT, type VisualCategory } from "./theme.ts";
+import { FONT_SANS, LINE_DASH, LINE_WIDTH, type Theme, type ThemeName, themeOf, type VisualCategory } from "./theme.ts";
 
 /**
  * Render the laid-out model to a standalone SVG string: a real, dependency-free diagram export (the node cards are
  * HTML on the live canvas, so a DOM-to-image capture would need a library; drawing the SVG from the same dagre
- * positions gives a clean vector export with no new dependency). It is drawn in the one dark look of `theme.ts`, the
- * same as the graph pictures: a dotted canvas, cards with an icon tile, the node's name, the kind in plain English and
+ * positions gives a clean vector export with no new dependency). It is drawn in the theme `options.theme` names (dark by default, or light; see `theme.ts`), the
+ * same look as the graph pictures: a dotted canvas, cards with an icon tile, the node's name, the kind in plain English and
  * the kind's id in monospace, and dashed lines with round ends. The model knows what a node is for and what it may
  * reach, not whether it is running, so a card has no status dot.
  */
 
 /** The line on a card whose node has access to itself: fixed wording, in the colour of an admin edge, so it survives greyscale as text. */
-function selfLineOf(node: InfraModel["nodes"][number]): { text: string; colour: string } | undefined {
+function selfLineOf(theme: Theme, node: InfraModel["nodes"][number]): { text: string; colour: string } | undefined {
   if (!node.selfAccess) return undefined;
-  return { text: `self: ${selfAccessLabel(node)}`, colour: EDGE_ACCESS_META.admin.color };
+  return { text: `self: ${selfAccessLabel(node)}`, colour: theme.modelAccess.admin };
 }
 
 /** What a node of a category is for, in plain words, when its kind's own name only repeats the node's. */
@@ -50,7 +50,13 @@ function kindRole(node: InfraModel["nodes"][number]): string {
   return kind === undefined || kind.trim().toLowerCase() === node.label.trim().toLowerCase() ? CATEGORY_ROLE[node.category] : kind;
 }
 
-export function modelToSvg(model: InfraModel): string {
+export type ModelSvgOptions = {
+  /** The look: `dark` (the default) or `light`. The layout does not depend on it. */
+  theme?: ThemeName;
+};
+
+export function modelToSvg(model: InfraModel, options: ModelSvgOptions = {}): string {
+  const theme = themeOf(options.theme);
   const positions = layoutPositions(model);
   const nodes = model.nodes.map((node) => ({ node, position: positions.get(node.id) ?? { x: 0, y: 0 } }));
   const edges = model.edges;
@@ -74,7 +80,7 @@ export function modelToSvg(model: InfraModel): string {
       const y2 = t.y;
       const midY = (y1 + y2) / 2;
       const meta = e.access ? EDGE_ACCESS_META[e.access] : undefined;
-      const stroke = meta ? meta.color : LINE;
+      const stroke = e.access ? theme.modelAccess[e.access] : theme.line;
       const strokeWidth = meta ? 2 : LINE_WIDTH;
       const dash = meta ? meta.dash : LINE_DASH;
       const line = `<path d="M ${num(x1)} ${num(y1)} C ${num(x1)} ${num(midY)}, ${num(x2)} ${num(midY)}, ${num(x2)} ${num(y2)}" fill="none" stroke="${stroke}" stroke-width="${strokeWidth}"${dash ? ` stroke-dasharray="${dash}"` : ""} stroke-linecap="round"/>`;
@@ -82,7 +88,7 @@ export function modelToSvg(model: InfraModel): string {
       if (!meta) return { line, ends, label: "" };
       // The type is written on the line as well as coloured and styled, so it survives greyscale and colour blindness.
       const label = edgeAccessLabel({ access: e.access as EdgeAccess, conditional: e.conditional, unconditional: e.unconditional });
-      return { line, ends, label: pillSvg(label, y2 > y1 + 40 ? bezier(x1, y1, x2, y2, 0.8) : { x: (x1 + x2) / 2, y: midY }, meta.color, meta.color) };
+      return { line, ends, label: pillSvg(theme, label, y2 > y1 + 40 ? bezier(x1, y1, x2, y2, 0.8) : { x: (x1 + x2) / 2, y: midY }, stroke, stroke) };
     });
 
   const nodeCards = nodes
@@ -91,10 +97,11 @@ export function modelToSvg(model: InfraModel): string {
       const { x, y } = n.position;
       const visual: VisualCategory = DATABASE_KINDS.has(node.kind) ? "data" : node.category;
       const flagged = node.flag !== null && node.flag !== undefined;
-      const selfLine = selfLineOf(node);
+      const selfLine = selfLineOf(theme, node);
       const card = cardSvg(
+        theme,
         { x, y, width: NODE_WIDTH, height: NODE_HEIGHT },
-        { stroke: flagged ? CHANGE.changed.stroke : BORDER, strokeWidth: flagged ? 1.5 : 1 },
+        { stroke: flagged ? theme.change.changed.stroke : theme.border, strokeWidth: flagged ? 1.5 : 1 },
         visual,
         (cx, cy, ink) => glyphSvg(glyphOf(visual), cx - 9, cy - 9, 18, ink),
         {
@@ -106,13 +113,13 @@ export function modelToSvg(model: InfraModel): string {
       );
       // A node the model was not sure of wears a mark as well as an amber outline, so the flag is not colour alone.
       const flag = flagged
-        ? `<g><title>${esc(node.flag?.reason ?? "review")}</title><circle cx="${x + NODE_WIDTH - 16}" cy="${y + 16}" r="8" fill="${CHANGE.changed.stroke}"/><text x="${x + NODE_WIDTH - 16}" y="${y + 20}" text-anchor="middle" font-family="${FONT_SANS}" font-size="12" font-weight="700" fill="${ON_BRIGHT}">!</text></g>`
+        ? `<g><title>${esc(node.flag?.reason ?? "review")}</title><circle cx="${x + NODE_WIDTH - 16}" cy="${y + 16}" r="8" fill="${theme.change.changed.stroke}"/><text x="${x + NODE_WIDTH - 16}" y="${y + 20}" text-anchor="middle" font-family="${FONT_SANS}" font-size="12" font-weight="700" fill="${theme.onBright}">!</text></g>`
         : "";
       return `<g>\n${card}${flag}\n</g>`;
     })
     .join("");
 
-  const canvas = canvasSvg("dm", width, height);
+  const canvas = canvasSvg(theme, "dm", width, height);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
 <defs>${canvas.defs}</defs>
 ${canvas.body}

@@ -118,7 +118,7 @@ describe("action.yml", () => {
   });
 
   it("declares the inputs and outputs the code reads and writes, with the documented defaults", () => {
-    assert.deepEqual([...section("outputs").keys()].sort(), ["changed", "content-hash", "receipt-path", "snapshot-id"]);
+    assert.deepEqual([...section("outputs").keys()].sort(), ["changed", "content-hash", "diagram-path", "receipt-path", "snapshot-id"]);
     const inputs = section("inputs");
     assert.deepEqual([...inputs.keys()].sort(), [
       "comment",
@@ -129,10 +129,12 @@ describe("action.yml", () => {
       "model",
       "signing-key",
       "terraform-dir",
+      "theme",
     ]);
     assert.equal(defaultOf(inputs.get("model")), "diagram.json");
     assert.equal(defaultOf(inputs.get("terraform-dir")), "infra/");
     assert.equal(defaultOf(inputs.get("mode")), "check");
+    assert.equal(defaultOf(inputs.get("theme")), "dark");
     assert.equal(defaultOf(inputs.get("comment")), '"true"');
     assert.equal(defaultOf(inputs.get("github-token")), "${{ github.token }}");
     assert.equal(defaultOf(inputs.get("signing-key")), undefined);

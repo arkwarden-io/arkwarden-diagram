@@ -24,6 +24,8 @@ import {
   UNPLACED_MODES,
 } from "@arkwarden/diagram-engine/graph";
 
+import { isThemeName, THEME_NAMES, type ThemeName } from "@arkwarden/diagram-engine/theme";
+
 import { CommandError, type Io, readText, UsageError, writeText } from "../io.ts";
 
 const GRAPH_HELP = `Usage: arkwarden-diagram graph <graph.json> [options]
@@ -42,6 +44,8 @@ Options:
   -f, --format <format>    svg (default), drawio (a diagrams.net
                            file), mermaid (a flowchart) or json (the view model)
   --title <text>           a title for the picture
+  --theme <theme>          the look of the picture (svg and drawio): dark (default) or light.
+                           Mermaid and json are the same either way
   --aspect <ratio>         the width over the height to pack the picture toward (svg and drawio;
                            default ${DEFAULT_ASPECT}, from ${MIN_ASPECT} to ${MAX_ASPECT})
   --level <level>          how much to draw: detailed (default; a card per resource), services (the
@@ -102,6 +106,7 @@ export async function graph(argv: string[], io: Io): Promise<number> {
       findings: { type: "string" },
       format: { type: "string", short: "f", default: "svg" },
       title: { type: "string" },
+      theme: { type: "string" },
       aspect: { type: "string" },
       level: { type: "string" },
       view: { type: "string" },
@@ -124,6 +129,8 @@ export async function graph(argv: string[], io: Io): Promise<number> {
   if (path === undefined || extra.length > 0) throw new UsageError("give exactly one graph.json");
   const format = FORMATS.find((f) => f === values.format);
   if (format === undefined) throw new UsageError(`--format must be one of ${FORMATS.join(", ")}`);
+  const theme: ThemeName | undefined = values.theme === undefined ? undefined : isThemeName(values.theme) ? values.theme : undefined;
+  if (values.theme !== undefined && theme === undefined) throw new UsageError(`--theme must be one of ${THEME_NAMES.join(", ")}`);
   let layout: GraphLayoutOptions = {};
   if (values.aspect !== undefined) {
     const aspect = values.aspect.trim() === "" ? Number.NaN : Number(values.aspect);
@@ -173,9 +180,9 @@ export async function graph(argv: string[], io: Io): Promise<number> {
   });
   const body =
     format === "svg"
-      ? `${renderGraphSvg(view, layout)}\n`
+      ? `${renderGraphSvg(view, { ...layout, ...(theme && { theme }) })}\n`
       : format === "drawio"
-        ? renderGraphDrawio(view, layout)
+        ? renderGraphDrawio(view, { ...layout, ...(theme && { theme }) })
         : format === "mermaid"
           ? renderGraphMermaid(view)
           : `${JSON.stringify(view, null, 2)}\n`;

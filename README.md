@@ -83,7 +83,7 @@ node packages/cli/dist/arkwarden-diagram.mjs --help
 arkwarden-diagram generate --prompt "A web app with a Postgres database" --cloud aws -o out/   # Terraform + model.json
 arkwarden-diagram generate --mermaid diagram.mmd --tofu -o out/                               # from a Mermaid flowchart or architecture-beta diagram
 arkwarden-diagram parse infra/ -o model.json                                                  # Terraform -> model
-arkwarden-diagram render model.json -o diagram.svg
+arkwarden-diagram render model.json -o diagram.svg                                             # --theme light for a light picture (dark is the default)
 arkwarden-diagram explain model.json                                                          # plain-English description
 arkwarden-diagram graph graph.json -o estate.svg                                              # an existing estate, from ArkWarden Import
 arkwarden-diagram verify bundle/ --key signer.pem                                             # offline receipt check
@@ -147,6 +147,7 @@ arkwarden-diagram graph graph.json --level overview                     # one ca
 arkwarden-diagram graph graph.json --focus n28 --hops 2                 # one node and what is within 2 references of it
 arkwarden-diagram graph graph.json --view network                       # accounts, VPCs, subnets and what is placed in them
 arkwarden-diagram graph graph.json --view security                      # identity and security resources and what touches them
+arkwarden-diagram graph graph.json --theme light                         # the light look, for SVG and draw.io (dark is the default)
 ```
 
 An account (or subscription, or project) is a box, an environment is a box inside it when the graph
@@ -237,11 +238,11 @@ picture the delta leaves, then the level, then the focus). `graph/v1` has no att
   A glue resource that joins two others (an IAM policy attachment, a group membership, a Google IAM binding, a security group association) is still hidden, but its two sides are drawn to each other with the kind of the glue. The engine's typed access edges
   (`runs-as`, read, write, admin) live in the architecture model, not in `graph/v1`, so they are not used here.
 
-**Look.** Every picture is drawn in one dark theme (no light variant), whose colours, fonts, radii and card size are the tokens of
-[`packages/engine/src/theme.ts`](packages/engine/src/theme.ts) (`@arkwarden/diagram-engine/theme`): a near-black dotted canvas, cards with an icon tile tinted by category, a bold name, one line of plain English
+**Look.** Every picture is drawn in one of two themes over the same tokens, `dark` (the default) or `light` (`--theme light` on `graph` and `render`, `theme: "light"` to `renderGraphSvg`, `renderGraphDrawio` and `modelToSvg`, the `theme` input of the Action). Their colours, and the fonts, radii and card size both share, are the tokens of
+[`packages/engine/src/theme.ts`](packages/engine/src/theme.ts) (`@arkwarden/diagram-engine/theme`: `THEMES.dark`, `THEMES.light`, `themeOf(name)`): in the dark theme a near-black dotted canvas, in the light one a warm off-white canvas with a faint dotted grid and white cards with hairline borders; in both, cards with an icon tile tinted by category, a bold name, one line of plain English
 for what the resource is for (`roleOf(node)`, from the service table, then the category) and its type in monospace, dashed boxes with a small mark and a monospace label, and thin dashed lines with round ends. The graph and the model know what a
 comparison found and what the configuration says, never whether a resource is running, so a card has no status dot; a comparison is a `+`, `-` or `~` and a colour, an access line keeps its own line style (dotted to assume, plain to read, thick to write)
-as well as its words, and the brand accent marks the focused card and the write line. Mermaid keeps its own mid-tone colours because the page it lands on may be of either colour. A viewer that places the layout itself takes its colours from the same module.
+as well as its words, and the brand accent marks the focused card and the write line. Mermaid keeps its own mid-tone colours because the page it lands on may be of either colour. A viewer that places the layout itself takes its colours from the same module, and follows the page's light or dark mode with `THEMES[mode]`. The layout is the same in both themes.
 
 **Services and icons.** Each node has a `service` id from the engine's own table of Terraform resource types (`aws_db_instance` and `aws_rds_cluster` are `aws.rds`,
 `azurerm_mssql_server` is `azure.sql`, `google_container_cluster` is `gcp.gke`; 217 services: 110 AWS, 62 Azure, 45 Google Cloud, every type
