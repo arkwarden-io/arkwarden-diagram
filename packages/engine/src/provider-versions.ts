@@ -21,7 +21,7 @@ export const PROVIDER_VERSIONS: Record<"azure" | "aws" | "gcp" | "gcp-beta" | "a
   aws: {
     name: "aws",
     source: "hashicorp/aws",
-    version: "~> 6.75",
+    version: "6.75.0",
   },
   gcp: {
     name: "google",

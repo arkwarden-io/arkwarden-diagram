@@ -42,6 +42,14 @@ export function newestOnLine(source, versions, pin) {
   return found.text;
 }
 
+/**
+ * A pin that is a bare MAJOR.MINOR.PATCH (no `~>`) is held: the refresh keeps it as it is,
+ * so a release is pinned by editing the file by hand, and only by hand.
+ */
+export function isHeldPin(constraint) {
+  return PLAIN_VERSION.test(constraint);
+}
+
 /** The text of packages/engine/src/provider-versions.ts for these resolved providers. */
 export function renderProviderFile(date, resolved) {
   const entries = resolved

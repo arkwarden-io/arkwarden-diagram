@@ -18,7 +18,11 @@
  * JSON so that Node's type-stripping test runner, Turbopack and tsc all read them
  * the same way with no import attributes.
  *
- * Providers pin `~> major.minor`; modules pin an EXACT version, because a module
+ * Providers pin `~> major.minor` unless held: a provider whose pin in provider-versions.ts is
+ * already an exact version (`6.75.0`, no `~>`) is left on it and never looked up. That is how a
+ * provider is held back on a release by hand (aws is held on 6.75.0, published before the
+ * 5 December 2026 HashiCorp breach, until HashiCorp confirms its signing keys are rotated).
+ * Modules pin an EXACT version, because a module
  * call is code ArkWarden Diagram did not write and the evidence receipt records which.
  *
  * Every pin stays on the major version it is on now (for a 0.x module, the same minor
@@ -33,7 +37,7 @@ import { fileURLToPath } from "node:url";
 
 import { MODULE_VERSIONS, MODULE_VERSIONS_REFRESHED } from "../packages/engine/src/module-versions.ts";
 import { PROVIDER_VERSIONS, PROVIDER_VERSIONS_REFRESHED } from "../packages/engine/src/provider-versions.ts";
-import { newestOnLine, renderModuleFile, renderProviderFile } from "./lib/pins.mjs";
+import { isHeldPin, newestOnLine, renderModuleFile, renderProviderFile } from "./lib/pins.mjs";
 
 const REGISTRY = "https://registry.terraform.io/v1/providers";
 const MODULE_REGISTRY = "https://registry.terraform.io/v1/modules";
@@ -96,7 +100,11 @@ const PROVIDERS = [
   { cloud: "gcp", name: "google", source: "hashicorp/google" },
   { cloud: "gcp-beta", name: "google-beta", source: "hashicorp/google-beta" },
   { cloud: "archive", name: "archive", source: "hashicorp/archive" },
-].map((p) => ({ ...p, pin: versionOf(PROVIDER_VERSIONS[p.cloud].version) }));
+].map((p) => ({
+  ...p,
+  current: PROVIDER_VERSIONS[p.cloud].version,
+  pin: versionOf(PROVIDER_VERSIONS[p.cloud].version),
+}));
 
 /** `5.5.0` -> `~> 5.5` — pin the major, allow the minor to float. */
 function constraintFor(version) {
@@ -137,6 +145,11 @@ async function writeIfChanged(target, current, content) {
 
 const resolved = [];
 for (const provider of PROVIDERS) {
+  if (isHeldPin(provider.current)) {
+    resolved.push({ ...provider, version: provider.current, constraint: provider.current });
+    console.log(`${provider.source} -> ${provider.current} (held)`);
+    continue;
+  }
   const version = await latestProvider(provider.source, provider.pin);
   resolved.push({ ...provider, version, constraint: constraintFor(version) });
   console.log(`${provider.source} -> ${version} (${constraintFor(version)})`);
