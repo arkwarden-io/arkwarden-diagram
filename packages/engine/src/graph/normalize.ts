@@ -3,8 +3,8 @@
 
 import { BRIDGES } from "./edge-kinds.ts";
 import { type GlueRule, glueMatcher } from "./glue.ts";
-import type { GraphDocument } from "./schema.ts";
-import type { EdgeKind } from "./view.ts";
+import type { AccessBasis, AccessConfidence, GraphDocument, PrincipalKind } from "./schema.ts";
+import type { AccessEdgeKind, EdgeKind } from "./view.ts";
 
 /**
  * A graph document with its positional indexes replaced by keys that name a node
@@ -15,6 +15,11 @@ import type { EdgeKind } from "./view.ts";
  * (only its registry source and version), so it is its account, its source and a number
  * among the calls of that source in that account, counted in the order of what they
  * contain. A node the document lists twice gets a number after its key.
+ *
+ * A principal (who can reach what, written by a producer that knows) is its account, its kind and its ID, and a principal the
+ * document lists twice is one node. Principals and the access edges (`can_assume`, `can_read`, `can_write`) are read only when
+ * asked for (`access`): the Security view asks, and in every other view and in a comparison of two estates they are not there.
+ * A reference edge that ends at a principal is left out, as is an access edge that ends at a module call or at glue.
  */
 
 /** Plain code-unit order: the same on every machine, unlike a locale's. */
@@ -24,10 +29,13 @@ export function compareText(a: string, b: string): number {
 
 export type NormalNode = {
   key: string;
-  kind: "resource" | "module";
+  kind: "resource" | "module" | "principal";
   type?: string;
   id?: string;
+  /** A principal's may be empty: it is none of the estate's accounts. */
   account: string;
+  /** What kind of principal, on a principal. */
+  principal?: PrincipalKind;
   region?: string;
   /** The environment of the node's root, when the graph names one. */
   environment?: string;
@@ -47,6 +55,9 @@ export type NormalNode = {
   container?: string;
 };
 
+/** A line between two nodes: a reference (`kind` absent) or access, which says why it is and how sure. */
+export type NormalEdge = { from: string; to: string; kind?: EdgeKind; basis?: AccessBasis; confidence?: AccessConfidence };
+
 export type NormalGraph = {
   idsHashed: boolean;
   /** Whether the node addresses and roots are kept as they are: a hashed one cannot be compared with another graph's, whose key may differ. */
@@ -54,7 +65,7 @@ export type NormalGraph = {
   /** Everything drawn, resources and module calls, by key in key order. */
   nodes: Map<string, NormalNode>;
   /** The references between them, glue folded away, by key in key order. */
-  edges: Map<string, { from: string; to: string; kind?: EdgeKind }>;
+  edges: Map<string, NormalEdge>;
   /** The glue resources, in key order: not drawn, but findings on them count for their container. */
   hidden: NormalNode[];
 };
@@ -70,7 +81,15 @@ export type NormalizeOptions = {
    * view asks for all of them, and the Network view for `applied`, so that a network security group is placed with the subnets it is applied to.
    */
   bridge?: readonly EdgeKind[];
+  /** Read the principals and the access edges of the document too. Default: leave them out. */
+  access?: boolean;
 };
+
+const ACCESS_KIND: Readonly<Record<string, AccessEdgeKind>> = { can_assume: "can-assume", can_read: "can-read", can_write: "can-write" };
+/** Most sure first. */
+const CONFIDENCE_RANK: Readonly<Record<AccessConfidence, number>> = { observed: 0, computed: 1, inferred: 2 };
+
+const principalKey = (n: { account?: string | undefined; principal?: string | undefined; id?: string | undefined }) => `p|${n.account ?? ""}|${n.principal}|${n.id ?? ""}`;
 
 export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | false, options: NormalizeOptions = {}): NormalGraph {
   const isGlue = glueMatcher(glue);
@@ -105,6 +124,10 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
 
   // Then resources, numbered when the document lists one twice.
   const resourceIndexes = doc.nodes.flatMap((n, i) => (n.kind === "resource" ? [i] : []));
+  // A principal the document lists twice is the same principal.
+  doc.nodes.forEach((n, i) => {
+    if (n.kind === "principal") keyOfIndex.set(i, principalKey(n));
+  });
   const byBase = new Map<string, number[]>();
   for (const i of resourceIndexes) {
     const base = resourceBase[i] ?? "";
@@ -129,12 +152,18 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
   doc.nodes.forEach((n, i) => {
     const key = keyOfIndex.get(i);
     if (key === undefined) return;
+    if (n.kind === "principal") {
+      if (options.access && n.principal !== undefined) {
+        all.set(key, { key, kind: "principal", account: n.account ?? "", principal: n.principal, ...(n.id !== undefined && { id: n.id }) });
+      }
+      return;
+    }
     const container = n.parent === undefined ? undefined : keyOfIndex.get(n.parent);
     const address = placeAddressOf(n);
     all.set(key, {
       key,
       kind: n.kind,
-      account: n.account,
+      account: n.account ?? "",
       ...(n.type !== undefined && { type: n.type }),
       ...(n.id !== undefined && { id: n.id }),
       ...(n.region !== undefined && { region: n.region }),
@@ -157,15 +186,29 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
   }));
 
   const successors = new Map<string, Set<string>>();
+  /** The access lines, one per pair and kind: the best-learned, then the first by its basis, whatever order the document lists them in. */
+  const access = new Map<string, NormalEdge>();
   for (const edge of doc.edges) {
     const from = keyOfIndex.get(edge.from);
     const to = keyOfIndex.get(edge.to);
     if (from === undefined || to === undefined || from === to) continue;
+    const kind = edge.kind === undefined ? undefined : ACCESS_KIND[edge.kind];
+    if (kind !== undefined) {
+      if (!options.access || edge.basis === undefined || edge.confidence === undefined) continue;
+      const [a, b] = [all.get(from), all.get(to)];
+      if (a === undefined || b === undefined || a.kind === "module" || b.kind === "module" || hiddenKeys.has(from) || hiddenKeys.has(to)) continue;
+      const key = `${from} -> ${to} ${kind}`;
+      const held = access.get(key);
+      const sureness = held?.confidence === undefined ? 0 : CONFIDENCE_RANK[edge.confidence] - CONFIDENCE_RANK[held.confidence];
+      if (held === undefined || (sureness || compareText(edge.basis, held.basis ?? "")) < 0) access.set(key, { from, to, kind, basis: edge.basis, confidence: edge.confidence });
+      continue;
+    }
+    if (doc.nodes[edge.from]?.kind === "principal" || doc.nodes[edge.to]?.kind === "principal") continue;
     successors.set(from, (successors.get(from) ?? new Set()).add(to));
   }
 
   // A line from a drawn node to a drawn node, directly or through glue alone.
-  const edges = new Map<string, { from: string; to: string; kind?: EdgeKind }>();
+  const edges = new Map<string, NormalEdge>();
   for (const from of keys) {
     if (hiddenKeys.has(from)) continue;
     const seen = new Set<string>([from]);
@@ -202,6 +245,8 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
       }
     }
   }
+
+  for (const [key, edge] of access) edges.set(key, edge);
 
   const nodes = new Map<string, NormalNode>();
   const hidden: NormalNode[] = [];

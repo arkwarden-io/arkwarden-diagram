@@ -1,9 +1,10 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { EDGE_LABELS } from "./edge-kinds.ts";
+import { edgeWords } from "./edge-kinds.ts";
 import { kindOf } from "./layout-view.ts";
-import type { EdgeStatus, GraphStatus, GraphView, ViewGroup, ViewNode } from "./view.ts";
+import { ACCESS_STYLE } from "./svg.ts";
+import { type EdgeStatus, type GraphStatus, type GraphView, isAccessKind, type ViewEdge, type ViewGroup, type ViewNode } from "./view.ts";
 
 /**
  * A {@link GraphView} as a Mermaid flowchart, for places that draw Mermaid themselves,
@@ -38,6 +39,17 @@ const LINK: Record<EdgeStatus, { arrow: string; style?: string }> = {
   removed: { arrow: "-.->", style: "stroke:#b91c1c,stroke-width:2px" },
   changed: { arrow: "==>", style: "stroke:#b45309,stroke-width:2px" },
 };
+
+/**
+ * The arrow of a line and its style. A reference, and an access line that changed, are drawn by status. An access line that did not change
+ * has the colour of its kind, and an inferred one is dotted (its words say `inferred` too).
+ */
+function linkOf(edge: ViewEdge): { arrow: string; style?: string } {
+  const link = LINK[edge.status];
+  if (!isAccessKind(edge.kind) || edge.status !== "unchanged") return link;
+  const { stroke, width } = ACCESS_STYLE[edge.kind];
+  return { arrow: edge.confidence === "inferred" ? "-.->" : "-->", style: `stroke:${stroke},stroke-width:${width}px` };
+}
 
 function nodeLine(node: ViewNode, indent: string): string {
   const mark = MARK[node.status] ?? "";
@@ -78,8 +90,8 @@ export function renderGraphMermaid(view: GraphView): string {
 
   const linkStyles: string[] = [];
   view.edges.forEach((edge, i) => {
-    const link = LINK[edge.status];
-    const words = [EDGE_LABELS[edge.kind], edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
+    const link = linkOf(edge);
+    const words = [edgeWords(edge.kind, edge.confidence), edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
     lines.push(`  ${edge.from} ${link.arrow}${words === "" ? "" : `|"${text(words)}"|`} ${edge.to}`);
     if (link.style) linkStyles.push(`  linkStyle ${i} ${link.style}`);
   });

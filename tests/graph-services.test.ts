@@ -26,7 +26,7 @@ import {
 type Catalogue = { commit: string; aws: string[]; google: string[]; azurerm: string[]; azapi: string[] };
 const catalogue = JSON.parse(readFileSync(new URL("./fixtures/graph/catalogue-types.json", import.meta.url), "utf8")) as Catalogue;
 
-const ID = /^(aws|azure|gcp)\.[a-z0-9]+$|^terraform\.(module|group)$/;
+const ID = /^(aws|azure|gcp)\.[a-z0-9]+$|^terraform\.(module|group)$|^graph\.principal$/;
 const CLOUD_OF = { aws: "aws", google: "gcp", azurerm: "azure", azapi: "azure" } as const;
 
 describe("the service table", () => {

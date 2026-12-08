@@ -484,6 +484,20 @@
               "router"
             ]
           },
+          "principal": {
+            "description": "The `security` view: this node is a principal (`kind` starts with `principal`, `category` is `identity`), and of what kind: a whole account, a role, a user, a group, a service account, a domain, anyone (`public`) or another.",
+            "type": "string",
+            "enum": [
+              "account",
+              "role",
+              "user",
+              "group",
+              "service_account",
+              "domain",
+              "public",
+              "other"
+            ]
+          },
           "relation": {
             "description": "The `security` view: `subject` is an identity or security resource, `adjacent` one that refers to one or is referred to by one (a viewer may draw it fainter).",
             "type": "string",
@@ -750,12 +764,62 @@
               "member",
               "grant",
               "allow",
-              "applied"
+              "applied",
+              "can-assume",
+              "can-read",
+              "can-write"
             ],
-            "description": "What the reference means where the picture knows (`runs-as`, `encrypted-by`, `policy`, ...); `reference` otherwise, and for a line that stands for references of different kinds."
+            "description": "What the reference means where the picture knows (`runs-as`, `encrypted-by`, `policy`, ...); `reference` otherwise, and for a line that stands for references of different kinds. `can-assume`, `can-read` and `can-write` are access a document says, in the `security` view only."
+          },
+          "basis": {
+            "description": "An access line: the code of the policy, binding or assignment behind it; absent when the line stands for several with different codes.",
+            "type": "string",
+            "enum": [
+              "trust_policy",
+              "trust_policy_cross_account",
+              "trust_policy_account",
+              "trust_policy_condition",
+              "trust_policy_deny",
+              "trust_policy_wildcard",
+              "iam_lens",
+              "iam_lens_condition",
+              "iam_lens_public",
+              "iam_lens_public_condition",
+              "iam_lens_cross_account",
+              "iam_lens_unknown_account",
+              "iam_lens_account",
+              "iam_lens_partial",
+              "gcp_iam_binding",
+              "gcp_iam_binding_inherited",
+              "gcp_iam_token",
+              "gcp_iam_token_inherited",
+              "gcp_iam_act_as",
+              "gcp_iam_act_as_inherited",
+              "gcp_iam_condition",
+              "gcp_iam_public",
+              "gcp_iam_group",
+              "gcp_iam_deny",
+              "azure_rbac_assignment",
+              "azure_rbac_inherited",
+              "azure_rbac_assign_identity",
+              "azure_rbac_assign_identity_inherited",
+              "azure_rbac_condition",
+              "azure_rbac_group",
+              "azure_rbac_deny",
+              "azure_rbac_wildcard"
+            ]
+          },
+          "confidence": {
+            "description": "An access line: how it was learned. `inferred` is drawn dashed. A line that stands for several is as sure as the least sure of them.",
+            "type": "string",
+            "enum": [
+              "observed",
+              "computed",
+              "inferred"
+            ]
           },
           "label": {
-            "description": "The words the SVG writes on a line whose kind has some.",
+            "description": "The words the SVG writes on a line whose kind has some (`inferred` after those of an inferred access line).",
             "type": "string"
           },
           "status": {

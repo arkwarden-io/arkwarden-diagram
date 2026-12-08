@@ -4,11 +4,12 @@
 import { CATEGORY_META } from "../model.ts";
 import { SEVERITIES, type Severity } from "./findings.ts";
 import { CATEGORY_GLYPHS } from "./glyphs.ts";
+import { edgeWords } from "./edge-kinds.ts";
 import { HEADER, type Point } from "./layout.ts";
 import { type LayoutGroup, type LayoutNode, type LayoutViewOptions, layoutGraphView } from "./layout-view.ts";
 import { GRAPH_CATEGORIES } from "./services.ts";
 import { CARD_KIND_CHARS, CARD_LABEL_CHARS, cleanText, clipMiddle } from "./text.ts";
-import type { EdgeStatus, GraphCategory, GraphStatus, GraphView, ViewGroup, ViewNode } from "./view.ts";
+import { ACCESS_EDGE_KINDS, type AccessConfidence, type AccessEdgeKind, type EdgeKind, type EdgeStatus, type GraphCategory, type GraphStatus, type GraphView, isAccessKind, type ViewGroup, type ViewNode } from "./view.ts";
 
 /**
  * A {@link GraphView} as a standalone SVG: no script, no external font or image, and the
@@ -59,12 +60,46 @@ export const GROUP_STYLE: Record<ViewGroup["kind"], readonly [string, string, st
   outside: ["#c8c8c8", "#f3f3f3", "2 3"],
 };
 
-export const EDGE_STYLE: Record<EdgeStatus, { stroke: string; width: number; dash?: string }> = {
+const EDGE_STYLE: Record<EdgeStatus, { stroke: string; width: number; dash?: string }> = {
   unchanged: { stroke: "#a8a090", width: 1.5 },
   added: { stroke: "#15803d", width: 2 },
   removed: { stroke: "#b91c1c", width: 2, dash: "5 4" },
   changed: { stroke: "#b45309", width: 2 },
 };
+
+/**
+ * What an access line (`can-assume`, `can-read`, `can-write`) is drawn with while nothing changed in it: a colour of its own that holds
+ * against the paper (4.5 to 1 or more), and a wider line for a write. The words on the line say the same, so colour is never all there is.
+ */
+export const ACCESS_STYLE: Record<AccessEdgeKind, { stroke: string; width: number }> = {
+  "can-assume": { stroke: "#6d28d9", width: 2 },
+  "can-read": { stroke: "#0e7490", width: 2 },
+  "can-write": { stroke: "#c2410c", width: 2.5 },
+};
+
+/** The dashes of an access line that was only inferred. */
+const INFERRED_DASH = "6 4";
+
+/**
+ * How a line is drawn: by its status for a reference (and for an access line that was added, removed or changed, so that a
+ * comparison still reads), by its kind for an access line that did not change. An inferred access line is dashed.
+ */
+export function edgeLine(edge: { kind: EdgeKind; status: EdgeStatus; confidence?: AccessConfidence | undefined }): { stroke: string; width: number; dash?: string } {
+  const status = EDGE_STYLE[edge.status];
+  if (!isAccessKind(edge.kind)) return status;
+  const kind = ACCESS_STYLE[edge.kind];
+  const inferred = edge.confidence === "inferred";
+  return {
+    stroke: edge.status === "unchanged" ? kind.stroke : status.stroke,
+    width: Math.max(kind.width, status.width),
+    ...(status.dash !== undefined ? { dash: status.dash } : inferred ? { dash: INFERRED_DASH } : {}),
+  };
+}
+
+/** The id of the arrow head a line ends in: one per status, and one per kind of access line that did not change. */
+function markerId(edge: { kind: EdgeKind; status: EdgeStatus }): string {
+  return isAccessKind(edge.kind) && edge.status === "unchanged" ? `tg-arrow-${edge.kind}` : `tg-arrow-${edge.status}`;
+}
 
 /** Text for XML: control characters dropped (they are not legal there), markup escaped. */
 function esc(text: string): string {
@@ -173,6 +208,11 @@ function legend(view: GraphView, y: number): string {
     for (const category of GRAPH_CATEGORIES) if (present.has(category)) items.push({ colour: CATEGORY_COLOUR[category], text: category });
   }
   for (const s of SEVERITIES) if (view.findings?.bySeverity[s]) items.push({ colour: SEVERITY_COLOUR[s], text: s });
+  for (const kind of ACCESS_EDGE_KINDS) {
+    const words = edgeWords(kind);
+    if (words !== undefined && view.edges.some((e) => e.kind === kind)) items.push({ colour: ACCESS_STYLE[kind].stroke, text: words });
+  }
+  if (view.edges.some((e) => e.confidence === "inferred")) items.push({ colour: MUTED, text: "dashed: inferred" });
   let x = 24;
   return items
     .map((item) => {
@@ -225,14 +265,15 @@ export function renderGraphSvg(view: GraphView, options: LayoutViewOptions = {})
     for (const edge of layout.edges) {
       const d = curve(edge.points);
       if (d === "") continue;
-      const s = EDGE_STYLE[edge.status];
-      parts.push(`<path d="${d}" fill="none" stroke="${s.stroke}" stroke-width="${s.width}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""} marker-end="url(#tg-arrow-${edge.status})"/>`);
+      const s = edgeLine(edge);
+      parts.push(`<path d="${d}" fill="none" stroke="${s.stroke}" stroke-width="${s.width}"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""} marker-end="url(#${markerId(edge)})"/>`);
     }
     for (const node of layout.nodes) parts.push(nodeSvg(node, layout.view === "security"));
     for (const edge of layout.edges) {
       const label = [edge.label, edge.count > 1 ? `×${edge.count}` : undefined].filter((part) => part !== undefined).join(" ");
       const at = label === "" ? undefined : middle(edge.points);
-      if (at !== undefined) parts.push(countSvg(label, edge.count > 1 ? `${edge.count} references` : (edge.label ?? ""), at, EDGE_STYLE[edge.status].stroke));
+      const title = edge.count > 1 ? `${edge.count} references` : [edge.label, edge.basis].filter((part) => part !== undefined).join(", ");
+      if (at !== undefined) parts.push(countSvg(label, title, at, edgeLine(edge).stroke));
     }
   } else {
     parts.push(`<text x="24" y="${top + 36}" font-family="${FONT}" font-size="12" fill="${MUTED}">${message}</text>`);
@@ -243,9 +284,11 @@ export function renderGraphSvg(view: GraphView, options: LayoutViewOptions = {})
   if (keyItems) parts.push(legend(view, footTop + foot.length * 16 + 20));
 
   const description = `${view.nodes.length} resource${view.nodes.length === 1 ? "" : "s"} in ${view.groups.length} group${view.groups.length === 1 ? "" : "s"}, ${view.edges.length} reference${view.edges.length === 1 ? "" : "s"}.`;
-  const markers = (Object.keys(EDGE_STYLE) as EdgeStatus[])
-    .map((status) => `<marker id="tg-arrow-${status}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${EDGE_STYLE[status].stroke}"/></marker>`)
-    .join("");
+  const arrow = (id: string, fill: string) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${fill}"/></marker>`;
+  const markers = [
+    ...(Object.keys(EDGE_STYLE) as EdgeStatus[]).map((status) => arrow(`tg-arrow-${status}`, EDGE_STYLE[status].stroke)),
+    ...ACCESS_EDGE_KINDS.filter((kind) => view.edges.some((e) => e.kind === kind && e.status === "unchanged")).map((kind) => arrow(`tg-arrow-${kind}`, ACCESS_STYLE[kind].stroke)),
+  ].join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="tg-title tg-desc">
 <title id="tg-title">${esc(view.title ?? "Infrastructure graph")}</title>

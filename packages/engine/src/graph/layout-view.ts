@@ -3,12 +3,12 @@
 
 import { z } from "zod";
 
-import { EDGE_LABELS } from "./edge-kinds.ts";
+import { edgeWords } from "./edge-kinds.ts";
 import { SEVERITIES } from "./findings.ts";
 import { checkIcon, type IconResolver } from "./icons.ts";
 import { layoutGraph, type LayoutOptions, type Point } from "./layout.ts";
 import { projectGraph, type ProjectOptions } from "./project.ts";
-import type { GraphDocument } from "./schema.ts";
+import { ACCESS_BASES, ACCESS_CONFIDENCES, type GraphDocument, PRINCIPAL_KINDS } from "./schema.ts";
 import { GRAPH_CATEGORIES } from "./services.ts";
 import { cleanText, clip, footerLines, headerLines } from "./text.ts";
 import { EDGE_KINDS, GATEWAY_KINDS, GRAPH_LEVELS, GRAPH_VIEWS, type GraphView, UNPLACED_MODES } from "./view.ts";
@@ -133,6 +133,7 @@ export const graphLayoutSchema = z.object({
         .optional()
         .describe("Where the icon the caller's resolver chose for this node is: a URL, a data URI or path (`href`), or the id of an SVG symbol in the page (`symbol`). Absent: draw the glyph of the `category`."),
       gateway: z.enum(GATEWAY_KINDS).optional().describe("The `network` view: this node is a gateway at the edge of a network, and of what kind."),
+      principal: z.enum(PRINCIPAL_KINDS).optional().describe("The `security` view: this node is a principal (`kind` starts with `principal`, `category` is `identity`), and of what kind: a whole account, a role, a user, a group, a service account, a domain, anyone (`public`) or another."),
       relation: z
         .enum(["subject", "adjacent"])
         .optional()
@@ -164,8 +165,10 @@ export const graphLayoutSchema = z.object({
       id: z.string(),
       source: z.string().describe("The id of the node that refers to the other."),
       target: z.string(),
-      kind: z.enum(EDGE_KINDS).describe("What the reference means where the picture knows (`runs-as`, `encrypted-by`, `policy`, ...); `reference` otherwise, and for a line that stands for references of different kinds."),
-      label: z.string().optional().describe("The words the SVG writes on a line whose kind has some."),
+      kind: z.enum(EDGE_KINDS).describe("What the reference means where the picture knows (`runs-as`, `encrypted-by`, `policy`, ...); `reference` otherwise, and for a line that stands for references of different kinds. `can-assume`, `can-read` and `can-write` are access a document says, in the `security` view only."),
+      basis: z.enum(ACCESS_BASES).optional().describe("An access line: the code of the policy, binding or assignment behind it; absent when the line stands for several with different codes."),
+      confidence: z.enum(ACCESS_CONFIDENCES).optional().describe("An access line: how it was learned. `inferred` is drawn dashed. A line that stands for several is as sure as the least sure of them."),
+      label: z.string().optional().describe("The words the SVG writes on a line whose kind has some (`inferred` after those of an inferred access line)."),
       status: z.enum(["unchanged", "added", "removed", "changed"]).describe("`changed`: it stands for several references that did not all change the same way."),
       count: z.number().int().min(1).describe("How many references of the detailed picture it stands for: 1 at the `detailed` level."),
       points: z.array(z.object({ x: z.number(), y: z.number() })).describe("The route the SVG draws, from the source to the target; empty when none was found."),
@@ -214,7 +217,7 @@ export type LayoutViewOptions = LayoutOptions & {
 /** What a card says on its first line: the resource type, or for a card that stands for several resources what they are. */
 export function kindOf(node: GraphView["nodes"][number]): string {
   const a = node.aggregate;
-  if (a === undefined) return text(node.type);
+  if (a === undefined) return text(node.principal === undefined ? node.type : `${node.type} · ${node.principal}`);
   if (a.level === "overview") {
     const count = `${a.count} resource${a.count === 1 ? "" : "s"}`;
     return node.type === "resources" ? count : text(`${node.type} · ${count}`);
@@ -274,6 +277,7 @@ export function layoutGraphView(view: GraphView, options: LayoutViewOptions = {}
       category: node.category,
       ...(icon !== undefined && { icon }),
       ...(node.gateway !== undefined && { gateway: node.gateway }),
+      ...(node.principal !== undefined && { principal: node.principal }),
       ...(node.relation !== undefined && { relation: node.relation }),
       ...(aggregate !== undefined && {
         aggregate: { ...aggregate, types: aggregate.types.map((t) => ({ type: text(t.type), count: t.count })) },
@@ -296,7 +300,9 @@ export function layoutGraphView(view: GraphView, options: LayoutViewOptions = {}
     source: edge.from,
     target: edge.to,
     kind: edge.kind,
-    ...(EDGE_LABELS[edge.kind] !== undefined && { label: EDGE_LABELS[edge.kind] as string }),
+    ...(edge.basis !== undefined && { basis: edge.basis }),
+    ...(edge.confidence !== undefined && { confidence: edge.confidence }),
+    ...(edgeWords(edge.kind, edge.confidence) !== undefined && { label: edgeWords(edge.kind, edge.confidence) as string }),
     status: edge.status,
     count: edge.count,
     points: (layout?.edges[i] ?? []).map((p: Point) => ({ x: p.x, y: p.y })),
