@@ -196,11 +196,15 @@ const PRINCIPAL_ROLE: Readonly<Record<PrincipalKind, string>> = {
   other: "Another principal",
 };
 
+/** The table's own entry for `key`, never one a plain object inherits from Object.prototype (`constructor`, `toString`). */
+const ownText = (table: Readonly<Record<string, string>>, key: string): string | undefined => (Object.hasOwn(table, key) ? table[key] : undefined);
+
 /** What a node is for, in a few plain words; always some, so a card is never one line shorter than its neighbour. */
 export function roleOf(node: { service: string; category: GraphCategory; type?: string | undefined; gateway?: GatewayKind | undefined; principal?: PrincipalKind | undefined }): string {
   if (node.principal !== undefined) return PRINCIPAL_ROLE[node.principal];
-  const byType = node.type === undefined ? undefined : TYPE_ROLE[node.type];
+  // A type and a service are document text: an own-property read, so that `constructor` or `__proto__` is no role.
+  const byType = node.type === undefined ? undefined : ownText(TYPE_ROLE, node.type);
   if (byType !== undefined) return byType;
   if (node.gateway !== undefined) return GATEWAY_ROLE[node.gateway];
-  return SERVICE_ROLE[node.service] ?? CATEGORY_ROLE[node.category];
+  return ownText(SERVICE_ROLE, node.service) ?? CATEGORY_ROLE[node.category];
 }

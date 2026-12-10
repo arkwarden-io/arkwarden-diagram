@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { DEFAULT_GLUE, type GlueRule } from "./glue.ts";
-import { compareText, type NormalGraph, type NormalNode, normalizeGraph } from "./normalize.ts";
+import { addressKeysFor, compareText, type NormalGraph, type NormalNode, normalizeGraph } from "./normalize.ts";
 import type { GraphDocument } from "./schema.ts";
 
 /** A node as the diff names it: the key is stable across documents of the same estate. */
@@ -13,7 +13,7 @@ export type GraphDiff = {
   nodes: {
     added: GraphNodeRef[];
     removed: GraphNodeRef[];
-    /** Same node in both, with a different region, module version, module call, environment or root. */
+    /** Same node in both, with a different module version, module call, environment or root. (A region is part of a resource's identity: a resource in another region is a removal and an addition.) */
     changed: { before: GraphNodeRef; after: GraphNodeRef }[];
   };
   edges: { added: GraphEdgeRef[]; removed: GraphEdgeRef[] };
@@ -64,5 +64,6 @@ export function diffGraphs(
   options: { glue?: Readonly<GlueRule> | false } = {},
 ): GraphDiff {
   const glue = options.glue === undefined ? DEFAULT_GLUE : options.glue;
-  return diffNormal(normalizeGraph(base, glue), normalizeGraph(head, glue));
+  const addressKeys = addressKeysFor(head, base);
+  return diffNormal(normalizeGraph(base, glue, { addressKeys }), normalizeGraph(head, glue, { addressKeys }));
 }

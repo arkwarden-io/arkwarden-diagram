@@ -11,6 +11,7 @@ import {
   type EdgeStatus,
   type FocusOptions,
   GRAPH_LEVELS,
+  type AccessEdgeKind,
   type GraphCategory,
   isAccessKind,
   type GraphLevel,
@@ -54,6 +55,9 @@ function combineEdgeStatus(statuses: readonly EdgeStatus[]): EdgeStatus {
 
 /** Least sure first: what several lines learned in different ways are as sure as. */
 const LEAST_SURE: readonly AccessConfidence[] = ["inferred", "computed", "observed"];
+
+/** The widest access first: what a line that stands for several kinds of access says, so that a write is never shown as a read, nor a read as a plain reference. */
+const WIDEST_ACCESS: readonly AccessEdgeKind[] = ["can-write", "can-read", "can-assume"];
 
 /** The one value all of them have, or undefined when they differ. */
 function shared(values: readonly (string | undefined)[]): string | undefined {
@@ -130,9 +134,12 @@ function fold(view: GraphView, level: "overview" | "services", plans: readonly (
   const edges: ViewEdge[] = [...lines.values()]
     .sort((a, b) => (place.get(a.from) ?? 0) - (place.get(b.from) ?? 0) || (place.get(a.to) ?? 0) - (place.get(b.to) ?? 0))
     .map((line): ViewEdge => {
-      const kind = shared(line.kinds) as EdgeKind | undefined ?? "reference";
-      // An access line that stands for several keeps the code they share, and is as sure as the least sure of them.
-      const basis = isAccessKind(kind) ? (shared(line.bases) as AccessBasis | undefined) : undefined;
+      // Lines of one kind stay that kind. Lines of mixed kinds keep the widest access among them (a write over a read over an
+      // assume), never a plain reference, so the line cannot say less than the widest grant it stands for.
+      const sharedKind = shared(line.kinds) as EdgeKind | undefined;
+      const kind: EdgeKind = sharedKind ?? WIDEST_ACCESS.find((k) => line.kinds.includes(k)) ?? "reference";
+      // An access line that stands for several keeps the code they share (among the lines of its kind), and is as sure as the least sure of them.
+      const basis = isAccessKind(kind) ? (shared(line.bases.filter((_, i) => line.kinds[i] === kind)) as AccessBasis | undefined) : undefined;
       const confidence = isAccessKind(kind) ? LEAST_SURE.find((c) => line.confidences.includes(c)) : undefined;
       return {
         from: line.from,
@@ -155,7 +162,9 @@ function byService(view: GraphView, only: (node: ViewNode) => boolean = () => tr
   const parts = new Map<string, ViewNode[]>();
   for (const node of view.nodes) {
     const key = only(node) ? `${node.group}${SEPARATOR}${node.service}` : `${SEPARATOR}${node.id}`;
-    parts.set(key, [...(parts.get(key) ?? []), node]);
+    const part = parts.get(key);
+    if (part === undefined) parts.set(key, [node]);
+    else part.push(node);
   }
   const plans = [...parts.values()].map((members): Plan & { keep: true } => ({
     members,
@@ -307,8 +316,12 @@ export function focusView(view: GraphView, focus: FocusOptions): GraphView {
 
   const near = new Map<string, string[]>();
   for (const edge of view.edges) {
-    near.set(edge.from, [...(near.get(edge.from) ?? []), edge.to]);
-    near.set(edge.to, [...(near.get(edge.to) ?? []), edge.from]);
+    const out = near.get(edge.from);
+    if (out === undefined) near.set(edge.from, [edge.to]);
+    else out.push(edge.to);
+    const back = near.get(edge.to);
+    if (back === undefined) near.set(edge.to, [edge.from]);
+    else back.push(edge.from);
   }
   const reached = new Set([start.id]);
   let ring = [start.id];

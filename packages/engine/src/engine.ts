@@ -69,9 +69,12 @@ function normalize(input: string | ComponentRequest): ComponentRequest {
   return typeof input === "string" ? { kind: input } : input;
 }
 
-/** A node id that is free in `taken`: `postgres`, then `postgres-2`, `postgres-3`. */
+/**
+ * A node id that is free in `taken`: `postgres`, then `postgres-2`, `postgres-3`. A builder that makes many ids passes one
+ * Set it adds each id to, which is read as it is; any other iterable is copied into a Set first, a cost per call.
+ */
 export function uniqueNodeId(kind: string, taken: Iterable<string>): string {
-  const used = new Set(taken);
+  const used: ReadonlySet<string> = taken instanceof Set ? taken : new Set(taken);
   if (!used.has(kind)) return kind;
   let n = 2;
   while (used.has(`${kind}-${n}`)) n++;

@@ -11,16 +11,24 @@ import type { AccessEdgeKind, EdgeKind } from "./view.ts";
  * whatever order the document lists them in, so that the same estate gives the same
  * picture from any input order, and two documents can be compared node by node.
  *
- * A resource is its account, type and ID. A module call has no name in the document
- * (only its registry source and version), so it is its account, its source and a number
- * among the calls of that source in that account, counted in the order of what they
- * contain. A node the document lists twice gets a number after its key.
+ * A resource is its account, type, ID and region. A module call is its account, its registry source and, when the graph keeps
+ * its addresses as they are, its address (`module.<name>`); without one it has no name in the document (only its source and
+ * version), so it is its account, its source and a number among the calls of that source in that account, counted in the
+ * order of what they contain. A node the document lists twice (two roots, or two calls at one address) gets a number after its
+ * key, the last resort: a name the document gives is used before any position in a sort.
  *
  * A principal (who can reach what, written by a producer that knows) is its account, its kind and its ID, and a principal the
  * document lists twice is one node. Principals and the access edges (`can_assume`, `can_read`, `can_write`) are read only when
  * asked for (`access`): the Security view asks, and in every other view and in a comparison of two estates they are not there.
  * A reference edge that ends at a principal is left out, as is an access edge that ends at a module call or at glue.
  */
+
+/** Append `value` to the list at `key`, starting one: a push, where spreading the old list into a new one per key is quadratic. */
+export function bucket<K, V>(map: Map<K, V[]>, key: K, value: V): void {
+  const list = map.get(key);
+  if (list === undefined) map.set(key, [value]);
+  else list.push(value);
+}
 
 /** Plain code-unit order: the same on every machine, unlike a locale's. */
 export function compareText(a: string, b: string): number {
@@ -70,7 +78,9 @@ export type NormalGraph = {
   hidden: NormalNode[];
 };
 
-const resourceKey = (n: { account: string; type?: string | undefined; id?: string | undefined }) => `r|${n.account}|${n.type}|${n.id}`;
+/** The region is part of a resource's identity: the same ID in two regions is two resources, and dropping one must not shift the other's key. */
+const resourceKey = (n: { account: string; type?: string | undefined; id?: string | undefined; region?: string | undefined }) =>
+  `r|${n.account}|${n.type}|${n.id}${n.region === undefined ? "" : `|${n.region}`}`;
 
 const placeAddressOf = (n: GraphDocument["nodes"][number]) => (n.kind === "module" ? n.module_address : n.address);
 
@@ -83,7 +93,17 @@ export type NormalizeOptions = {
   bridge?: readonly EdgeKind[];
   /** Read the principals and the access edges of the document too. Default: leave them out. */
   access?: boolean;
+  /**
+   * Name a module call by its address, and tell two nodes of one key apart by theirs, when the graph keeps its addresses as they are.
+   * Default: yes. A comparison asks for it only when both graphs do, so that a graph with plain addresses and one with hashed ones
+   * (which have none to name by) still get the same key for the same node.
+   */
+  addressKeys?: boolean;
 };
+
+/** Whether two graphs, compared with each other, may name nodes by their addresses: when both keep them as they are. */
+export const addressKeysFor = (doc: GraphDocument, base: GraphDocument | undefined): boolean =>
+  doc.redaction.addresses === "plain" && (base === undefined || base.redaction.addresses === "plain");
 
 const ACCESS_KIND: Readonly<Record<string, AccessEdgeKind>> = { can_assume: "can-assume", can_read: "can-read", can_write: "can-write" };
 /** Most sure first. */
@@ -94,28 +114,51 @@ const principalKey = (n: { account?: string | undefined; principal?: string | un
 export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | false, options: NormalizeOptions = {}): NormalGraph {
   const isGlue = glueMatcher(glue);
 
-  // Module calls first, numbered by what they contain, so a resource can name its call.
+  const plain = doc.redaction.addresses === "plain";
+  const byAddress = plain && options.addressKeys !== false;
+
+  // Module calls first, so a resource can name its call. A call whose address the graph keeps is named by it; any other is
+  // numbered by what it contains.
   const moduleIndexes = doc.nodes.flatMap((n, i) => (n.kind === "module" ? [i] : []));
   const childrenOf = new Map<number, string[]>();
   const resourceBase: (string | undefined)[] = doc.nodes.map((n) => (n.kind === "resource" ? resourceKey(n) : undefined));
   doc.nodes.forEach((n, i) => {
     const base = resourceBase[i];
-    if (n.parent !== undefined && base !== undefined) childrenOf.set(n.parent, [...(childrenOf.get(n.parent) ?? []), base]);
+    if (n.parent !== undefined && base !== undefined) bucket(childrenOf, n.parent, base);
   });
-  const signature = (i: number) => (childrenOf.get(i) ?? []).sort(compareText).join("\n");
+  const signatures = new Map<number, string>();
+  const signature = (i: number) => {
+    let known = signatures.get(i);
+    if (known === undefined) {
+      known = (childrenOf.get(i) ?? []).sort(compareText).join("\n");
+      signatures.set(i, known);
+    }
+    return known;
+  };
   const moduleGroups = new Map<string, number[]>();
+  const named = new Set<string>();
   for (const i of moduleIndexes) {
     const n = doc.nodes[i];
     if (n === undefined) continue;
-    const group = `m|${n.account}|${n.source}`;
-    moduleGroups.set(group, [...(moduleGroups.get(group) ?? []), i]);
+    const call = byAddress && n.module_address !== undefined;
+    const group = call ? `m|${n.account}|${n.source}|${n.module_address}` : `m|${n.account}|${n.source}`;
+    if (call) named.add(group);
+    bucket(moduleGroups, group, i);
   }
   const keyOfIndex = new Map<number, string>();
   for (const [group, members] of moduleGroups) {
+    const only = members[0];
+    if (named.has(group) && members.length === 1 && only !== undefined) {
+      keyOfIndex.set(only, group);
+      continue;
+    }
+    const rootOf = (i: number) => (named.has(group) ? (doc.nodes[i]?.root ?? "") : "");
     members
       .sort(
         (a, b) =>
-          compareText(signature(a), signature(b)) || compareText(doc.nodes[a]?.version ?? "", doc.nodes[b]?.version ?? ""),
+          compareText(rootOf(a), rootOf(b)) ||
+          compareText(signature(a), signature(b)) ||
+          compareText(doc.nodes[a]?.version ?? "", doc.nodes[b]?.version ?? ""),
       )
       .forEach((index, ordinal) => {
         keyOfIndex.set(index, `${group}|#${ordinal}`);
@@ -129,25 +172,20 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
     if (n.kind === "principal") keyOfIndex.set(i, principalKey(n));
   });
   const byBase = new Map<string, number[]>();
-  for (const i of resourceIndexes) {
-    const base = resourceBase[i] ?? "";
-    byBase.set(base, [...(byBase.get(base) ?? []), i]);
-  }
+  for (const i of resourceIndexes) bucket(byBase, resourceBase[i] ?? "", i);
   for (const [base, members] of byBase) {
     const tie = (i: number) => {
       const n = doc.nodes[i];
       const container = n?.parent === undefined ? "" : (keyOfIndex.get(n.parent) ?? "");
-      return `${n?.region ?? ""}|${container}`;
+      return `${container}|${n?.root ?? ""}|${byAddress ? (n?.address ?? "") : ""}`;
     };
-    const rootOf = (i: number) => doc.nodes[i]?.root ?? "";
     members
-      .sort((a, b) => compareText(tie(a), tie(b)) || compareText(rootOf(a), rootOf(b)))
+      .sort((a, b) => compareText(tie(a), tie(b)))
       .forEach((index, ordinal) => {
         keyOfIndex.set(index, ordinal === 0 ? base : `${base}|#${ordinal}`);
       });
   }
 
-  const plain = doc.redaction.addresses === "plain";
   const all = new Map<string, NormalNode>();
   doc.nodes.forEach((n, i) => {
     const key = keyOfIndex.get(i);
@@ -204,7 +242,9 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
       continue;
     }
     if (doc.nodes[edge.from]?.kind === "principal" || doc.nodes[edge.to]?.kind === "principal") continue;
-    successors.set(from, (successors.get(from) ?? new Set()).add(to));
+    const out = successors.get(from);
+    if (out === undefined) successors.set(from, new Set([to]));
+    else out.add(to);
   }
 
   // A line from a drawn node to a drawn node, directly or through glue alone.
