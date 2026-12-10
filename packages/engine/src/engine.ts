@@ -244,7 +244,10 @@ export function assembleModel(
   };
 }
 
-/** Re-derive edges after a structural change (an add or delete on the canvas). */
+/**
+ * Re-derive edges after a structural change (an add or delete on the canvas).
+ * @public Hosts of the engine call it; this repo's `parse` no longer does.
+ */
 export function reconcileEdges(model: InfraModel): InfraModel {
   return {
     ...model,

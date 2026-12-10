@@ -67,15 +67,15 @@ resource "aws_iam_role_policy_attachment" "a" {
   it("shows IAM as read on another role and on any resource, never above what the policy grants", () => {
     const edges = (name: string) => read(attach(name)).edges.filter((e) => e.access && e.access !== "runs-as").map((e) => `${e.target}: ${e.access}${e.conditional ? " (conditional)" : ""}`);
     const lambda = edges("AWSLambda_ReadOnlyAccess");
-    assert.ok(lambda.includes("entra-id-2: read"), "the other role is read");
+    assert.ok(lambda.includes("entra-id-other: read"), "the other role is read");
     assert.ok(lambda.includes(`${ANY_RESOURCE_ID}: read`));
     assert.equal(lambda.some((e) => /admin|write|unscoped/.test(e)), false);
-    assert.ok(edges("AmazonDynamoDBReadOnlyAccess").includes("entra-id-2: read"));
+    assert.ok(edges("AmazonDynamoDBReadOnlyAccess").includes("entra-id-other: read"));
   });
 
   it("keeps a conditional PassRole grant beside the read, which stays unconditional", () => {
     const model = read(attach("AWSLambda_FullAccess"));
-    const edge = model.edges.find((e) => e.target === "entra-id-2");
+    const edge = model.edges.find((e) => e.target === "entra-id-other");
     assert.equal(edge?.access, "admin");
     assert.equal(edge?.conditional, true);
     assert.equal(edge?.unconditional, "read", "an unconditional read is not hidden behind the conditional admin");

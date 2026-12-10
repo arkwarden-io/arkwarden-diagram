@@ -195,15 +195,15 @@ resource "google_compute_global_address" "load_balancer" {
   depends_on = [google_project_service.enabled]
 }
 
-resource "google_service_account" "entra_id" {
-  account_id   = length("sa-${var.name_prefix}-entra-id") <= 30 ? "sa-${var.name_prefix}-entra-id" : "${trim(substr("sa-${var.name_prefix}-entra-id", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-entra-id"), 0, 6)}"
-  display_name = "Identity for entra-id"
+resource "google_service_account" "entra_id_api" {
+  account_id   = length("sa-${var.name_prefix}-entra-id-api") <= 30 ? "sa-${var.name_prefix}-entra-id-api" : "${trim(substr("sa-${var.name_prefix}-entra-id-api", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-entra-id-api"), 0, 6)}"
+  display_name = "Identity for entra-id-api"
   depends_on   = [google_project_service.enabled]
 }
 
-resource "google_service_account" "entra_id_2" {
-  account_id   = length("sa-${var.name_prefix}-entra-id-2") <= 30 ? "sa-${var.name_prefix}-entra-id-2" : "${trim(substr("sa-${var.name_prefix}-entra-id-2", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-entra-id-2"), 0, 6)}"
-  display_name = "Identity for entra-id-2"
+resource "google_service_account" "entra_id_worker" {
+  account_id   = length("sa-${var.name_prefix}-entra-id-worker") <= 30 ? "sa-${var.name_prefix}-entra-id-worker" : "${trim(substr("sa-${var.name_prefix}-entra-id-worker", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-entra-id-worker"), 0, 6)}"
+  display_name = "Identity for entra-id-worker"
   depends_on   = [google_project_service.enabled]
 }
 
@@ -238,7 +238,7 @@ resource "google_cloud_run_v2_service" "containers" {
 
       env {
         name  = "SERVICE_ACCOUNT"
-        value = google_service_account.entra_id.email
+        value = google_service_account.entra_id_api.email
       }
 
       env {
@@ -308,8 +308,8 @@ resource "google_cloudfunctions2_function" "functions" {
     ingress_settings      = "ALLOW_INTERNAL_AND_GCLB"
     service_account_email = google_service_account.functions.email
     environment_variables = {
-      STORAGE_BUCKET  = google_storage_bucket.object_storage_2.name
-      SERVICE_ACCOUNT = google_service_account.entra_id_2.email
+      STORAGE_BUCKET  = google_storage_bucket.object_storage_source.name
+      SERVICE_ACCOUNT = google_service_account.entra_id_worker.email
       PUBSUB_TOPIC    = google_pubsub_topic.queue.id
     }
   }
@@ -415,7 +415,7 @@ resource "google_container_cluster" "kubernetes" {
   enable_legacy_abac          = false
   deletion_protection         = false
   resource_labels             = local.labels
-  depends_on                  = [google_compute_network.vnet, google_service_account.entra_id_2, google_project_service.enabled]
+  depends_on                  = [google_compute_network.vnet, google_service_account.entra_id_worker, google_project_service.enabled]
 
   ip_allocation_policy {
   }
@@ -536,7 +536,7 @@ resource "google_compute_instance" "virtual_machine" {
     enable-oslogin         = "TRUE"
     serial-port-enable     = "false"
   }
-  depends_on = [google_compute_network.vnet, google_service_account.entra_id_2]
+  depends_on = [google_compute_network.vnet, google_service_account.entra_id_worker]
 
   boot_disk {
     initialize_params {
@@ -744,8 +744,8 @@ resource "google_redis_instance" "redis_cache" {
   depends_on              = [google_service_networking_connection.private_services, google_compute_network.vnet, google_project_service.enabled]
 }
 
-resource "google_storage_bucket" "object_storage" {
-  name                        = "${var.project_id}-data-${var.name_prefix}-object-storage"
+resource "google_storage_bucket" "object_storage_uploads" {
+  name                        = "${var.project_id}-data-${var.name_prefix}-object-storage-uploads"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -758,7 +758,7 @@ resource "google_storage_bucket" "object_storage" {
   }
 
   logging {
-    log_bucket        = google_storage_bucket.object_storage_logs.name
+    log_bucket        = google_storage_bucket.object_storage_uploads_logs.name
     log_object_prefix = "access/"
   }
 
@@ -767,8 +767,8 @@ resource "google_storage_bucket" "object_storage" {
   }
 }
 
-resource "google_storage_bucket" "object_storage_logs" {
-  name                        = "${var.project_id}-logs-${var.name_prefix}-object-storage"
+resource "google_storage_bucket" "object_storage_uploads_logs" {
+  name                        = "${var.project_id}-logs-${var.name_prefix}-object-storage-uploads"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -798,14 +798,14 @@ resource "google_storage_bucket" "object_storage_logs" {
   }
 }
 
-resource "google_storage_bucket_iam_member" "object_storage_logs_delivery" {
-  bucket = google_storage_bucket.object_storage_logs.name
+resource "google_storage_bucket_iam_member" "object_storage_uploads_logs_delivery" {
+  bucket = google_storage_bucket.object_storage_uploads_logs.name
   role   = "roles/storage.objectCreator"
   member = "group:cloud-storage-analytics@google.com"
 }
 
-resource "google_storage_bucket" "object_storage_2" {
-  name                        = "${var.project_id}-data-${var.name_prefix}-object-storage-2"
+resource "google_storage_bucket" "object_storage_source" {
+  name                        = "${var.project_id}-data-${var.name_prefix}-object-storage-source"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -818,7 +818,7 @@ resource "google_storage_bucket" "object_storage_2" {
   }
 
   logging {
-    log_bucket        = google_storage_bucket.object_storage_2_logs.name
+    log_bucket        = google_storage_bucket.object_storage_source_logs.name
     log_object_prefix = "access/"
   }
 
@@ -827,8 +827,8 @@ resource "google_storage_bucket" "object_storage_2" {
   }
 }
 
-resource "google_storage_bucket" "object_storage_2_logs" {
-  name                        = "${var.project_id}-logs-${var.name_prefix}-object-storage-2"
+resource "google_storage_bucket" "object_storage_source_logs" {
+  name                        = "${var.project_id}-logs-${var.name_prefix}-object-storage-source"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -858,8 +858,8 @@ resource "google_storage_bucket" "object_storage_2_logs" {
   }
 }
 
-resource "google_storage_bucket_iam_member" "object_storage_2_logs_delivery" {
-  bucket = google_storage_bucket.object_storage_2_logs.name
+resource "google_storage_bucket_iam_member" "object_storage_source_logs_delivery" {
+  bucket = google_storage_bucket.object_storage_source_logs.name
   role   = "roles/storage.objectCreator"
   member = "group:cloud-storage-analytics@google.com"
 }

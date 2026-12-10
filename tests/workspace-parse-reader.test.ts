@@ -1,0 +1,189 @@
+// Copyright 2026 Gabriel Ignat
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import type { InfraModel } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
+
+function parsed(source: string): { model: InfraModel; untranslated: string[] } {
+  const result = parseTerraform(source);
+  if (!result.ok) assert.fail(result.error);
+  return result;
+}
+
+const edgePairs = (model: InfraModel) => model.edges.map((e) => `${e.source}->${e.target}`).sort();
+
+describe("parseTerraform: what the wiring is", () => {
+  it("follows a reference through a local", () => {
+    const { model } = parsed(`
+locals {
+  queue_url = aws_sqs_queue.q.url
+  indirect  = local.queue_url
+}
+resource "aws_sqs_queue" "q" {
+  name = "q"
+}
+resource "aws_instance" "via_local" {
+  user_data = local.indirect
+}
+`);
+    assert.ok(edgePairs(model).includes("app-service->queue"), edgePairs(model).join());
+  });
+
+  it("does not loop on locals that read each other", () => {
+    const { model } = parsed(`
+locals {
+  a = local.b
+  b = local.a
+}
+resource "aws_sqs_queue" "q" {
+  name = "q"
+}
+resource "aws_instance" "i" {
+  user_data = local.a
+}
+`);
+    assert.deepEqual(edgePairs(model), ["internet->app-service"]);
+  });
+
+  it("draws a module it cannot read, with the wire to and from it", () => {
+    const { model } = parsed(`
+module "vpc" {
+  source = "./modules/vpc"
+  bucket = aws_s3_bucket.logs.id
+}
+resource "aws_s3_bucket" "logs" {
+  bucket = "logs"
+}
+resource "aws_instance" "web" {
+  subnet_id = module.vpc.subnet_id
+}
+`);
+    const external = model.nodes.find((n) => n.kind === "external");
+    assert.equal(external?.id, "external-vpc");
+    assert.ok(external?.flag);
+    assert.deepEqual(edgePairs(model), ["app-service->external-vpc", "external-vpc->object-storage", "internet->app-service"]);
+  });
+
+  it("passes the wiring through a resource it has no component for", () => {
+    const { model, untranslated } = parsed(`
+resource "aws_sqs_queue" "q" {
+  name = "q"
+}
+resource "aws_foo" "between" {
+  target = aws_sqs_queue.q.arn
+}
+resource "aws_instance" "web" {
+  user_data = aws_foo.between.id
+}
+`);
+    assert.ok(edgePairs(model).includes("app-service->queue"), edgePairs(model).join());
+    assert.deepEqual(untranslated, ["aws_foo.between"]);
+  });
+
+  it("draws no edge it did not read", () => {
+    const { model } = parsed(`
+resource "aws_s3_bucket" "a" {
+  bucket = "a"
+}
+resource "aws_sqs_queue" "q" {
+  name = "q"
+}
+`);
+    assert.deepEqual(model.edges, []);
+    assert.equal(model.topology, "manual");
+    assert.equal(model.nodes.some((n) => n.kind === "internet"), false);
+  });
+
+  it("puts the Internet at what faces it, not at the first component nothing points at", () => {
+    const { model } = parsed(`
+resource "aws_lb" "web" {
+  name = "web"
+}
+resource "aws_s3_bucket" "logs" {
+  bucket = "logs"
+}
+resource "aws_instance" "app" {
+  user_data = aws_lb.web.dns_name
+}
+`);
+    const internet = model.edges.filter((e) => e.source === "internet");
+    assert.deepEqual(internet.map((e) => e.target), ["load-balancer"]);
+    assert.equal(internet[0]?.origin, "derived");
+  });
+
+  it("gives a file with no front door no Internet edge", () => {
+    const { model } = parsed(`
+resource "aws_sqs_queue" "q" {
+  name = "q"
+}
+resource "aws_s3_bucket" "b" {
+  bucket = "b"
+  tags   = { queue = aws_sqs_queue.q.arn }
+}
+`);
+    assert.equal(model.edges.some((e) => e.source === "internet"), false);
+  });
+
+  it("draws a database whose engine it cannot read, flagged, instead of dropping it", () => {
+    const { model, untranslated } = parsed(`
+resource "aws_s3_bucket" "b" {
+  bucket = "b"
+}
+resource "aws_db_instance" "d" {
+  engine = var.engine
+}
+resource "aws_instance" "app" {
+  user_data = aws_db_instance.d.address
+}
+resource "aws_db_instance" "pg" {
+  engine = "postgres"
+}
+`);
+    const drawn = model.nodes.find((n) => n.label === "aws_db_instance d");
+    assert.equal(drawn?.kind, "external");
+    assert.ok(drawn?.flag?.reason.includes("aws_db_instance"));
+    assert.ok(model.nodes.some((n) => n.kind === "postgres"));
+    assert.ok(edgePairs(model).includes(`app-service->${drawn?.id}`), edgePairs(model).join());
+    assert.deepEqual(untranslated, ["aws_db_instance.d"]);
+  });
+});
+
+describe("parseTerraform: order does not matter", () => {
+  const bucket = (name: string) => `resource "aws_s3_bucket" "${name}" {\n  bucket = "${name}"\n}\n`;
+  const lb = (name: string) => `resource "aws_lb" "${name}" {\n  name = "${name}"\n}\n`;
+  const queue = 'resource "aws_sqs_queue" "q" {\n  name = "q"\n}\n';
+  // `web_internal_http` is named for `web` by its prefix, and wired to `web_internal` by its reference.
+  const listener = 'resource "aws_lb_listener" "web_internal_http" {\n  load_balancer_arn = aws_lb.web_internal.arn\n  forward_to        = aws_sqs_queue.q.arn\n}\n';
+
+  it("gives each of several components of a kind the same id in any order", () => {
+    const a = parsed(bucket("app") + bucket("app_logs") + queue);
+    const b = parsed(queue + bucket("app_logs") + bucket("app"));
+    const ids = (m: InfraModel) => m.nodes.map((n) => n.id).sort();
+    assert.deepEqual(ids(a.model), ids(b.model));
+    assert.deepEqual(ids(a.model), ["object-storage-app", "object-storage-app-logs", "queue"]);
+  });
+
+  it("attaches a secondary block to the component its reference names, not the first whose name prefixes it", () => {
+    for (const source of [lb("web") + lb("web_internal") + listener + queue, listener + queue + lb("web_internal") + lb("web")]) {
+      const pairs = edgePairs(parsed(source).model);
+      assert.ok(pairs.includes("load-balancer-web-internal->queue"), pairs.join());
+      assert.equal(pairs.includes("load-balancer-web->queue"), false, pairs.join());
+    }
+  });
+
+  it("keeps the kind as the id of a component that is alone", () => {
+    assert.deepEqual(parsed(bucket("whatever")).model.nodes.map((n) => n.id), ["object-storage"]);
+  });
+});
+
+describe("parseTerraform: the model fits the model", () => {
+  it("refuses a file with more components than a model holds, naming the limit", () => {
+    const source = Array.from({ length: 350 }, (_, i) => `resource "aws_s3_bucket" "b${i}" {\n  bucket = "b${i}"\n}\n`).join("");
+    const result = parseTerraform(source);
+    assert.equal(result.ok, false);
+    assert.match(result.ok ? "" : result.error, /350 components are more than the 300/);
+  });
+});

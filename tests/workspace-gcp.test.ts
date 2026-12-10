@@ -99,7 +99,7 @@ describe("reading a Google Cloud file", () => {
       "containers->queue",
       "containers->key-vault",
       "containers->vnet",
-      "functions->object-storage",
+      "functions->object-storage-source",
       "functions->queue",
       "kubernetes->vnet",
       "virtual-machine->vnet",
@@ -206,7 +206,7 @@ module "db" {
   database_version = "POSTGRES_16"
 }
 `);
-    assert.deepEqual(postgres.model.nodes.map((n) => n.kind), ["internet", "postgres"]);
+    assert.deepEqual(postgres.model.nodes.map((n) => n.kind), ["postgres"]);
     const module = read(`
 module "net" {
   source  = "terraform-google-modules/network/google"
@@ -214,7 +214,7 @@ module "net" {
 }
 `);
     assert.equal(module.cloud, "gcp");
-    assert.deepEqual(module.model.nodes.map((n) => n.kind), ["internet", "vnet"]);
+    assert.deepEqual(module.model.nodes.map((n) => n.kind), ["vnet"]);
   });
 
   it("reads and builds a kind from the same spec", () => {

@@ -104,7 +104,7 @@ resource "aws_iam_role_policy" "p" {
 }
 `);
     assert.deepEqual(selfOf(model), []);
-    assert.ok(model.edges.some((e) => e.source === "entra-id" && e.access === "admin"), "the other role is still an admin edge");
+    assert.ok(model.edges.some((e) => e.source === "entra-id-fn" && e.access === "admin"), "the other role is still an admin edge");
   });
 
   it("keeps a condition, and an action it cannot read is unscoped, never dropped", () => {
@@ -181,8 +181,8 @@ resource "google_service_account_iam_member" "peer" {
   member             = "serviceAccount:\${google_service_account.api.email}"
 }
 `;
-    assert.deepEqual(selfOf(read(other)), ["entra-id: admin"], "the grant on the peer is an edge, the grant on itself is the flag");
-    assert.equal(read(other).edges.find((e) => e.source === "entra-id" && e.target === "entra-id-2")?.access, "runs-as");
+    assert.deepEqual(selfOf(read(other)), ["entra-id-api: admin"], "the grant on the peer is an edge, the grant on itself is the flag");
+    assert.equal(read(other).edges.find((e) => e.source === "entra-id-api" && e.target === "entra-id-peer")?.access, "runs-as");
   });
 
   it("keeps a condition and marks a role it cannot read as unscoped", () => {
@@ -300,7 +300,7 @@ resource "aws_iam_role" "dyn" {
 }
 `);
     assert.equal(anyEdge(model), true, "the ARN may be the role whose name is not known");
-    assert.deepEqual(selfOf(model), ["entra-id: admin"]);
+    assert.deepEqual(selfOf(model), ["entra-id-fn: admin"]);
   });
 
   it("marks a grant over every resource, and one over every role, that can change IAM", () => {
