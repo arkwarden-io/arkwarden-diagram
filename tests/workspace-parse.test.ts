@@ -70,6 +70,16 @@ resource "aws_s3_bucket" "data" {
     assert.deepEqual(extractReferences('"example.gov.uk"'), []);
   });
 
+  it("ends a heredoc only at its tag alone on a line: indented, on CRLF, never inside a longer line", () => {
+    assert.deepEqual(extractReferences("<<-EOT\n  EOTX module.a.id\n  EOT\n"), []);
+    assert.deepEqual(extractReferences("<<EOT\r\nmodule.a.id\r\nEOT\r\n"), []);
+    const blocks = parseHcl('resource "x" "y" {\r\n  policy = <<-EOT\r\n    not EOT here\r\n    EOT\r\n  name = "after"\r\n}\r\n');
+    const [first] = blocks;
+    assert.ok(first);
+    assert.equal(stringValue(attributeOf(first, "name")), "after");
+    assert.deepEqual(extractReferences("<<EOT\nunterminated ${module.b.id}"), ["module.b"]);
+  });
+
   it("reads a heredoc like a string: its words are text, only an interpolation is a reference", () => {
     assert.deepEqual(extractReferences("<<-EOT\n  module.network.resource_id\nEOT"), []);
     assert.deepEqual(extractReferences("<<-EOT\n  see module.network.resource_id and ${module.group.resource_id}\nEOT"), ["module.group"]);

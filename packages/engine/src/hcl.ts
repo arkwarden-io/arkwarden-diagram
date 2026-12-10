@@ -123,11 +123,17 @@ function heredocEnd(src: string, start: number): number {
     i++;
   }
   if (!tag) return i;
-  // The terminator is the tag alone on a line (leading whitespace allowed for <<-).
-  const terminator = new RegExp(`^[ \\t]*${tag}[ \\t]*$`, "gm");
-  terminator.lastIndex = i;
-  const match = terminator.exec(src);
-  return match ? match.index + match[0].length : src.length;
+  // The terminator is the tag alone on a later line, spaces and tabs around it allowed. A CRLF
+  // line's `\r` is not part of it, so the heredoc ends before the `\r`, as it does on LF.
+  let newline = src.indexOf("\n", i);
+  while (newline !== -1) {
+    const lineStart = newline + 1;
+    newline = src.indexOf("\n", lineStart);
+    let lineEnd = newline === -1 ? src.length : newline;
+    if (src[lineEnd - 1] === "\r") lineEnd--;
+    if (src.slice(lineStart, lineEnd).replace(/^[ \t]+|[ \t]+$/g, "") === tag) return lineEnd;
+  }
+  return src.length;
 }
 
 function isHeredocStart(src: string, i: number): boolean {

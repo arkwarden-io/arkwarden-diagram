@@ -7972,10 +7972,15 @@ function heredocEnd(src, start) {
     i++;
   }
   if (!tag) return i;
-  const terminator = new RegExp(`^[ \\t]*${tag}[ \\t]*$`, "gm");
-  terminator.lastIndex = i;
-  const match = terminator.exec(src);
-  return match ? match.index + match[0].length : src.length;
+  let newline = src.indexOf("\n", i);
+  while (newline !== -1) {
+    const lineStart = newline + 1;
+    newline = src.indexOf("\n", lineStart);
+    let lineEnd = newline === -1 ? src.length : newline;
+    if (src[lineEnd - 1] === "\r") lineEnd--;
+    if (src.slice(lineStart, lineEnd).replace(/^[ \t]+|[ \t]+$/g, "") === tag) return lineEnd;
+  }
+  return src.length;
 }
 function isHeredocStart(src, i) {
   if (src[i] !== "<" || src[i + 1] !== "<") return false;
