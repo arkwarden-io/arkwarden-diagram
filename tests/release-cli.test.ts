@@ -123,3 +123,12 @@ describe("release-cli.ts", () => {
     assert.match(result.stderr, /^::error::.*99\.0\.0/);
   });
 });
+
+describe("release-cli.yml", () => {
+  it("installs without running any dependency's lifecycle script, since the build is attested", () => {
+    const workflow = readFileSync(join(root, ".github/workflows/release-cli.yml"), "utf8");
+    const installs = workflow.match(/^\s*run:\s*npm (?:ci|install)\b.*$/gm) ?? [];
+    assert.ok(installs.length > 0, "the workflow installs with npm");
+    for (const line of installs) assert.match(line, /--ignore-scripts/, line.trim());
+  });
+});

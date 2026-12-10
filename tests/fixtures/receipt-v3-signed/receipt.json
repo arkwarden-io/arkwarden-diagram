@@ -1,0 +1,51 @@
+{
+  "schema": "diagram.receipt/v3",
+  "contentHash": "sha256:0aa0da2835e8668180e2cb90c3305fc07d7a04a57841992cecc041a46678b88a",
+  "signed": true,
+  "keyId": "fixture-key",
+  "signedAt": "2026-12-01T00:00:00Z",
+  "signature": "GG05Bt6ijPoE46rD6QXuB0N+wmkdTNcUuCd7vTjtv1D7PgNjEw3bcL+sO359zl2uae1vXNYOqiGIrzOzgDemCQ==",
+  "publicKey": "MCowBQYDK2VwAyEAdf41L6zSzHvdUNtlnMKbpibScgP2RLm/BMCrVDpDaiI=",
+  "approver": "alice@example.test",
+  "approvedAt": "2026-12-01T10:00:00Z",
+  "cloud": "aws",
+  "region": "eu-west-2",
+  "regionLabel": "London (eu-west-2)",
+  "tool": "terraform",
+  "engine": "deterministic",
+  "resourceCount": 4,
+  "sbom": [
+    {
+      "name": "diagram-engine",
+      "version": "0.1.0"
+    },
+    {
+      "name": "aws",
+      "version": "6.75.0"
+    },
+    {
+      "name": "terraform-aws-modules/ec2-instance/aws",
+      "version": "6.4.1"
+    },
+    {
+      "name": "terraform-aws-modules/elasticache/aws",
+      "version": "1.11.2"
+    },
+    {
+      "name": "terraform-aws-modules/rds/aws",
+      "version": "7.2.2"
+    }
+  ],
+  "omitted": [],
+  "explanation": "This design targets AWS in London (eu-west-2). It has 4 components.\n\nRequests arrive from the public internet and pass through Front Door + WAF, App Service and Cache for Redis.\n\nCompute: App Service.\n\nNetwork: Front Door + WAF.\n\nStorage: Cache for Redis and PostgreSQL.\n\nNeeds confirming before this becomes code: Cache for Redis — Cache SKU and size were not specified in the prompt. PostgreSQL — Compute tier is ambiguous — confirm sizing before generating.",
+  "plan": [
+    "main.tf",
+    "variables.tf",
+    "outputs.tf"
+  ],
+  "provenance": {
+    "model": null,
+    "node": "v24.22.3",
+    "scanners": []
+  }
+}

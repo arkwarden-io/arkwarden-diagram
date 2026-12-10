@@ -141,17 +141,22 @@ surface) and ships TypeScript source. The CLI and the Action import it in-proces
   `npm run schemas:gen` from `modelDocumentSchema` (`model.ts`) and `evidenceReceiptSchema`
   (`receipt-schema.ts`); CI runs `schemas:check`. Change a document's shape in the zod schema, regenerate
   and commit the schema. `tests/schemas.test.ts` validates real documents with Ajv and ties the
-  receipt schema to the `EvidenceReceipt` type. Ids are `diagram.model/v1` and `diagram.receipt/v3`
+  receipt schema to the `EvidenceReceipt` type. Ids are `diagram.model/v1` and `diagram.receipt/v4`
   (dots, as the receipt always has); `$id` URLs sit under the repository for now and will move with
   the name. `schemas/diagram-bundle-v1.schema.json` is the exception: it describes the document the Action uploads
   (`action/src/upload.ts`), which the Action owns rather than the engine, so it is written by hand, and
   `tests/action-upload.test.ts` validates the document the Action really sends against it; change both together.
-  `diagram.receipt/v3` hashes a JSON canonical form in code-unit order (`canonicalPayload` in `receipt.ts`,
-  worded in the schema); `diagram.receipt/v2` hashed with the process locale and unescaped delimiters.
-  `verifyBundle` and `arkwarden-diagram verify` pick the hash by the receipt's schema id: v3 by the canonical form,
+  `diagram.receipt/v3` and `v4` hash a JSON canonical form in code-unit order (`canonicalPayload` in `receipt.ts`,
+  worded in the schema, the receipt's own schema id inside it); `diagram.receipt/v2` hashed with the process locale and unescaped delimiters.
+  **v4 signs the whole receipt**: the in-receipt signature is Ed25519 over `receiptSigningInput` (canonical JSON of every field but `signature`),
+  so the approver, approval time, explanation, omitted list, SBOM and provenance cannot be rewritten; v3 and older signed the content hash only,
+  which left those fields to the detached `receipt.json.sig`. `contentHash` stays the identity of the model and plan alone (no timestamps in it).
+  `verifyBundle` and `arkwarden-diagram verify` pick the hash and the signed text by the receipt's schema id: v4 and v3 by the canonical form,
   `diagram.receipt/v2` and the `arkwarden-diagram.receipt/v1`/`v2` ids by the original one, kept unchanged so issued
-  receipts verify (`VERIFIABLE_RECEIPT_SCHEMAS`); any other id is refused. New receipts are always v3. A change to
-  what the v3 hash covers needs a new schema id, never an edit. The model reader accepts only `diagram.model/v1`.
+  receipts verify (`VERIFIABLE_RECEIPT_SCHEMAS`); any other id is refused. New receipts are always v4. The CLI requires `receipt.json.sig` for a
+  signed receipt older than v4 (it is their only cover for those fields); `tests/fixtures/receipt-v3-signed/` is an issued v3 bundle that must keep verifying,
+  with `receipt-v2/` beside it. A change to
+  what the v4 hash or signature covers needs a new schema id, never an edit. The model reader accepts only `diagram.model/v1`.
   Adding a value to an enum (a cloud, an access level) is additive inside a version: a document without the new value is byte for byte what it was, and
   a consumer that validates against a closed list must learn the value before it sees one, which is the fail-closed outcome. `gcp` joined `cloud` that way, and the
   schemas say so in the field's `description` (`CLOUD_DESCRIPTION`). A new id is for a change to what a hash covers or to what an existing value means, since it would
@@ -281,7 +286,7 @@ Usage and the security notes are in `action/README.md`.
 - **Never put `//` comments in `biome.json`.** Biome silently discards the whole config and falls
   back to defaults. The tell is a file count in the thousands instead of a few hundred. Keep
   `$schema` on the installed version.
-- The pre-commit hook (`lefthook.yml`) lints staged files only.
+- The pre-commit hook (`lefthook.yml`) lints staged files only. `lefthook` is in knip's `ignoreDependencies`: only an installed git hook references it, and CI has none.
 
 ## Hand-synced with another repo: change one, change both
 

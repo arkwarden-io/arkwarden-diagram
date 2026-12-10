@@ -7,6 +7,8 @@ import {
   bundlePlanFiles,
   contentHashFor,
   type EvidenceReceipt,
+  RECEIPT_SCHEMA,
+  signedTextOf,
   VERIFIABLE_RECEIPT_SCHEMAS,
 } from "./receipt.ts";
 
@@ -29,7 +31,13 @@ export type VerifyReport = {
    *  trusted key (or, with `acceptBundledKey`, the bundle's own key or no signature). */
   ok: boolean;
   hash: { status: VerifyStatus; expected: string; actual: string; detail: string };
-  signature: { status: VerifyStatus; detail: string };
+  signature: {
+    status: VerifyStatus;
+    detail: string;
+    /** What a passing signature vouches for: `receipt` is every field (`diagram.receipt/v4`); `content-hash` is the
+     *  model and plan only, so the approver, the approval time and the rest of an older receipt are not protected. */
+    covers?: "receipt" | "content-hash";
+  };
   receipt: EvidenceReceipt | null;
   /** Why the bundle could not be read at all. */
   error?: string;
@@ -104,6 +112,12 @@ function unrecordedPlanFile(entries: readonly BundleEntry[], recorded: readonly 
   return extra ? `The bundle's plan file ${extra.name} is not one the receipt records.` : null;
 }
 
+/** Whether `signature` (base64) is a valid Ed25519 signature of `text` under `spki` (base64). Throws when the runtime has no Ed25519. */
+async function ed25519Valid(spki: string, signature: string, text: string): Promise<boolean> {
+  const key = await globalThis.crypto.subtle.importKey("spki", decodeBase64(spki), { name: "Ed25519" }, false, ["verify"]);
+  return globalThis.crypto.subtle.verify({ name: "Ed25519" }, key, decodeBase64(signature), new TextEncoder().encode(text));
+}
+
 /** A public key as base64 SPKI, from either that or a PEM block. */
 function spkiOf(key: string): string {
   return key.replace(/-----(BEGIN|END) PUBLIC KEY-----/g, "").replace(/\s+/g, "");
@@ -143,8 +157,8 @@ export async function verifyBundle(entries: BundleEntry[], options: VerifyOption
   }
   if (typeof receipt !== "object" || receipt === null) return failure("receipt.json is not a receipt.");
   // Receipts already issued still verify: `diagram.receipt/v2` (and the older ids a
-  // caller passes in `alsoAccept`) by the original hash, `diagram.receipt/v3` by the
-  // canonical one. The id decides which; an id nobody listed is refused.
+  // caller passes in `alsoAccept`) by the original hash, `diagram.receipt/v3` and `v4` by the
+  // canonical one (v4 also signs the whole receipt). The id decides which; an id nobody listed is refused.
   const schema = receipt?.schema as string;
   if (!VERIFIABLE_RECEIPT_SCHEMAS.includes(schema) && !(options.alsoAccept ?? []).includes(schema)) {
     return failure(`Unrecognised receipt schema: ${String(receipt?.schema ?? "missing")}.`);
@@ -153,6 +167,11 @@ export async function verifyBundle(entries: BundleEntry[], options: VerifyOption
   if (malformed) return failure(`receipt.json has no usable ${malformed}.`);
   const unrecorded = unrecordedPlanFile(entries, receipt.plan);
   if (unrecorded) return failure(unrecorded);
+  // explanation.txt is a copy of the receipt's explanation for a reader of the folder: it must say the same.
+  const explanationEntry = entries.find((e) => e.name === "explanation.txt");
+  if (explanationEntry && typeof receipt.explanation === "string" && explanationEntry.content.trimEnd() !== receipt.explanation.trimEnd()) {
+    return failure("explanation.txt does not match the explanation in receipt.json.");
+  }
 
   /* ------------------------------------------------------------------ hash -- */
 
@@ -229,29 +248,31 @@ export async function verifyBundle(entries: BundleEntry[], options: VerifyOption
     signature = { status: "fail", detail: "The key this receipt carries is not one of the trusted keys." };
   } else {
     try {
-      const key = await globalThis.crypto.subtle.importKey(
-        "spki",
-        decodeBase64(spkiOf(receipt.publicKey)),
-        { name: "Ed25519" },
-        false,
-        ["verify"],
-      );
-      const valid = await globalThis.crypto.subtle.verify(
-        { name: "Ed25519" },
-        key,
-        decodeBase64(receipt.signature),
-        new TextEncoder().encode(receipt.contentHash),
-      );
+      const wholeReceipt = schema === RECEIPT_SCHEMA;
+      const valid = await ed25519Valid(spkiOf(receipt.publicKey), receipt.signature, signedTextOf(receipt, schema));
+      // Before v4 the signature covers the content hash only. A detached signature over receipt.json's
+      // exact bytes, when the bundle has one, is what covers the rest, so it is held to the same key (trusted when one was given).
+      const detachedEntry = wholeReceipt ? undefined : entries.find((e) => e.name === "receipt.json.sig");
+      const detachedValid =
+        detachedEntry === undefined ? true : await ed25519Valid(spkiOf(receipt.publicKey), detachedEntry.content.trim(), receiptEntry.content);
       const by = `key ${receipt.keyId ?? "unknown"} on ${receipt.signedAt ?? "an unrecorded date"}`;
+      const caveat = wholeReceipt
+        ? ""
+        : detachedEntry !== undefined
+          ? " Its detached signature over receipt.json also verifies."
+          : " This older receipt's signature covers the content hash only, and the bundle has no detached signature: the approver, the approval time and the other fields are not protected.";
       signature = {
-        status: valid ? "pass" : "fail",
+        status: valid && detachedValid ? "pass" : "fail",
+        covers: wholeReceipt ? "receipt" : "content-hash",
         detail: !valid
           ? requireTrusted
             ? "The signature does not verify against the trusted key."
             : "The signature does not verify against the key in this bundle."
-          : requireTrusted
-            ? `Signed by trusted ${by}.`
-            : `Signed by ${by}; the key came from the bundle itself and was not independently trusted.`,
+          : !detachedValid
+            ? "The detached signature over receipt.json does not verify against the trusted key: the receipt was changed after it was signed."
+            : requireTrusted
+              ? `Signed by trusted ${by}.${caveat}`
+              : `Signed by ${by}; the key came from the bundle itself and was not independently trusted.${caveat}`,
       };
     } catch {
       signature = {

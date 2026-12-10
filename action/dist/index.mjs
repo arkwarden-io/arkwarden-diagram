@@ -32716,7 +32716,9 @@ function assessFeasibility(model, cloud) {
 }
 
 // ../packages/engine/src/receipt.ts
-var RECEIPT_SCHEMA = "diagram.receipt/v3";
+var RECEIPT_SCHEMA = "diagram.receipt/v4";
+var RECEIPT_SCHEMA_V3 = "diagram.receipt/v3";
+var CANONICAL_HASH_SCHEMAS = [RECEIPT_SCHEMA, RECEIPT_SCHEMA_V3];
 var RECEIPT_FILE = "receipt.json";
 var RECEIPT_SIGNATURE_FILE = "receipt.json.sig";
 var SIGNING_KEY_FILE = "signing-key.pem";
@@ -32724,7 +32726,18 @@ function receiptJson(receipt) {
   return `${JSON.stringify(receipt, null, 2)}
 `;
 }
-function canonicalPayload(args) {
+function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map((item) => canonicalJson(item ?? null)).join(",")}]`;
+  if (value !== null && typeof value === "object") {
+    const entries = Object.entries(value).filter(([, item]) => item !== void 0).sort(([a], [b]) => compareText(a, b));
+    return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${canonicalJson(item)}`).join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "null";
+}
+function receiptSigningInput(receipt) {
+  return canonicalJson({ ...receipt, signature: null });
+}
+function canonicalPayload(args, schema) {
   const text = (row) => JSON.stringify(row);
   const nodes = args.model.nodes.map((n) => [
     n.id,
@@ -32736,7 +32749,7 @@ function canonicalPayload(args) {
   ]).sort((a, b) => compareText(text(a), text(b)));
   const edges = args.model.edges.map((e) => [e.source, e.target, e.origin]).sort((a, b) => compareText(text(a), text(b)));
   const plan = args.order.map((name) => [name, args.files.find((f) => f.name === name)?.content ?? null]);
-  return JSON.stringify([RECEIPT_SCHEMA, args.cloud, nodes, edges, plan]);
+  return JSON.stringify([schema, args.cloud, nodes, edges, plan]);
 }
 function legacyCanonicalModel(model) {
   const nodes = [...model.nodes].sort((a, b) => a.id.localeCompare(b.id)).map((n) => {
@@ -32755,7 +32768,7 @@ async function sha256Hex(input3) {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 async function contentHashFor(args, schema = RECEIPT_SCHEMA) {
-  const payload = schema === RECEIPT_SCHEMA ? canonicalPayload(args) : `${legacyCanonicalModel(args.model)}::${args.cloud}::${planText(args.files, args.order)}`;
+  const payload = CANONICAL_HASH_SCHEMAS.includes(schema) ? canonicalPayload(args, schema) : `${legacyCanonicalModel(args.model)}::${args.cloud}::${planText(args.files, args.order)}`;
   return `sha256:${await sha256Hex(payload)}`;
 }
 function buildBundle(receipt, model, files, attestation) {
@@ -32764,8 +32777,8 @@ function buildBundle(receipt, model, files, attestation) {
     // A second, detached signature over receipt.json's exact bytes, in the form
     // `arkwarden verify-evidence <bundle> <sig> <pubkey>` already reads — so one
     // verifier covers both products, and an auditor with the CLI needs no browser.
-    // The in-receipt signature over the content hash is unchanged and is still
-    // what `verifyBundle` checks.
+    // The in-receipt signature (over the whole receipt, from v4) is what `verifyBundle`
+    // checks; this one is the same claim over the file's bytes.
     ...attestation ? [
       { name: RECEIPT_SIGNATURE_FILE, content: `${attestation.detachedSignature}
 ` },
@@ -33584,14 +33597,14 @@ async function buildEvidenceReceipt(model, cloud, engine, approver, nowIso, opti
   ];
   const { omitted } = assessFeasibility(model, cloud);
   const signer = options2.signer ?? null;
-  const signature = signer ? signer.sign(contentHash) : null;
   const receipt = {
     schema: RECEIPT_SCHEMA,
     contentHash,
-    signed: signature !== null,
+    signed: signer !== null,
     keyId: signer?.keyId ?? null,
     signedAt: signer?.signedAt ?? null,
-    signature,
+    // Filled in below, once every other field is final: the signature covers them.
+    signature: null,
     publicKey: signer?.publicKey ?? null,
     approver,
     approvedAt: nowIso,
@@ -33620,6 +33633,7 @@ async function buildEvidenceReceipt(model, cloud, engine, approver, nowIso, opti
       scanners: []
     }
   };
+  if (signer) receipt.signature = signer.sign(receiptSigningInput(receipt));
   const attestation = signer ? { detachedSignature: signer.sign(receiptJson(receipt)), publicKeyPem: signer.publicKeyPem } : null;
   return { receipt, terraform, attestation };
 }
@@ -33838,7 +33852,12 @@ ${edgeLines.map((e) => e.ends).join("")}${edgeLines.map((e) => e.label).join("")
 }
 
 // src/comment.ts
+import { createHash } from "node:crypto";
 var COMMENT_MARKER = "<!-- diagram-action:sticky -->";
+function stickyMarker(modelPath) {
+  return `<!-- diagram-action:sticky:${createHash("sha256").update(modelPath).digest("hex").slice(0, 12)} -->`;
+}
+var REQUEST_TIMEOUT_MS = 3e4;
 var MAX_BODY = 65e3;
 var PAGE = 100;
 var MAX_PAGES = 20;
@@ -33860,6 +33879,8 @@ async function call(target, method, path, body) {
       "user-agent": "arkwarden-diagram-action",
       "x-github-api-version": "2022-11-28"
     },
+    redirect: "error",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     ...body === void 0 ? {} : { body: JSON.stringify(body) }
   });
   if (!response.ok) {
@@ -33872,23 +33893,31 @@ async function call(target, method, path, body) {
   }
   return response.status === 204 ? null : response.json();
 }
-async function findOurs(target) {
+async function findOurs(target, marker) {
+  const marked = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const path = `/repos/${target.repository}/issues/${target.issueNumber}/comments?per_page=${PAGE}&page=${page}`;
     const comments = await call(target, "GET", path);
-    const ours = comments.find((c) => c.user?.type === "Bot" && c.body?.includes(COMMENT_MARKER));
+    const ours = comments.find((c) => c.user?.type === "Bot" && c.body?.includes(marker));
     if (ours) return ours;
-    if (comments.length < PAGE) return null;
+    marked.push(...comments.filter((c) => c.body?.includes(marker)));
+    if (comments.length < PAGE) break;
+  }
+  if (marked.length === 0) return null;
+  try {
+    const login = (await call(target, "GET", "/user"))?.login;
+    if (typeof login === "string" && login !== "") return marked.find((c) => c.user?.login === login) ?? null;
+  } catch {
   }
   return null;
 }
-async function upsertStickyComment(target, body) {
-  if (!body.includes(COMMENT_MARKER)) throw new Error("the comment body does not carry the marker");
+async function upsertStickyComment(target, body, marker = COMMENT_MARKER) {
+  if (!body.includes(marker)) throw new Error("the comment body does not carry the marker");
   const text = body.length > MAX_BODY ? `${body.slice(0, MAX_BODY)}
 
 (truncated)
 ` : body;
-  const existing = await findOurs(target);
+  const existing = await findOurs(target, marker);
   if (existing) {
     await call(target, "PATCH", `/repos/${target.repository}/issues/comments/${existing.id}`, { body: text });
     return { action: "updated", id: existing.id };
@@ -33998,7 +34027,7 @@ ${delimiter}
 }
 
 // src/upload.ts
-var REQUEST_TIMEOUT_MS = 3e4;
+var REQUEST_TIMEOUT_MS2 = 3e4;
 var ATTEMPTS = 3;
 var BUNDLE_SCHEMA = "diagram.bundle/v1";
 var DEFAULT_AUDIENCE = "arkwarden-import-api";
@@ -34063,7 +34092,7 @@ async function identityToken(seams, audience) {
     () => seams.host.fetch(url2, {
       headers: { authorization: `Bearer ${requestToken}`, accept: "application/json" },
       redirect: "error",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
     })
   );
   const body = await json2(response);
@@ -34081,7 +34110,7 @@ async function sessionToken(seams, base, identity) {
       method: "POST",
       headers: { "x-github-oidc-token": identity, accept: "application/json" },
       redirect: "error",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
     })
   );
   const body = await json2(response);
@@ -34118,7 +34147,7 @@ async function uploadBundle(request, seams) {
       },
       body,
       redirect: "error",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
     })
   );
   const answer = await json2(response);
@@ -34656,13 +34685,13 @@ ${text}${fence}`);
   return `${lines2.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}
 `;
 }
-function commentBody(report) {
-  return `${COMMENT_MARKER}
+function commentBody(report, marker = COMMENT_MARKER) {
+  return `${marker}
 ${report}`;
 }
 
 // src/signer.ts
-import { createHash, createPrivateKey, createPublicKey, sign } from "node:crypto";
+import { createHash as createHash2, createPrivateKey, createPublicKey, sign } from "node:crypto";
 function maskableParts(raw) {
   const text = raw.trim();
   const parts = /* @__PURE__ */ new Set([text]);
@@ -34687,7 +34716,7 @@ function loadSigner(raw, signedAt) {
   const publicKey = createPublicKey(privateKey);
   const der = publicKey.export({ type: "spki", format: "der" });
   return {
-    keyId: `diagram-action-${createHash("sha256").update(der).digest("hex").slice(0, 12)}`,
+    keyId: `diagram-action-${createHash2("sha256").update(der).digest("hex").slice(0, 12)}`,
     signedAt,
     publicKey: der.toString("base64"),
     publicKeyPem: publicKey.export({ type: "spki", format: "pem" }).toString(),
@@ -34807,6 +34836,7 @@ function unifiedDiff(before, after, beforeName, afterName, context = 3) {
 }
 
 // src/terraform-files.ts
+var isManaged = (name) => name.endsWith(".tf");
 function pathUnder(dir, name) {
   const target = resolve3(dir, name);
   if (!target.startsWith(`${resolve3(dir)}/`) && !target.startsWith(`${resolve3(dir)}\\`)) {
@@ -34821,6 +34851,7 @@ function compareFiles(root, dir, shownDir, generated) {
     if (!regularFileExists(root, target, shown)) {
       return { name: file2.name, status: "missing", diff: unifiedDiff("", file2.content, "/dev/null", `b/${shown}`) };
     }
+    if (!isManaged(file2.name)) return { name: file2.name, status: "same", diff: "" };
     const committed = readRegularFile(root, target, shown);
     const diff = unifiedDiff(committed, file2.content, `a/${shown}`, `b/${shown}`);
     return { name: file2.name, status: diff === "" ? "same" : "different", diff };
@@ -34968,8 +34999,16 @@ async function execute(host, workflow) {
   if (inputs.mode === "write") {
     workflow.log(written.length > 0 ? `wrote ${written.length} file(s) to ${inputs.terraformDir}: ${written.join(", ")}` : `${inputs.terraformDir} already matches the model`);
   }
+  if (inputs.mode === "check") {
+    for (const file2 of drifted) {
+      const shown = `${inputs.terraformDir.replace(/\/+$/, "")}/${file2.name}`;
+      workflow.group(`${shown} ${file2.status === "missing" ? "is missing" : "differs from the model"}`, file2.diff.split("\n"));
+      workflow.error(`${shown} ${file2.status === "missing" ? "is missing" : "does not match"} ${inputs.model}. Regenerate it (mode: write) and commit the result.`, shown);
+    }
+  }
   if (inputs.comment && pr) {
-    await postComment(host, workflow, inputs.githubToken, pr.number, commentBody(report));
+    const marker = stickyMarker(relative4(root, modelPath).split(sep2).join("/"));
+    await postComment(host, workflow, inputs.githubToken, pr.number, commentBody(report, marker), marker);
   }
   let uploadFailed = false;
   if (inputs.controlPlaneUrl) {
@@ -34996,19 +35035,12 @@ async function execute(host, workflow) {
       }
     }
   }
-  if (inputs.mode === "check" && drifted.length > 0) {
-    for (const file2 of drifted) {
-      const shown = `${inputs.terraformDir.replace(/\/+$/, "")}/${file2.name}`;
-      workflow.group(`${shown} ${file2.status === "missing" ? "is missing" : "differs from the model"}`, file2.diff.split("\n"));
-      workflow.error(`${shown} ${file2.status === "missing" ? "is missing" : "does not match"} ${inputs.model}. Regenerate it (mode: write) and commit the result.`, shown);
-    }
-    return 1;
-  }
+  if (inputs.mode === "check" && drifted.length > 0) return 1;
   if (uploadFailed) return 1;
   workflow.log(inputs.mode === "check" ? `${inputs.terraformDir} matches ${inputs.model}` : "done");
   return 0;
 }
-async function postComment(host, workflow, token, issueNumber, body) {
+async function postComment(host, workflow, token, issueNumber, body, marker) {
   const repository = host.env.GITHUB_REPOSITORY ?? "";
   if (!token || !/^[\w.-]+\/[\w.-]+$/.test(repository)) {
     workflow.warning("the pull-request comment was skipped: no github-token, or GITHUB_REPOSITORY is not set");
@@ -35022,7 +35054,7 @@ async function postComment(host, workflow, token, issueNumber, body) {
     issueNumber
   };
   try {
-    const result = await upsertStickyComment(target, body);
+    const result = await upsertStickyComment(target, body, marker);
     workflow.log(`${result.action} the pull-request comment`);
   } catch (error62) {
     const hint = error62 instanceof GitHubApiError && (error62.status === 403 || error62.status === 404) ? " (the job needs pull-requests: write, and a fork's pull request has a read-only token)" : "";

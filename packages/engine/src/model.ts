@@ -30,7 +30,7 @@ export type Cloud = (typeof CLOUDS)[number];
 export const GENERATED_CLOUDS = ["azure", "aws", "gcp"] as const;
 export type GeneratedCloud = (typeof GENERATED_CLOUDS)[number];
 
-/** The schemas' words for a document's `cloud`: `gcp` joined the enum inside `diagram.model/v1` and `diagram.receipt/v3`. */
+/** The schemas' words for a document's `cloud`: `gcp` joined the enum inside `diagram.model/v1`, `diagram.receipt/v3` and `v4`. */
 export const CLOUD_DESCRIPTION =
   "The cloud the document describes: `azure`, `aws` or `gcp` (Google Cloud). A reader that validates this field against a closed list must accept `gcp`; documents for `azure` and `aws` are unchanged.";
 

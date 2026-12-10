@@ -15,8 +15,9 @@ name: Release CLI
 # the two files as a workflow artifact, and makes no release. To re-run a release whose
 # tag push failed before it was published, run it from that tag with dry-run off.
 #
-# The build job runs the tests and every dependency's install scripts, so it holds a
-# read-only token and cannot mint the identity token the provenance is signed with.
+# The build job runs the tests and the build, but no dependency's install script
+# (`npm ci --ignore-scripts`: esbuild and @swc/core take their binaries from platform
+# packages), so it holds a read-only token and cannot mint the identity token the provenance is signed with.
 # The release job holds the write scopes and runs no repository code: it downloads
 # the files the build job made, attests them and creates the release.
 
@@ -89,7 +90,8 @@ jobs:
           package-manager-cache: false
 
       - name: Install
-        run: npm ci
+        # No lifecycle script of any locked dependency runs on the runner that builds the attested bundle.
+        run: npm ci --ignore-scripts
 
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
