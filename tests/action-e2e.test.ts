@@ -202,6 +202,38 @@ describe("write mode", () => {
   });
 });
 
+describe("placeholder source files", () => {
+  /** A workspace whose model has a function, with the Terraform it generates already written. */
+  function withFunction(): { ws: string; stub: string } {
+    const ws = workspace();
+    const model = JSON.parse(read(ws, "diagram.json")) as { nodes: unknown[] };
+    model.nodes.push({ id: "functions", category: "compute", kind: "functions", label: "Functions", flag: null });
+    writeFileSync(join(ws, "diagram.json"), `${JSON.stringify(model, null, 2)}\n`);
+    assert.equal(action(ws, { mode: "write" }).status, 0);
+    const stub = "infra/src/functions/index.mjs";
+    assert.ok(existsSync(join(ws, stub)), "the model's function brings a placeholder handler");
+    return { ws, stub };
+  }
+
+  it("creates the placeholder when it is missing, and then leaves the developer's real code alone in check and write mode", () => {
+    const { ws, stub } = withFunction();
+    assert.equal(action(ws).status, 0, "the generated tree passes");
+    writeFileSync(join(ws, stub), "export const handler = async () => ({ statusCode: 200, body: 'real' });\n");
+    const check = action(ws);
+    assert.equal(check.status, 0, check.stdout);
+    assert.equal(check.outputs.changed, "false");
+    const write = action(ws, { mode: "write" });
+    assert.equal(write.outputs.changed, "false");
+    assert.match(read(ws, stub), /body: 'real'/, "write mode never replaces an existing handler");
+    rmSync(join(ws, stub));
+    const missing = action(ws);
+    assert.equal(missing.status, 1, "a missing handler is still drift");
+    assert.match(missing.stdout, new RegExp(`${stub.replace(/[.]/g, "\\.")} is missing`));
+    assert.equal(action(ws, { mode: "write" }).outputs.changed, "true");
+    assert.ok(existsSync(join(ws, stub)));
+  });
+});
+
 describe("signing", () => {
   const { privateKey, publicKey } = generateKeyPairSync("ed25519");
   const pem = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
