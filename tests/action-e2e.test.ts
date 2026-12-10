@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { COMMENT_MARKER } from "../action/src/comment.ts";
+import { stickyMarker } from "../action/src/comment.ts";
 import { run as arkwardenDiagram } from "../packages/cli/src/cli.ts";
 import type { Io } from "../packages/cli/src/io.ts";
 
@@ -427,7 +427,7 @@ describe("on a pull request", () => {
       assert.equal(first.status, 0, first.stdout);
       assert.equal(gh.comments.length, 1);
       const comment = gh.comments[0]?.body ?? "";
-      assert.ok(comment.startsWith(COMMENT_MARKER));
+      assert.ok(comment.startsWith(stickyMarker("diagram.json")));
       assert.match(comment, /```mermaid\nflowchart LR/);
       assert.match(comment, /class n\d+ added/);
       assert.match(comment, /class n\d+ removed/);
@@ -436,13 +436,32 @@ describe("on a pull request", () => {
       assert.ok(comment.includes(first.outputs["content-hash"] ?? "unreachable"));
       assert.match(comment, /`infra\/` matches `diagram\.json`/);
       assert.ok(gh.seen.every((s) => s.auth === "Bearer ghs_secret"));
-      assert.equal(first.summary.includes(COMMENT_MARKER), false, "the step summary has no marker");
+      assert.equal(first.summary.includes("diagram-action:sticky"), false, "the step summary has no marker");
       assert.match(first.summary, /Model changes/);
 
       const second = await onPullRequest(gh, pr);
       assert.equal(second.status, 0, second.stdout);
       assert.equal(gh.comments.length, 1, "the same comment, not a second one");
       assert.equal(gh.seen.filter((s) => s.method === "PATCH").length, 1);
+    } finally {
+      await gh.close();
+    }
+  });
+
+  it("keeps one comment per model: a second model in the same pull request does not overwrite the first", async () => {
+    const gh = await fakeGitHub();
+    try {
+      const pr = pullRequest();
+      cpSync(join(pr.ws, "diagram.json"), join(pr.ws, "other.json"));
+      cpSync(join(pr.ws, "infra"), join(pr.ws, "other-infra"), { recursive: true });
+      assert.equal((await onPullRequest(gh, pr)).status, 0);
+      const other = await onPullRequest(gh, pr, { "github-token": "ghs_secret", model: "other.json", "terraform-dir": "other-infra" });
+      assert.equal(other.status, 0, other.stdout);
+      assert.equal(gh.comments.length, 2, "two models, two comments");
+      assert.ok(gh.comments[0]?.body.startsWith(stickyMarker("diagram.json")));
+      assert.ok(gh.comments[1]?.body.startsWith(stickyMarker("other.json")));
+      await onPullRequest(gh, pr);
+      assert.equal(gh.comments.length, 2, "each is updated in place");
     } finally {
       await gh.close();
     }

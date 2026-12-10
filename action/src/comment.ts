@@ -1,16 +1,26 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { createHash } from "node:crypto";
+
 /**
- * The one sticky pull-request comment, found by an HTML marker and updated in place.
+ * The sticky pull-request comment of one model, found by an HTML marker and updated in place.
  *
- * Only a comment written by a bot account is ever updated: anyone who can comment on a
- * public pull request could otherwise paste the marker and have the Action edit their
- * text instead of its own. A repository token's comments are authored by a bot
- * (`github-actions[bot]`), so that is also what finds our previous one.
+ * Only a comment written by a bot account, or by the account the token itself belongs to
+ * (a personal access token), is ever updated: anyone who can comment on a public pull
+ * request could otherwise paste the marker and have the Action edit their text instead of
+ * its own. A repository token's comments are authored by a bot (`github-actions[bot]`).
  */
 
 export const COMMENT_MARKER = "<!-- diagram-action:sticky -->";
+
+/** The marker of one model's comment: two models in a pull request must not share, and so overwrite, one. */
+export function stickyMarker(modelPath: string): string {
+  return `<!-- diagram-action:sticky:${createHash("sha256").update(modelPath).digest("hex").slice(0, 12)} -->`;
+}
+
+/** Every GitHub call gives up after this long: a stalled connection must not hold the job until its timeout. */
+const REQUEST_TIMEOUT_MS = 30_000;
 
 /** GitHub rejects a comment body over 65,536 characters. */
 const MAX_BODY = 65_000;
@@ -26,7 +36,7 @@ export class GitHubApiError extends Error {
   }
 }
 
-type Comment = { id: number; body?: string | null; user?: { type?: string } | null };
+type Comment = { id: number; body?: string | null; user?: { type?: string; login?: string } | null };
 
 export type CommentTarget = {
   fetch: typeof fetch;
@@ -48,6 +58,8 @@ async function call(target: CommentTarget, method: string, path: string, body?: 
       "user-agent": "arkwarden-diagram-action",
       "x-github-api-version": "2022-11-28",
     },
+    redirect: "error",
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   if (!response.ok) {
@@ -62,25 +74,37 @@ async function call(target: CommentTarget, method: string, path: string, body?: 
   return response.status === 204 ? null : response.json();
 }
 
-async function findOurs(target: CommentTarget): Promise<Comment | null> {
+async function findOurs(target: CommentTarget, marker: string): Promise<Comment | null> {
+  const marked: Comment[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const path = `/repos/${target.repository}/issues/${target.issueNumber}/comments?per_page=${PAGE}&page=${page}`;
     const comments = (await call(target, "GET", path)) as Comment[];
-    const ours = comments.find((c) => c.user?.type === "Bot" && c.body?.includes(COMMENT_MARKER));
+    const ours = comments.find((c) => c.user?.type === "Bot" && c.body?.includes(marker));
     if (ours) return ours;
-    if (comments.length < PAGE) return null;
+    marked.push(...comments.filter((c) => c.body?.includes(marker)));
+    if (comments.length < PAGE) break;
+  }
+  if (marked.length === 0) return null;
+  // A personal access token's comments are authored by its user, not a bot: match that login.
+  // (A repository token cannot read /user; then there is no such comment to find.)
+  try {
+    const login = ((await call(target, "GET", "/user")) as { login?: unknown } | null)?.login;
+    if (typeof login === "string" && login !== "") return marked.find((c) => c.user?.login === login) ?? null;
+  } catch {
+    // Not a user token.
   }
   return null;
 }
 
-/** Create the comment, or update the one this Action posted before. `body` must carry the marker. */
+/** Create the comment, or update the one this Action posted before for this `marker`. `body` must carry it. */
 export async function upsertStickyComment(
   target: CommentTarget,
   body: string,
+  marker: string = COMMENT_MARKER,
 ): Promise<{ action: "created" | "updated"; id: number }> {
-  if (!body.includes(COMMENT_MARKER)) throw new Error("the comment body does not carry the marker");
+  if (!body.includes(marker)) throw new Error("the comment body does not carry the marker");
   const text = body.length > MAX_BODY ? `${body.slice(0, MAX_BODY)}\n\n(truncated)\n` : body;
-  const existing = await findOurs(target);
+  const existing = await findOurs(target, marker);
   if (existing) {
     await call(target, "PATCH", `/repos/${target.repository}/issues/comments/${existing.id}`, { body: text });
     return { action: "updated", id: existing.id };

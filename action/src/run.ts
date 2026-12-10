@@ -12,7 +12,7 @@ import { resourceNodes } from "@arkwarden/diagram-engine/model";
 import { buildBundle } from "@arkwarden/diagram-engine/receipt";
 import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
-import { type CommentTarget, GitHubApiError, upsertStickyComment } from "./comment.ts";
+import { type CommentTarget, GitHubApiError, stickyMarker, upsertStickyComment } from "./comment.ts";
 import { readInputs, resolveInside } from "./inputs.ts";
 import { renderDiagram } from "./mermaid.ts";
 import { readRegularFile } from "./safe-fs.ts";
@@ -147,11 +147,22 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
     workflow.log(written.length > 0 ? `wrote ${written.length} file(s) to ${inputs.terraformDir}: ${written.join(", ")}` : `${inputs.terraformDir} already matches the model`);
   }
 
-  if (inputs.comment && pr) {
-    await postComment(host, workflow, inputs.githubToken, pr.number, commentBody(report));
+  // The drift annotations come first: a slow or stuck comment or upload must not keep the check's verdict from being printed.
+  if (inputs.mode === "check") {
+    for (const file of drifted) {
+      const shown = `${inputs.terraformDir.replace(/\/+$/, "")}/${file.name}`;
+      workflow.group(`${shown} ${file.status === "missing" ? "is missing" : "differs from the model"}`, file.diff.split("\n"));
+      workflow.error(`${shown} ${file.status === "missing" ? "is missing" : "does not match"} ${inputs.model}. Regenerate it (mode: write) and commit the result.`, shown);
+    }
   }
 
-  // A failed upload fails the step, but after the drift check below has had its say: both are reported.
+  if (inputs.comment && pr) {
+    // One comment per model: two models in a pull request each keep their own.
+    const marker = stickyMarker(relative(root, modelPath).split(sep).join("/"));
+    await postComment(host, workflow, inputs.githubToken, pr.number, commentBody(report, marker), marker);
+  }
+
+  // A failed upload fails the step too: drift (reported above) and a failed upload are both reported.
   let uploadFailed = false;
   if (inputs.controlPlaneUrl) {
     // An allow-list: only a push to the default branch is the approval of a model. Other events
@@ -187,20 +198,13 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
     }
   }
 
-  if (inputs.mode === "check" && drifted.length > 0) {
-    for (const file of drifted) {
-      const shown = `${inputs.terraformDir.replace(/\/+$/, "")}/${file.name}`;
-      workflow.group(`${shown} ${file.status === "missing" ? "is missing" : "differs from the model"}`, file.diff.split("\n"));
-      workflow.error(`${shown} ${file.status === "missing" ? "is missing" : "does not match"} ${inputs.model}. Regenerate it (mode: write) and commit the result.`, shown);
-    }
-    return 1;
-  }
+  if (inputs.mode === "check" && drifted.length > 0) return 1;
   if (uploadFailed) return 1;
   workflow.log(inputs.mode === "check" ? `${inputs.terraformDir} matches ${inputs.model}` : "done");
   return 0;
 }
 
-async function postComment(host: Host, workflow: Workflow, token: string | undefined, issueNumber: number, body: string): Promise<void> {
+async function postComment(host: Host, workflow: Workflow, token: string | undefined, issueNumber: number, body: string, marker: string): Promise<void> {
   const repository = host.env.GITHUB_REPOSITORY ?? "";
   if (!token || !/^[\w.-]+\/[\w.-]+$/.test(repository)) {
     workflow.warning("the pull-request comment was skipped: no github-token, or GITHUB_REPOSITORY is not set");
@@ -214,7 +218,7 @@ async function postComment(host: Host, workflow: Workflow, token: string | undef
     issueNumber,
   };
   try {
-    const result = await upsertStickyComment(target, body);
+    const result = await upsertStickyComment(target, body, marker);
     workflow.log(`${result.action} the pull-request comment`);
   } catch (error) {
     // A comment is a courtesy: a fork's read-only token or a missing scope must not hide the check.
