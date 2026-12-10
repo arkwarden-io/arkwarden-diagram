@@ -6,7 +6,7 @@ import { diffNormal } from "./diff.ts";
 import { DEFAULT_GLUE, type GlueRule } from "./glue.ts";
 import { atLevel, collapseOutside, cutView, focusView, GraphViewError } from "./levels.ts";
 import { inferPlacement, networkView, type Placement } from "./network.ts";
-import { compareText, type NormalEdge, type NormalGraph, type NormalNode, normalizeGraph } from "./normalize.ts";
+import { addressKeysFor, bucket, compareText, type NormalEdge, type NormalGraph, type NormalNode, normalizeGraph } from "./normalize.ts";
 import type { GraphDocument } from "./schema.ts";
 import { securityView } from "./security.ts";
 import { serviceOf } from "./services.ts";
@@ -117,17 +117,17 @@ function placeFindings(head: NormalGraph, findings: readonly GraphFinding[], res
   const onAccount = new Map<string, Severity[]>();
   const onEnvironment = new Map<string, Severity[]>();
   const onModule = new Map<string, Severity[]>();
-  const push = (map: Map<string, Severity[]>, key: string, severity: Severity) => map.set(key, [...(map.get(key) ?? []), severity]);
+  const push = (map: Map<string, Severity[]>, key: string, severity: Severity) => bucket(map, key, severity);
 
   const all = [...head.nodes.values(), ...head.hidden];
   const resources = all.filter((n) => n.kind === "resource");
   const byIdentity = new Map<string, NormalNode[]>();
-  for (const n of resources) byIdentity.set(`${n.type}|${n.id}`, [...(byIdentity.get(`${n.type}|${n.id}`) ?? []), n]);
+  for (const n of resources) bucket(byIdentity, `${n.type}|${n.id}`, n);
   // What the graph itself keeps of addresses: a resource's, or a module call's.
   const byAddress = new Map<string, NormalNode[]>();
   for (const n of all) {
     const address = n.kind === "resource" ? n.address : n.moduleAddress;
-    if (address !== undefined) byAddress.set(address, [...(byAddress.get(address) ?? []), n]);
+    if (address !== undefined) bucket(byAddress, address, n);
   }
   const placed: Severity[] = [];
 
@@ -190,7 +190,7 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   const glue = options.glue === undefined ? DEFAULT_GLUE : options.glue;
   const bridge = { bridge: kind === "security" ? EDGE_KINDS : kind === "network" ? (["applied"] as const) : [] };
   // Who can reach what is the Security view's alone: the other views draw no principal and no access line.
-  const read = { ...bridge, access: kind === "security" };
+  const read = { ...bridge, access: kind === "security", addressKeys: addressKeysFor(doc, options.base) };
   const head = normalizeGraph(doc, glue, read);
   const base = options.base ? normalizeGraph(options.base, glue, read) : undefined;
   const diff = base ? diffNormal(base, head) : undefined;
@@ -209,16 +209,22 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
   for (const [key, edge] of base?.edges ?? []) if (!head.edges.has(key)) edges.set(key, { ...edge, status: "removed" });
 
   // The Network view places resources by what they refer to, so it reads the whole estate, not the part a delta draws.
+  // The head estate is placed from the head's own nodes and lines alone, so a comparison draws it as it draws it without a
+  // base; a node only the base has is placed from the base's.
   const netPlacement = new Map<string, Placement>();
   if (kind === "network") {
-    const keys = [...entries.keys()].filter((key) => entries.get(key)?.node.kind === "resource").sort(compareText);
-    const items = keys.flatMap((key, order) => {
-      const node = entries.get(key)?.node;
-      if (node === undefined) return [];
-      const service = serviceOf(node.type ?? "");
-      return [{ key, account: node.account, type: node.type ?? "", service: service.id, category: service.category, order }];
-    });
-    for (const [key, at] of inferPlacement(items, [...edges.values()])) netPlacement.set(key, at);
+    const placeEstate = (estate: NormalGraph) => {
+      const keys = [...estate.nodes.keys()].filter((key) => estate.nodes.get(key)?.kind === "resource").sort(compareText);
+      const items = keys.flatMap((key, order) => {
+        const node = estate.nodes.get(key);
+        if (node === undefined) return [];
+        const service = serviceOf(node.type ?? "");
+        return [{ key, account: node.account, type: node.type ?? "", service: service.id, category: service.category, order }];
+      });
+      return inferPlacement(items, [...estate.edges.values()]);
+    };
+    for (const [key, at] of placeEstate(head)) netPlacement.set(key, at);
+    if (base !== undefined) for (const [key, at] of placeEstate(base)) if (!head.nodes.has(key)) netPlacement.set(key, at);
   }
 
   // Delta: the changes, and the nodes one reference from them.

@@ -311,7 +311,7 @@ describe("principals and access in the views", () => {
     assert.deepEqual(view.edges.filter((e) => e.from === pub.id && e.to === bucket.id).map((e) => [e.kind, e.basis, e.confidence, e.count]), [["can-read", "iam_lens_public", "inferred", 2]]);
     const role = view.nodes.find((n) => n.service === "aws.iam");
     assert.ok(role);
-    assert.deepEqual(view.edges.filter((e) => e.from === role.id && e.to === bucket.id).map((e) => [e.kind, e.basis, e.confidence, e.count]), [["reference", undefined, undefined, 2]], "different kinds make a plain line, as they always did");
+    assert.deepEqual(view.edges.filter((e) => e.from === role.id && e.to === bucket.id).map((e) => [e.kind, e.basis, e.confidence, e.count]), [["can-write", "iam_lens", "computed", 2]], "different kinds keep the widest access, never a plain line");
   });
 
   it("counts principals with the identity cards of a group at the overview level", () => {
