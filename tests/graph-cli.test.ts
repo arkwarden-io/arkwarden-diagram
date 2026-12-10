@@ -156,7 +156,7 @@ describe("arkwarden-diagram graph", () => {
     const help = await cli("graph", "--help");
     assert.equal(help.code, 0);
     assert.match(help.stdout, /Usage: arkwarden-diagram graph <graph\.json>/);
-    assert.match((await cli("--help")).stdout, /graph {5}an ArkWarden Import graph\/v1 document/);
+    assert.match((await cli("--help")).stdout, /graph {5}a graph\/v1 document \(ArkWarden Import or Graph\) to an SVG, draw\.io, Mermaid or JSON diagram/);
   });
 });
 
