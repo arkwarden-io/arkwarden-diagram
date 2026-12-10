@@ -281,7 +281,7 @@ Usage and the security notes are in `action/README.md`.
 - **Never put `//` comments in `biome.json`.** Biome silently discards the whole config and falls
   back to defaults. The tell is a file count in the thousands instead of a few hundred. Keep
   `$schema` on the installed version.
-- The pre-commit hook (`lefthook.yml`) lints staged files only.
+- The pre-commit hook (`lefthook.yml`) lints staged files only. `lefthook` is in knip's `ignoreDependencies`: only an installed git hook references it, and CI has none.
 
 ## Hand-synced with another repo: change one, change both
 

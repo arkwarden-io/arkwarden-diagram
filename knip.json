@@ -12,7 +12,8 @@
       ],
       "ignoreDependencies": [
         "@swc/core",
-        "@cdktf/hcl2json"
+        "@cdktf/hcl2json",
+        "lefthook"
       ],
       "ignoreBinaries": [
         "terraform"
