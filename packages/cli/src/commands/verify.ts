@@ -5,7 +5,7 @@ import { createPublicKey, type KeyObject, verify as verifySignature } from "node
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
-import type { BundleEntry } from "@arkwarden/diagram-engine/receipt";
+import { type BundleEntry, RECEIPT_SCHEMA, signedTextOf } from "@arkwarden/diagram-engine/receipt";
 import { verifyBundle } from "@arkwarden/diagram-engine/verify";
 
 import { CommandError, type Io, isDirectory, isFile, listFiles, readText, UsageError } from "../io.ts";
@@ -24,6 +24,11 @@ Check an evidence receipt offline. It is verified only when BOTH hold:
   2. the receipt's signature verifies against a public key YOU trust, and the key
      the receipt carries is that key.
 
+From diagram.receipt/v4 the signature covers the whole receipt: the approver, the approval
+time, the explanation, the omitted list, the SBOM and the provenance, as well as the content
+hash. An older receipt's signature covers the hash only, so for those receipt.json.sig (a
+signature over the whole file) is required too, and a missing one does not verify.
+
 The trusted key comes from outside the bundle: --key, or --trust. A key shipped inside
 the bundle (signing-key.pem) is never used, because whoever can alter the bundle can
 replace it. A receipt with no signature does not verify.
@@ -31,8 +36,8 @@ replace it. A receipt with no signature does not verify.
 Options:
   --key <pem>         the signer's public key (PEM), obtained separately from the bundle
   --trust <file>      JSON object of key id -> public key PEM; the receipt's key id picks the entry
-  --sig <file>        detached signature of receipt.json (default: receipt.json.sig beside it,
-                      when present); checked against the trusted key
+  --sig <file>        detached signature of receipt.json (default: receipt.json.sig beside it);
+                      checked against the trusted key. Required for a receipt older than v4
   --allow-unsigned    check the hashes only (not with --key or --trust). The result says UNSIGNED, whatever the receipt
                       claims: nothing about who produced it has been checked
   --json              print the full report as JSON
@@ -96,6 +101,8 @@ function bundleEntries(io: Io, receiptPath: string): BundleEntry[] {
   const entries: BundleEntry[] = [{ name: "receipt.json", content: readText(io, receiptPath) }];
   const model = join(dir, "model.json");
   if (isFile(io, model)) entries.push({ name: "model.json", content: readText(io, model) });
+  const explanation = join(dir, "explanation.txt");
+  if (isFile(io, explanation)) entries.push({ name: "explanation.txt", content: readText(io, explanation) });
   const plan = join(dir, "plan");
   if (isDirectory(io, plan)) {
     for (const name of listFiles(io, plan)) {
@@ -173,13 +180,17 @@ export async function verify(argv: string[], io: Io): Promise<number> {
       carried === spkiBase64(trusted)
         ? { status: "pass", detail: `The key the receipt carries is the trusted key (key id ${receipt.keyId ?? "none"}).` }
         : { status: "fail", detail: "The key the receipt carries is NOT the trusted key." };
-    signature = checkSignature(receipt.contentHash, receipt.signature ?? "", trusted)
-      ? { status: "pass", detail: `The signature over the content hash verifies against the trusted key (signed ${receipt.signedAt ?? "at an unrecorded time"}).` }
-      : { status: "fail", detail: "The signature over the content hash does not verify against the trusted key." };
+    const whole = receipt.schema === RECEIPT_SCHEMA;
+    const covers = whole ? "the whole receipt" : "the content hash";
+    signature = checkSignature(signedTextOf(receipt, receipt.schema), receipt.signature ?? "", trusted)
+      ? { status: "pass", detail: `The signature over ${covers} verifies against the trusted key (signed ${receipt.signedAt ?? "at an unrecorded time"}).` }
+      : { status: "fail", detail: `The signature over ${covers} does not verify against the trusted key.` };
   }
 
   // The detached signature over receipt.json's exact bytes: the named file, else the
-  // conventional one beside the receipt. It proves nothing without the trusted key.
+  // conventional one beside the receipt. It proves nothing without the trusted key. Before v4
+  // it is the only signature that covers the receipt's other fields, so a signed receipt
+  // that older must have it: deleting the file must not turn a failed check into a pass.
   const sigPath =
     values.sig ?? (isFile(io, join(dirname(receiptPath), "receipt.json.sig")) ? join(dirname(receiptPath), "receipt.json.sig") : undefined);
   if (sigPath !== undefined && trusted !== null) {
@@ -188,6 +199,11 @@ export async function verify(argv: string[], io: Io): Promise<number> {
       : { status: "fail", detail: "receipt.json's detached signature does not verify against the trusted key." };
   } else if (values.sig !== undefined) {
     detached = { status: "fail", detail: "The detached signature could not be checked: no trusted key for this receipt." };
+  } else if (trusted !== null && !unsigned && receipt.schema !== RECEIPT_SCHEMA) {
+    detached = {
+      status: "fail",
+      detail: `There is no receipt.json.sig: this ${receipt.schema} receipt's signature covers only the content hash, so the approver, the approval time, the explanation and the other fields are unprotected without it.`,
+    };
   }
 
   const hashOk = hash.status === "pass";

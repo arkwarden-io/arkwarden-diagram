@@ -13,6 +13,7 @@ import {
   type EvidenceReceipt,
   RECEIPT_SCHEMA,
   receiptJson,
+  receiptSigningInput,
   type SbomEntry,
 } from "./receipt.ts";
 import {
@@ -26,9 +27,10 @@ import {
  * The signed evidence receipt ArkWarden Diagram emits when a reviewer confirms the gate.
  *
  * The `content_hash` is a real SHA-256 over the canonical model plus the generated
- * plan; `signature` is a detached Ed25519 signature over that hash, present only
- * when the host passes a `Signer` — otherwise the receipt ships unsigned rather than
- * claiming a signature it does not have.
+ * plan; `signature` is an Ed25519 signature over the whole receipt (`receiptSigningInput`:
+ * the hash and every other field, so the approver, the approval time, the explanation
+ * and the rest are signed too), present only when the host passes a `Signer` — otherwise
+ * the receipt ships unsigned rather than claiming a signature it does not have.
  *
  * Two things make the receipt checkable by someone who does not trust us. The public
  * key travels with it, so verification needs no call home. And the plan is re-emitted
@@ -96,15 +98,15 @@ export async function buildEvidenceReceipt(
   const { omitted } = assessFeasibility(model, cloud);
 
   const signer = options.signer ?? null;
-  const signature = signer ? signer.sign(contentHash) : null;
 
   const receipt: EvidenceReceipt = {
     schema: RECEIPT_SCHEMA,
     contentHash,
-    signed: signature !== null,
+    signed: signer !== null,
     keyId: signer?.keyId ?? null,
     signedAt: signer?.signedAt ?? null,
-    signature,
+    // Filled in below, once every other field is final: the signature covers them.
+    signature: null,
     publicKey: signer?.publicKey ?? null,
     approver,
     approvedAt: nowIso,
@@ -135,6 +137,7 @@ export async function buildEvidenceReceipt(
   };
 
   // Signed last, because it covers the finished receipt rather than a field of it.
+  if (signer) receipt.signature = signer.sign(receiptSigningInput(receipt));
   const attestation = signer
     ? { detachedSignature: signer.sign(receiptJson(receipt)), publicKeyPem: signer.publicKeyPem }
     : null;

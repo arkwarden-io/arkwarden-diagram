@@ -4,7 +4,7 @@
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign as signBytes } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
@@ -504,6 +504,95 @@ describe("arkwarden-diagram verify", () => {
     const result = await cli(["verify", dir, "--key", trustedKey]);
     assert.equal(result.code, 1);
     assert.match(result.stdout, /detached: {2}fail/);
+  });
+
+  describe("what the signature covers", () => {
+    /** Rewrite one field of receipt.json as a person who can edit the bundle would, then delete the detached signature. */
+    function rewrite(dir: string, change: (receipt: Record<string, unknown>) => void) {
+      const path = join(dir, "receipt.json");
+      const receipt = JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
+      change(receipt);
+      writeFileSync(path, `${JSON.stringify(receipt, null, 2)}\n`);
+      // explanation.txt follows the receipt's explanation, which is checked on its own.
+      writeFileSync(join(dir, "explanation.txt"), `${String(receipt.explanation)}\n`);
+      unlinkSync(join(dir, "receipt.json.sig"));
+    }
+
+    const forgeries: [string, (r: Record<string, unknown>) => void][] = [
+      ["the approver", (r) => { r.approver = "mallory"; }],
+      ["the approval time", (r) => { r.approvedAt = "2020-01-01T00:00:00Z"; }],
+      ["the explanation", (r) => { r.explanation = "Nothing risky here."; }],
+      ["the omitted list", (r) => { r.omitted = ["Message queue"]; }],
+      ["the SBOM", (r) => { r.sbom = []; }],
+      ["the provenance", (r) => { r.provenance = { model: null, node: "v1.0.0", scanners: [{ tool: "trivy", version: "0.1" }] }; }],
+    ];
+    for (const [name, change] of forgeries) {
+      it(`does not verify a v4 receipt whose ${name} was rewritten, even with the detached signature deleted`, async () => {
+        const { dir, trustedKey } = await bundleDir({ signed: true });
+        assert.equal(JSON.parse(readFileSync(join(dir, "receipt.json"), "utf8")).schema, "diagram.receipt/v4");
+        assert.equal((await cli(["verify", dir, "--key", trustedKey])).code, 0);
+        rewrite(dir, change);
+        const result = await cli(["verify", dir, "--key", trustedKey]);
+        assert.equal(result.code, 1, result.stdout);
+        assert.match(result.stdout, /signature: fail/);
+      });
+    }
+
+    it("verifies a v4 receipt without its detached signature, since the receipt's own signature covers every field", async () => {
+      const { dir, trustedKey } = await bundleDir({ signed: true });
+      unlinkSync(join(dir, "receipt.json.sig"));
+      assert.equal((await cli(["verify", dir, "--key", trustedKey])).code, 0);
+    });
+
+    it("does not verify a bundle whose explanation.txt no longer says what the receipt says", async () => {
+      const { dir, trustedKey } = await bundleDir({ signed: true });
+      writeFileSync(join(dir, "explanation.txt"), "Nothing risky here.\n");
+      assert.equal((await cli(["verify", dir, "--key", trustedKey])).code, 1);
+    });
+
+    /**
+     * A receipt issued under v3, whose signature covers the content hash only, and the signer's key held apart from it.
+     * The key file is written from the key the receipt carries: `.gitignore` keeps every `*.pem` out of the repository.
+     */
+    function issuedV3() {
+      const dir = fresh("v3");
+      cpSync(join(import.meta.dirname, "fixtures", "receipt-v3-signed"), dir, { recursive: true });
+      const { publicKey } = JSON.parse(readFileSync(join(dir, "receipt.json"), "utf8")) as { publicKey: string };
+      const pem = `-----BEGIN PUBLIC KEY-----\n${publicKey}\n-----END PUBLIC KEY-----\n`;
+      writeFileSync(join(dir, "signing-key.pem"), pem);
+      const trustedKey = join(fresh("trusted"), "signer.pem");
+      writeFileSync(trustedKey, pem);
+      return { dir, trustedKey };
+    }
+
+    it("still verifies a receipt issued under v3, with its detached signature", async () => {
+      const { dir, trustedKey } = issuedV3();
+      const result = await cli(["verify", dir, "--key", trustedKey]);
+      assert.equal(result.code, 0, result.stdout);
+      assert.match(result.stdout, /detached: {2}pass/);
+    });
+
+    it("does not verify a v3 receipt that has lost its detached signature, which alone covered the approver and the rest", async () => {
+      const { dir, trustedKey } = issuedV3();
+      rewrite(dir, (r) => {
+        r.approver = "mallory";
+      });
+      const result = await cli(["verify", dir, "--key", trustedKey]);
+      assert.equal(result.code, 1, result.stdout);
+      assert.match(result.stdout, /no receipt\.json\.sig/);
+      unlinkSync(join(dir, "receipt.json"));
+      cpSync(join(import.meta.dirname, "fixtures", "receipt-v3-signed", "receipt.json"), join(dir, "receipt.json"));
+      assert.equal((await cli(["verify", dir, "--key", trustedKey])).code, 1, "even a genuine one: a signed v3 receipt needs its signature file");
+    });
+
+    it("does not verify a v3 receipt rewritten with its detached signature left in place", async () => {
+      const { dir, trustedKey } = issuedV3();
+      const path = join(dir, "receipt.json");
+      writeFileSync(path, readFileSync(path, "utf8").replace("alice@example.test", "mallory@example.test"));
+      const result = await cli(["verify", dir, "--key", trustedKey]);
+      assert.equal(result.code, 1);
+      assert.match(result.stdout, /detached: {2}fail/);
+    });
   });
 
   it("cannot hash-check a receipt on its own, and says so", async () => {

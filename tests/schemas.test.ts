@@ -49,7 +49,8 @@ function validator(file: string) {
 }
 
 const validModel = validator("model.v1.schema.json");
-const validReceipt = validator("receipt.v3.schema.json");
+const validReceipt = validator("receipt.v4.schema.json");
+const validV3Receipt = validator("receipt.v3.schema.json");
 const validLegacyReceipt = validator("receipt.v2.schema.json");
 
 const GCP_TERRAFORM = readFileSync(new URL("./fixtures/gcp/main.tf", import.meta.url), "utf8");
@@ -114,7 +115,7 @@ describe("schemas/model.v1.schema.json", () => {
 
 describe("the cloud a document names", () => {
   it("says in both schemas that gcp joined the enum inside the same schema id, and leaves the other two as they were", () => {
-    for (const file of ["model.v1.schema.json", "receipt.v3.schema.json"]) {
+    for (const file of ["model.v1.schema.json", "receipt.v3.schema.json", "receipt.v4.schema.json"]) {
       const schema = JSON.parse(readFileSync(new URL(`../schemas/${file}`, import.meta.url), "utf8"));
       assert.deepEqual(schema.properties.cloud.enum, ["azure", "aws", "gcp"]);
       assert.match(schema.properties.cloud.description, /closed list must accept `gcp`/);
@@ -124,7 +125,7 @@ describe("the cloud a document names", () => {
   });
 });
 
-describe("schemas/receipt.v3.schema.json", () => {
+describe("schemas/receipt.v4.schema.json", () => {
   it("accepts the receipts the engine writes, signed or not", async () => {
     const { model } = composeFromPrompt("A web app with a Postgres database and Redis cache");
     const unsigned = await buildEvidenceReceipt(
@@ -182,7 +183,7 @@ describe("schemas/receipt.v3.schema.json", () => {
       { nodeVersion: "v24.0.0" },
     );
     const broken: Array<[string, unknown]> = [
-      ["a different schema id", { ...receipt, schema: "diagram.receipt/v2" }],
+      ["a different schema id", { ...receipt, schema: "diagram.receipt/v3" }],
       ["a malformed hash", { ...receipt, contentHash: "sha256:abc" }],
       ["an unknown tool", { ...receipt, tool: "pulumi" }],
       ["no provenance", { ...receipt, provenance: undefined }],
@@ -197,6 +198,18 @@ describe("schemas/receipt.v3.schema.json", () => {
 
   it("holds the type checks above", () => {
     assert.equal(receiptSchemaMatchesType && provenanceShape, true);
+  });
+});
+
+describe("schemas/receipt.v3.schema.json", () => {
+  it("still accepts a receipt issued under diagram.receipt/v3, and refuses a v4 one", () => {
+    const issued = JSON.parse(
+      readFileSync(new URL("./fixtures/receipt-v3-signed/receipt.json", import.meta.url), "utf8"),
+    ) as { schema: string };
+    assert.equal(issued.schema, "diagram.receipt/v3");
+    assert.equal(validV3Receipt(issued), true, JSON.stringify(validV3Receipt.errors));
+    assert.equal(validReceipt(issued), false);
+    assert.equal(validV3Receipt({ ...issued, schema: RECEIPT_SCHEMA }), false);
   });
 });
 

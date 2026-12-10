@@ -4,15 +4,16 @@
 import { z } from "zod";
 
 import { CLOUD_DESCRIPTION, CLOUDS } from "./model.ts";
-import { LEGACY_RECEIPT_SCHEMA, RECEIPT_SCHEMA } from "./receipt.ts";
+import { LEGACY_RECEIPT_SCHEMA, RECEIPT_SCHEMA, RECEIPT_SCHEMA_V3 } from "./receipt.ts";
 
 /**
  * The evidence receipt as a schema: the contract `receipt.json` keeps, written so a
- * reader who has never seen `receipt.ts` can validate one. `schemas/receipt.v3.schema.json`
+ * reader who has never seen `receipt.ts` can validate one. `schemas/receipt.v4.schema.json`
  * is generated from this (`npm run schemas:gen`), and a test holds it two-way
  * assignable to the `EvidenceReceipt` type, so neither can change without the other.
- * `schemas/receipt.v2.schema.json` stays published for the receipts already issued under
- * `diagram.receipt/v2`: the same document, whose content hash is the original one.
+ * `schemas/receipt.v3.schema.json` and `schemas/receipt.v2.schema.json` stay published for the
+ * receipts already issued under `diagram.receipt/v3` (the same document, whose signature covers the
+ * content hash only) and `diagram.receipt/v2` (whose content hash is the original one).
  *
  * Reading is not what the verifier does with it: `verifyBundle` accepts v2 and older
  * receipts too and judges the hash and signature itself. This describes a receipt this
@@ -25,23 +26,29 @@ const isoDateTime = z
   .refine((value) => !Number.isNaN(Date.parse(value)), "an ISO 8601 date-time")
   .meta({ format: "date-time" });
 
-/** The v3 content hash, as the published schema words it. The form itself is defined
+/** The v3 and v4 content hash, as the published schemas word it. The form itself is defined
  *  (and commented) beside the code that computes it, `canonicalPayload` in `receipt.ts`. */
-const CONTENT_HASH_V3 =
-  'SHA-256 over the UTF-8 bytes of one JSON document, as JSON.stringify writes it: ["diagram.receipt/v3", cloud, nodes, edges, plan]. ' +
+const contentHashDescription = (id: string) =>
+  `SHA-256 over the UTF-8 bytes of one JSON document, as JSON.stringify writes it: ["${id}", cloud, nodes, edges, plan]. ` +
   "A node is [id, category, kind, label, [[attribute key, value], ...], flagged]; an edge is [source, target, origin]; " +
   "plan is [[file name, file content or null when missing], ...] in the order of the receipt's plan array. " +
   "Nodes, edges and attributes are sorted by their JSON text in UTF-16 code-unit order, never a locale's, so the hash " +
   "is the same on every machine, and every string is escaped, so two different models never serialise alike. " +
   "Node and edge order, canvas positions and edge ids do not participate.";
 
-const receiptBody = {
+const SIGNATURE_V4 =
+  "Ed25519 signature, base64, over the whole receipt: the UTF-8 bytes of the receipt as JSON with every object's keys in UTF-16 code-unit order " +
+  "and `signature` set to null. It covers `contentHash` and every other field, so the approver, the approval time, the explanation, " +
+  "the omitted list, the SBOM and the provenance cannot be changed without breaking it.";
+
+/** The fields every receipt version shares. `signature` is described only where its meaning changed. */
+const receiptBody = (signature?: string) => ({
   /** Whether `signature` is present. A receipt never claims a signature it lacks. */
   signed: z.boolean(),
   keyId: z.string().nullable(),
   signedAt: isoDateTime.nullable(),
-  /** Detached Ed25519 signature over `contentHash`, base64. */
-  signature: z.string().nullable(),
+  /** What the Ed25519 signature covers: the content hash before v4, the whole receipt from it. */
+  signature: signature === undefined ? z.string().nullable() : z.string().nullable().meta({ description: signature }),
   /** Base64 SPKI of the signing key, so the bundle verifies with nothing else. */
   publicKey: z.string().nullable(),
   approver: z.string(),
@@ -65,20 +72,27 @@ const receiptBody = {
     node: z.string(),
     scanners: z.array(z.object({ tool: z.string(), version: z.string().nullable() })),
   }),
-};
+});
 
-/** A receipt this build writes (`diagram.receipt/v3`). */
+/** A receipt this build writes (`diagram.receipt/v4`). */
 export const evidenceReceiptSchema = z.object({
   schema: z.literal(RECEIPT_SCHEMA),
-  contentHash: hexHash.meta({ description: CONTENT_HASH_V3 }),
-  ...receiptBody,
+  contentHash: hexHash.meta({ description: contentHashDescription(RECEIPT_SCHEMA) }),
+  ...receiptBody(SIGNATURE_V4),
+});
+
+/** A receipt as issued under `diagram.receipt/v3`: the same, but its signature covers the content hash only. */
+export const evidenceReceiptV3Schema = z.object({
+  schema: z.literal(RECEIPT_SCHEMA_V3),
+  contentHash: hexHash.meta({ description: contentHashDescription(RECEIPT_SCHEMA_V3) }),
+  ...receiptBody(),
 });
 
 /** A receipt as issued under `diagram.receipt/v2`, whose content hash is the original. */
 export const legacyEvidenceReceiptSchema = z.object({
   schema: z.literal(LEGACY_RECEIPT_SCHEMA),
   contentHash: hexHash,
-  ...receiptBody,
+  ...receiptBody(),
   // Issued before Google Cloud was read: a v2 receipt is for Azure or AWS, the two clouds generated then.
   cloud: z.enum(["azure", "aws"]),
 });

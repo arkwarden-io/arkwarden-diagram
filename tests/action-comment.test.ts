@@ -4,19 +4,23 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { COMMENT_MARKER, type CommentTarget, GitHubApiError, upsertStickyComment } from "../action/src/comment.ts";
+import { COMMENT_MARKER, type CommentTarget, GitHubApiError, stickyMarker, upsertStickyComment } from "../action/src/comment.ts";
 
 /** The sticky comment against a fake GitHub: what it sends, and which comment it dares to edit. */
 
 type Seen = { method: string; path: string; body: unknown; auth: string | null };
-type Existing = { id: number; body: string; user: { type: string } };
+type Existing = { id: number; body: string; user: { type: string; login?: string } };
 
-function fakeGitHub(existing: Existing[][], failOn?: { method: string; status: number }) {
+function fakeGitHub(existing: Existing[][], failOn?: { method: string; status: number }, viewer?: string) {
   const seen: Seen[] = [];
+  const signals: (AbortSignal | null | undefined)[] = [];
+  const redirects: (string | undefined)[] = [];
   const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(String(input));
     const method = init?.method ?? "GET";
     const headers = new Headers(init?.headers);
+    signals.push(init?.signal);
+    redirects.push(init?.redirect);
     seen.push({
       method,
       path: `${url.pathname}${url.search}`,
@@ -26,6 +30,9 @@ function fakeGitHub(existing: Existing[][], failOn?: { method: string; status: n
     if (failOn?.method === method) {
       return new Response(JSON.stringify({ message: "Resource not accessible by integration" }), { status: failOn.status });
     }
+    if (method === "GET" && url.pathname === "/user") {
+      return viewer === undefined ? new Response("{}", { status: 403 }) : Response.json({ login: viewer });
+    }
     if (method === "GET") {
       const page = Number(url.searchParams.get("page") ?? "1");
       return Response.json(existing[page - 1] ?? []);
@@ -33,7 +40,7 @@ function fakeGitHub(existing: Existing[][], failOn?: { method: string; status: n
     if (method === "PATCH") return Response.json({ id: 1 });
     return Response.json({ id: 999 }, { status: 201 });
   }) as typeof fetch;
-  return { seen, fetchImpl };
+  return { seen, signals, redirects, fetchImpl };
 }
 
 const target = (fetchImpl: typeof fetch): CommentTarget => ({
@@ -70,6 +77,35 @@ describe("upsertStickyComment", () => {
     const gh = fakeGitHub([[{ id: 8, body: `${COMMENT_MARKER}\nsneaky`, user: { type: "User" } }]]);
     assert.equal((await upsertStickyComment(target(gh.fetchImpl), body)).action, "created");
     assert.equal(gh.seen.filter((s) => s.method === "PATCH").length, 0);
+  });
+
+  it("keeps a comment per marker, so two models never share one", async () => {
+    const a = stickyMarker("diagram.json");
+    const b = stickyMarker("services/payments/diagram.json");
+    assert.notEqual(a, b);
+    assert.match(a, /^<!-- diagram-action:sticky:[0-9a-f]{12} -->$/);
+    const gh = fakeGitHub([[bot(7, `${a}\nfirst model`)]]);
+    assert.deepEqual(await upsertStickyComment(target(gh.fetchImpl), `${b}\nsecond model`, b), { action: "created", id: 999 });
+    assert.deepEqual(await upsertStickyComment(target(gh.fetchImpl), `${a}\nfirst again`, a), { action: "updated", id: 7 });
+  });
+
+  it("finds its comment when a personal access token wrote it, but only by the token's own login", async () => {
+    const mine: Existing = { id: 31, body: body, user: { type: "User", login: "octo" } };
+    const theirs: Existing = { id: 30, body: body, user: { type: "User", login: "mallory" } };
+    const found = fakeGitHub([[theirs, mine]], undefined, "octo");
+    assert.deepEqual(await upsertStickyComment(target(found.fetchImpl), body), { action: "updated", id: 31 });
+    const other = fakeGitHub([[theirs]], undefined, "octo");
+    assert.equal((await upsertStickyComment(target(other.fetchImpl), body)).action, "created");
+    const appToken = fakeGitHub([[theirs]]);
+    assert.equal((await upsertStickyComment(target(appToken.fetchImpl), body)).action, "created", "a repository token cannot read /user");
+  });
+
+  it("gives every request a timeout and refuses redirects", async () => {
+    const gh = fakeGitHub([[]]);
+    await upsertStickyComment(target(gh.fetchImpl), body);
+    assert.ok(gh.signals.length >= 2);
+    assert.ok(gh.signals.every((s) => s instanceof AbortSignal));
+    assert.ok(gh.redirects.every((r) => r === "error"));
   });
 
   it("looks past the first page of comments", async () => {

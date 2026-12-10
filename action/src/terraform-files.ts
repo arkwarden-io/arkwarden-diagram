@@ -15,6 +15,11 @@ import { ActionError } from "./workflow.ts";
  *
  * Only the files the Action generates are compared: a directory may hold a lock file,
  * tfvars or modules of its own, and none of that is the Action's business.
+ *
+ * Only `.tf` files are managed: the model owns them. The other generated files (the
+ * placeholder source of a Lambda or Cloud Function, `src/<name>/...`) are scaffolds the
+ * developer is told to replace, so they are created when missing and never compared with
+ * or overwritten once they exist.
  */
 
 export type FileState = {
@@ -24,6 +29,9 @@ export type FileState = {
   /** Unified diff from the committed file to the regenerated one; "" when the same. */
   diff: string;
 };
+
+/** The Terraform files the model owns; every other generated file is a scaffold. */
+const isManaged = (name: string): boolean => name.endsWith(".tf");
 
 /** A generated file's name, joined under `dir`; a name that would leave `dir` is refused. */
 function pathUnder(dir: string, name: string): string {
@@ -45,6 +53,7 @@ export function compareFiles(root: string, dir: string, shownDir: string, genera
     if (!regularFileExists(root, target, shown)) {
       return { name: file.name, status: "missing", diff: unifiedDiff("", file.content, "/dev/null", `b/${shown}`) };
     }
+    if (!isManaged(file.name)) return { name: file.name, status: "same", diff: "" };
     const committed = readRegularFile(root, target, shown);
     const diff = unifiedDiff(committed, file.content, `a/${shown}`, `b/${shown}`);
     return { name: file.name, status: diff === "" ? "same" : "different", diff };

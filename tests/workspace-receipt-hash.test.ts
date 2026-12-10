@@ -26,6 +26,7 @@ const WEB_PROMPT = "A web app with a Postgres database and Redis cache";
 const V2 = "diagram.receipt/v2";
 const HELPER = fileURLToPath(new URL("./helpers/hash-model.ts", import.meta.url));
 const FIXTURE = fileURLToPath(new URL("./fixtures/receipt-v2/", import.meta.url));
+const FIXTURE_V3 = fileURLToPath(new URL("./fixtures/receipt-v3-signed/", import.meta.url));
 
 type Args = { model: InfraModel; cloud: Cloud; files: { name: string; content: string }[]; order: string[] };
 
@@ -111,10 +112,10 @@ describe("receipt content hash", () => {
 });
 
 describe("receipt schema versions", () => {
-  it("writes v3 receipts that verify against a trusted key", async () => {
+  it("writes v4 receipts that verify against a trusted key", async () => {
     const { model } = composeFromPrompt(WEB_PROMPT);
     const built = await buildEvidenceReceipt(model, "azure", "deterministic", "alice", "2026-09-11T00:00:00Z", { signer: testSigner() });
-    assert.equal(built.receipt.schema, "diagram.receipt/v3");
+    assert.equal(built.receipt.schema, "diagram.receipt/v4");
     assert.equal(built.receipt.schema, RECEIPT_SCHEMA);
     const bundle = buildBundle(built.receipt, model, built.terraform.files, built.attestation);
     assert.ok(built.receipt.publicKey);
@@ -133,12 +134,38 @@ describe("receipt schema versions", () => {
     assert.equal(report.ok, true);
   });
 
+  it("still verifies a signed v3 receipt issued before v4, and says its signature covers the content hash only", async () => {
+    const bundle = readTree(FIXTURE_V3);
+    const receipt = JSON.parse(bundle.find((e) => e.name === "receipt.json")?.content ?? "{}") as { schema: string; publicKey: string };
+    assert.equal(receipt.schema, "diagram.receipt/v3");
+    const report = await verifyBundle(bundle, { trustedKeys: [receipt.publicKey] });
+    assert.equal(report.hash.status, "pass", report.hash.detail);
+    assert.equal(report.signature.status, "pass", report.signature.detail);
+    assert.equal(report.signature.covers, "content-hash");
+    assert.equal(report.ok, true);
+    // Its detached signature, when the bundle has one, is held to the trusted key: a rewrite breaks it.
+    const rewritten = bundle.map((e) => (e.name === "receipt.json" ? { ...e, content: e.content.replace("alice@example.test", "mallory@example.test") } : e));
+    const forged = await verifyBundle(rewritten, { trustedKeys: [receipt.publicKey] });
+    assert.equal(forged.ok, false);
+    assert.match(forged.signature.detail, /detached signature/);
+    // Without that file the older receipt still verifies (it did before), with the gap said aloud.
+    const lone = await verifyBundle(bundle.filter((e) => e.name !== "receipt.json.sig"), { trustedKeys: [receipt.publicKey] });
+    assert.equal(lone.ok, true);
+    assert.match(lone.signature.detail, /not protected/);
+  });
+
+  it("does not let a v3 receipt pass as v4, or the reverse", async () => {
+    const bundle = readTree(FIXTURE_V3).filter((e) => e.name !== "receipt.json.sig");
+    const relabelled = bundle.map((e) => (e.name === "receipt.json" ? { ...e, content: e.content.replace(`"diagram.receipt/v3"`, `"diagram.receipt/v4"`) } : e));
+    assert.equal((await verifyBundle(relabelled)).hash.status, "fail");
+  });
+
   it("picks the hash by the receipt's schema id, so relabelling a receipt does not verify it", async () => {
     const bundle = readTree(FIXTURE);
     const relabel = (from: string, to: string) =>
       bundle.map((e) => (e.name === "receipt.json" ? { ...e, content: e.content.replace(from, to) } : e));
     assert.equal((await verifyBundle(relabel(V2, RECEIPT_SCHEMA))).hash.status, "fail");
-    assert.match((await verifyBundle(relabel(V2, "diagram.receipt/v4"))).error ?? "", /Unrecognised receipt schema: diagram\.receipt\/v4/);
+    assert.match((await verifyBundle(relabel(V2, "diagram.receipt/v9"))).error ?? "", /Unrecognised receipt schema: diagram\.receipt\/v9/);
   });
 
   it("fails a v2 bundle whose plan was changed, as before", async () => {

@@ -317,6 +317,6 @@ export function renderReport(input: ReportInput): string {
   return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
 }
 
-export function commentBody(report: string): string {
-  return `${COMMENT_MARKER}\n${report}`;
+export function commentBody(report: string, marker: string = COMMENT_MARKER): string {
+  return `${marker}\n${report}`;
 }
