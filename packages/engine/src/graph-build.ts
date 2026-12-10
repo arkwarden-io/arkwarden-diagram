@@ -39,7 +39,7 @@ export function buildGraphModel(boxes: GraphBox[], links: GraphLink[]): BuiltGra
   const idFor = new Map<string, string>();
   const nodes: ModelNode[] = [];
   const untranslated: string[] = [];
-  const taken: string[] = [];
+  const taken = new Set<string>();
   let hasInternet = false;
 
   for (const box of boxes) {
@@ -59,7 +59,7 @@ export function buildGraphModel(boxes: GraphBox[], links: GraphLink[]): BuiltGra
     if (kind) {
       const def = kindDefinition(kind);
       const id = uniqueNodeId(kind, taken);
-      taken.push(id);
+      taken.add(id);
       idFor.set(box.ref, id);
       nodes.push({
         id,
@@ -72,7 +72,7 @@ export function buildGraphModel(boxes: GraphBox[], links: GraphLink[]): BuiltGra
     }
 
     const id = uniqueNodeId(`external-${box.ref.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, taken);
-    taken.push(id);
+    taken.add(id);
     idFor.set(box.ref, id);
     nodes.push({
       id,
