@@ -550,12 +550,18 @@ describe("arkwarden-diagram verify", () => {
       assert.equal((await cli(["verify", dir, "--key", trustedKey])).code, 1);
     });
 
-    /** A receipt issued under v3, whose signature covers the content hash only, and the signer's key held apart from it. */
+    /**
+     * A receipt issued under v3, whose signature covers the content hash only, and the signer's key held apart from it.
+     * The key file is written from the key the receipt carries: `.gitignore` keeps every `*.pem` out of the repository.
+     */
     function issuedV3() {
       const dir = fresh("v3");
       cpSync(join(import.meta.dirname, "fixtures", "receipt-v3-signed"), dir, { recursive: true });
+      const { publicKey } = JSON.parse(readFileSync(join(dir, "receipt.json"), "utf8")) as { publicKey: string };
+      const pem = `-----BEGIN PUBLIC KEY-----\n${publicKey}\n-----END PUBLIC KEY-----\n`;
+      writeFileSync(join(dir, "signing-key.pem"), pem);
       const trustedKey = join(fresh("trusted"), "signer.pem");
-      writeFileSync(trustedKey, readFileSync(join(dir, "signing-key.pem")));
+      writeFileSync(trustedKey, pem);
       return { dir, trustedKey };
     }
 
