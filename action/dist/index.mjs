@@ -33714,7 +33714,7 @@ function bezier(x1, y1, x2, y2, t) {
 }
 var DATABASE_KINDS = /* @__PURE__ */ new Set(["postgres", "mysql", "nosql", "data-warehouse"]);
 function kindRole(node2) {
-  const kind = KIND_LABELS[node2.kind];
+  const kind = Object.hasOwn(KIND_LABELS, node2.kind) ? KIND_LABELS[node2.kind] : void 0;
   return kind === void 0 || kind.trim().toLowerCase() === node2.label.trim().toLowerCase() ? CATEGORY_ROLE[node2.category] : kind;
 }
 function modelToSvg(model, options2 = {}) {
