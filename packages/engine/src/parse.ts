@@ -107,7 +107,7 @@ function edgeIdFor(source: string, target: string): string {
  * A node id for a component. The only one of its kind keeps the kind as its id; with several, each takes its
  * Terraform name, so no id depends on what else the file declares or in what order.
  */
-function nodeIdFor(kind: string, tfName: string, several: boolean, taken: readonly string[]): string {
+function nodeIdFor(kind: string, tfName: string, several: boolean, taken: ReadonlySet<string>): string {
   if (!several) return uniqueNodeId(kind, taken);
   const slug = tfName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   // `object_storage_2`, what the emitter names a second bucket, reads back as `object-storage-2`.
@@ -191,7 +191,7 @@ export function parseTerraform(source: string): ParseResult {
   /* -- one node per primary block, secondary blocks attached to the nearest -- */
 
   const instances: Instance[] = [];
-  const takenIds: string[] = [];
+  const takenIds = new Set<string>();
 
   const byKind = new Map<string, Resolved[]>();
   for (const item of resolved) {
@@ -221,7 +221,7 @@ export function parseTerraform(source: string): ParseResult {
     const ids = new Map<Resolved, string>();
     for (const seed of [...seeds].sort((a, b) => byText(`${a.type}.${a.name}`, `${b.type}.${b.name}`))) {
       const id = nodeIdFor(kind, seed.name, seeds.length > 1, takenIds);
-      takenIds.push(id);
+      takenIds.add(id);
       ids.set(seed, id);
     }
 
@@ -284,7 +284,7 @@ export function parseTerraform(source: string): ParseResult {
     .sort((a, b) => byText(`${a.label.type}.${a.label.name}`, `${b.label.type}.${b.label.name}`));
   for (const { block, label } of external) {
     const id = uniqueNodeId(`external-${label.name}`, takenIds);
-    takenIds.push(id);
+    takenIds.add(id);
     externalIds.set(block, id);
     ownerByAddress.set(`${label.type}.${label.name}`, id);
   }
@@ -453,7 +453,7 @@ export function parseTerraform(source: string): ParseResult {
     const flaggedResource = unfolded.get(block);
     const name = block.labels.at(-1) ?? block.type;
     const id = externalIds.get(block) ?? uniqueNodeId(`external-${name}`, takenIds);
-    if (!externalIds.has(block)) takenIds.push(id);
+    if (!externalIds.has(block)) takenIds.add(id);
     const kind = flaggedResource ? flaggedResource.kind : block.type;
     nodes.push({
       id,
