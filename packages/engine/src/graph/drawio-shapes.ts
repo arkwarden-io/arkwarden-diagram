@@ -225,13 +225,14 @@ const GCP: Record<string, readonly [shape: string, fill: string]> = {
 
 /** The draw.io style of a service's icon (a 1:1 vertex), or undefined when draw.io has no shape for the service. Fixed text: nothing in it comes from a document. */
 export function drawioIconStyle(service: string): string | undefined {
-  const aws = AWS[service];
+  // The service is document text: own entries only, so `constructor` or `__proto__` has no shape (and no function text in a style).
+  const aws = Object.hasOwn(AWS, service) ? AWS[service] : undefined;
   if (aws !== undefined) {
     return `outlineConnect=0;gradientColor=none;fillColor=${aws[1]};strokeColor=#ffffff;dashed=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.${aws[0]};`;
   }
-  const azure = AZURE[service];
+  const azure = Object.hasOwn(AZURE, service) ? AZURE[service] : undefined;
   if (azure !== undefined) return `image;aspect=fixed;image=img/lib/azure2/${azure}.svg;`;
-  const gcp = GCP[service];
+  const gcp = Object.hasOwn(GCP, service) ? GCP[service] : undefined;
   if (gcp !== undefined) return `aspect=fixed;strokeColor=none;fillColor=${gcp[1]};shape=mxgraph.gcp3.${gcp[0]};`;
   return undefined;
 }

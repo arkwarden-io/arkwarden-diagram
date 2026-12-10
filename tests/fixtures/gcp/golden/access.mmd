@@ -31,9 +31,9 @@ flowchart LR
   n1 --> n20
   n1 --> n9
   n1 --> n24
-  n7 --> n14
-  n7 -->|runs as| n5
   n7 --> n13
+  n7 -->|runs as| n5
+  n7 --> n14
   n7 --> n20
   n10 --> n24
   n10 -->|runs as| n5
@@ -44,8 +44,8 @@ flowchart LR
   n5 -->|write| n0
   n17 -->|read| n0
   n18 -->|admin, conditional (read unconditional)| n0
-  n4 -->|admin| n13
-  n5 -->|read| n13
+  n4 -->|admin| n14
+  n5 -->|read| n14
   n16 -->|read| n22
   n4 -->|write| n20
   n5 -->|unscoped| n6

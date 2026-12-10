@@ -708,7 +708,7 @@ resource "aws_iam_role_policy_attachment" "a" {
     const edges = grants(attach('"arn:aws:iam::aws:policy/AmazonS3FullAccess"', buckets));
     assert.equal(edges.length, 4, "any resource, the base bucket and the two new ones");
     assert.ok(edges.includes(`${ANY}: admin`), "the account-wide edge is there");
-    assert.equal(edges.filter((e) => e === "object-storage: admin").length, 1, "one edge per pair; the drawn ones are kept");
+    assert.deepEqual(edges.filter((e) => e !== `${ANY}: admin`).sort(), ["object-storage-a: admin", "object-storage-b: admin", "object-storage-data: admin"], "one edge per pair; the drawn ones are kept");
     const typed = read(attach('"arn:aws:iam::aws:policy/AmazonS3FullAccess"', buckets)).model.edges.filter((e) => e.access === "admin");
     assert.deepEqual(typed.map((e) => e.target).filter((t) => t !== ANY).length, 3);
     assert.ok(typed.some((e) => e.target === ANY));

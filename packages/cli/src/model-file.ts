@@ -1,7 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { type Cloud, CLOUDS, type InfraModel, MODEL_SCHEMA, modelDocumentSchema } from "@arkwarden/diagram-engine/model";
+import { type Cloud, CLOUDS, type InfraModel, MODEL_SCHEMA, modelDocumentSchema, modelSizeProblem } from "@arkwarden/diagram-engine/model";
 
 import { CommandError, type Io, readText, UsageError } from "./io.ts";
 
@@ -19,8 +19,10 @@ export function parseCloud(value: string | undefined, allowed: readonly Cloud[] 
   return cloud;
 }
 
-/** A model.json: the model, with the schema id and the cloud it was written for. */
+/** A model.json: the model, with the schema id and the cloud it was written for. A model over the size every reader accepts is an error, never a file they would all refuse. */
 export function modelDocument(model: InfraModel, cloud: Cloud): string {
+  const problem = modelSizeProblem(model);
+  if (problem) throw new CommandError(problem);
   return `${JSON.stringify({ schema: MODEL_SCHEMA, cloud, ...model }, null, 2)}\n`;
 }
 

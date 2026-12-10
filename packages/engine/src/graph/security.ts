@@ -15,7 +15,7 @@ import { type GraphView, isAccessKind, type ViewNode } from "./view.ts";
  * rule or policy, a network firewall. The others are *adjacent* when a reference joins them to a subject. Only the references
  * that touch a subject are drawn. A module call's card is neither.
  *
- * graph/v1 carries no edge kind, so a reference is named from the types at its two ends (see `edgeKindOf` in `edge-kinds.ts`), and
+ * graph/v1 gives a kind only to an access edge, so a reference is named from the types at its two ends (see `edgeKindOf` in `edge-kinds.ts`), and
  * a reference that names nothing stays a plain `reference`. Where a glue resource that joins two others (a policy attachment, a
  * security group association) was folded away, `normalize.ts` has already drawn its two sides to each other with the kind of the glue.
  *

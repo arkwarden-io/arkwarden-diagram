@@ -31,6 +31,8 @@ export type HclBlock = {
 
 const IDENT_START = /[A-Za-z_]/;
 const IDENT_CHAR = /[A-Za-z0-9_-]/;
+/** A block type takes a handful of labels at most (`resource "type" "name"`); more is not a block header. */
+const MAX_LABELS = 8;
 
 /** Advance past whitespace and comments, returning the next code offset. */
 function skipTrivia(src: string, start: number): number {
@@ -55,19 +57,60 @@ function skipTrivia(src: string, start: number): number {
   return i;
 }
 
-/** End offset (exclusive) of a quoted string that starts at `start`. */
-function stringEnd(src: string, start: number): number {
-  let i = start + 1;
+/**
+ * Walk template text from `from` until the context on `stack` is closed, and return the offset just past it
+ * (or -1 when the text ends first). A context is the text of a string (`-1`) or the inside of a `${...}` /
+ * `%{...}` template sequence (its open brace depth). Strings nest inside templates and templates inside
+ * strings, so the quotes of `"${replace(x, "{", "")}"` do not end the outer string. `$${` and `%%{` are
+ * literal text. An explicit stack, not recursion, keeps hostile nesting from overflowing the call stack.
+ */
+function scanTemplate(src: string, from: number, stack: number[]): number {
+  let i = from;
   while (i < src.length) {
+    const top = stack[stack.length - 1] ?? -1;
     const ch = src[i];
-    if (ch === "\\") {
-      i += 2;
+    if (top === -1) {
+      if (ch === "\\") {
+        i += 2;
+        continue;
+      }
+      if (ch === '"') {
+        stack.pop();
+        i++;
+        if (stack.length === 0) return i;
+        continue;
+      }
+      if ((ch === "$" || ch === "%") && src[i + 1] === ch && src[i + 2] === "{") {
+        i += 3;
+        continue;
+      }
+      if ((ch === "$" || ch === "%") && src[i + 1] === "{") {
+        stack.push(1);
+        i += 2;
+        continue;
+      }
+      i++;
       continue;
     }
-    if (ch === '"') return i + 1;
+    if (ch === '"') {
+      stack.push(-1);
+    } else if (ch === "{") {
+      stack[stack.length - 1] = top + 1;
+    } else if (ch === "}") {
+      if (top === 1) {
+        stack.pop();
+        if (stack.length === 0) return i + 1;
+      } else stack[stack.length - 1] = top - 1;
+    }
     i++;
   }
-  return src.length;
+  return -1;
+}
+
+/** End offset (exclusive) of a quoted string that starts at `start`. An unterminated one ends with the text. */
+function stringEnd(src: string, start: number): number {
+  const end = scanTemplate(src, start + 1, [-1]);
+  return end === -1 ? src.length : end;
 }
 
 /** End offset (exclusive) of a heredoc whose `<<` or `<<-` marker starts at `start`. */
@@ -80,11 +123,17 @@ function heredocEnd(src: string, start: number): number {
     i++;
   }
   if (!tag) return i;
-  // The terminator is the tag alone on a line (leading whitespace allowed for <<-).
-  const terminator = new RegExp(`^[ \\t]*${tag}[ \\t]*$`, "m");
-  const rest = src.slice(i);
-  const match = terminator.exec(rest);
-  return match ? i + match.index + match[0].length : src.length;
+  // The terminator is the tag alone on a later line, spaces and tabs around it allowed. A CRLF
+  // line's `\r` is not part of it, so the heredoc ends before the `\r`, as it does on LF.
+  let newline = src.indexOf("\n", i);
+  while (newline !== -1) {
+    const lineStart = newline + 1;
+    newline = src.indexOf("\n", lineStart);
+    let lineEnd = newline === -1 ? src.length : newline;
+    if (src[lineEnd - 1] === "\r") lineEnd--;
+    if (src.slice(lineStart, lineEnd).replace(/^[ \t]+|[ \t]+$/g, "") === tag) return lineEnd;
+  }
+  return src.length;
 }
 
 function isHeredocStart(src: string, i: number): boolean {
@@ -138,20 +187,42 @@ function readValue(src: string, start: number): { value: string; end: number } {
   return { value: src.slice(start, i).trim(), end: i };
 }
 
-type BodyResult = { attributes: HclAttribute[]; blocks: HclBlock[]; end: number };
+/** How deep blocks may nest before the reader gives up: real Terraform stays under ten, and what reads the blocks next recurses once per level. */
+export const MAX_BLOCK_DEPTH = 64;
 
-/** Parse a block body (between braces) or the top level when `top` is set. */
-function parseBody(src: string, start: number, top: boolean): BodyResult {
-  const attributes: HclAttribute[] = [];
-  const blocks: HclBlock[] = [];
+type Frame = { type: string; labels: string[]; attributes: HclAttribute[]; blocks: HclBlock[] };
+
+/** Advance past spaces, tabs and carriage returns only: a block's labels and its `{` sit on the line of its type. */
+function skipInline(src: string, start: number): number {
+  let i = start;
+  while (src[i] === " " || src[i] === "\t" || src[i] === "\r") i++;
+  return i;
+}
+
+/**
+ * Parse a block body: the top level when `top` is set (a stray `}` is skipped), else the text of a map.
+ * Nested blocks live on an explicit stack, not the call stack, so no input can overflow it; one nested
+ * deeper than `MAX_BLOCK_DEPTH` stops the read and is reported in `problems`.
+ */
+function parseBody(src: string, start: number, problems?: string[]): { attributes: HclAttribute[]; blocks: HclBlock[] } {
+  const root: Frame = { type: "", labels: [], attributes: [], blocks: [] };
+  const stack: Frame[] = [root];
   let i = start;
 
+  const close = () => {
+    const done = stack.pop();
+    const parent = stack[stack.length - 1];
+    if (done && parent) parent.blocks.push({ type: done.type, labels: done.labels, attributes: done.attributes, blocks: done.blocks });
+  };
+
   while (i < src.length) {
+    const frame = stack[stack.length - 1] ?? root;
     i = skipTrivia(src, i);
     if (i >= src.length) break;
     if (src[i] === "}") {
-      if (!top) return { attributes, blocks, end: i + 1 };
-      i++; // A stray brace at the top level — skip rather than abort the file.
+      // A stray brace at the top level — skip rather than abort the file.
+      if (stack.length > 1) close();
+      i++;
       continue;
     }
 
@@ -168,37 +239,39 @@ function parseBody(src: string, start: number, top: boolean): BodyResult {
 
     if (next === "=" && src[afterIdent + 1] !== "=") {
       const read = readValue(src, skipTrivia(src, afterIdent + 1));
-      attributes.push({ key: ident, value: read.value });
+      frame.attributes.push({ key: ident, value: read.value });
       i = read.end;
       continue;
     }
 
-    // A block: zero or more labels (quoted or bare) then `{`.
+    // A block: zero or more labels (quoted or bare) then `{`, all on the line of its type.
     const labels: string[] = [];
-    let j = afterIdent;
-    while (j < src.length) {
-      j = skipTrivia(src, j);
+    let j = skipInline(src, i);
+    while (j < src.length && labels.length < MAX_LABELS) {
       const ch = src[j] ?? "";
       if (ch === '"') {
         const end = stringEnd(src, j);
         labels.push(src.slice(j + 1, end - 1));
-        j = end;
+        j = skipInline(src, end);
         continue;
       }
-      if (ch === "{") break;
       if (IDENT_START.test(ch)) {
         const s = j;
         while (j < src.length && IDENT_CHAR.test(src[j] ?? "")) j++;
         labels.push(src.slice(s, j));
+        j = skipInline(src, j);
         continue;
       }
       break;
     }
 
     if (src[j] === "{") {
-      const body = parseBody(src, j + 1, false);
-      blocks.push({ type: ident, labels, attributes: body.attributes, blocks: body.blocks });
-      i = body.end;
+      if (stack.length > MAX_BLOCK_DEPTH) {
+        problems?.push(`blocks nest deeper than ${MAX_BLOCK_DEPTH} levels`);
+        break;
+      }
+      stack.push({ type: ident, labels, attributes: [], blocks: [] });
+      i = j + 1;
       continue;
     }
 
@@ -206,12 +279,17 @@ function parseBody(src: string, start: number, top: boolean): BodyResult {
     while (i < src.length && src[i] !== "\n") i++;
   }
 
-  return { attributes, blocks, end: i };
+  // The text ended inside blocks: each keeps what it read, as the file would have it if it were closed.
+  while (stack.length > 1) close();
+  return { attributes: root.attributes, blocks: root.blocks };
 }
 
-/** Parse a Terraform document into its top-level blocks. Never throws. */
-export function parseHcl(src: string): HclBlock[] {
-  return parseBody(src, 0, true).blocks;
+/**
+ * Parse a Terraform document into its top-level blocks. Never throws. When `problems` is given, a document
+ * the reader had to stop on (blocks nested past `MAX_BLOCK_DEPTH`) is reported there, and the blocks read so far are returned.
+ */
+export function parseHcl(src: string, problems?: string[]): HclBlock[] {
+  return parseBody(src, 0, problems).blocks;
 }
 
 /** Look up one attribute's raw expression on a block. */
@@ -252,28 +330,41 @@ const NON_RESOURCE_PREFIXES = new Set([
  * a reference, `"a.b"` is not.
  */
 export function extractReferences(expr: string): string[] {
+  return referencesIn(expr, REFERENCE_RE, (head, name) => (NON_RESOURCE_PREFIXES.has(head) ? undefined : `${head}.${name}`));
+}
+
+const LOCAL_RE = /\blocal\.([A-Za-z_][A-Za-z0-9_-]*)/g;
+
+/** The names of the `local.<name>` values an expression reads, in the same places `extractReferences` looks. */
+export function extractLocals(expr: string): string[] {
+  return referencesIn(expr, LOCAL_RE, (_head, name) => name, 1);
+}
+
+function referencesIn(expr: string, re: RegExp, pick: (head: string, name: string) => string | undefined, nameGroup = 2): string[] {
   const found: string[] = [];
   for (const segment of interpolatedSegments(expr)) {
-    REFERENCE_RE.lastIndex = 0;
-    let match = REFERENCE_RE.exec(segment);
+    re.lastIndex = 0;
+    let match = re.exec(segment);
     while (match !== null) {
       const head = match[1];
-      const name = match[2];
-      if (head && name && !NON_RESOURCE_PREFIXES.has(head)) {
-        const address = `${head}.${name}`;
-        if (!found.includes(address)) found.push(address);
-      }
-      match = REFERENCE_RE.exec(segment);
+      const name = match[nameGroup];
+      const address = head && name ? pick(head, name) : undefined;
+      if (address && !found.includes(address)) found.push(address);
+      match = re.exec(segment);
     }
   }
   return found;
 }
 
+/** How many `${...}` inside `${...}` are read for references before the rest is taken as plain expression text. */
+const MAX_TEMPLATE_DEPTH = 16;
+
 /**
  * The parts of an expression that Terraform evaluates: everything outside string
- * literals, plus the inside of every `${...}` interpolation.
+ * literals, plus the inside of every `${...}` interpolation (and what is outside the
+ * strings within it, and so on).
  */
-function interpolatedSegments(expr: string): string[] {
+function interpolatedSegments(expr: string, depth = 0): string[] {
   const segments: string[] = [];
   let i = 0;
   let plain = "";
@@ -281,14 +372,14 @@ function interpolatedSegments(expr: string): string[] {
     const ch = expr[i] ?? "";
     if (ch === '"') {
       const end = stringEnd(expr, i);
-      segments.push(...interpolationsIn(expr.slice(i + 1, end - 1)));
+      segments.push(...interpolationsIn(expr.slice(i + 1, end - 1), depth));
       i = end;
       continue;
     }
     // A heredoc is a string too: its words are text, and only what is inside `${...}` is evaluated.
     if (isHeredocStart(expr, i)) {
       const end = heredocEnd(expr, i);
-      segments.push(...interpolationsIn(expr.slice(i, end)));
+      segments.push(...interpolationsIn(expr.slice(i, end), depth));
       i = end;
       continue;
     }
@@ -299,23 +390,23 @@ function interpolatedSegments(expr: string): string[] {
   return segments;
 }
 
-/** What is inside each `${...}` of the text of a string. */
-function interpolationsIn(literal: string): string[] {
+/** What is evaluated inside each `${...}` of the text of a string. */
+function interpolationsIn(literal: string, depth: number): string[] {
   const segments: string[] = [];
   let k = 0;
   while (k < literal.length) {
     const open = literal.indexOf("${", k);
     if (open === -1) break;
-    let depth = 1;
-    let j = open + 2;
-    while (j < literal.length && depth > 0) {
-      if (literal[j] === "{") depth++;
-      else if (literal[j] === "}") depth--;
-      if (depth === 0) break;
-      j++;
+    // `$${` is the escape for a literal `${`.
+    if (open > 0 && literal[open - 1] === "$") {
+      k = open + 2;
+      continue;
     }
-    segments.push(literal.slice(open + 2, j));
-    k = j + 1;
+    const end = scanTemplate(literal, open + 2, [1]);
+    const inner = literal.slice(open + 2, end === -1 ? literal.length : end - 1);
+    if (depth < MAX_TEMPLATE_DEPTH) segments.push(...interpolatedSegments(inner, depth + 1));
+    else segments.push(inner);
+    k = end === -1 ? literal.length : end;
   }
   return segments;
 }
@@ -504,7 +595,7 @@ export function mapEntries(expr: string | undefined): Array<{ key: string; value
   const trimmed = expr.trim();
   if (!trimmed.startsWith("{")) return [];
   const inner = trimmed.slice(1, -1);
-  const body = parseBody(inner, 0, true);
+  const body = parseBody(inner, 0);
   return body.attributes.map((a) => ({ key: a.key, value: a.value }));
 }
 

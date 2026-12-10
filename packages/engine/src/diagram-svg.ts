@@ -46,7 +46,8 @@ const DATABASE_KINDS: ReadonlySet<string> = new Set(["postgres", "mysql", "nosql
 
 /** The kind's name in plain English; the category's role when that only says the node's own name again. */
 function kindRole(node: InfraModel["nodes"][number]): string {
-  const kind = KIND_LABELS[node.kind];
+  // A node's kind is model text: an own entry only, so `constructor` or `__proto__` is no label.
+  const kind = Object.hasOwn(KIND_LABELS, node.kind) ? KIND_LABELS[node.kind] : undefined;
   return kind === undefined || kind.trim().toLowerCase() === node.label.trim().toLowerCase() ? CATEGORY_ROLE[node.category] : kind;
 }
 

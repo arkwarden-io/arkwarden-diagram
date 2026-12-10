@@ -109,7 +109,7 @@ resource "aws_iam_role" "dyn" {
   }
 }
 `);
-    assert.ok(typed(model).includes(`entra-id-2 -> ${ANY_RESOURCE_ID}: unscoped`), typed(model).join(" | "));
+    assert.ok(typed(model).includes(`entra-id-dyn -> ${ANY_RESOURCE_ID}: unscoped`), typed(model).join(" | "));
   });
 
   it("reads user policies the same way", () => {
@@ -160,7 +160,7 @@ resource "aws_iam_role" "dyn" {
   }
 }
 `);
-    assert.equal(selfOf(generated.model, "entra-id-2"), "unscoped");
+    assert.equal(selfOf(generated.model, "entra-id-dyn"), "unscoped");
   });
 
   it("leaves a readable policy that cannot change the role without one", () => {
@@ -439,8 +439,8 @@ resource "aws_iam_role" "t" {
   assume_role_policy = jsonencode({ Statement = [{ Effect = "Allow", Principal = { AWS = ${other} }, Action = "sts:AssumeRole" }] })
 }
 `);
-    assert.deepEqual(trust.filter((e) => e.includes("-> entra-id-2")), ["principal-aws-account -> entra-id-2: admin"]);
-    assert.equal(trust.some((e) => e === "entra-id -> entra-id-2: runs-as"), false);
+    assert.deepEqual(trust.filter((e) => e.includes("-> entra-id-t")), ["principal-aws-account -> entra-id-t: admin"]);
+    assert.equal(trust.some((e) => e === "entra-id-fn -> entra-id-t: runs-as"), false);
   });
 
   it("reads a principal of type \"*\" as anyone", () => {
@@ -505,12 +505,12 @@ resource "aws_iam_role" "t" {
   name = "t"
   assume_role_policy = jsonencode({ Statement = [{ Effect = "Allow", Principal = ${principal}, Action = "sts:AssumeRole" }] })
 }
-`).filter((e) => e.includes("-> entra-id-2"));
-    assert.deepEqual(trust(`{ Service = "ecs-tasks.amazonaws.com" }`), ["principal-aws-service -> entra-id-2: runs-as"]);
-    assert.deepEqual(trust(`{ AWS = "arn:aws:iam::123456789012:root" }`), ["principal-aws-account -> entra-id-2: admin"]);
-    assert.deepEqual(trust(`{ AWS = "*" }`), ["principal-aws-anyone -> entra-id-2: unscoped"]);
-    assert.deepEqual(trust(`{ AWS = aws_iam_role.fn.arn }`), ["entra-id -> entra-id-2: runs-as"]);
-    assert.deepEqual(trust(`{ Federated = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com" }`), ["principal-federated -> entra-id-2: admin"]);
+`).filter((e) => e.includes("-> entra-id-t"));
+    assert.deepEqual(trust(`{ Service = "ecs-tasks.amazonaws.com" }`), ["principal-aws-service -> entra-id-t: runs-as"]);
+    assert.deepEqual(trust(`{ AWS = "arn:aws:iam::123456789012:root" }`), ["principal-aws-account -> entra-id-t: admin"]);
+    assert.deepEqual(trust(`{ AWS = "*" }`), ["principal-aws-anyone -> entra-id-t: unscoped"]);
+    assert.deepEqual(trust(`{ AWS = aws_iam_role.fn.arn }`), ["entra-id-fn -> entra-id-t: runs-as"]);
+    assert.deepEqual(trust(`{ Federated = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com" }`), ["principal-federated -> entra-id-t: admin"]);
   });
 
   it("draws a Lambda permission, an SQS, SNS, KMS, Secrets Manager and ECR policy", () => {
@@ -723,7 +723,7 @@ resource "aws_iam_role_policy" "p${i}" {
     const { model } = read(BASE + roles);
     assert.ok(model.edges.length <= 600, `${model.edges.length} edges`);
     assert.ok(model.edges.some((e) => e.source === "principal-overflow" && e.target === ANY_RESOURCE_ID && e.access === "unscoped"));
-    assert.ok(model.edges.some((e) => e.source === "entra-id-251" && e.target === ANY_RESOURCE_ID), "the last role's wildcard grant is not what was cut");
+    assert.ok(model.edges.some((e) => e.source === "entra-id-r249" && e.target === ANY_RESOURCE_ID), "the last role's wildcard grant is not what was cut");
     const ids = new Set(model.edges.map((e) => e.id));
     assert.equal(ids.size, model.edges.length, "edge ids are unique");
     const checked = infraModelSchema.safeParse(model);

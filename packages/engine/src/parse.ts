@@ -1,7 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { attributeOf, extractReferences, type HclBlock, mapEntries, parseHcl, stringValue } from "./hcl.ts";
+import { attributeOf, extractLocals, extractReferences, type HclBlock, mapEntries, parseHcl, stringValue } from "./hcl.ts";
 import {
   isDeadLetterTopic,
   isForeignSubscription,
@@ -12,9 +12,9 @@ import {
   readSpec,
   resourceTypeToKind,
 } from "./kinds.ts";
-import { reconcileEdges, uniqueNodeId } from "./engine.ts";
+import { uniqueNodeId } from "./engine.ts";
 import { ACCESS_RANK, ANY_RESOURCE_ID, mergeAccess, OVERFLOW_PRINCIPAL_ID, OVERFLOW_PRINCIPAL_LABEL, readIam, runsAsAddresses } from "./iam.ts";
-import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, type ModelEdge, type ModelNode } from "./model.ts";
+import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, type ModelEdge, type ModelNode, modelSizeProblem } from "./model.ts";
 
 /**
  * Terraform → model. Reads a real document rather than pattern-matching resource
@@ -22,10 +22,13 @@ import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, type Mod
  * attributes a reviewer chose, the topology the file actually declares, and the
  * parts we cannot translate.
  *
- * The rule about topology is the important one. When the file contains references
- * between resources, those references *are* the diagram — we never overwrite them
- * with our own spine guesses. Only a file with no cross-references falls back to
- * derived topology, and in that case we say so rather than pretending we read it.
+ * The rule about topology is the important one. The references between resources
+ * (direct, through a `local`, or through a resource the palette has no component for)
+ * *are* the diagram — we never add edges of our own. A file with no readable
+ * reference has no edges, rather than a spine that looks as though it were read. The
+ * one edge that is not a reference is the Internet's, and it goes only to what is
+ * built to face it (a load balancer, a front door, DNS, the application tier), never to
+ * whatever component happens to be listed first.
  */
 
 export type ParseResult =
@@ -100,8 +103,24 @@ function edgeIdFor(source: string, target: string): string {
   return `${source.slice(0, 33)}->${target.slice(0, 33)}~${hash.toString(16).padStart(8, "0")}`;
 }
 
+/**
+ * A node id for a component. The only one of its kind keeps the kind as its id; with several, each takes its
+ * Terraform name, so no id depends on what else the file declares or in what order.
+ */
+function nodeIdFor(kind: string, tfName: string, several: boolean, taken: ReadonlySet<string>): string {
+  if (!several) return uniqueNodeId(kind, taken);
+  const slug = tfName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  // `object_storage_2`, what the emitter names a second bucket, reads back as `object-storage-2`.
+  const base = slug === "" ? kind : slug === kind || slug.startsWith(`${kind}-`) ? slug : `${kind}-${slug}`;
+  return uniqueNodeId(base.slice(0, 70), taken);
+}
+
+const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
 export function parseTerraform(source: string): ParseResult {
-  const blocks = parseHcl(source);
+  const problems: string[] = [];
+  const blocks = parseHcl(source, problems);
+  if (problems.length > 0) return { ok: false, error: `This file cannot be read: ${problems[0]}.` };
   // What a Google Cloud plan adds around a component (API switches, log buckets) is not drawn.
   const resources = blocks.filter((b) => b.type === "resource" && !isScaffoldResource(b, blocks));
   const modules = blocks.filter(
@@ -124,16 +143,34 @@ export function parseTerraform(source: string): ParseResult {
   const resolved: Resolved[] = [];
   const untranslated: string[] = [];
   const unreadModules: HclBlock[] = [];
-  // A resource the reader knows a kind for but will not fold into a component, so it is drawn flagged instead of absorbed.
-  const unfolded: HclBlock[] = [];
+  // A resource the reader knows a kind for but will not fold into a component, so it is drawn flagged instead of absorbed:
+  // a subscription of its own, or a type it reads whose value (an engine, a version) is not written out to tell which component it is.
+  const unfolded = new Map<HclBlock, { kind: string; reason: string }>();
+  // A resource no kind reads is not drawn, but what it points at is still what points at it: wiring passes through it.
+  const unknown = new Map<string, HclBlock>();
 
   for (const block of resources) {
     const label = resourceLabel(block);
     if (!label) continue;
     const match = resourceTypeToKind(label.type, cloud, block) ?? resourceTypeToKind(label.type, undefined, block);
-    if (match && isForeignSubscription(block, blocks)) unfolded.push(block);
-    else if (match) resolved.push({ block, ...label, kind: match.kind });
-    else untranslated.push(`${label.type}.${label.name}`);
+    if (match && isForeignSubscription(block, blocks)) {
+      unfolded.set(block, {
+        kind: block.labels[0] ?? block.type,
+        reason: `This ${block.labels[0] ?? block.type} is not the one a plan writes for its queue, so it is drawn on its own: where it delivers (a push endpoint, a filter) is not read.`,
+      });
+    } else if (match) resolved.push({ block, ...label, kind: match.kind });
+    else {
+      untranslated.push(`${label.type}.${label.name}`);
+      unknown.set(`${label.type}.${label.name}`, block);
+      // A type some kind is built from, whose block no kind accepted: it is a component the reader cannot tell apart, not one it does not know.
+      const known = resourceTypeToKind(label.type, undefined);
+      if (known && readSpec(known.kind, known.cloud)?.type === label.type) {
+        unfolded.set(block, {
+          kind: label.type,
+          reason: `This ${label.type} is a component the reader knows, but what tells which one it is (its engine, its version) is not written out as a plain value, so it is drawn on its own.`,
+        });
+      }
+    }
   }
   for (const block of modules) {
     const label = resourceLabel(block);
@@ -154,7 +191,7 @@ export function parseTerraform(source: string): ParseResult {
   /* -- one node per primary block, secondary blocks attached to the nearest -- */
 
   const instances: Instance[] = [];
-  const takenIds: string[] = [];
+  const takenIds = new Set<string>();
 
   const byKind = new Map<string, Resolved[]>();
   for (const item of resolved) {
@@ -162,6 +199,9 @@ export function parseTerraform(source: string): ParseResult {
     if (list) list.push(item);
     else byKind.set(item.kind, [item]);
   }
+
+  // The component each address belongs to, for the secondary blocks that name one.
+  const primaryByAddress = new Map<string, Instance>();
 
   for (const [kind, items] of byKind) {
     const spec = readSpec(kind, cloud);
@@ -177,33 +217,48 @@ export function parseTerraform(source: string): ParseResult {
     );
     const seeds = primaries.length > 0 ? primaries : [items[0] as Resolved];
 
+    // Ids follow the Terraform names, handed out in name order, so none depends on where in the files a block is.
+    const ids = new Map<Resolved, string>();
+    for (const seed of [...seeds].sort((a, b) => byText(`${a.type}.${a.name}`, `${b.type}.${b.name}`))) {
+      const id = nodeIdFor(kind, seed.name, seeds.length > 1, takenIds);
+      takenIds.add(id);
+      ids.set(seed, id);
+    }
+
     for (const seed of seeds) {
-      const id = uniqueNodeId(kind, takenIds);
-      takenIds.push(id);
       const node: ModelNode = {
-        id,
+        id: ids.get(seed) as string,
         category: def?.category ?? "compute",
         kind,
         label: def?.label ?? kind,
         flag: null,
       };
-      instances.push({
+      const instance: Instance = {
         node,
         primary: primaries.length > 0 ? seed.block : null,
         blocks: [seed.block],
         tfName: seed.name,
-      });
+      };
+      instances.push(instance);
+      if (primaries.length > 0) primaryByAddress.set(`${seed.type}.${seed.name}`, instance);
     }
 
-    // Attach the rest: the instance whose Terraform name prefixes this one's,
-    // else the first instance of the kind.
-    const own = instances.filter((i) => i.node.kind === kind);
+    // Attach the rest: the instance the block's own references name, else the one whose
+    // Terraform name is the same, or the longest one that prefixes it, else the first by name.
+    const own = instances.filter((i) => i.node.kind === kind).sort((a, b) => byText(a.tfName, b.tfName));
     for (const item of items) {
       if (seeds.includes(item)) continue;
+      const named = expressions(item.block)
+        .flatMap(extractReferences)
+        .map((address) => primaryByAddress.get(address))
+        .find((i) => i?.node.kind === kind);
       const target =
+        named ??
         own.find((i) => item.name === i.tfName) ??
         (isDeadLetterTopic(item.block, blocks) ? own.find((i) => item.name === `${i.tfName}_dead_letter`) : undefined) ??
-        own.find((i) => item.name.startsWith(i.tfName)) ??
+        own
+          .filter((i) => item.name.startsWith(i.tfName))
+          .sort((a, b) => b.tfName.length - a.tfName.length)[0] ??
         own[0];
       target?.blocks.push(item.block);
     }
@@ -220,14 +275,17 @@ export function parseTerraform(source: string): ParseResult {
   /* --------------------------------------------- references become edges -- */
 
   const ownerByAddress = new Map<string, string>();
-  // A subscription the file wrote is a node of its own, so a grant on it is a grant on that node and not on its queue.
-  const unfoldedIds = new Map<HclBlock, string>();
-  for (const block of unfolded) {
-    const label = resourceLabel(block);
-    if (!label) continue;
+  // A resource drawn on its own is a node of its own, so a grant on it is a grant on that node and not on a component beside it.
+  // So is a module the reader has no component for: the file's wiring runs through it. Their ids go out in name order.
+  const externalIds = new Map<HclBlock, string>();
+  const external = [...unfolded.keys(), ...unreadModules]
+    .map((block) => ({ block, label: resourceLabel(block) }))
+    .filter((item): item is { block: HclBlock; label: { type: string; name: string } } => item.label !== null)
+    .sort((a, b) => byText(`${a.label.type}.${a.label.name}`, `${b.label.type}.${b.label.name}`));
+  for (const { block, label } of external) {
     const id = uniqueNodeId(`external-${label.name}`, takenIds);
-    takenIds.push(id);
-    unfoldedIds.set(block, id);
+    takenIds.add(id);
+    externalIds.set(block, id);
     ownerByAddress.set(`${label.type}.${label.name}`, id);
   }
   for (const instance of instances) {
@@ -237,23 +295,67 @@ export function parseTerraform(source: string): ParseResult {
     }
   }
 
+  // What the policy reader takes as a grant is typed below and is not a wire of its own: a policy's resources are not what its holder points at.
+  const iam = readIam(blocks, (address) => ownerByAddress.get(address));
+
+  // `local.<name>` is the expression the `locals` block gives it; a reference in one is a reference of whatever reads it.
+  const locals = new Map<string, string>();
+  for (const block of blocks) {
+    if (block.type !== "locals") continue;
+    for (const attribute of block.attributes) locals.set(attribute.key, attribute.value);
+  }
+  /** The components an expression points at: its own references, those of the locals it reads and those of the unmapped resources it passes through. */
+  const reached = (expression: string): string[] => {
+    const found: string[] = [];
+    const doneLocals = new Set<string>();
+    const doneThrough = new Set<string>();
+    const queue = [expression];
+    for (let next = queue.shift(); next !== undefined; next = queue.shift()) {
+      for (const address of extractReferences(next)) {
+        if (ownerByAddress.has(address)) {
+          if (!found.includes(address)) found.push(address);
+          continue;
+        }
+        const through = unknown.get(address);
+        if (through && !iam.consumed.has(through) && !doneThrough.has(address)) {
+          doneThrough.add(address);
+          queue.push(...expressions(through));
+        }
+      }
+      for (const name of extractLocals(next)) {
+        const value = locals.get(name);
+        if (value !== undefined && !doneLocals.has(name)) {
+          doneLocals.add(name);
+          queue.push(value);
+        }
+      }
+    }
+    return found;
+  };
+
   const edges: ModelEdge[] = [];
   const seen = new Set<string>();
   // Every Google Cloud resource names its project; that is where it lives, not a wire to it.
   const projects = new Set(instances.filter((i) => i.node.kind === "project").map((i) => i.node.id));
-  for (const instance of instances) {
-    for (const block of instance.blocks) {
+  const wire = (source: string, blocksOf: readonly HclBlock[]) => {
+    for (const block of blocksOf) {
       for (const expression of expressions(block)) {
-        for (const address of extractReferences(expression)) {
+        for (const address of reached(expression)) {
           const target = ownerByAddress.get(address);
-          if (!target || target === instance.node.id || projects.has(target)) continue;
-          const key = `${instance.node.id}->${target}`;
+          if (!target || target === source || projects.has(target)) continue;
+          const key = `${source}->${target}`;
           if (seen.has(key)) continue;
           seen.add(key);
-          edges.push({ id: edgeIdFor(instance.node.id, target), source: instance.node.id, target, origin: "user" });
+          edges.push({ id: edgeIdFor(source, target), source, target, origin: "user" });
         }
       }
     }
+  };
+  for (const instance of instances) wire(instance.node.id, instance.blocks);
+  // A module with no component is drawn flagged, and what it is given is still a wire.
+  for (const block of unreadModules) {
+    const id = externalIds.get(block);
+    if (id) wire(id, [block]);
   }
 
   /* -- who runs as which identity, and what each identity may reach -- */
@@ -298,7 +400,6 @@ export function parseTerraform(source: string): ParseResult {
       if (identity && kindOf.get(identity) === "entra-id") typeEdge(instance.node.id, identity, "runs-as");
     }
   }
-  const iam = readIam(blocks, (address) => ownerByAddress.get(address));
   // Widest first, so when the model is full what is left out is the least.
   const widest = iam.edges.length + edges.length >= MAX_MODEL_EDGES - 2 ? [...iam.edges].sort((a, b) => ACCESS_RANK[b.access] - ACCESS_RANK[a.access]) : iam.edges;
   for (const edge of widest) typeEdge(edge.source, edge.target, edge.access, edge);
@@ -343,68 +444,56 @@ export function parseTerraform(source: string): ParseResult {
   for (const [id, label] of iam.principals) {
     if (edges.some((e) => e.source === id)) nodes.push({ id, category: "edge", kind: "external", label, flag: null });
   }
-  for (const block of blocks) {
-    if (!unfolded.includes(block) && (block.type === "module" ? !unreadModules.includes(block) : block.type !== "data")) continue;
-    if (block.type === "module" && isScaffoldModule(block, blocks)) continue;
-    if (block.type === "data" && (isScaffoldResource(block, blocks) || readByComponents.has(block.labels.join(".")) || iam.consumed.has(block))) continue;
+  // Unmapped data sources go last, in address order, so the ids they take do not depend on where the file declares them.
+  const dataBlocks = blocks
+    .filter((block) => block.type === "data" && !(isScaffoldResource(block, blocks) || readByComponents.has(block.labels.join(".")) || iam.consumed.has(block)))
+    .sort((a, b) => byText(a.labels.join("."), b.labels.join(".")));
+  const listed = new Set(unknown.values());
+  for (const block of [...blocks.filter((b) => unfolded.has(b) || unreadModules.includes(b)), ...dataBlocks]) {
+    const flaggedResource = unfolded.get(block);
     const name = block.labels.at(-1) ?? block.type;
-    const id = unfoldedIds.get(block) ?? uniqueNodeId(`external-${name}`, takenIds);
-    if (!unfoldedIds.has(block)) takenIds.push(id);
-    // A subscription the plan did not write is a consumer of a queue the file added: it is shown, not folded into the queue.
-    const kind = unfolded.includes(block) ? (block.labels[0] ?? block.type) : block.type;
+    const id = externalIds.get(block) ?? uniqueNodeId(`external-${name}`, takenIds);
+    if (!externalIds.has(block)) takenIds.add(id);
+    const kind = flaggedResource ? flaggedResource.kind : block.type;
     nodes.push({
       id,
       category: "edge",
       kind: "external",
       label: `${kind} ${name}`,
-      flag: {
-        reason: unfolded.includes(block)
-          ? `This ${kind} is not the one a plan writes for its queue, so it is drawn on its own: where it delivers (a push endpoint, a filter) is not read.`
-          : `This ${block.type} block was read but its contents cannot be translated.`,
-      },
+      flag: { reason: flaggedResource?.reason ?? `This ${block.type} block was read but its contents cannot be translated.` },
     });
-    untranslated.push(`${kind}.${name}`);
+    // What was listed as not translated when it was read is not listed twice.
+    if (!listed.has(block)) untranslated.push(`${kind}.${name}`);
   }
 
   /* ---------------------------------------------------- ingress + assembly -- */
 
-  const hasReferences = edges.length > 0;
-  const internet: ModelNode = {
-    id: "internet",
-    category: "edge",
-    kind: "internet",
-    label: "Internet",
-    flag: null,
-  };
-
-  if (hasReferences) {
-    // The file's own wiring is the topology. Mark it manual so no later turn
-    // re-derives it, and hang the conceptual internet node off the entry point.
-    const entry = entryPoint(nodes, edges);
-    const all = [internet, ...nodes];
-    if (entry) {
-      edges.unshift({
-        id: edgeIdFor(internet.id, entry),
-        source: internet.id,
-        target: entry,
-        origin: "derived",
-      });
-    }
-    return { ok: true, model: { nodes: all, edges, topology: "manual" }, cloud, untranslated };
+  // The file's own wiring is the topology, and a file with none has none: no edge is guessed.
+  // The Internet node is drawn only where it has something to face.
+  const entries = entryPoints(nodes, edges);
+  const model: InfraModel = { nodes, edges, topology: "manual" };
+  if (entries.length > 0) {
+    model.nodes = [{ id: "internet", category: "edge", kind: "internet", label: "Internet", flag: null }, ...nodes];
+    model.edges = [...entries.map((entry): ModelEdge => ({ id: edgeIdFor("internet", entry), source: "internet", target: entry, origin: "derived" })), ...edges];
   }
-
-  const derived = reconcileEdges({
-    nodes: [internet, ...nodes],
-    edges: [],
-    topology: "derived",
-  });
-  return { ok: true, model: derived, cloud, untranslated };
+  const tooBig = modelSizeProblem(model);
+  if (tooBig) return { ok: false, error: tooBig };
+  return { ok: true, model, cloud, untranslated };
 }
 
-/** The node nothing else points at — where traffic enters the parsed graph. */
-function entryPoint(nodes: ModelNode[], edges: ModelEdge[]): string | undefined {
+/**
+ * Where traffic enters: what is built to face the Internet, never an arbitrary component nothing points at.
+ * The outermost load balancer, front door or DNS zone (one no other of them points at), else the application tier
+ * (apps, containers, functions, sites, machines) that nothing points at, as the derived spine of a generated model hangs it.
+ * Another kind, a bucket or a queue or a database, has no Internet edge, and a file with none of these has none.
+ */
+function entryPoints(nodes: ModelNode[], edges: ModelEdge[]): string[] {
+  const roleOf = (n: ModelNode) => kindDefinition(n.kind)?.role;
+  const ingress = nodes.filter((n) => roleOf(n) === "ingress");
+  const ingressIds = new Set(ingress.map((n) => n.id));
+  const outer = ingress.filter((n) => !edges.some((e) => e.target === n.id && e.source !== n.id && ingressIds.has(e.source)));
   const consumed = new Set(edges.map((e) => e.target));
-  // A Google Cloud project is where everything lives, not where a request enters.
-  const enters = (n: ModelNode) => !consumed.has(n.id) && n.category !== "edge" && n.kind !== "project";
-  return nodes.find(enters)?.id ?? nodes.find((n) => n.kind !== "project")?.id ?? nodes[0]?.id;
+  const front = outer.length > 0 ? outer : ingress;
+  const chosen = front.length > 0 ? front : nodes.filter((n) => roleOf(n) === "serving" && !consumed.has(n.id));
+  return chosen.map((n) => n.id).sort(byText);
 }

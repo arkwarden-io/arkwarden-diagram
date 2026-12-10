@@ -90,25 +90,25 @@ describe("typed edges from Google Cloud IAM", () => {
 
   it("types what each identity may reach, and what a workload runs as", () => {
     assert.deepEqual(typed(parsed.model).sort(), [
-      "containers -> entra-id: runs-as",
-      "entra-id -> any-resource: unscoped",
-      "entra-id -> data-warehouse: write".replace("entra-id", "entra-id-2"),
-      "entra-id -> entra-id-2: runs-as",
-      "entra-id -> key-vault: unscoped",
-      "entra-id -> object-storage: admin",
-      "entra-id -> queue: write",
-      "entra-id-2 -> any-resource: write",
-      "entra-id-2 -> key-vault: unscoped",
-      "entra-id-2 -> object-storage: read",
-      "entra-id-2 -> external-events: unscoped",
-      "functions -> entra-id-2: runs-as",
-      "kubernetes -> entra-id-2: runs-as",
+      "containers -> entra-id-api: runs-as",
+      "entra-id-api -> any-resource: unscoped",
+      "entra-id-api -> entra-id-worker: runs-as",
+      "entra-id-api -> key-vault: unscoped",
+      "entra-id-api -> object-storage-uploads: admin",
+      "entra-id-api -> queue: write",
+      "entra-id-worker -> any-resource: write",
+      "entra-id-worker -> data-warehouse: write",
+      "entra-id-worker -> external-events: unscoped",
+      "entra-id-worker -> functions: unscoped",
+      "entra-id-worker -> key-vault: unscoped",
+      "entra-id-worker -> object-storage-uploads: read",
+      "functions -> entra-id-worker: runs-as",
+      "kubernetes -> entra-id-worker: runs-as",
       "principal-all-users -> containers: unscoped",
       "principal-all-users -> static-site: read",
       "principal-group -> any-resource: read",
       "principal-user -> any-resource: admin, conditional (read unconditional)",
-      "virtual-machine -> entra-id-2: runs-as",
-      "entra-id-2 -> functions: unscoped",
+      "virtual-machine -> entra-id-worker: runs-as",
     ].sort());
   });
 
@@ -265,7 +265,7 @@ resource "google_service_account_iam_member" "grant" {
   member             = "serviceAccount:\${google_service_account.api.email}"
 }
 `;
-      assert.equal(accessOf(on, "entra-id-2"), "runs-as", role);
+      assert.equal(accessOf(on, "entra-id-other", "entra-id-api"), "runs-as", role);
       assert.equal(accessOf(on, ANY_RESOURCE_ID), undefined, role);
     }
   });
@@ -888,7 +888,7 @@ resource "google_project_iam_member" "g" {
         const parsed = read(source);
         const found = typed(parsed.model);
         assert.equal(found.filter((e) => e.endsWith("-> any-resource: read")).length, 1, found.join("\n"));
-        assert.equal(found.filter((e) => e.endsWith("-> object-storage: read")).length >= 1, true, found.join("\n"));
+        assert.equal(found.filter((e) => /-> object-storage(-[a-z0-9]+)*: read$/.test(e)).length >= 1, true, found.join("\n"));
         assert.deepEqual(parsed.untranslated.filter((u) => u.includes("role") || u.includes("iam")), []);
       }
       // The AWS policy is read in a file that has more Azure in it.
@@ -909,11 +909,11 @@ resource "google_service_account_iam_member" "g" {
   role               = "${role}"
   member             = ${who}
 }
-`).filter((e) => e.includes("entra-id-2"));
+`).filter((e) => e.includes("entra-id-other"));
 
     it("is runs-as only for a drawn service account", () => {
       for (const role of ["roles/iam.serviceAccountUser", "roles/iam.serviceAccountTokenCreator"]) {
-        assert.deepEqual(on(role, '"serviceAccount:${google_service_account.api.email}"'), ["entra-id -> entra-id-2: runs-as"], role);
+        assert.deepEqual(on(role, '"serviceAccount:${google_service_account.api.email}"'), ["entra-id-api -> entra-id-other: runs-as"], role);
       }
     });
 
@@ -925,7 +925,7 @@ resource "google_service_account_iam_member" "g" {
           ['"principalSet://iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/p/*"', "principal-federated"],
           ['"deleted:user:a@example.com"', "principal-other"],
         ] as const) {
-          assert.deepEqual(on(role, who), [`${source} -> entra-id-2: admin`], `${role} ${who}`);
+          assert.deepEqual(on(role, who), [`${source} -> entra-id-other: admin`], `${role} ${who}`);
         }
       }
     });
@@ -938,7 +938,7 @@ resource "google_service_account_iam_member" "g" {
           ['"group:eng@example.com"', "principal-group"],
           ['"domain:example.com"', "principal-domain"],
         ] as const) {
-          assert.deepEqual(on(role, who), [`${source} -> entra-id-2: unscoped`], `${role} ${who}`);
+          assert.deepEqual(on(role, who), [`${source} -> entra-id-other: unscoped`], `${role} ${who}`);
         }
       }
     });
