@@ -77,9 +77,11 @@ export async function generate(argv: string[], io: Io): Promise<number> {
   for (const label of omitted) notes.push(`left out, not buildable on ${cloud}: ${label}`);
   for (const finding of checkAzureSkus(terraform.files)) notes.push(`warning: ${finding.message}`);
 
+  // Built first: a model over the size every reader accepts stops here, before any file is written.
+  const document = modelDocument(model, cloud);
   const files = [...terraform.files.map((f) => f.name), "model.json"];
   for (const file of terraform.files) writeUnder(io, values.output, file.name, file.content);
-  writeUnder(io, values.output, "model.json", modelDocument(model, cloud));
+  writeUnder(io, values.output, "model.json", document);
 
   if (values.json) {
     io.out(

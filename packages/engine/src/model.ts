@@ -121,8 +121,25 @@ export function selfAccessLabel(node: { selfAccess?: SelfAccess | undefined; sel
   return edgeAccessLabel({ access: node.selfAccess, conditional: node.selfConditional, unconditional: node.selfUnconditional });
 }
 
+/** The most components a model holds. */
+const MAX_MODEL_NODES = 300;
+
 /** The most edges a model holds. */
 export const MAX_MODEL_EDGES = 600;
+
+/**
+ * Why a model is too big to be a model document, or undefined when it fits. The one check every writer of a
+ * model runs (`parse`, `generate`) so none writes a file that `render`, `verify`, `explain` and the Action then refuse.
+ */
+export function modelSizeProblem(model: { nodes: readonly unknown[]; edges: readonly unknown[] }): string | undefined {
+  if (model.nodes.length > MAX_MODEL_NODES) {
+    return `${model.nodes.length} components are more than the ${MAX_MODEL_NODES} a model holds: split the input into smaller roots, or use the graph command for an estate this size`;
+  }
+  if (model.edges.length > MAX_MODEL_EDGES) {
+    return `${model.edges.length} connections are more than the ${MAX_MODEL_EDGES} a model holds: split the input into smaller roots, or use the graph command for an estate this size`;
+  }
+  return undefined;
+}
 
 const modelEdgeSchema = z.object({
   id: z.string().min(1).max(80),
@@ -141,7 +158,7 @@ export type ModelEdge = z.infer<typeof modelEdgeSchema>;
  *  hostile request body can't smuggle a multi-megabyte "model" into the inference
  *  prompt (token cost) or the snapshot store. */
 export const infraModelSchema = z.object({
-  nodes: z.array(modelNodeSchema).max(300),
+  nodes: z.array(modelNodeSchema).max(MAX_MODEL_NODES),
   edges: z.array(modelEdgeSchema).max(MAX_MODEL_EDGES),
   /** `manual` once the reviewer has drawn or deleted a connection themselves. From
    *  then on chat turns may add nodes and edges but never re-derive the topology,
