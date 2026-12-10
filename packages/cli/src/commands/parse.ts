@@ -11,8 +11,8 @@ import { modelDocument } from "../model-file.ts";
 const PARSE_HELP = `Usage: arkwarden-diagram parse <dir | file.tf ...> [-o model.json] [options]
 
 Read Terraform and write the diagram model it describes. A directory contributes its
-*.tf files; resources the registry has no component for are listed on stderr, not
-silently dropped.
+*.tf and *.tofu files (JSON-syntax *.tf.json files are listed on stderr as not read); resources
+the registry has no component for are listed on stderr, not silently dropped.
 
 Options:
   -o, --output <file>  where to write model.json (default: standard output)
@@ -20,14 +20,26 @@ Options:
   -h, --help           show this help
 `;
 
-/** The .tf files an argument names: itself, or a directory's own .tf files. */
-function terraformFiles(io: Io, path: string): string[] {
-  if (!isDirectory(io, path)) return [path];
-  const files = listDirectory(io, path)
-    .filter((name) => name.endsWith(".tf"))
-    .map((name) => `${path.replace(/[\\/]+$/, "")}/${name}`);
-  if (files.length === 0) throw new CommandError(`no .tf files in ${path}`);
-  return files;
+/** Terraform written as JSON (`*.tf.json`, `*.tofu.json`): a different syntax the reader does not take. */
+const isJsonSyntax = (name: string) => name.endsWith(".tf.json") || name.endsWith(".tofu.json");
+
+/**
+ * The files an argument names: itself, or a directory's own `.tf` and `.tofu` files (HCL both; a `.tf` is left
+ * out where a `.tofu` of the same name stands in for it, as OpenTofu loads them). The JSON-syntax files of a
+ * directory are listed in `skipped`, never silently passed over.
+ */
+function terraformFiles(io: Io, path: string): { files: string[]; skipped: string[] } {
+  if (!isDirectory(io, path)) {
+    if (isJsonSyntax(path)) throw new CommandError(`${path} is Terraform in JSON syntax, which is not read: give the .tf or .tofu files`);
+    return { files: [path], skipped: [] };
+  }
+  const dir = path.replace(/[\\/]+$/, "");
+  const names = listDirectory(io, path);
+  const files = names
+    .filter((name) => name.endsWith(".tofu") || (name.endsWith(".tf") && !names.includes(`${name.slice(0, -3)}.tofu`)))
+    .map((name) => `${dir}/${name}`);
+  if (files.length === 0) throw new CommandError(`no .tf or .tofu files in ${path}`);
+  return { files, skipped: names.filter(isJsonSyntax).map((name) => `${dir}/${name}`) };
 }
 
 export async function parse(argv: string[], io: Io): Promise<number> {
@@ -46,8 +58,10 @@ export async function parse(argv: string[], io: Io): Promise<number> {
   }
   if (positionals.length === 0) throw new UsageError("give a directory or one or more .tf files");
 
-  const source = positionals
-    .flatMap((path) => terraformFiles(io, path))
+  const named = positionals.map((path) => terraformFiles(io, path));
+  for (const file of named.flatMap((n) => n.skipped)) io.err(`not read: ${file} (Terraform in JSON syntax is not read)\n`);
+  const source = named
+    .flatMap((n) => n.files)
     .map((path) => readText(io, path))
     .join("\n\n");
   const read = parseTerraform(source);
@@ -55,6 +69,7 @@ export async function parse(argv: string[], io: Io): Promise<number> {
 
   const document = modelDocument(read.model, read.cloud);
   for (const item of read.untranslated) io.err(`not translated: ${item}\n`);
+  if (read.model.edges.length === 0) io.err("no reference between the components was read, so no connection is drawn\n");
 
   if (values.output === undefined) {
     io.out(document);
