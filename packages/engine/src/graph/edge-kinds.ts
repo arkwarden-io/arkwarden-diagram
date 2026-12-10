@@ -30,8 +30,8 @@ export function edgeWords(kind: EdgeKind, confidence?: AccessConfidence): string
 }
 
 /**
- * What a reference means, read off the Terraform types at its two ends, for the Security view. graph/v1 carries no edge kind, and
- * a type is all the engine has: a workload that refers to a role runs as it, a resource that refers to a KMS key is encrypted by it.
+ * What a reference means, read off the Terraform types at its two ends, for the Security view. graph/v1 names only access edges
+ * (`can_assume`, `can_read`, `can_write`); a reference has no kind there, and a type is all the engine has: a workload that refers to a role runs as it, a resource that refers to a KMS key is encrypted by it.
  * Where the types say nothing the reference stays a plain `reference`. The lists are prefixes of resource types, the engine's own.
  */
 
