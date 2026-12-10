@@ -131,7 +131,7 @@ security notes are in [`action/README.md`](action/README.md).
 ## Graph rendering
 
 `arkwarden-diagram graph` draws an estate that already exists, from the `graph/v1` document
-`arkwarden-import export --schema graph` writes (its JSON Schema is vendored in
+`arkwarden-import export --schema graph` writes, or the lossy one `arkwarden-graph export graph` writes from a snapshot (its JSON Schema is vendored in
 [`schemas/vendor/arkwarden-import/`](schemas/vendor/arkwarden-import/)). It is the one diagram renderer
 for pull request comments and for the platform's web app: the same document gives the same bytes,
 whatever order it lists its nodes in.
@@ -220,7 +220,7 @@ Ids do not change with the focus, so a viewer that draws a picture can ask for a
 `GraphViewError` (exit 2 in the CLI). The focus is applied after the level and the delta, so it works with both.
 
 **Views.** `--view default|network|security` (`view`) chooses what the picture is about, and combines with `--level`, `--focus`, `--base` and `--delta` (the view is applied to the
-picture the delta leaves, then the level, then the focus). `graph/v1` has no attribute values, tags or edge kinds, so both views are read from resource types, the service table and the references the graph has.
+picture the delta leaves, then the level, then the focus). `graph/v1` has no attribute values or tags, and a plain reference has no kind, so both views are read from resource types, the service table and the references the graph has. The one thing a producer can add is access: `principal` nodes (who: `account`, `role`, `user`, `group`, `service_account`, `domain`, `public`, `other`) and edges of kind `can_assume`, `can_read` or `can_write`, each of which must carry a `basis` (the code of the policy or binding behind it) and a `confidence` (`observed`, `computed` or `inferred`). Only the Security view draws them; the other views leave them out, and an access edge that ends at a module call is dropped.
 
 - **Network** shows containment: the account (or subscription, or project), then its VPCs (VNets, VPC networks), then their subnets, then the resources placed in them. A VPC and a subnet are boxes that carry the
   resource's status and findings and say which resource they are (`resource`); every other resource is a card with the id it has in the default picture. Placement is inferred. A subnet is in the VPC it refers to, or is referred to by.
@@ -236,7 +236,7 @@ picture the delta leaves, then the level, then the focus). `graph/v1` has no att
   A resource with findings is outlined in its worst severity and keeps its count; the footer says how many findings sit on resources the view leaves out. Each reference is named where the two types say what it is (`edge.kind`, written on the line): `runs-as`
   (a workload and its role, service account or managed identity), `encrypted-by`, `secret`, `protected-by` (a security group, WAF or firewall), `policy`, `member`, `grant` (a role assignment or an IAM binding), `allow` and `applied`; any other is `reference`.
   A glue resource that joins two others (an IAM policy attachment, a group membership, a Google IAM binding, a security group association) is still hidden, but its two sides are drawn to each other with the kind of the glue. The engine's typed access edges
-  (`runs-as`, read, write, admin) live in the architecture model, not in `graph/v1`, so they are not used here.
+  (`runs-as`, read, write, admin) live in the architecture model, not in `graph/v1`; the access edges above are the graph's own, and are drawn as `can-assume` (dotted), `can-read` (plain) and `can-write` (thick) lines, from a principal card (drawn only when an access line ends at it) to the card it reaches.
 
 **Look.** Every picture is drawn in one of two themes over the same tokens, `dark` (the default) or `light` (`--theme light` on `graph` and `render`, `theme: "light"` to `renderGraphSvg`, `renderGraphDrawio` and `modelToSvg`, the `theme` input of the Action). Their colours, and the fonts, radii and card size both share, are the tokens of
 [`packages/engine/src/theme.ts`](packages/engine/src/theme.ts) (`@arkwarden/diagram-engine/theme`: `THEMES.dark`, `THEMES.light`, `themeOf(name)`): in the dark theme a near-black dotted canvas, in the light one a warm off-white canvas with a faint dotted grid and white cards with hairline borders; in both, cards with an icon tile tinted by category, a bold name, one line of plain English
@@ -270,7 +270,12 @@ model), `renderGraphSvg(view, { aspect, icon })`, `renderGraphDrawio(view)`, `re
 
 [`schemas/model.v1.schema.json`](schemas/model.v1.schema.json) and
 [`schemas/receipt.v3.schema.json`](schemas/receipt.v3.schema.json) describe the documents the CLI and
-the Action read and write. [`schemas/receipt.v2.schema.json`](schemas/receipt.v2.schema.json) stays for the receipts issued before
+the Action read and write. [`schemas/diagram-bundle-v1.schema.json`](schemas/diagram-bundle-v1.schema.json) describes the bundle the Action
+uploads to a control plane (written by hand, since the Action owns it), and
+[`schemas/graph-layout.v3.schema.json`](schemas/graph-layout.v3.schema.json) the layout (`layoutGraphDocument`) a viewer that places the picture itself reads.
+The `graph/v1` document `graph` reads is described by the vendored
+[`schemas/vendor/arkwarden-import/graph-v1.schema.json`](schemas/vendor/arkwarden-import/graph-v1.schema.json).
+[`schemas/receipt.v2.schema.json`](schemas/receipt.v2.schema.json) stays for the receipts issued before
 v3: they keep verifying, by the content hash they were signed under, and the schema id in a receipt picks which one is used.
 The v3 content hash is spelled out in its schema (JSON canonical form, code-unit order, so it is the same on every machine). They are Apache-2.0, so a tool can build against the formats without taking
 on the AGPL, and they are generated (`npm run schemas:gen`), not hand-written.
