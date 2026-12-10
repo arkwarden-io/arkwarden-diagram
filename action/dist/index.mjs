@@ -7895,6 +7895,7 @@ var AZURE_SKU_DATA = {
 // ../packages/engine/src/hcl.ts
 var IDENT_START = /[A-Za-z_]/;
 var IDENT_CHAR = /[A-Za-z0-9_-]/;
+var MAX_LABELS = 8;
 function skipTrivia(src, start) {
   let i = start;
   while (i < src.length) {
@@ -7916,18 +7917,51 @@ function skipTrivia(src, start) {
   }
   return i;
 }
-function stringEnd(src, start) {
-  let i = start + 1;
+function scanTemplate(src, from, stack) {
+  let i = from;
   while (i < src.length) {
+    const top = stack[stack.length - 1] ?? -1;
     const ch = src[i];
-    if (ch === "\\") {
-      i += 2;
+    if (top === -1) {
+      if (ch === "\\") {
+        i += 2;
+        continue;
+      }
+      if (ch === '"') {
+        stack.pop();
+        i++;
+        if (stack.length === 0) return i;
+        continue;
+      }
+      if ((ch === "$" || ch === "%") && src[i + 1] === ch && src[i + 2] === "{") {
+        i += 3;
+        continue;
+      }
+      if ((ch === "$" || ch === "%") && src[i + 1] === "{") {
+        stack.push(1);
+        i += 2;
+        continue;
+      }
+      i++;
       continue;
     }
-    if (ch === '"') return i + 1;
+    if (ch === '"') {
+      stack.push(-1);
+    } else if (ch === "{") {
+      stack[stack.length - 1] = top + 1;
+    } else if (ch === "}") {
+      if (top === 1) {
+        stack.pop();
+        if (stack.length === 0) return i + 1;
+      } else stack[stack.length - 1] = top - 1;
+    }
     i++;
   }
-  return src.length;
+  return -1;
+}
+function stringEnd(src, start) {
+  const end = scanTemplate(src, start + 1, [-1]);
+  return end === -1 ? src.length : end;
 }
 function heredocEnd(src, start) {
   let i = start + 2;
@@ -7938,10 +7972,10 @@ function heredocEnd(src, start) {
     i++;
   }
   if (!tag) return i;
-  const terminator = new RegExp(`^[ \\t]*${tag}[ \\t]*$`, "m");
-  const rest = src.slice(i);
-  const match = terminator.exec(rest);
-  return match ? i + match.index + match[0].length : src.length;
+  const terminator = new RegExp(`^[ \\t]*${tag}[ \\t]*$`, "gm");
+  terminator.lastIndex = i;
+  const match = terminator.exec(src);
+  return match ? match.index + match[0].length : src.length;
 }
 function isHeredocStart(src, i) {
   if (src[i] !== "<" || src[i + 1] !== "<") return false;
@@ -7987,15 +8021,27 @@ function readValue(src, start) {
   }
   return { value: src.slice(start, i).trim(), end: i };
 }
-function parseBody(src, start, top) {
-  const attributes = [];
-  const blocks = [];
+var MAX_BLOCK_DEPTH = 64;
+function skipInline(src, start) {
   let i = start;
+  while (src[i] === " " || src[i] === "	" || src[i] === "\r") i++;
+  return i;
+}
+function parseBody(src, start, problems) {
+  const root = { type: "", labels: [], attributes: [], blocks: [] };
+  const stack = [root];
+  let i = start;
+  const close = () => {
+    const done = stack.pop();
+    const parent = stack[stack.length - 1];
+    if (done && parent) parent.blocks.push({ type: done.type, labels: done.labels, attributes: done.attributes, blocks: done.blocks });
+  };
   while (i < src.length) {
+    const frame = stack[stack.length - 1] ?? root;
     i = skipTrivia(src, i);
     if (i >= src.length) break;
     if (src[i] === "}") {
-      if (!top) return { attributes, blocks, end: i + 1 };
+      if (stack.length > 1) close();
       i++;
       continue;
     }
@@ -8010,42 +8056,45 @@ function parseBody(src, start, top) {
     const next = src[afterIdent] ?? "";
     if (next === "=" && src[afterIdent + 1] !== "=") {
       const read = readValue(src, skipTrivia(src, afterIdent + 1));
-      attributes.push({ key: ident, value: read.value });
+      frame.attributes.push({ key: ident, value: read.value });
       i = read.end;
       continue;
     }
     const labels = [];
-    let j = afterIdent;
-    while (j < src.length) {
-      j = skipTrivia(src, j);
+    let j = skipInline(src, i);
+    while (j < src.length && labels.length < MAX_LABELS) {
       const ch = src[j] ?? "";
       if (ch === '"') {
         const end = stringEnd(src, j);
         labels.push(src.slice(j + 1, end - 1));
-        j = end;
+        j = skipInline(src, end);
         continue;
       }
-      if (ch === "{") break;
       if (IDENT_START.test(ch)) {
         const s = j;
         while (j < src.length && IDENT_CHAR.test(src[j] ?? "")) j++;
         labels.push(src.slice(s, j));
+        j = skipInline(src, j);
         continue;
       }
       break;
     }
     if (src[j] === "{") {
-      const body = parseBody(src, j + 1, false);
-      blocks.push({ type: ident, labels, attributes: body.attributes, blocks: body.blocks });
-      i = body.end;
+      if (stack.length > MAX_BLOCK_DEPTH) {
+        problems?.push(`blocks nest deeper than ${MAX_BLOCK_DEPTH} levels`);
+        break;
+      }
+      stack.push({ type: ident, labels, attributes: [], blocks: [] });
+      i = j + 1;
       continue;
     }
     while (i < src.length && src[i] !== "\n") i++;
   }
-  return { attributes, blocks, end: i };
+  while (stack.length > 1) close();
+  return { attributes: root.attributes, blocks: root.blocks };
 }
-function parseHcl(src) {
-  return parseBody(src, 0, true).blocks;
+function parseHcl(src, problems) {
+  return parseBody(src, 0, problems).blocks;
 }
 function attributeOf(block2, key) {
   return block2.attributes.find((a) => a.key === key)?.value;
@@ -8158,7 +8207,7 @@ function mapEntries(expr) {
   const trimmed = expr.trim();
   if (!trimmed.startsWith("{")) return [];
   const inner = trimmed.slice(1, -1);
-  const body = parseBody(inner, 0, true);
+  const body = parseBody(inner, 0);
   return body.attributes.map((a) => ({ key: a.key, value: a.value }));
 }
 function block(type, labels, attributes, blocks = []) {
@@ -28265,6 +28314,7 @@ function selfAccessLabel(node2) {
   if (!node2.selfAccess) return void 0;
   return edgeAccessLabel({ access: node2.selfAccess, conditional: node2.selfConditional, unconditional: node2.selfUnconditional });
 }
+var MAX_MODEL_NODES = 300;
 var MAX_MODEL_EDGES = 600;
 var modelEdgeSchema = external_exports.object({
   id: external_exports.string().min(1).max(80),
@@ -28278,7 +28328,7 @@ var modelEdgeSchema = external_exports.object({
   unconditional: external_exports.enum(EDGE_ACCESS).optional()
 });
 var infraModelSchema = external_exports.object({
-  nodes: external_exports.array(modelNodeSchema).max(300),
+  nodes: external_exports.array(modelNodeSchema).max(MAX_MODEL_NODES),
   edges: external_exports.array(modelEdgeSchema).max(MAX_MODEL_EDGES),
   /** `manual` once the reviewer has drawn or deleted a connection themselves. From
    *  then on chat turns may add nodes and edges but never re-derive the topology,
