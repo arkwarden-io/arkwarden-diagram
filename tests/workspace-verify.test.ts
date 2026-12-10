@@ -241,6 +241,84 @@ describe("evidence bundle", () => {
   });
 });
 
+describe("what a v4 signature covers", () => {
+  /** The bundle with receipt.json changed as a person who can edit it would; explanation.txt follows the receipt's explanation, which is checked on its own. */
+  const rewritten = (bundle: BundleEntry[], change: (receipt: Record<string, unknown>) => void): BundleEntry[] => {
+    const receipt = JSON.parse(bundle.find((entry) => entry.name === "receipt.json")?.content ?? "{}") as Record<string, unknown>;
+    change(receipt);
+    return bundle.map((entry) => {
+      if (entry.name === "receipt.json") return { ...entry, content: `${JSON.stringify(receipt, null, 2)}\n` };
+      if (entry.name === "explanation.txt") return { ...entry, content: `${String(receipt.explanation)}\n` };
+      return entry;
+    });
+  };
+
+  const changes: [string, (receipt: Record<string, unknown>) => void][] = [
+    ["approver", (r) => { r.approver = "mallory"; }],
+    ["approvedAt", (r) => { r.approvedAt = "2020-01-01T00:00:00Z"; }],
+    ["region", (r) => { r.region = "elsewhere"; }],
+    ["tool", (r) => { r.tool = "opentofu"; }],
+    ["resourceCount", (r) => { r.resourceCount = 0; }],
+    ["sbom", (r) => { r.sbom = []; }],
+    ["omitted", (r) => { r.omitted = ["Message queue"]; }],
+    ["explanation", (r) => { r.explanation = "Nothing risky here."; }],
+    ["provenance", (r) => { r.provenance = { model: null, node: "v0", scanners: [{ tool: "forged", version: null }] }; }],
+    ["keyId", (r) => { r.keyId = "someone-else"; }],
+    ["signedAt", (r) => { r.signedAt = "2020-01-01T00:00:00Z"; }],
+    ["a field the schema does not know", (r) => { r.note = "added later"; }],
+  ];
+
+  for (const [field, change] of changes) {
+    it(`fails once ${field} is rewritten, with a trusted key and with the bundle's own`, async () => {
+      const { bundle, receipt } = await signedBundle();
+      assert.equal((await verifyBundle(bundle, trusting(receipt))).ok, true);
+      const forged = rewritten(bundle, change);
+      for (const options of [trusting(receipt), { acceptBundledKey: true }]) {
+        const report = await verifyBundle(forged, options);
+        assert.equal(report.ok, false, field);
+        assert.equal(report.signature.status, "fail", field);
+        assert.equal(report.hash.status, "pass", "the model and plan are untouched; the signature is what catches it");
+      }
+    });
+  }
+
+  it("fails when the signature field is the one that is swapped, or removed with a trusted key", async () => {
+    const { bundle, receipt } = await signedBundle();
+    const other = await signedBundle();
+    const swapped = rewritten(bundle, (r) => {
+      r.signature = other.receipt.signature;
+    });
+    assert.equal((await verifyBundle(swapped, trusting(receipt))).ok, false);
+    const stripped = rewritten(bundle, (r) => {
+      r.signature = null;
+      r.signed = false;
+    });
+    assert.equal((await verifyBundle(stripped, trusting(receipt))).ok, false);
+  });
+
+  it("covers the whole receipt, so the detached signature is not needed and a store that reorders keys does not break it", async () => {
+    const { bundle, receipt } = await signedBundle();
+    const reordered = bundle
+      .filter((entry) => entry.name !== "receipt.json.sig")
+      .map((entry) =>
+        entry.name === "receipt.json"
+          ? { ...entry, content: JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(entry.content)).reverse())) }
+          : entry,
+      );
+    const report = await verifyBundle(reordered, trusting(receipt));
+    assert.equal(report.ok, true, report.signature.detail);
+    assert.equal(report.signature.covers, "receipt");
+  });
+
+  it("fails a bundle whose explanation.txt differs from the receipt's explanation", async () => {
+    const { bundle, receipt } = await signedBundle();
+    const swapped = bundle.map((entry) => (entry.name === "explanation.txt" ? { ...entry, content: "Nothing risky here.\n" } : entry));
+    const report = await verifyBundle(swapped, trusting(receipt));
+    assert.equal(report.ok, false);
+    assert.match(report.error ?? "", /explanation\.txt/);
+  });
+});
+
 describe("bundle zip round-trip", () => {
   it("reads back exactly what a zip writer produced", async () => {
     const { bundle, receipt } = await signedBundle();
@@ -276,7 +354,7 @@ describe("bundle zip round-trip", () => {
 describe("receipt provenance", () => {
   it("says which runtime produced it, and that nothing scanned it", async () => {
     const { receipt } = await signedBundle();
-    assert.equal(receipt.schema, "diagram.receipt/v3");
+    assert.equal(receipt.schema, "diagram.receipt/v4");
     assert.equal(receipt.provenance.node, process.version);
     assert.deepEqual(
       receipt.provenance.scanners,
@@ -365,7 +443,7 @@ describe("receipt provenance", () => {
     const { bundle } = await signedBundle();
     const foreign = bundle.map((entry) =>
       entry.name === "receipt.json"
-        ? { ...entry, content: entry.content.replace("diagram.receipt/v3", "diagram.receipt/v9") }
+        ? { ...entry, content: entry.content.replace("diagram.receipt/v4", "diagram.receipt/v9") }
         : entry,
     );
     const report = await verifyBundle(foreign);
