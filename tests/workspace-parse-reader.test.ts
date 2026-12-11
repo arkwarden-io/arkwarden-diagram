@@ -29,7 +29,7 @@ resource "aws_instance" "via_local" {
   user_data = local.indirect
 }
 `);
-    assert.ok(edgePairs(model).includes("app-service->queue"), edgePairs(model).join());
+    assert.ok(edgePairs(model).includes("app-service-via-local->queue-q"), edgePairs(model).join());
   });
 
   it("does not loop on locals that read each other", () => {
@@ -45,7 +45,7 @@ resource "aws_instance" "i" {
   user_data = local.a
 }
 `);
-    assert.deepEqual(edgePairs(model), ["internet->app-service"]);
+    assert.deepEqual(edgePairs(model), ["internet->app-service-i"]);
   });
 
   it("draws a module it cannot read, with the wire to and from it", () => {
@@ -64,7 +64,7 @@ resource "aws_instance" "web" {
     const external = model.nodes.find((n) => n.kind === "external");
     assert.equal(external?.id, "external-vpc");
     assert.ok(external?.flag);
-    assert.deepEqual(edgePairs(model), ["app-service->external-vpc", "external-vpc->object-storage", "internet->app-service"]);
+    assert.deepEqual(edgePairs(model), ["app-service-web->external-vpc", "external-vpc->object-storage-logs", "internet->app-service-web"]);
   });
 
   it("passes the wiring through a resource it has no component for", () => {
@@ -79,7 +79,7 @@ resource "aws_instance" "web" {
   user_data = aws_foo.between.id
 }
 `);
-    assert.ok(edgePairs(model).includes("app-service->queue"), edgePairs(model).join());
+    assert.ok(edgePairs(model).includes("app-service-web->queue-q"), edgePairs(model).join());
     assert.deepEqual(untranslated, ["aws_foo.between"]);
   });
 
@@ -110,7 +110,7 @@ resource "aws_instance" "app" {
 }
 `);
     const internet = model.edges.filter((e) => e.source === "internet");
-    assert.deepEqual(internet.map((e) => e.target), ["load-balancer"]);
+    assert.deepEqual(internet.map((e) => e.target), ["load-balancer-web"]);
     assert.equal(internet[0]?.origin, "derived");
   });
 
@@ -146,7 +146,7 @@ resource "aws_db_instance" "pg" {
     assert.equal(drawn?.kind, "external");
     assert.ok(drawn?.flag?.reason.includes("aws_db_instance"));
     assert.ok(model.nodes.some((n) => n.kind === "postgres"));
-    assert.ok(edgePairs(model).includes(`app-service->${drawn?.id}`), edgePairs(model).join());
+    assert.ok(edgePairs(model).includes(`app-service-app->${drawn?.id}`), edgePairs(model).join());
     assert.deepEqual(untranslated, ["aws_db_instance.d"]);
   });
 
@@ -182,19 +182,21 @@ describe("parseTerraform: order does not matter", () => {
     const b = parsed(queue + bucket("app_logs") + bucket("app"));
     const ids = (m: InfraModel) => m.nodes.map((n) => n.id).sort();
     assert.deepEqual(ids(a.model), ids(b.model));
-    assert.deepEqual(ids(a.model), ["object-storage-app", "object-storage-app-logs", "queue"]);
+    assert.deepEqual(ids(a.model), ["object-storage-app", "object-storage-app-logs", "queue-q"]);
   });
 
   it("attaches a secondary block to the component its reference names, not the first whose name prefixes it", () => {
     for (const source of [lb("web") + lb("web_internal") + listener + queue, listener + queue + lb("web_internal") + lb("web")]) {
       const pairs = edgePairs(parsed(source).model);
-      assert.ok(pairs.includes("load-balancer-web-internal->queue"), pairs.join());
-      assert.equal(pairs.includes("load-balancer-web->queue"), false, pairs.join());
+      assert.ok(pairs.includes("load-balancer-web-internal->queue-q"), pairs.join());
+      assert.equal(pairs.includes("load-balancer-web->queue-q"), false, pairs.join());
     }
   });
 
-  it("keeps the kind as the id of a component that is alone", () => {
-    assert.deepEqual(parsed(bucket("whatever")).model.nodes.map((n) => n.id), ["object-storage"]);
+  it("names a component that is alone by its Terraform name, and keeps that id when a second of its kind is added", () => {
+    assert.deepEqual(parsed(bucket("whatever")).model.nodes.map((n) => n.id), ["object-storage-whatever"]);
+    const ids = parsed(bucket("whatever") + bucket("other")).model.nodes.map((n) => n.id);
+    assert.ok(ids.includes("object-storage-whatever"), ids.join());
   });
 });
 

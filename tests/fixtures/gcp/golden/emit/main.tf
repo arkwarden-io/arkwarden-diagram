@@ -4,8 +4,8 @@
 #
 # Before you apply: www.orders.example.com is served over HTTPS on a certificate validated through
 # the orders.example.com zone this plan creates, which works only once the zone is delegated.
-# Create the zone first (terraform apply -target=google_dns_managed_zone.dns), set the domain's
-# name servers at your registrar to the dns_name_servers output, then apply the rest.
+# Create the zone first (terraform apply -target=google_dns_managed_zone.dns_public), set the domain's
+# name servers at your registrar to the dns_public_name_servers output, then apply the rest.
 # Until the zone is delegated, Google cannot provision the managed certificate, and the name does not serve HTTPS.
 
 terraform {
@@ -43,7 +43,7 @@ provider "google-beta" {
   default_labels = local.labels
 }
 
-resource "google_project" "project" {
+resource "google_project" "project_app" {
   name                = var.project_id
   project_id          = var.project_id
   org_id              = var.org_id
@@ -51,8 +51,8 @@ resource "google_project" "project" {
   auto_create_network = false
 }
 
-resource "google_project_iam_audit_config" "project" {
-  project = google_project.project.project_id
+resource "google_project_iam_audit_config" "project_app" {
+  project = google_project.project_app.project_id
   service = "allServices"
 
   audit_log_config {
@@ -68,16 +68,16 @@ resource "google_project_iam_audit_config" "project" {
   }
 }
 
-resource "google_compute_network" "vnet" {
-  name                    = "vpc-${var.name_prefix}-vnet"
+resource "google_compute_network" "vnet_main" {
+  name                    = "vpc-${var.name_prefix}-vnet-main"
   auto_create_subnetworks = false
   routing_mode            = "REGIONAL"
   depends_on              = [google_project_service.enabled]
 }
 
-resource "google_compute_subnetwork" "vnet" {
-  name                     = "subnet-${var.name_prefix}-vnet"
-  network                  = google_compute_network.vnet.id
+resource "google_compute_subnetwork" "vnet_main" {
+  name                     = "subnet-${var.name_prefix}-vnet-main"
+  network                  = google_compute_network.vnet_main.id
   region                   = var.region
   ip_cidr_range            = cidrsubnet("10.0.0.0/16", 8, 1)
   private_ip_google_access = true
@@ -89,15 +89,15 @@ resource "google_compute_subnetwork" "vnet" {
   }
 }
 
-resource "google_compute_router" "vnet" {
-  name    = "router-${var.name_prefix}-vnet"
-  network = google_compute_network.vnet.id
+resource "google_compute_router" "vnet_main" {
+  name    = "router-${var.name_prefix}-vnet-main"
+  network = google_compute_network.vnet_main.id
   region  = var.region
 }
 
-resource "google_compute_router_nat" "vnet" {
-  name                               = "nat-${var.name_prefix}-vnet"
-  router                             = google_compute_router.vnet.name
+resource "google_compute_router_nat" "vnet_main" {
+  name                               = "nat-${var.name_prefix}-vnet-main"
+  router                             = google_compute_router.vnet_main.name
   region                             = var.region
   nat_ip_allocate_option             = "AUTO_ONLY"
   source_subnetwork_ip_ranges_to_nat = "ALL_SUBNETWORKS_ALL_IP_RANGES"
@@ -108,11 +108,11 @@ resource "google_compute_router_nat" "vnet" {
   }
 }
 
-resource "google_compute_firewall" "vnet_internal" {
-  name          = "allow-internal-${var.name_prefix}-vnet"
-  network       = google_compute_network.vnet.name
+resource "google_compute_firewall" "vnet_main_internal" {
+  name          = "allow-internal-${var.name_prefix}-vnet-main"
+  network       = google_compute_network.vnet_main.name
   direction     = "INGRESS"
-  source_ranges = [google_compute_subnetwork.vnet.ip_cidr_range]
+  source_ranges = [google_compute_subnetwork.vnet_main.ip_cidr_range]
 
   allow {
     protocol = "tcp"
@@ -131,9 +131,9 @@ resource "google_compute_firewall" "vnet_internal" {
   }
 }
 
-resource "google_compute_firewall" "vnet_iap_ssh" {
-  name          = "allow-iap-ssh-${var.name_prefix}-vnet"
-  network       = google_compute_network.vnet.name
+resource "google_compute_firewall" "vnet_main_iap_ssh" {
+  name          = "allow-iap-ssh-${var.name_prefix}-vnet-main"
+  network       = google_compute_network.vnet_main.name
   direction     = "INGRESS"
   source_ranges = ["35.235.240.0/20"]
 
@@ -147,8 +147,8 @@ resource "google_compute_firewall" "vnet_iap_ssh" {
   }
 }
 
-resource "google_dns_managed_zone" "dns" {
-  name          = "zone-${var.name_prefix}-dns"
+resource "google_dns_managed_zone" "dns_public" {
+  name          = "zone-${var.name_prefix}-dns-public"
   dns_name      = "orders.example.com."
   visibility    = "public"
   force_destroy = false
@@ -163,16 +163,16 @@ resource "google_dns_managed_zone" "dns" {
   }
 }
 
-resource "google_compute_global_forwarding_rule" "load_balancer" {
-  name                  = "lb-http-${var.name_prefix}-load-balancer"
-  target                = google_compute_target_http_proxy.load_balancer.id
-  ip_address            = google_compute_global_address.load_balancer.id
+resource "google_compute_global_forwarding_rule" "load_balancer_https" {
+  name                  = "lb-http-${var.name_prefix}-load-balancer-https"
+  target                = google_compute_target_http_proxy.load_balancer_https.id
+  ip_address            = google_compute_global_address.load_balancer_https.id
   port_range            = "80"
   load_balancing_scheme = "EXTERNAL_MANAGED"
 }
 
-resource "google_compute_url_map" "load_balancer" {
-  name       = "lb-${var.name_prefix}-load-balancer"
+resource "google_compute_url_map" "load_balancer_https" {
+  name       = "lb-${var.name_prefix}-load-balancer-https"
   depends_on = [google_project_service.enabled]
 
   default_url_redirect {
@@ -183,14 +183,14 @@ resource "google_compute_url_map" "load_balancer" {
   }
 }
 
-resource "google_compute_target_http_proxy" "load_balancer" {
-  name       = "lb-http-${var.name_prefix}-load-balancer"
-  url_map    = google_compute_url_map.load_balancer_redirect.id
+resource "google_compute_target_http_proxy" "load_balancer_https" {
+  name       = "lb-http-${var.name_prefix}-load-balancer-https"
+  url_map    = google_compute_url_map.load_balancer_https_redirect.id
   depends_on = [google_project_service.enabled]
 }
 
-resource "google_compute_global_address" "load_balancer" {
-  name       = "lb-${var.name_prefix}-load-balancer"
+resource "google_compute_global_address" "load_balancer_https" {
+  name       = "lb-${var.name_prefix}-load-balancer-https"
   ip_version = "IPV4"
   depends_on = [google_project_service.enabled]
 }
@@ -207,14 +207,14 @@ resource "google_service_account" "entra_id_worker" {
   depends_on   = [google_project_service.enabled]
 }
 
-resource "google_cloud_run_v2_service" "containers" {
-  name                = "svc-${var.name_prefix}-containers"
+resource "google_cloud_run_v2_service" "containers_api" {
+  name                = "svc-${var.name_prefix}-containers-api"
   location            = var.region
   ingress             = "INGRESS_TRAFFIC_ALL"
   deletion_protection = false
 
   template {
-    service_account       = google_service_account.containers.email
+    service_account       = google_service_account.containers_api.email
     execution_environment = "EXECUTION_ENVIRONMENT_GEN2"
 
     scaling {
@@ -243,22 +243,22 @@ resource "google_cloud_run_v2_service" "containers" {
 
       env {
         name  = "DATABASE_HOST"
-        value = google_sql_database_instance.postgres.private_ip_address
+        value = google_sql_database_instance.postgres_orders.private_ip_address
       }
 
       env {
         name  = "PUBSUB_TOPIC"
-        value = google_pubsub_topic.queue.id
+        value = google_pubsub_topic.queue_events.id
       }
 
       env {
         name  = "SECRET_ID"
-        value = google_secret_manager_secret.key_vault.id
+        value = google_secret_manager_secret.key_vault_session.id
       }
 
       env {
         name  = "VPC_ID"
-        value = google_compute_network.vnet.id
+        value = google_compute_network.vnet_main.id
       }
     }
 
@@ -266,27 +266,27 @@ resource "google_cloud_run_v2_service" "containers" {
       egress = "PRIVATE_RANGES_ONLY"
 
       network_interfaces {
-        network    = google_compute_network.vnet.id
-        subnetwork = google_compute_subnetwork.vnet.id
+        network    = google_compute_network.vnet_main.id
+        subnetwork = google_compute_subnetwork.vnet_main.id
       }
     }
   }
 }
 
-resource "google_service_account" "containers" {
-  account_id   = length("sa-${var.name_prefix}-containers") <= 30 ? "sa-${var.name_prefix}-containers" : "${trim(substr("sa-${var.name_prefix}-containers", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-containers"), 0, 6)}"
-  display_name = "Runs the containers service"
+resource "google_service_account" "containers_api" {
+  account_id   = length("sa-${var.name_prefix}-containers-api") <= 30 ? "sa-${var.name_prefix}-containers-api" : "${trim(substr("sa-${var.name_prefix}-containers-api", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-containers-api"), 0, 6)}"
+  display_name = "Runs the containers-api service"
   depends_on   = [google_project_service.enabled]
 }
 
-resource "google_project_iam_member" "containers_log_writer" {
+resource "google_project_iam_member" "containers_api_log_writer" {
   project = var.project_id
   role    = "roles/logging.logWriter"
-  member  = "serviceAccount:${google_service_account.containers.email}"
+  member  = "serviceAccount:${google_service_account.containers_api.email}"
 }
 
-resource "google_cloudfunctions2_function" "functions" {
-  name     = "fn-${var.name_prefix}-functions"
+resource "google_cloudfunctions2_function" "functions_resize" {
+  name     = "fn-${var.name_prefix}-functions-resize"
   location = var.region
 
   build_config {
@@ -295,8 +295,8 @@ resource "google_cloudfunctions2_function" "functions" {
 
     source {
       storage_source {
-        bucket = google_storage_bucket.functions_source.name
-        object = google_storage_bucket_object.functions_source.name
+        bucket = google_storage_bucket.functions_resize_source.name
+        object = google_storage_bucket_object.functions_resize_source.name
       }
     }
   }
@@ -306,35 +306,35 @@ resource "google_cloudfunctions2_function" "functions" {
     timeout_seconds       = 60
     max_instance_count    = 10
     ingress_settings      = "ALLOW_INTERNAL_AND_GCLB"
-    service_account_email = google_service_account.functions.email
+    service_account_email = google_service_account.functions_resize.email
     environment_variables = {
       STORAGE_BUCKET  = google_storage_bucket.object_storage_source.name
       SERVICE_ACCOUNT = google_service_account.entra_id_worker.email
-      PUBSUB_TOPIC    = google_pubsub_topic.queue.id
+      PUBSUB_TOPIC    = google_pubsub_topic.queue_events.id
     }
   }
 }
 
-resource "google_service_account" "functions" {
-  account_id   = length("sa-${var.name_prefix}-functions") <= 30 ? "sa-${var.name_prefix}-functions" : "${trim(substr("sa-${var.name_prefix}-functions", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-functions"), 0, 6)}"
-  display_name = "Runs the functions function"
+resource "google_service_account" "functions_resize" {
+  account_id   = length("sa-${var.name_prefix}-functions-resize") <= 30 ? "sa-${var.name_prefix}-functions-resize" : "${trim(substr("sa-${var.name_prefix}-functions-resize", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-functions-resize"), 0, 6)}"
+  display_name = "Runs the functions-resize function"
   depends_on   = [google_project_service.enabled]
 }
 
-resource "google_project_iam_member" "functions_log_writer" {
+resource "google_project_iam_member" "functions_resize_log_writer" {
   project = var.project_id
   role    = "roles/logging.logWriter"
-  member  = "serviceAccount:${google_service_account.functions.email}"
+  member  = "serviceAccount:${google_service_account.functions_resize.email}"
 }
 
-data "archive_file" "functions" {
+data "archive_file" "functions_resize" {
   type        = "zip"
-  source_dir  = "${path.module}/src/functions"
-  output_path = "${path.module}/.terraform/functions.zip"
+  source_dir  = "${path.module}/src/functions-resize"
+  output_path = "${path.module}/.terraform/functions-resize.zip"
 }
 
-resource "google_storage_bucket" "functions_source" {
-  name                        = "${var.project_id}-src-${var.name_prefix}-functions"
+resource "google_storage_bucket" "functions_resize_source" {
+  name                        = "${var.project_id}-src-${var.name_prefix}-functions-resize"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -343,24 +343,24 @@ resource "google_storage_bucket" "functions_source" {
   labels = {
     purpose = "function-source"
   }
-  depends_on = [google_kms_crypto_key_iam_member.key_vault_storage]
+  depends_on = [google_kms_crypto_key_iam_member.key_vault_session_storage]
 
   versioning {
     enabled = true
   }
 
   logging {
-    log_bucket        = google_storage_bucket.functions_source_logs.name
+    log_bucket        = google_storage_bucket.functions_resize_source_logs.name
     log_object_prefix = "access/"
   }
 
   encryption {
-    default_kms_key_name = google_kms_crypto_key.key_vault.id
+    default_kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
-resource "google_storage_bucket" "functions_source_logs" {
-  name                        = "${var.project_id}-logs-${var.name_prefix}-functions"
+resource "google_storage_bucket" "functions_resize_source_logs" {
+  name                        = "${var.project_id}-logs-${var.name_prefix}-functions-resize"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -369,7 +369,7 @@ resource "google_storage_bucket" "functions_source_logs" {
   labels = {
     purpose = "access-logs"
   }
-  depends_on = [google_kms_crypto_key_iam_member.key_vault_storage, google_project_service.enabled]
+  depends_on = [google_kms_crypto_key_iam_member.key_vault_session_storage, google_project_service.enabled]
 
   versioning {
     enabled = true
@@ -386,27 +386,27 @@ resource "google_storage_bucket" "functions_source_logs" {
   }
 
   encryption {
-    default_kms_key_name = google_kms_crypto_key.key_vault.id
+    default_kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
-resource "google_storage_bucket_iam_member" "functions_source_logs_delivery" {
-  bucket = google_storage_bucket.functions_source_logs.name
+resource "google_storage_bucket_iam_member" "functions_resize_source_logs_delivery" {
+  bucket = google_storage_bucket.functions_resize_source_logs.name
   role   = "roles/storage.objectCreator"
   member = "group:cloud-storage-analytics@google.com"
 }
 
-resource "google_storage_bucket_object" "functions_source" {
-  name   = "${data.archive_file.functions.output_md5}.zip"
-  bucket = google_storage_bucket.functions_source.name
-  source = data.archive_file.functions.output_path
+resource "google_storage_bucket_object" "functions_resize_source" {
+  name   = "${data.archive_file.functions_resize.output_md5}.zip"
+  bucket = google_storage_bucket.functions_resize_source.name
+  source = data.archive_file.functions_resize.output_path
 }
 
-resource "google_container_cluster" "kubernetes" {
-  name                        = "gke-${var.name_prefix}-kubernetes"
+resource "google_container_cluster" "kubernetes_batch" {
+  name                        = "gke-${var.name_prefix}-kubernetes-batch"
   location                    = "${var.region}-a"
-  network                     = google_compute_network.vnet.id
-  subnetwork                  = google_compute_subnetwork.vnet.id
+  network                     = google_compute_network.vnet_main.id
+  subnetwork                  = google_compute_subnetwork.vnet_main.id
   networking_mode             = "VPC_NATIVE"
   remove_default_node_pool    = true
   initial_node_count          = 1
@@ -415,7 +415,7 @@ resource "google_container_cluster" "kubernetes" {
   enable_legacy_abac          = false
   deletion_protection         = false
   resource_labels             = local.labels
-  depends_on                  = [google_compute_network.vnet, google_service_account.entra_id_worker, google_project_service.enabled]
+  depends_on                  = [google_compute_network.vnet_main, google_service_account.entra_id_worker, google_project_service.enabled]
 
   ip_allocation_policy {
   }
@@ -423,7 +423,7 @@ resource "google_container_cluster" "kubernetes" {
   private_cluster_config {
     enable_private_nodes    = true
     enable_private_endpoint = false
-    master_ipv4_cidr_block  = var.kubernetes_master_cidr
+    master_ipv4_cidr_block  = var.kubernetes_batch_master_cidr
   }
 
   master_authorized_networks_config {
@@ -465,9 +465,9 @@ resource "google_container_cluster" "kubernetes" {
   }
 }
 
-resource "google_container_node_pool" "kubernetes_nodes" {
+resource "google_container_node_pool" "kubernetes_batch_nodes" {
   name       = "default"
-  cluster    = google_container_cluster.kubernetes.id
+  cluster    = google_container_cluster.kubernetes_batch.id
   location   = "${var.region}-a"
   node_count = 1
 
@@ -479,7 +479,7 @@ resource "google_container_node_pool" "kubernetes_nodes" {
   node_config {
     machine_type    = "e2-standard-2"
     image_type      = "COS_CONTAINERD"
-    service_account = google_service_account.kubernetes_nodes.email
+    service_account = google_service_account.kubernetes_batch_nodes.email
     oauth_scopes    = ["https://www.googleapis.com/auth/cloud-platform"]
     metadata = {
       disable-legacy-endpoints = "true"
@@ -496,38 +496,38 @@ resource "google_container_node_pool" "kubernetes_nodes" {
   }
 }
 
-resource "google_service_account" "kubernetes_nodes" {
-  account_id   = length("sa-${var.name_prefix}-kubernetes-nodes") <= 30 ? "sa-${var.name_prefix}-kubernetes-nodes" : "${trim(substr("sa-${var.name_prefix}-kubernetes-nodes", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-kubernetes-nodes"), 0, 6)}"
-  display_name = "Runs the kubernetes cluster's nodes"
+resource "google_service_account" "kubernetes_batch_nodes" {
+  account_id   = length("sa-${var.name_prefix}-kubernetes-batch-nodes") <= 30 ? "sa-${var.name_prefix}-kubernetes-batch-nodes" : "${trim(substr("sa-${var.name_prefix}-kubernetes-batch-nodes", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-kubernetes-batch-nodes"), 0, 6)}"
+  display_name = "Runs the kubernetes-batch cluster's nodes"
   depends_on   = [google_project_service.enabled]
 }
 
-resource "google_project_iam_member" "kubernetes_nodes_log_writer" {
+resource "google_project_iam_member" "kubernetes_batch_nodes_log_writer" {
   project = var.project_id
   role    = "roles/logging.logWriter"
-  member  = "serviceAccount:${google_service_account.kubernetes_nodes.email}"
+  member  = "serviceAccount:${google_service_account.kubernetes_batch_nodes.email}"
 }
 
-resource "google_project_iam_member" "kubernetes_nodes_metric_writer" {
+resource "google_project_iam_member" "kubernetes_batch_nodes_metric_writer" {
   project = var.project_id
   role    = "roles/monitoring.metricWriter"
-  member  = "serviceAccount:${google_service_account.kubernetes_nodes.email}"
+  member  = "serviceAccount:${google_service_account.kubernetes_batch_nodes.email}"
 }
 
-resource "google_project_iam_member" "kubernetes_nodes_monitoring_viewer" {
+resource "google_project_iam_member" "kubernetes_batch_nodes_monitoring_viewer" {
   project = var.project_id
   role    = "roles/monitoring.viewer"
-  member  = "serviceAccount:${google_service_account.kubernetes_nodes.email}"
+  member  = "serviceAccount:${google_service_account.kubernetes_batch_nodes.email}"
 }
 
-resource "google_project_iam_member" "kubernetes_nodes_artifact_reader" {
+resource "google_project_iam_member" "kubernetes_batch_nodes_artifact_reader" {
   project = var.project_id
   role    = "roles/artifactregistry.reader"
-  member  = "serviceAccount:${google_service_account.kubernetes_nodes.email}"
+  member  = "serviceAccount:${google_service_account.kubernetes_batch_nodes.email}"
 }
 
-resource "google_compute_instance" "virtual_machine" {
-  name           = "vm-${var.name_prefix}-virtual-machine"
+resource "google_compute_instance" "virtual_machine_bastion" {
+  name           = "vm-${var.name_prefix}-virtual-machine-bastion"
   machine_type   = "e2-medium"
   zone           = "${var.region}-a"
   can_ip_forward = false
@@ -536,7 +536,7 @@ resource "google_compute_instance" "virtual_machine" {
     enable-oslogin         = "TRUE"
     serial-port-enable     = "false"
   }
-  depends_on = [google_compute_network.vnet, google_service_account.entra_id_worker]
+  depends_on = [google_compute_network.vnet_main, google_service_account.entra_id_worker]
 
   boot_disk {
     initialize_params {
@@ -547,11 +547,11 @@ resource "google_compute_instance" "virtual_machine" {
   }
 
   network_interface {
-    subnetwork = google_compute_subnetwork.vnet.id
+    subnetwork = google_compute_subnetwork.vnet_main.id
   }
 
   service_account {
-    email  = google_service_account.virtual_machine.email
+    email  = google_service_account.virtual_machine_bastion.email
     scopes = ["cloud-platform"]
   }
 
@@ -562,26 +562,26 @@ resource "google_compute_instance" "virtual_machine" {
   }
 }
 
-resource "google_service_account" "virtual_machine" {
-  account_id   = length("sa-${var.name_prefix}-virtual-machine") <= 30 ? "sa-${var.name_prefix}-virtual-machine" : "${trim(substr("sa-${var.name_prefix}-virtual-machine", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-virtual-machine"), 0, 6)}"
-  display_name = "Runs the virtual-machine instance"
+resource "google_service_account" "virtual_machine_bastion" {
+  account_id   = length("sa-${var.name_prefix}-virtual-machine-bastion") <= 30 ? "sa-${var.name_prefix}-virtual-machine-bastion" : "${trim(substr("sa-${var.name_prefix}-virtual-machine-bastion", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-virtual-machine-bastion"), 0, 6)}"
+  display_name = "Runs the virtual-machine-bastion instance"
   depends_on   = [google_project_service.enabled]
 }
 
-resource "google_project_iam_member" "virtual_machine_log_writer" {
+resource "google_project_iam_member" "virtual_machine_bastion_log_writer" {
   project = var.project_id
   role    = "roles/logging.logWriter"
-  member  = "serviceAccount:${google_service_account.virtual_machine.email}"
+  member  = "serviceAccount:${google_service_account.virtual_machine_bastion.email}"
 }
 
-resource "google_project_iam_member" "virtual_machine_metric_writer" {
+resource "google_project_iam_member" "virtual_machine_bastion_metric_writer" {
   project = var.project_id
   role    = "roles/monitoring.metricWriter"
-  member  = "serviceAccount:${google_service_account.virtual_machine.email}"
+  member  = "serviceAccount:${google_service_account.virtual_machine_bastion.email}"
 }
 
-resource "google_sql_database_instance" "postgres" {
-  name                = "pg-${var.name_prefix}-postgres"
+resource "google_sql_database_instance" "postgres_orders" {
+  name                = "pg-${var.name_prefix}-postgres-orders"
   database_version    = "POSTGRES_16"
   region              = var.region
   deletion_protection = true
@@ -597,7 +597,7 @@ resource "google_sql_database_instance" "postgres" {
 
     ip_configuration {
       ipv4_enabled    = false
-      private_network = google_compute_network.vnet.id
+      private_network = google_compute_network.vnet_main.id
       ssl_mode        = "TRUSTED_CLIENT_CERTIFICATE_REQUIRED"
     }
 
@@ -692,56 +692,56 @@ resource "google_sql_database_instance" "postgres" {
   }
 }
 
-resource "google_service_account" "postgres_app" {
-  account_id   = length("sa-${var.name_prefix}-postgres-app") <= 30 ? "sa-${var.name_prefix}-postgres-app" : "${trim(substr("sa-${var.name_prefix}-postgres-app", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-postgres-app"), 0, 6)}"
-  display_name = "Connects to the postgres database with IAM authentication"
+resource "google_service_account" "postgres_orders_app" {
+  account_id   = length("sa-${var.name_prefix}-postgres-orders-app") <= 30 ? "sa-${var.name_prefix}-postgres-orders-app" : "${trim(substr("sa-${var.name_prefix}-postgres-orders-app", 0, 23), "-")}-${substr(sha256("sa-${var.name_prefix}-postgres-orders-app"), 0, 6)}"
+  display_name = "Connects to the postgres-orders database with IAM authentication"
   depends_on   = [google_project_service.enabled]
 }
 
-resource "google_project_iam_member" "postgres_app_instance_user" {
+resource "google_project_iam_member" "postgres_orders_app_instance_user" {
   project = var.project_id
   role    = "roles/cloudsql.instanceUser"
-  member  = "serviceAccount:${google_service_account.postgres_app.email}"
+  member  = "serviceAccount:${google_service_account.postgres_orders_app.email}"
 
   condition {
-    title      = "Only the postgres instance"
-    expression = "resource.name == \"projects/${var.project_id}/instances/${google_sql_database_instance.postgres.name}\""
+    title      = "Only the postgres-orders instance"
+    expression = "resource.name == \"projects/${var.project_id}/instances/${google_sql_database_instance.postgres_orders.name}\""
   }
 }
 
-resource "google_project_iam_member" "postgres_app_client" {
+resource "google_project_iam_member" "postgres_orders_app_client" {
   project = var.project_id
   role    = "roles/cloudsql.client"
-  member  = "serviceAccount:${google_service_account.postgres_app.email}"
+  member  = "serviceAccount:${google_service_account.postgres_orders_app.email}"
 
   condition {
-    title      = "Only the postgres instance"
-    expression = "resource.name == \"projects/${var.project_id}/instances/${google_sql_database_instance.postgres.name}\""
+    title      = "Only the postgres-orders instance"
+    expression = "resource.name == \"projects/${var.project_id}/instances/${google_sql_database_instance.postgres_orders.name}\""
   }
 }
 
-resource "google_sql_database" "postgres" {
+resource "google_sql_database" "postgres_orders" {
   name     = "app"
-  instance = google_sql_database_instance.postgres.name
+  instance = google_sql_database_instance.postgres_orders.name
 }
 
-resource "google_sql_user" "postgres" {
-  name     = trimsuffix(google_service_account.postgres_app.email, ".gserviceaccount.com")
-  instance = google_sql_database_instance.postgres.name
+resource "google_sql_user" "postgres_orders" {
+  name     = trimsuffix(google_service_account.postgres_orders_app.email, ".gserviceaccount.com")
+  instance = google_sql_database_instance.postgres_orders.name
   type     = "CLOUD_IAM_SERVICE_ACCOUNT"
 }
 
-resource "google_redis_instance" "redis_cache" {
-  name                    = "redis-${var.name_prefix}-redis-cache"
+resource "google_redis_instance" "redis_cache_sessions" {
+  name                    = "redis-${var.name_prefix}-redis-cache-sessions"
   region                  = var.region
   tier                    = "STANDARD_HA"
   memory_size_gb          = 1
   redis_version           = "REDIS_7_2"
-  authorized_network      = google_compute_network.vnet.id
+  authorized_network      = google_compute_network.vnet_main.id
   connect_mode            = "PRIVATE_SERVICE_ACCESS"
   auth_enabled            = true
   transit_encryption_mode = "SERVER_AUTHENTICATION"
-  depends_on              = [google_service_networking_connection.private_services, google_compute_network.vnet, google_project_service.enabled]
+  depends_on              = [google_service_networking_connection.private_services, google_compute_network.vnet_main, google_project_service.enabled]
 }
 
 resource "google_storage_bucket" "object_storage_uploads" {
@@ -751,7 +751,7 @@ resource "google_storage_bucket" "object_storage_uploads" {
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
   force_destroy               = true
-  depends_on                  = [google_kms_crypto_key_iam_member.key_vault_storage]
+  depends_on                  = [google_kms_crypto_key_iam_member.key_vault_session_storage]
 
   versioning {
     enabled = true
@@ -763,7 +763,7 @@ resource "google_storage_bucket" "object_storage_uploads" {
   }
 
   encryption {
-    default_kms_key_name = google_kms_crypto_key.key_vault.id
+    default_kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
@@ -777,7 +777,7 @@ resource "google_storage_bucket" "object_storage_uploads_logs" {
   labels = {
     purpose = "access-logs"
   }
-  depends_on = [google_kms_crypto_key_iam_member.key_vault_storage, google_project_service.enabled]
+  depends_on = [google_kms_crypto_key_iam_member.key_vault_session_storage, google_project_service.enabled]
 
   versioning {
     enabled = true
@@ -794,7 +794,7 @@ resource "google_storage_bucket" "object_storage_uploads_logs" {
   }
 
   encryption {
-    default_kms_key_name = google_kms_crypto_key.key_vault.id
+    default_kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
@@ -811,7 +811,7 @@ resource "google_storage_bucket" "object_storage_source" {
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
   force_destroy               = true
-  depends_on                  = [google_kms_crypto_key_iam_member.key_vault_storage]
+  depends_on                  = [google_kms_crypto_key_iam_member.key_vault_session_storage]
 
   versioning {
     enabled = true
@@ -823,7 +823,7 @@ resource "google_storage_bucket" "object_storage_source" {
   }
 
   encryption {
-    default_kms_key_name = google_kms_crypto_key.key_vault.id
+    default_kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
@@ -837,7 +837,7 @@ resource "google_storage_bucket" "object_storage_source_logs" {
   labels = {
     purpose = "access-logs"
   }
-  depends_on = [google_kms_crypto_key_iam_member.key_vault_storage, google_project_service.enabled]
+  depends_on = [google_kms_crypto_key_iam_member.key_vault_session_storage, google_project_service.enabled]
 
   versioning {
     enabled = true
@@ -854,7 +854,7 @@ resource "google_storage_bucket" "object_storage_source_logs" {
   }
 
   encryption {
-    default_kms_key_name = google_kms_crypto_key.key_vault.id
+    default_kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
@@ -864,21 +864,21 @@ resource "google_storage_bucket_iam_member" "object_storage_source_logs_delivery
   member = "group:cloud-storage-analytics@google.com"
 }
 
-resource "google_storage_bucket" "static_site" {
-  name                        = "${var.project_id}-site-${var.name_prefix}-static-site"
+resource "google_storage_bucket" "static_site_site" {
+  name                        = "${var.project_id}-site-${var.name_prefix}-static-site-site"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
   force_destroy               = true
-  depends_on                  = [google_kms_crypto_key_iam_member.key_vault_storage]
+  depends_on                  = [google_kms_crypto_key_iam_member.key_vault_session_storage]
 
   versioning {
     enabled = true
   }
 
   logging {
-    log_bucket        = google_storage_bucket.static_site_logs.name
+    log_bucket        = google_storage_bucket.static_site_site_logs.name
     log_object_prefix = "access/"
   }
 
@@ -888,12 +888,12 @@ resource "google_storage_bucket" "static_site" {
   }
 
   encryption {
-    default_kms_key_name = google_kms_crypto_key.key_vault.id
+    default_kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
-resource "google_storage_bucket" "static_site_logs" {
-  name                        = "${var.project_id}-logs-${var.name_prefix}-static-site"
+resource "google_storage_bucket" "static_site_site_logs" {
+  name                        = "${var.project_id}-logs-${var.name_prefix}-static-site-site"
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
@@ -902,7 +902,7 @@ resource "google_storage_bucket" "static_site_logs" {
   labels = {
     purpose = "access-logs"
   }
-  depends_on = [google_kms_crypto_key_iam_member.key_vault_storage, google_project_service.enabled]
+  depends_on = [google_kms_crypto_key_iam_member.key_vault_session_storage, google_project_service.enabled]
 
   versioning {
     enabled = true
@@ -919,40 +919,40 @@ resource "google_storage_bucket" "static_site_logs" {
   }
 
   encryption {
-    default_kms_key_name = google_kms_crypto_key.key_vault.id
+    default_kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
-resource "google_storage_bucket_iam_member" "static_site_logs_delivery" {
-  bucket = google_storage_bucket.static_site_logs.name
+resource "google_storage_bucket_iam_member" "static_site_site_logs_delivery" {
+  bucket = google_storage_bucket.static_site_site_logs.name
   role   = "roles/storage.objectCreator"
   member = "group:cloud-storage-analytics@google.com"
 }
 
-resource "google_pubsub_topic" "queue" {
-  name                       = "topic-${var.name_prefix}-queue"
+resource "google_pubsub_topic" "queue_events" {
+  name                       = "topic-${var.name_prefix}-queue-events"
   message_retention_duration = "604800s"
-  kms_key_name               = google_kms_crypto_key.key_vault.id
-  depends_on                 = [google_kms_crypto_key_iam_member.key_vault_pubsub, google_project_service.enabled]
+  kms_key_name               = google_kms_crypto_key.key_vault_session.id
+  depends_on                 = [google_kms_crypto_key_iam_member.key_vault_session_pubsub, google_project_service.enabled]
 }
 
-resource "google_pubsub_topic" "queue_dead_letter" {
-  name                       = "dlq-${var.name_prefix}-queue"
+resource "google_pubsub_topic" "queue_events_dead_letter" {
+  name                       = "dlq-${var.name_prefix}-queue-events"
   message_retention_duration = "604800s"
-  kms_key_name               = google_kms_crypto_key.key_vault.id
-  depends_on                 = [google_kms_crypto_key_iam_member.key_vault_pubsub, google_project_service.enabled]
+  kms_key_name               = google_kms_crypto_key.key_vault_session.id
+  depends_on                 = [google_kms_crypto_key_iam_member.key_vault_session_pubsub, google_project_service.enabled]
 }
 
-resource "google_pubsub_subscription" "queue" {
-  name                         = "sub-${var.name_prefix}-queue"
-  topic                        = google_pubsub_topic.queue.id
+resource "google_pubsub_subscription" "queue_events" {
+  name                         = "sub-${var.name_prefix}-queue-events"
+  topic                        = google_pubsub_topic.queue_events.id
   ack_deadline_seconds         = 30
   message_retention_duration   = "604800s"
   enable_message_ordering      = false
   enable_exactly_once_delivery = false
 
   dead_letter_policy {
-    dead_letter_topic     = google_pubsub_topic.queue_dead_letter.id
+    dead_letter_topic     = google_pubsub_topic.queue_events_dead_letter.id
     max_delivery_attempts = 5
   }
 
@@ -961,8 +961,8 @@ resource "google_pubsub_subscription" "queue" {
   }
 }
 
-resource "google_secret_manager_secret" "key_vault" {
-  secret_id = "secret-${var.name_prefix}-key-vault"
+resource "google_secret_manager_secret" "key_vault_session" {
+  secret_id = "secret-${var.name_prefix}-key-vault-session"
 
   replication {
     user_managed {
@@ -970,22 +970,22 @@ resource "google_secret_manager_secret" "key_vault" {
         location = var.region
 
         customer_managed_encryption {
-          kms_key_name = google_kms_crypto_key.key_vault.id
+          kms_key_name = google_kms_crypto_key.key_vault_session.id
         }
       }
     }
   }
 }
 
-resource "google_kms_key_ring" "key_vault" {
-  name       = "keyring-${var.name_prefix}-key-vault"
+resource "google_kms_key_ring" "key_vault_session" {
+  name       = "keyring-${var.name_prefix}-key-vault-session"
   location   = var.region
   depends_on = [google_project_service.enabled]
 }
 
-resource "google_kms_crypto_key" "key_vault" {
-  name            = "key-${var.name_prefix}-key-vault"
-  key_ring        = google_kms_key_ring.key_vault.id
+resource "google_kms_crypto_key" "key_vault_session" {
+  name            = "key-${var.name_prefix}-key-vault-session"
+  key_ring        = google_kms_key_ring.key_vault_session.id
   purpose         = "ENCRYPT_DECRYPT"
   rotation_period = "7776000s"
 
@@ -995,31 +995,31 @@ resource "google_kms_crypto_key" "key_vault" {
   }
 }
 
-resource "google_project_service_identity" "key_vault_secretmanager" {
+resource "google_project_service_identity" "key_vault_session_secretmanager" {
   provider   = google-beta
   service    = "secretmanager.googleapis.com"
   depends_on = [google_project_service.enabled]
 }
 
-resource "google_kms_crypto_key_iam_member" "key_vault" {
-  crypto_key_id = google_kms_crypto_key.key_vault.id
+resource "google_kms_crypto_key_iam_member" "key_vault_session" {
+  crypto_key_id = google_kms_crypto_key.key_vault_session.id
   role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  member        = "serviceAccount:${google_project_service_identity.key_vault_secretmanager.email}"
+  member        = "serviceAccount:${google_project_service_identity.key_vault_session_secretmanager.email}"
 }
 
-resource "google_bigquery_dataset" "data_warehouse" {
-  dataset_id                 = replace("dw-${var.name_prefix}-data-warehouse", "-", "_")
+resource "google_bigquery_dataset" "data_warehouse_analytics" {
+  dataset_id                 = replace("dw-${var.name_prefix}-data-warehouse-analytics", "-", "_")
   location                   = var.region
   delete_contents_on_destroy = true
-  depends_on                 = [google_kms_crypto_key_iam_member.key_vault_bigquery, google_project_service.enabled]
+  depends_on                 = [google_kms_crypto_key_iam_member.key_vault_session_bigquery, google_project_service.enabled]
 
   default_encryption_configuration {
-    kms_key_name = google_kms_crypto_key.key_vault.id
+    kms_key_name = google_kms_crypto_key.key_vault_session.id
   }
 }
 
-resource "google_monitoring_notification_channel" "monitoring" {
-  display_name = "alerts-${var.name_prefix}-monitoring"
+resource "google_monitoring_notification_channel" "monitoring_errors" {
+  display_name = "alerts-${var.name_prefix}-monitoring-errors"
   type         = "email"
   labels = {
     email_address = var.alert_email
@@ -1027,10 +1027,10 @@ resource "google_monitoring_notification_channel" "monitoring" {
   depends_on = [google_project_service.enabled]
 }
 
-resource "google_monitoring_alert_policy" "monitoring" {
-  display_name          = "errors-${var.name_prefix}-monitoring"
+resource "google_monitoring_alert_policy" "monitoring_errors" {
+  display_name          = "errors-${var.name_prefix}-monitoring-errors"
   combiner              = "OR"
-  notification_channels = [google_monitoring_notification_channel.monitoring.id]
+  notification_channels = [google_monitoring_notification_channel.monitoring_errors.id]
 
   conditions {
     display_name = "Error logs"
@@ -1047,7 +1047,7 @@ resource "google_monitoring_alert_policy" "monitoring" {
   }
 }
 
-resource "google_logging_project_bucket_config" "monitoring" {
+resource "google_logging_project_bucket_config" "monitoring_errors" {
   project        = var.project_id
   location       = "global"
   bucket_id      = "_Default"
@@ -1057,7 +1057,7 @@ resource "google_logging_project_bucket_config" "monitoring" {
 
 resource "google_project_service" "enabled" {
   for_each           = toset(["artifactregistry.googleapis.com", "bigquery.googleapis.com", "cloudbuild.googleapis.com", "cloudfunctions.googleapis.com", "cloudkms.googleapis.com", "cloudresourcemanager.googleapis.com", "compute.googleapis.com", "container.googleapis.com", "dns.googleapis.com", "iam.googleapis.com", "logging.googleapis.com", "monitoring.googleapis.com", "pubsub.googleapis.com", "redis.googleapis.com", "run.googleapis.com", "secretmanager.googleapis.com", "servicenetworking.googleapis.com", "serviceusage.googleapis.com", "sqladmin.googleapis.com", "storage.googleapis.com"])
-  project            = google_project.project.project_id
+  project            = google_project.project_app.project_id
   service            = each.value
   disable_on_destroy = false
 }
@@ -1067,27 +1067,27 @@ resource "google_compute_global_address" "private_services" {
   purpose       = "VPC_PEERING"
   address_type  = "INTERNAL"
   prefix_length = 20
-  network       = google_compute_network.vnet.id
+  network       = google_compute_network.vnet_main.id
   depends_on    = [google_project_service.enabled]
 }
 
 resource "google_service_networking_connection" "private_services" {
-  network                 = google_compute_network.vnet.id
+  network                 = google_compute_network.vnet_main.id
   service                 = "servicenetworking.googleapis.com"
   reserved_peering_ranges = [google_compute_global_address.private_services.name]
   deletion_policy         = "ABANDON"
 }
 
-resource "google_dns_record_set" "dns_to_load_balancer" {
-  managed_zone = google_dns_managed_zone.dns.name
-  name         = "www.${google_dns_managed_zone.dns.dns_name}"
+resource "google_dns_record_set" "dns_public_to_load_balancer_https" {
+  managed_zone = google_dns_managed_zone.dns_public.name
+  name         = "www.${google_dns_managed_zone.dns_public.dns_name}"
   type         = "A"
   ttl          = 300
-  rrdatas      = [google_compute_global_address.load_balancer.address]
+  rrdatas      = [google_compute_global_address.load_balancer_https.address]
 }
 
-resource "google_compute_url_map" "load_balancer_redirect" {
-  name = "lb-redirect-${var.name_prefix}-load-balancer"
+resource "google_compute_url_map" "load_balancer_https_redirect" {
+  name = "lb-redirect-${var.name_prefix}-load-balancer-https"
 
   default_url_redirect {
     https_redirect         = true
@@ -1096,63 +1096,63 @@ resource "google_compute_url_map" "load_balancer_redirect" {
   }
 }
 
-resource "google_compute_managed_ssl_certificate" "dns_to_load_balancer" {
-  name = "lb-cert-${var.name_prefix}-load-balancer"
+resource "google_compute_managed_ssl_certificate" "dns_public_to_load_balancer_https" {
+  name = "lb-cert-${var.name_prefix}-load-balancer-https"
 
   managed {
     domains = ["www.orders.example.com"]
   }
 }
 
-resource "google_compute_ssl_policy" "load_balancer" {
-  name            = "lb-tls-${var.name_prefix}-load-balancer"
+resource "google_compute_ssl_policy" "load_balancer_https" {
+  name            = "lb-tls-${var.name_prefix}-load-balancer-https"
   profile         = "MODERN"
   min_tls_version = "TLS_1_2"
 }
 
-resource "google_compute_target_https_proxy" "load_balancer" {
-  name             = "lb-https-${var.name_prefix}-load-balancer"
-  url_map          = google_compute_url_map.load_balancer.id
-  ssl_certificates = [google_compute_managed_ssl_certificate.dns_to_load_balancer.id]
-  ssl_policy       = google_compute_ssl_policy.load_balancer.id
+resource "google_compute_target_https_proxy" "load_balancer_https" {
+  name             = "lb-https-${var.name_prefix}-load-balancer-https"
+  url_map          = google_compute_url_map.load_balancer_https.id
+  ssl_certificates = [google_compute_managed_ssl_certificate.dns_public_to_load_balancer_https.id]
+  ssl_policy       = google_compute_ssl_policy.load_balancer_https.id
 }
 
-resource "google_compute_global_forwarding_rule" "load_balancer_https" {
-  name                  = "lb-https-${var.name_prefix}-load-balancer"
-  target                = google_compute_target_https_proxy.load_balancer.id
-  ip_address            = google_compute_global_address.load_balancer.id
+resource "google_compute_global_forwarding_rule" "load_balancer_https_https" {
+  name                  = "lb-https-${var.name_prefix}-load-balancer-https"
+  target                = google_compute_target_https_proxy.load_balancer_https.id
+  ip_address            = google_compute_global_address.load_balancer_https.id
   port_range            = "443"
   load_balancing_scheme = "EXTERNAL_MANAGED"
 }
 
-data "google_storage_project_service_account" "key_vault_storage" {
+data "google_storage_project_service_account" "key_vault_session_storage" {
   depends_on = [google_project_service.enabled]
 }
 
-resource "google_kms_crypto_key_iam_member" "key_vault_storage" {
-  crypto_key_id = google_kms_crypto_key.key_vault.id
+resource "google_kms_crypto_key_iam_member" "key_vault_session_storage" {
+  crypto_key_id = google_kms_crypto_key.key_vault_session.id
   role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  member        = "serviceAccount:${data.google_storage_project_service_account.key_vault_storage.email_address}"
+  member        = "serviceAccount:${data.google_storage_project_service_account.key_vault_session_storage.email_address}"
 }
 
-resource "google_project_service_identity" "key_vault_pubsub" {
+resource "google_project_service_identity" "key_vault_session_pubsub" {
   provider   = google-beta
   service    = "pubsub.googleapis.com"
   depends_on = [google_project_service.enabled]
 }
 
-resource "google_kms_crypto_key_iam_member" "key_vault_pubsub" {
-  crypto_key_id = google_kms_crypto_key.key_vault.id
+resource "google_kms_crypto_key_iam_member" "key_vault_session_pubsub" {
+  crypto_key_id = google_kms_crypto_key.key_vault_session.id
   role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  member        = "serviceAccount:${google_project_service_identity.key_vault_pubsub.email}"
+  member        = "serviceAccount:${google_project_service_identity.key_vault_session_pubsub.email}"
 }
 
-data "google_bigquery_default_service_account" "key_vault_bigquery" {
+data "google_bigquery_default_service_account" "key_vault_session_bigquery" {
   depends_on = [google_project_service.enabled]
 }
 
-resource "google_kms_crypto_key_iam_member" "key_vault_bigquery" {
-  crypto_key_id = google_kms_crypto_key.key_vault.id
+resource "google_kms_crypto_key_iam_member" "key_vault_session_bigquery" {
+  crypto_key_id = google_kms_crypto_key.key_vault_session.id
   role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  member        = "serviceAccount:${data.google_bigquery_default_service_account.key_vault_bigquery.email}"
+  member        = "serviceAccount:${data.google_bigquery_default_service_account.key_vault_session_bigquery.email}"
 }

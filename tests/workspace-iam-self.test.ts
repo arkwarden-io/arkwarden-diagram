@@ -63,7 +63,7 @@ describe("a role that may change itself", () => {
   for (const action of ["iam:PutRolePolicy", "iam:AttachRolePolicy", "iam:UpdateAssumeRolePolicy", "iam:*"]) {
     it(`is marked admin when its inline policy allows ${action} on its own ARN`, () => {
       const model = read(inline(`{ Effect = "Allow", Action = "${action}", Resource = aws_iam_role.fn.arn }`));
-      assert.deepEqual(selfOf(model), ["entra-id: admin"]);
+      assert.deepEqual(selfOf(model), ["entra-id-fn: admin"]);
       assert.equal(model.edges.some((e) => e.source === e.target), false, "no edge from a node to itself");
       assert.equal(infraModelSchema.safeParse(model).success, true);
     });
@@ -83,8 +83,8 @@ resource "aws_iam_role_policy" "p" {
   policy = data.aws_iam_policy_document.d.json
 }
 `);
-    assert.deepEqual(selfOf(model), ["entra-id: admin"]);
-    assert.equal(model.edges.find((e) => e.target === "object-storage")?.access, "admin", "the bucket is reached at the same level");
+    assert.deepEqual(selfOf(model), ["entra-id-fn: admin"]);
+    assert.equal(model.edges.find((e) => e.target === "object-storage-data")?.access, "admin", "the bucket is reached at the same level");
   });
 
   it("is not marked for a read or a write on itself, which cannot widen anything", () => {
@@ -109,11 +109,11 @@ resource "aws_iam_role_policy" "p" {
 
   it("keeps a condition, and an action it cannot read is unscoped, never dropped", () => {
     const conditional = read(inline(`{ Effect = "Allow", Action = "iam:PutRolePolicy", Resource = aws_iam_role.fn.arn, Condition = { StringEquals = { "aws:RequestedRegion" = "eu-west-1" } } }`));
-    assert.deepEqual(selfOf(conditional), ["entra-id: admin (conditional)"]);
+    assert.deepEqual(selfOf(conditional), ["entra-id-fn: admin (conditional)"]);
     const unclear = read(inline(`{ Effect = "Allow", NotAction = "s3:*", Resource = aws_iam_role.fn.arn }`));
-    assert.deepEqual(selfOf(unclear), ["entra-id: unscoped"]);
+    assert.deepEqual(selfOf(unclear), ["entra-id-fn: unscoped"]);
     const variable = read(inline(`{ Effect = "Allow", Action = var.actions, Resource = aws_iam_role.fn.arn }`));
-    assert.deepEqual(selfOf(variable), ["entra-id: unscoped"]);
+    assert.deepEqual(selfOf(variable), ["entra-id-fn: unscoped"]);
   });
 
   it("is marked by a managed policy that covers IAM, and by an unconditional grant over a conditional one", () => {
@@ -123,7 +123,7 @@ resource "aws_iam_role_policy_attachment" "a" {
   policy_arn = "arn:aws:iam::aws:policy/IAMFullAccess"
 }
 `);
-    assert.deepEqual(selfOf(attached), ["entra-id: admin"]);
+    assert.deepEqual(selfOf(attached), ["entra-id-fn: admin"]);
     // The conditional PassRole row of a full-access policy is conditional on itself too.
     const passRole = read(`${AWS}
 resource "aws_iam_role_policy_attachment" "a" {
@@ -131,7 +131,7 @@ resource "aws_iam_role_policy_attachment" "a" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"
 }
 `);
-    assert.deepEqual(selfOf(passRole), ["entra-id: admin (conditional)"]);
+    assert.deepEqual(selfOf(passRole), ["entra-id-fn: admin (conditional)"]);
   });
 
   it("is reported by readIam apart from its edges, and merged to one entry", () => {
@@ -164,7 +164,7 @@ resource "google_service_account_iam_member" "self" {
 
   it("marks a service account with token-creator or admin on itself", () => {
     for (const role of ["roles/iam.serviceAccountTokenCreator", "roles/iam.serviceAccountAdmin", "roles/iam.serviceAccountKeyAdmin"]) {
-      assert.deepEqual(selfOf(read(own(role))), ["entra-id: admin"], role);
+      assert.deepEqual(selfOf(read(own(role))), ["entra-id-api: admin"], role);
     }
   });
 
@@ -197,8 +197,8 @@ resource "google_service_account_iam_member" "self" {
   }
 }
 `;
-    assert.deepEqual(selfOf(read(conditional)), ["entra-id: admin (conditional)"]);
-    assert.deepEqual(selfOf(read(own("organizations/1/roles/custom"))), ["entra-id: unscoped"]);
+    assert.deepEqual(selfOf(read(conditional)), ["entra-id-api: admin (conditional)"]);
+    assert.deepEqual(selfOf(read(own("organizations/1/roles/custom"))), ["entra-id-api: unscoped"]);
   });
 
   it("marks an Azure identity with an administrator role over itself", () => {
@@ -213,7 +213,7 @@ resource "azurerm_role_assignment" "self" {
   principal_id         = azurerm_user_assigned_identity.app.principal_id
 }
 `);
-    assert.deepEqual(selfOf(model), ["entra-id: admin"]);
+    assert.deepEqual(selfOf(model), ["entra-id-app: admin"]);
     const reader = read(`
 resource "azurerm_user_assigned_identity" "app" {
   name = "app"
@@ -249,11 +249,11 @@ describe("where a node's access to itself is shown", () => {
     assert.ok(diff.nodes.changed.length > 0);
     const text = report(plain, model);
     assert.match(text, /#### Access changes/);
-    assert.match(text, /- \*\*Added\*\* Managed Identity \(entra-id\) has admin access to itself \(conditional\)/);
+    assert.match(text, /- \*\*Added\*\* Managed Identity \(entra-id-fn\) has admin access to itself \(conditional\)/);
     assert.match(renderDiagram(diff).mermaid ?? "", /has admin access to itself \(conditional\)/);
     const widened = report(model, read(inline(`{ Effect = "Allow", Action = "iam:PutRolePolicy", Resource = aws_iam_role.fn.arn }`)));
-    assert.match(widened, /- \*\*Widened\*\* Managed Identity \(entra-id\): has admin access to itself \(conditional\) to has admin access to itself$/m);
-    assert.match(report(model, plain), /- \*\*Removed\*\* Managed Identity \(entra-id\) has admin access to itself \(conditional\)/);
+    assert.match(widened, /- \*\*Widened\*\* Managed Identity \(entra-id-fn\): has admin access to itself \(conditional\) to has admin access to itself$/m);
+    assert.match(report(model, plain), /- \*\*Removed\*\* Managed Identity \(entra-id-fn\) has admin access to itself \(conditional\)/);
     assert.doesNotMatch(report(model, model), /Access changes/);
   });
 
@@ -281,7 +281,7 @@ describe("a role's access to itself through a literal ARN or a grant that is not
       "arn:${data.aws_partition.current.partition}:iam::${data.aws_caller_identity.current.account_id}:role/fn",
     ]) {
       const model = read(put(`"${arn}"`));
-      assert.deepEqual(selfOf(model), ["entra-id: admin"], arn);
+      assert.deepEqual(selfOf(model), ["entra-id-fn: admin"], arn);
       assert.equal(anyEdge(model), false, `${arn} is the role, not everything`);
     }
   });
@@ -306,19 +306,19 @@ resource "aws_iam_role" "dyn" {
   it("marks a grant over every resource, and one over every role, that can change IAM", () => {
     for (const resource of [`"*"`, `"arn:aws:iam::*:role/*"`, `"role/*"`, `"arn:aws:iam::123456789012:role/*"`, "var.role_arn"]) {
       const model = read(put(resource));
-      assert.deepEqual(selfOf(model), ["entra-id: admin"], resource);
+      assert.deepEqual(selfOf(model), ["entra-id-fn: admin"], resource);
       assert.equal(anyEdge(model), true, resource);
     }
-    assert.deepEqual(selfOf(read(put(`"*"`, `, Condition = { StringEquals = { "aws:RequestedRegion" = "eu-west-1" } }`))), ["entra-id: admin (conditional)"]);
+    assert.deepEqual(selfOf(read(put(`"*"`, `, Condition = { StringEquals = { "aws:RequestedRegion" = "eu-west-1" } }`))), ["entra-id-fn: admin (conditional)"]);
   });
 
   it("marks a service wildcard and an action it cannot read, and leaves a grant that cannot change IAM", () => {
     const over = (action: string) => selfOf(read(inline(`{ Effect = "Allow", Action = ${action}, Resource = "*" }`)));
-    assert.deepEqual(over(`"*"`), ["entra-id: admin"]);
-    assert.deepEqual(over(`"iam:*"`), ["entra-id: admin"]);
-    assert.deepEqual(over(`["s3:GetObject", "i*:Put*"]`), ["entra-id: admin"]);
-    assert.deepEqual(over("var.actions"), ["entra-id: unscoped"]);
-    assert.deepEqual(selfOf(read(inline(`{ Effect = "Allow", NotAction = "s3:*", Resource = "*" }`))), ["entra-id: unscoped"]);
+    assert.deepEqual(over(`"*"`), ["entra-id-fn: admin"]);
+    assert.deepEqual(over(`"iam:*"`), ["entra-id-fn: admin"]);
+    assert.deepEqual(over(`["s3:GetObject", "i*:Put*"]`), ["entra-id-fn: admin"]);
+    assert.deepEqual(over("var.actions"), ["entra-id-fn: unscoped"]);
+    assert.deepEqual(selfOf(read(inline(`{ Effect = "Allow", NotAction = "s3:*", Resource = "*" }`))), ["entra-id-fn: unscoped"]);
     assert.deepEqual(over(`"s3:*"`), []);
     assert.deepEqual(over(`["s3:GetObject", "iam:GetRole", "iam:List*"]`), []);
   });
@@ -330,11 +330,11 @@ resource "aws_iam_role_policy_attachment" "a" {
   policy_arn = "arn:aws:iam::aws:policy/${policy}"
 }
 `;
-    assert.deepEqual(selfOf(read(attach("AdministratorAccess"))), ["entra-id: admin"]);
+    assert.deepEqual(selfOf(read(attach("AdministratorAccess"))), ["entra-id-fn: admin"]);
     assert.deepEqual(selfOf(read(attach("PowerUserAccess"))), []);
     assert.deepEqual(selfOf(read(attach("ReadOnlyAccess"))), []);
     const many = Array.from({ length: 30 }, (_, i) => `resource "aws_iam_policy" "p${i}" {\n  name   = "p${i}"\n  policy = "{}"\n}\n`).join("");
-    assert.deepEqual(selfOf(read(attach("IAMFullAccess", many))), ["entra-id: admin"]);
+    assert.deepEqual(selfOf(read(attach("IAMFullAccess", many))), ["entra-id-fn: admin"]);
   });
 
   it("is the same level whether the grant names the role or everything, so swapping one for the other removes nothing", () => {
@@ -364,8 +364,8 @@ describe("what a role's conditional access to itself gives without the condition
   });
 
   it("is a widening when what holds without the condition goes up, even if the level goes down", () => {
-    assert.match(report(onlyConditional, withFloor), /\*\*Widened\*\* Managed Identity \(entra-id\): has unscoped access to itself \(conditional\) to has unscoped access to itself \(conditional; admin without the condition\)/);
-    assert.match(report(onlyConditional, plainAdmin), /\*\*Widened\*\* Managed Identity \(entra-id\): .* to has admin access to itself$/m);
+    assert.match(report(onlyConditional, withFloor), /\*\*Widened\*\* Managed Identity \(entra-id-fn\): has unscoped access to itself \(conditional\) to has unscoped access to itself \(conditional; admin without the condition\)/);
+    assert.match(report(onlyConditional, plainAdmin), /\*\*Widened\*\* Managed Identity \(entra-id-fn\): .* to has admin access to itself$/m);
     assert.doesNotMatch(report(onlyConditional, plainAdmin), /Narrowed/);
     assert.match(report(plainAdmin, onlyConditional), /\*\*Widened\*\*/, "a stronger level behind a condition is wider than a plain admin");
     assert.match(report(withFloor, onlyConditional), /\*\*Narrowed\*\*/);
@@ -379,10 +379,10 @@ describe("a node whose only change is its access to itself", () => {
 
   it("is said in those words, not as a change of kind", () => {
     const added = report(plain, admin);
-    assert.match(added, /- entra-id can now widen its own access: admin$/m);
-    assert.match(report(plain, conditional), /- entra-id may now widen its own access: admin, conditional$/m);
-    assert.match(report(admin, plain), /- entra-id no longer can widen its own access \(was admin\)$/m);
-    assert.match(report(admin, conditional), /- entra-id may widen its own access: admin to admin, conditional$/m);
+    assert.match(added, /- entra-id-fn can now widen its own access: admin$/m);
+    assert.match(report(plain, conditional), /- entra-id-fn may now widen its own access: admin, conditional$/m);
+    assert.match(report(admin, plain), /- entra-id-fn no longer can widen its own access \(was admin\)$/m);
+    assert.match(report(admin, conditional), /- entra-id-fn may widen its own access: admin to admin, conditional$/m);
     for (const text of [added, report(admin, plain), report(admin, conditional)]) assert.doesNotMatch(text, /changed: /);
   });
 
@@ -391,7 +391,7 @@ describe("a node whose only change is its access to itself", () => {
     const node = renamed.nodes.find((n) => n.selfAccess);
     assert.ok(node);
     node.label = "Renamed";
-    assert.match(report(admin, renamed), /entra-id changed: "Managed Identity" to "Renamed"/);
+    assert.match(report(admin, renamed), /entra-id-fn changed: "Managed Identity" to "Renamed"/);
   });
 });
 

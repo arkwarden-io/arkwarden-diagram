@@ -72,7 +72,7 @@ resource "google_pubsub_topic" "events" {
 `;
 
 /** The edge a grant draws from the service account to \`target\`, as its access type, or undefined when it draws none. */
-function accessOf(grant: string, target: string, source = "entra-id"): string | undefined {
+function accessOf(grant: string, target: string, source = "entra-id-api"): string | undefined {
   const model = read(BASE + grant).model;
   return model.edges.find((e) => e.source === source && e.target === target)?.access;
 }
@@ -90,25 +90,25 @@ describe("typed edges from Google Cloud IAM", () => {
 
   it("types what each identity may reach, and what a workload runs as", () => {
     assert.deepEqual(typed(parsed.model).sort(), [
-      "containers -> entra-id-api: runs-as",
+      "containers-api -> entra-id-api: runs-as",
       "entra-id-api -> any-resource: unscoped",
       "entra-id-api -> entra-id-worker: runs-as",
-      "entra-id-api -> key-vault: unscoped",
+      "entra-id-api -> key-vault-session: unscoped",
       "entra-id-api -> object-storage-uploads: admin",
-      "entra-id-api -> queue: write",
+      "entra-id-api -> queue-events: write",
       "entra-id-worker -> any-resource: write",
-      "entra-id-worker -> data-warehouse: write",
+      "entra-id-worker -> data-warehouse-analytics: write",
       "entra-id-worker -> external-events: unscoped",
-      "entra-id-worker -> functions: unscoped",
-      "entra-id-worker -> key-vault: unscoped",
+      "entra-id-worker -> functions-resize: unscoped",
+      "entra-id-worker -> key-vault-session: unscoped",
       "entra-id-worker -> object-storage-uploads: read",
-      "functions -> entra-id-worker: runs-as",
-      "kubernetes -> entra-id-worker: runs-as",
-      "principal-all-users -> containers: unscoped",
-      "principal-all-users -> static-site: read",
+      "functions-resize -> entra-id-worker: runs-as",
+      "kubernetes-batch -> entra-id-worker: runs-as",
+      "principal-all-users -> containers-api: unscoped",
+      "principal-all-users -> static-site-site: read",
       "principal-group -> any-resource: read",
       "principal-user -> any-resource: admin, conditional (read unconditional)",
-      "virtual-machine -> entra-id-worker: runs-as",
+      "virtual-machine-bastion -> entra-id-worker: runs-as",
     ].sort());
   });
 
@@ -284,10 +284,10 @@ resource "google_project_iam_binding" "grant" {
       .sort();
 
   it("is the drawn service account a member refers to, by its email or its member attribute", () => {
-    assert.deepEqual(sources('["serviceAccount:${google_service_account.api.email}"]'), ["entra-id"]);
-    assert.deepEqual(sources("[google_service_account.api.member]"), ["entra-id"]);
-    assert.deepEqual(sources("toset([google_service_account.api.member])"), ["entra-id"]);
-    assert.deepEqual(sources("tolist([google_service_account.api.email])"), ["entra-id"]);
+    assert.deepEqual(sources('["serviceAccount:${google_service_account.api.email}"]'), ["entra-id-api"]);
+    assert.deepEqual(sources("[google_service_account.api.member]"), ["entra-id-api"]);
+    assert.deepEqual(sources("toset([google_service_account.api.member])"), ["entra-id-api"]);
+    assert.deepEqual(sources("tolist([google_service_account.api.email])"), ["entra-id-api"]);
   });
 
   it("is one stand-in per kind of principal when it is not drawn, in fixed words and never the member's own text", () => {
@@ -364,7 +364,7 @@ resource "google_storage_bucket_iam_member" "g" {
   role   = "roles/storage.objectViewer"
   member = "serviceAccount:\${google_service_account.api.email}"
 }`),
-      ["entra-id -> object-storage: read"],
+      ["entra-id-api -> object-storage-data: read"],
     );
     assert.deepEqual(
       edges(`
@@ -373,7 +373,7 @@ resource "google_pubsub_topic_iam_binding" "g" {
   role    = "roles/pubsub.editor"
   members = ["serviceAccount:\${google_service_account.api.email}"]
 }`),
-      ["entra-id -> queue: write"],
+      ["entra-id-api -> queue-events: write"],
     );
   });
 
@@ -385,7 +385,7 @@ resource "google_storage_bucket_iam_member" "g" {
   role   = "roles/storage.admin"
   member = "user:alice@example.com"
 }`),
-      ["principal-user -> object-storage: admin"],
+      ["principal-user -> object-storage-data: admin"],
     );
   });
 
@@ -398,7 +398,7 @@ resource "google_storage_bucket_iam_member" "g" {
   role   = "roles/storage.objectViewer"
   member = "serviceAccount:\${google_service_account.api.email}"
 }`),
-        ["entra-id -> any-resource: unscoped"],
+        ["entra-id-api -> any-resource: unscoped"],
         bucket,
       );
     }
@@ -411,7 +411,7 @@ resource "google_storage_bucket_iam_member" "elsewhere" {
   role   = "roles/storage.admin"
   member = "serviceAccount:\${google_service_account.api.email}"
 }`);
-    assert.deepEqual(typed(result.model), ["entra-id -> any-resource: admin"]);
+    assert.deepEqual(typed(result.model), ["entra-id-api -> any-resource: admin"]);
     assert.equal(result.untranslated.includes("google_storage_bucket_iam_member.elsewhere"), false);
   });
 
@@ -431,7 +431,7 @@ resource "google_compute_instance_iam_member" "g" {
   member        = "serviceAccount:\${google_service_account.api.email}"
 }`).model,
       ),
-      ["entra-id -> virtual-machine: read"],
+      ["entra-id-api -> virtual-machine-vm: read"],
     );
     assert.deepEqual(
       typed(
@@ -443,7 +443,7 @@ resource "google_compute_instance_iam_member" "g" {
   member        = "serviceAccount:\${google_service_account.api.email}"
 }`).model,
       ),
-      ["entra-id -> any-resource: unscoped"],
+      ["entra-id-api -> any-resource: unscoped"],
     );
   });
 
@@ -455,7 +455,7 @@ resource "google_${scope}_iam_member" "g" {
   role   = "roles/logging.logWriter"
   member = "serviceAccount:\${google_service_account.api.email}"
 }`),
-        ["entra-id -> any-resource: write"],
+        ["entra-id-api -> any-resource: write"],
         scope,
       );
     }
@@ -473,7 +473,7 @@ resource "google_project_iam_binding" "g" {
   members = ["serviceAccount:\${google_service_account.api.email}", "group:eng@example.com"]
 }`).model,
       ),
-      ["entra-id -> any-resource: write", "principal-group -> any-resource: write"],
+      ["entra-id-api -> any-resource: write", "principal-group -> any-resource: write"],
     );
   });
 
@@ -500,7 +500,7 @@ resource "google_project_iam_policy" "authoritative" {
   policy_data = data.google_iam_policy.project.policy_data
 }`);
     assert.deepEqual(typed(result.model), [
-      "entra-id -> any-resource: admin",
+      "entra-id-api -> any-resource: admin",
       "principal-group -> any-resource: read, conditional",
     ]);
     assert.deepEqual(result.untranslated, []);
@@ -519,7 +519,7 @@ resource "google_storage_bucket_iam_policy" "p" {
   bucket      = google_storage_bucket.data.name
   policy_data = data.google_iam_policy.bucket.policy_data
 }`);
-    assert.deepEqual(typed(readable.model), ["entra-id -> object-storage: admin"]);
+    assert.deepEqual(typed(readable.model), ["entra-id-api -> object-storage-data: admin"]);
 
     for (const policy of ["var.policy", "file(\"policy.json\")", "data.google_iam_policy.missing.policy_data", "data.google_iam_policy.other.json"]) {
       const result = read(`${BASE}
@@ -568,11 +568,11 @@ ${condition}
   it("marks a grant behind a real condition conditional, without lowering it", () => {
     assert.deepEqual(
       edge('  condition {\n    title      = "t"\n    expression = "resource.name.startsWith(\\"projects/_/buckets/x\\")"\n  }'),
-      ["entra-id -> any-resource: write, conditional"],
+      ["entra-id-api -> any-resource: write, conditional"],
     );
     assert.deepEqual(
       edge('  condition {\n    title      = "t"\n    expression = <<-EOT\n      request.time < timestamp("2027-01-01T00:00:00Z")\n    EOT\n  }'),
-      ["entra-id -> any-resource: write, conditional"],
+      ["entra-id-api -> any-resource: write, conditional"],
     );
   });
 
@@ -587,7 +587,7 @@ ${condition}
       '  dynamic "condition" {\n    for_each = var.conditions\n    content {\n      expression = "x"\n    }\n  }',
       "",
     ]) {
-      assert.deepEqual(edge(condition), ["entra-id -> any-resource: write"], condition);
+      assert.deepEqual(edge(condition), ["entra-id-api -> any-resource: write"], condition);
     }
   });
 
@@ -609,8 +609,8 @@ resource "google_project_iam_member" "b" {
   member = "serviceAccount:\${google_service_account.api.email}"
 }`).model,
       );
-    assert.deepEqual(two("roles/logging.logWriter"), ["entra-id -> any-resource: admin, conditional (write unconditional)"]);
-    assert.deepEqual(two("roles/owner"), ["entra-id -> any-resource: admin"]);
+    assert.deepEqual(two("roles/logging.logWriter"), ["entra-id-api -> any-resource: admin, conditional (write unconditional)"]);
+    assert.deepEqual(two("roles/owner"), ["entra-id-api -> any-resource: admin"]);
   });
 
   it("keeps the condition's text out of the model", () => {
@@ -642,7 +642,7 @@ resource "google_cloud_run_v2_service" "svc" {
     service_account = google_service_account.api.email
   }
 }`),
-      ["containers -> entra-id: runs-as"],
+      ["containers-svc -> entra-id-api: runs-as"],
     );
     assert.deepEqual(
       runs(`
@@ -652,7 +652,7 @@ resource "google_cloudfunctions2_function" "fn" {
     service_account_email = google_service_account.api.email
   }
 }`),
-      ["functions -> entra-id: runs-as"],
+      ["functions-fn -> entra-id-api: runs-as"],
     );
     assert.deepEqual(
       runs(`
@@ -663,7 +663,7 @@ resource "google_compute_instance" "vm" {
     scopes = ["cloud-platform"]
   }
 }`),
-      ["virtual-machine -> entra-id: runs-as"],
+      ["virtual-machine-vm -> entra-id-api: runs-as"],
     );
     assert.deepEqual(
       runs(`
@@ -677,7 +677,7 @@ resource "google_container_node_pool" "pool" {
     service_account = google_service_account.api.email
   }
 }`),
-      ["kubernetes -> entra-id: runs-as"],
+      ["kubernetes-gke -> entra-id-api: runs-as"],
     );
   });
 
@@ -826,7 +826,7 @@ resource "google_project_iam_member" "g" {
       const edges = typed(read(source).model);
       // The Google Cloud grant on the project, and the AWS policy on the bucket, whichever cloud the file goes to.
       assert.equal(edges.filter((e) => e.endsWith("-> any-resource: read")).length, 1, edges.join("\n"));
-      assert.equal(edges.filter((e) => e.endsWith("-> object-storage: read")).length, 1, edges.join("\n"));
+      assert.equal(edges.filter((e) => e.endsWith("-> object-storage-data: read")).length, 1, edges.join("\n"));
     }
   });
 });
@@ -893,7 +893,7 @@ resource "google_project_iam_member" "g" {
       }
       // The AWS policy is read in a file that has more Azure in it.
       assert.equal(read(azure + aws + google).cloud, "azure");
-      assert.equal(typed(read(azure + aws + google).model).some((e) => e === "entra-id -> object-storage: read"), true);
+      assert.equal(typed(read(azure + aws + google).model).some((e) => e === "entra-id-app -> object-storage-data: read"), true);
     });
   });
 
@@ -946,7 +946,7 @@ resource "google_service_account_iam_member" "g" {
     it("is unscoped on anything that is not a service account", () => {
       assert.deepEqual(
         edges(iamMember("storage_bucket", "  bucket = google_storage_bucket.data.name", "roles/iam.serviceAccountUser", '"user:a@example.com"')),
-        ["principal-user -> object-storage: unscoped"],
+        ["principal-user -> object-storage-data: unscoped"],
       );
     });
   });
@@ -962,12 +962,12 @@ ${attributes}
 
     it("is an unscoped edge from the entity of every storage ACL resource", () => {
       for (const type of ["bucket_access_control", "default_object_access_control", "object_access_control"]) {
-        assert.deepEqual(acl(type, '  role   = "READER"\n  entity = "allUsers"'), ["principal-all-users -> object-storage: unscoped"], type);
-        assert.deepEqual(acl(type, '  role   = "READER"\n  entity = "allAuthenticatedUsers"'), ["principal-all-authenticated-users -> object-storage: unscoped"], type);
-        assert.deepEqual(acl(type, '  role   = "OWNER"\n  entity = "user-a@example.com"'), ["principal-user -> object-storage: unscoped"], type);
-        assert.deepEqual(acl(type, '  role   = "OWNER"\n  entity = "group-eng@example.com"'), ["principal-group -> object-storage: unscoped"], type);
-        assert.deepEqual(acl(type, '  role   = "OWNER"\n  entity = "domain-example.com"'), ["principal-domain -> object-storage: unscoped"], type);
-        assert.deepEqual(acl(type, '  role   = "OWNER"\n  entity = var.entity'), ["principal-other -> object-storage: unscoped"], type);
+        assert.deepEqual(acl(type, '  role   = "READER"\n  entity = "allUsers"'), ["principal-all-users -> object-storage-data: unscoped"], type);
+        assert.deepEqual(acl(type, '  role   = "READER"\n  entity = "allAuthenticatedUsers"'), ["principal-all-authenticated-users -> object-storage-data: unscoped"], type);
+        assert.deepEqual(acl(type, '  role   = "OWNER"\n  entity = "user-a@example.com"'), ["principal-user -> object-storage-data: unscoped"], type);
+        assert.deepEqual(acl(type, '  role   = "OWNER"\n  entity = "group-eng@example.com"'), ["principal-group -> object-storage-data: unscoped"], type);
+        assert.deepEqual(acl(type, '  role   = "OWNER"\n  entity = "domain-example.com"'), ["principal-domain -> object-storage-data: unscoped"], type);
+        assert.deepEqual(acl(type, '  role   = "OWNER"\n  entity = var.entity'), ["principal-other -> object-storage-data: unscoped"], type);
       }
     });
 
@@ -975,19 +975,19 @@ ${attributes}
       for (const type of ["bucket_acl", "default_object_acl", "object_acl"]) {
         assert.deepEqual(
           acl(type, '  role_entity = ["READER:allUsers", "WRITER:user-a@example.com", "OWNER:group-eng@example.com"]'),
-          ["principal-all-users -> object-storage: unscoped", "principal-group -> object-storage: unscoped", "principal-user -> object-storage: unscoped"].sort(),
+          ["principal-all-users -> object-storage-data: unscoped", "principal-group -> object-storage-data: unscoped", "principal-user -> object-storage-data: unscoped"].sort(),
           type,
         );
-        assert.deepEqual(acl(type, "  role_entity = var.entities"), ["principal-other -> object-storage: unscoped"], type);
+        assert.deepEqual(acl(type, "  role_entity = var.entities"), ["principal-other -> object-storage-data: unscoped"], type);
       }
-      assert.deepEqual(acl("bucket_acl", '  predefined_acl = "publicRead"'), ["principal-all-users -> object-storage: unscoped"]);
-      assert.deepEqual(acl("object_acl", '  predefined_acl = "publicReadWrite"\n  object = "x"'), ["principal-all-users -> object-storage: unscoped"]);
-      assert.deepEqual(acl("bucket_acl", '  predefined_acl = "authenticatedRead"'), ["principal-all-authenticated-users -> object-storage: unscoped"]);
-      assert.deepEqual(acl("bucket_acl", "  predefined_acl = var.acl"), ["principal-other -> object-storage: unscoped"]);
+      assert.deepEqual(acl("bucket_acl", '  predefined_acl = "publicRead"'), ["principal-all-users -> object-storage-data: unscoped"]);
+      assert.deepEqual(acl("object_acl", '  predefined_acl = "publicReadWrite"\n  object = "x"'), ["principal-all-users -> object-storage-data: unscoped"]);
+      assert.deepEqual(acl("bucket_acl", '  predefined_acl = "authenticatedRead"'), ["principal-all-authenticated-users -> object-storage-data: unscoped"]);
+      assert.deepEqual(acl("bucket_acl", "  predefined_acl = var.acl"), ["principal-other -> object-storage-data: unscoped"]);
     });
 
     it("is the drawn service account an entity refers to, and any resource when the bucket is not one it can see", () => {
-      assert.deepEqual(acl("bucket_access_control", '  role = "OWNER"\n  entity = "user-${google_service_account.api.email}"'), ["entra-id -> object-storage: unscoped"]);
+      assert.deepEqual(acl("bucket_access_control", '  role = "OWNER"\n  entity = "user-${google_service_account.api.email}"'), ["entra-id-api -> object-storage-data: unscoped"]);
       assert.deepEqual(
         edges(`
 resource "google_storage_bucket_acl" "g" {
@@ -1025,33 +1025,33 @@ ${access}
     it("is an unscoped edge to the dataset from each access block", () => {
       assert.deepEqual(
         edges(dataset('  access {\n    role          = "READER"\n    special_group = "allAuthenticatedUsers"\n  }')),
-        ["principal-all-authenticated-users -> data-warehouse: unscoped"],
+        ["principal-all-authenticated-users -> data-warehouse-d: unscoped"],
       );
       assert.deepEqual(
         edges(dataset('  access {\n    role       = "READER"\n    iam_member = "allUsers"\n  }')),
-        ["principal-all-users -> data-warehouse: unscoped"],
+        ["principal-all-users -> data-warehouse-d: unscoped"],
       );
       assert.deepEqual(
         edges(dataset('  access {\n    role          = "OWNER"\n    user_by_email = "a@example.com"\n  }\n  access {\n    role           = "READER"\n    group_by_email = "eng@example.com"\n  }\n  access {\n    role   = "READER"\n    domain = "example.com"\n  }')),
-        ["principal-domain -> data-warehouse: unscoped", "principal-group -> data-warehouse: unscoped", "principal-user -> data-warehouse: unscoped"],
+        ["principal-domain -> data-warehouse-d: unscoped", "principal-group -> data-warehouse-d: unscoped", "principal-user -> data-warehouse-d: unscoped"],
       );
       assert.deepEqual(
         edges(dataset('  access {\n    role          = "OWNER"\n    special_group = "projectOwners"\n  }')),
-        ["principal-other -> data-warehouse: unscoped"],
+        ["principal-other -> data-warehouse-d: unscoped"],
       );
       assert.deepEqual(
         edges(dataset('  access {\n    view {\n      project_id = "p"\n      dataset_id = "d"\n      table_id   = "t"\n    }\n  }')),
-        ["principal-other -> data-warehouse: unscoped"],
+        ["principal-other -> data-warehouse-d: unscoped"],
       );
       assert.deepEqual(
         edges(dataset('  dynamic "access" {\n    for_each = var.access\n    content {\n      role = access.value.role\n    }\n  }')),
-        ["principal-other -> data-warehouse: unscoped"],
+        ["principal-other -> data-warehouse-d: unscoped"],
       );
     });
 
     it("is the drawn service account an access block names, and does not consume the dataset", () => {
       const result = read(BASE + dataset('  access {\n    role          = "READER"\n    user_by_email = google_service_account.api.email\n  }'));
-      assert.deepEqual(typed(result.model), ["entra-id -> data-warehouse: unscoped"]);
+      assert.deepEqual(typed(result.model), ["entra-id-api -> data-warehouse-d: unscoped"]);
       assert.deepEqual(result.untranslated, []);
       assert.equal(result.model.nodes.some((n) => n.kind === "data-warehouse"), true);
     });
@@ -1065,7 +1065,7 @@ resource "google_bigquery_dataset_access" "a" {
   iam_member = "allUsers"
 }
 `),
-        ["principal-all-users -> data-warehouse: unscoped"],
+        ["principal-all-users -> data-warehouse-d: unscoped"],
       );
       assert.deepEqual(
         edges(`
@@ -1136,7 +1136,7 @@ ${attributes}
 `);
       // The zone points at the drawn instance, but the instance named is not that one.
       assert.deepEqual(on('  instance_name = "other"\n  zone          = google_compute_instance.vm.zone'), ["principal-all-users -> any-resource: unscoped"]);
-      assert.deepEqual(on('  instance_name = google_compute_instance.vm.name\n  zone          = "europe-west2-a"'), ["principal-all-users -> virtual-machine: admin"]);
+      assert.deepEqual(on('  instance_name = google_compute_instance.vm.name\n  zone          = "europe-west2-a"'), ["principal-all-users -> virtual-machine-vm: admin"]);
       assert.deepEqual(on('  instance_name = var.instance\n  zone          = google_compute_instance.vm.zone'), ["principal-all-users -> any-resource: unscoped"]);
     });
   });
@@ -1152,16 +1152,16 @@ resource "google_storage_bucket_iam_binding" "g" {
 `);
 
     it("is unscoped for members built by concat, a for expression or a variable", () => {
-      assert.deepEqual(on('concat(["allUsers"], var.more)'), ["principal-other -> object-storage: unscoped"]);
-      assert.deepEqual(on('[for u in var.users : "user:${u}"]'), ["principal-other -> object-storage: unscoped"]);
-      assert.deepEqual(on("var.members"), ["principal-other -> object-storage: unscoped"]);
-      assert.deepEqual(on('["${var.member}"]'), ["principal-other -> object-storage: unscoped"]);
+      assert.deepEqual(on('concat(["allUsers"], var.more)'), ["principal-other -> object-storage-data: unscoped"]);
+      assert.deepEqual(on('[for u in var.users : "user:${u}"]'), ["principal-other -> object-storage-data: unscoped"]);
+      assert.deepEqual(on("var.members"), ["principal-other -> object-storage-data: unscoped"]);
+      assert.deepEqual(on('["${var.member}"]'), ["principal-other -> object-storage-data: unscoped"]);
     });
 
     it("is unscoped beside a drawn service account when a concat names one, and plain for a plain list", () => {
-      assert.deepEqual(on('concat(["allUsers"], [google_service_account.api.member])'), ["entra-id -> object-storage: read", "principal-other -> object-storage: unscoped"]);
-      assert.deepEqual(on('[google_service_account.api.member, "user:a@example.com"]'), ["entra-id -> object-storage: read", "principal-user -> object-storage: read"]);
-      assert.deepEqual(on('["user:${var.email}"]'), ["principal-user -> object-storage: read"]);
+      assert.deepEqual(on('concat(["allUsers"], [google_service_account.api.member])'), ["entra-id-api -> object-storage-data: read", "principal-other -> object-storage-data: unscoped"]);
+      assert.deepEqual(on('[google_service_account.api.member, "user:a@example.com"]'), ["entra-id-api -> object-storage-data: read", "principal-user -> object-storage-data: read"]);
+      assert.deepEqual(on('["user:${var.email}"]'), ["principal-user -> object-storage-data: read"]);
     });
   });
 
@@ -1259,7 +1259,7 @@ resource "google_project_iam_member" "g" {
     it("reads a document once however many resources use it", () => {
       const doc = `data "google_iam_policy" "d" {\n  binding {\n    role    = "roles/storage.admin"\n    members = ["allUsers"]\n  }\n}\n`;
       const users = Array.from({ length: 3 }, (_, i) => `resource "google_storage_bucket_iam_policy" "p${i}" {\n  bucket      = google_storage_bucket.data.name\n  policy_data = data.google_iam_policy.d.policy_data\n}\n`).join("\n");
-      assert.deepEqual(typed(read(`${BASE}${doc}${users}`).model), ["principal-all-users -> object-storage: admin"]);
+      assert.deepEqual(typed(read(`${BASE}${doc}${users}`).model), ["principal-all-users -> object-storage-data: admin"]);
     });
   });
 });
