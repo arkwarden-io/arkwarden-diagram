@@ -149,6 +149,25 @@ resource "aws_db_instance" "pg" {
     assert.ok(edgePairs(model).includes(`app-service->${drawn?.id}`), edgePairs(model).join());
     assert.deepEqual(untranslated, ["aws_db_instance.d"]);
   });
+
+  it("draws a file whose only component it cannot tell apart, instead of refusing the file", () => {
+    const { model, untranslated } = parsed(`
+resource "aws_db_instance" "d" {
+  engine = var.engine
+}
+`);
+    assert.deepEqual(model.nodes.map((n) => [n.kind, n.label, Boolean(n.flag)]), [["external", "aws_db_instance d", true]]);
+    assert.deepEqual(untranslated, ["aws_db_instance.d"]);
+  });
+
+  it("draws a file whose only blocks are module calls it has no component for", () => {
+    const { model } = parsed(`
+module "thing" {
+  source = "example/thing/aws"
+}
+`);
+    assert.deepEqual(model.nodes.map((n) => [n.kind, Boolean(n.flag)]), [["external", true]]);
+  });
 });
 
 describe("parseTerraform: order does not matter", () => {

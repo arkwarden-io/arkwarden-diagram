@@ -180,7 +180,8 @@ export function parseTerraform(source: string): ParseResult {
     else unreadModules.push(block);
   }
 
-  if (resolved.length === 0) {
+  // A resource drawn flagged, or a module call drawn as one, is still something to draw.
+  if (resolved.length === 0 && unfolded.size === 0 && unreadModules.length === 0) {
     return {
       ok: false,
       error:
