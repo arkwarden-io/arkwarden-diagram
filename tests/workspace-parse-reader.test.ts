@@ -160,6 +160,73 @@ resource "aws_db_instance" "d" {
     assert.deepEqual(untranslated, ["aws_db_instance.d"]);
   });
 
+  it("draws a resource of a type no component is built from, flagged, with the wire to and from it", () => {
+    const { model, untranslated } = parsed(`
+resource "aws_kms_key" "k" {
+  description = "k"
+}
+resource "aws_rds_cluster" "aurora" {
+  engine     = "aurora-postgresql"
+  kms_key_id = aws_kms_key.k.arn
+}
+resource "aws_instance" "app" {
+  user_data = aws_rds_cluster.aurora.endpoint
+}
+`);
+    const drawn = model.nodes.find((n) => n.label === "aws_rds_cluster aurora");
+    assert.equal(drawn?.id, "external-aurora");
+    assert.equal(drawn?.kind, "external");
+    assert.ok(drawn?.flag?.reason.includes("aws_rds_cluster"));
+    const pairs = edgePairs(model);
+    assert.ok(pairs.includes("app-service-app->external-aurora"), pairs.join());
+    const key = model.nodes.find((n) => n.id !== "external-aurora" && n.id !== "app-service-app" && n.id !== "internet")?.id;
+    assert.ok(pairs.includes(`external-aurora->${key}`), pairs.join());
+    assert.equal(pairs.includes(`app-service-app->${key}`), false, pairs.join());
+    assert.deepEqual(untranslated, ["aws_rds_cluster.aurora"]);
+  });
+
+  it("draws a file whose only resources are of types no component is built from", () => {
+    const { model, untranslated } = parsed(`
+resource "aws_rds_cluster" "aurora" {
+  engine = "aurora-mysql"
+}
+`);
+    assert.deepEqual(model.nodes.map((n) => [n.id, n.label, Boolean(n.flag)]), [["external-aurora", "aws_rds_cluster aurora", true]]);
+    assert.deepEqual(untranslated, ["aws_rds_cluster.aurora"]);
+  });
+
+  it("does not draw glue or a part of another resource, and passes the wiring through them", () => {
+    const { model, untranslated } = parsed(`
+resource "aws_sns_topic" "t" {
+  name = "t"
+}
+resource "aws_sns_topic_subscription" "s" {
+  topic_arn = aws_sns_topic.t.arn
+}
+resource "random_id" "suffix" {
+  byte_length = 4
+}
+resource "aws_instance" "app" {
+  user_data = aws_sns_topic_subscription.s.arn
+}
+`);
+    assert.deepEqual(model.nodes.filter((n) => n.kind === "external").map((n) => n.label), ["aws_sns_topic t"]);
+    assert.ok(edgePairs(model).includes("app-service-app->external-t"), edgePairs(model).join());
+    assert.deepEqual(untranslated.sort(), ["aws_sns_topic.t", "aws_sns_topic_subscription.s", "random_id.suffix"]);
+  });
+
+  it("does not draw a resource the policy reader took as a grant as a component of its own", () => {
+    const { model, untranslated } = parsed(`
+resource "aws_ecr_repository_policy" "p" {
+  repository = var.repo
+  policy     = jsonencode({ Statement = [{ Effect = "Allow", Principal = "*", Action = "ecr:BatchGetImage" }] })
+}
+`);
+    assert.equal(model.nodes.some((n) => n.label.startsWith("aws_ecr_repository_policy")), false);
+    assert.deepEqual(edgePairs(model), ["principal-aws-anyone->any-resource"]);
+    assert.deepEqual(untranslated, []);
+  });
+
   it("draws a file whose only blocks are module calls it has no component for", () => {
     const { model } = parsed(`
 module "thing" {

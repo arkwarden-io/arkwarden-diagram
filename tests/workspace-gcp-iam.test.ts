@@ -1084,10 +1084,6 @@ resource "google_bigquery_dataset_access" "a" {
     it("is any resource at the role's level, not nothing", () => {
       assert.deepEqual(
         edges(`
-resource "google_artifact_registry_repository" "repo" {
-  repository_id = "r"
-}
-
 resource "google_artifact_registry_repository_iam_member" "g" {
   repository = google_artifact_registry_repository.repo.name
   role       = "roles/artifactregistry.admin"
@@ -1106,6 +1102,23 @@ resource "google_spanner_database_iam_member" "g" {
 }
 `),
         ["principal-user -> any-resource: read"],
+      );
+    });
+
+    it("is on the resource's own flagged node when the file declares one no component is built from", () => {
+      assert.deepEqual(
+        edges(`
+resource "google_artifact_registry_repository" "repo" {
+  repository_id = "r"
+}
+
+resource "google_artifact_registry_repository_iam_member" "g" {
+  repository = google_artifact_registry_repository.repo.name
+  role       = "roles/artifactregistry.admin"
+  member     = "allUsers"
+}
+`),
+        ["principal-all-users -> external-repo: admin"],
       );
     });
 

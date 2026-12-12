@@ -13,6 +13,8 @@ import {
   resourceTypeToKind,
 } from "./kinds.ts";
 import { uniqueNodeId } from "./engine.ts";
+import { DEFAULT_GLUE, glueMatcher } from "./graph/glue.ts";
+import { serviceOf } from "./graph/services.ts";
 import { ACCESS_RANK, ANY_RESOURCE_ID, mergeAccess, OVERFLOW_PRINCIPAL_ID, OVERFLOW_PRINCIPAL_LABEL, readIam, runsAsAddresses } from "./iam.ts";
 import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, type ModelEdge, type ModelNode, modelSizeProblem } from "./model.ts";
 
@@ -116,6 +118,24 @@ function nodeIdFor(kind: string, tfName: string, taken: ReadonlySet<string>): st
 
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
+const isGlue = glueMatcher(DEFAULT_GLUE);
+
+/**
+ * Whether a resource of a type no kind reads is a component of its own, drawn flagged, rather than something the wiring passes
+ * through: a type of a service the type table knows, that is not glue joining two others (an attachment, `random_id`), not an
+ * identity document the policy reader takes, and not a part of another type (`aws_sns_topic_subscription` of `aws_sns_topic`).
+ */
+function isUnmappedComponent(type: string, fileTypes: ReadonlySet<string>): boolean {
+  const service = serviceOf(type);
+  if (!service.known || service.category === "identity" || isGlue(type)) return false;
+  const words = type.split("_");
+  for (let n = words.length - 1; n >= 2; n--) {
+    const owner = words.slice(0, n).join("_");
+    if (fileTypes.has(owner) || resourceTypeToKind(owner) !== null) return false;
+  }
+  return true;
+}
+
 export function parseTerraform(source: string): ParseResult {
   const problems: string[] = [];
   const blocks = parseHcl(source, problems);
@@ -147,6 +167,9 @@ export function parseTerraform(source: string): ParseResult {
   const unfolded = new Map<HclBlock, { kind: string; reason: string }>();
   // A resource no kind reads is not drawn, but what it points at is still what points at it: wiring passes through it.
   const unknown = new Map<string, HclBlock>();
+  // A resource of a type no kind is built from that is a component of its own (`aws_rds_cluster`) is drawn flagged, and wired both ways.
+  const unmapped = new Set<HclBlock>();
+  const fileTypes = new Set(resources.flatMap((b) => resourceLabel(b)?.type ?? []));
 
   for (const block of resources) {
     const label = resourceLabel(block);
@@ -168,7 +191,7 @@ export function parseTerraform(source: string): ParseResult {
           kind: label.type,
           reason: `This ${label.type} is a component the reader knows, but what tells which one it is (its engine, its version) is not written out as a plain value, so it is drawn on its own.`,
         });
-      }
+      } else if (isUnmappedComponent(label.type, fileTypes)) unmapped.add(block);
     }
   }
   for (const block of modules) {
@@ -180,7 +203,7 @@ export function parseTerraform(source: string): ParseResult {
   }
 
   // A resource drawn flagged, or a module call drawn as one, is still something to draw.
-  if (resolved.length === 0 && unfolded.size === 0 && unreadModules.length === 0) {
+  if (resolved.length === 0 && unfolded.size === 0 && unmapped.size === 0 && unreadModules.length === 0) {
     return {
       ok: false,
       error:
@@ -272,6 +295,29 @@ export function parseTerraform(source: string): ParseResult {
     if (Object.keys(attributes).length > 0) instance.node.attributes = attributes;
   }
 
+  // A resource of a type no kind is built from that points at a component of its own service (a record in a zone, a user of
+  // a database instance) is a part of that component, not one of its own: the wiring passes through it.
+  const servicesByAddress = new Map<string, Set<string>>();
+  for (const instance of instances) {
+    const types = instance.blocks.flatMap((b) => (b.type === "resource" ? (resourceLabel(b)?.type ?? []) : []));
+    const own = readSpec(instance.node.kind, cloud)?.type;
+    const services = new Set([...types, ...(own ? [own] : [])].map((t) => serviceOf(t).id));
+    for (const block of instance.blocks) {
+      const label = resourceLabel(block);
+      if (label) servicesByAddress.set(`${label.type}.${label.name}`, services);
+    }
+  }
+  for (const block of unmapped) {
+    const service = serviceOf(block.labels[0] ?? "").id;
+    if (expressions(block).flatMap(extractReferences).some((address) => servicesByAddress.get(address)?.has(service))) unmapped.delete(block);
+    else {
+      unfolded.set(block, {
+        kind: block.labels[0] ?? block.type,
+        reason: `No component is built from a ${block.labels[0] ?? block.type} yet, so it is drawn on its own: what it holds is not read, only what it points at and what points at it.`,
+      });
+    }
+  }
+
   /* --------------------------------------------- references become edges -- */
 
   const ownerByAddress = new Map<string, string>();
@@ -297,6 +343,16 @@ export function parseTerraform(source: string): ParseResult {
 
   // What the policy reader takes as a grant is typed below and is not a wire of its own: a policy's resources are not what its holder points at.
   const iam = readIam(blocks, (address) => ownerByAddress.get(address));
+  // A resource the policy reader took (a repository policy, an ACL) is a grant, not a component: the wiring passes through it again.
+  for (const block of unmapped) {
+    if (!iam.consumed.has(block)) continue;
+    const label = resourceLabel(block);
+    if (label) ownerByAddress.delete(`${label.type}.${label.name}`);
+    unmapped.delete(block);
+    unfolded.delete(block);
+    takenIds.delete(externalIds.get(block) ?? "");
+    externalIds.delete(block);
+  }
 
   // `local.<name>` is the expression the `locals` block gives it; a reference in one is a reference of whatever reads it.
   const locals = new Map<string, string>();
@@ -352,8 +408,8 @@ export function parseTerraform(source: string): ParseResult {
     }
   };
   for (const instance of instances) wire(instance.node.id, instance.blocks);
-  // A module with no component is drawn flagged, and what it is given is still a wire.
-  for (const block of unreadModules) {
+  // A module with no component, or a resource of a type no component is built from, is drawn flagged, and what it is given is still a wire.
+  for (const block of [...unreadModules, ...unmapped]) {
     const id = externalIds.get(block);
     if (id) wire(id, [block]);
   }
