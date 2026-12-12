@@ -7,7 +7,8 @@ Thank you for helping. This page is the process: setting up, checking a change, 
 - Fork the repository (or branch, if you have write access) and open the pull request against `main`.
 - Name the branch after the change's type: `fix/receipt-key-id`, `feat/azure-kinds`, `docs/action-usage`.
 - Keep pull requests focused: one logical change each. A bug fix includes a test that fails without the fix.
-- Say in the description what changes and why, and how you tested it. The PR validation check fails on an empty or unfilled template.
+- Title the pull request as a Conventional Commit (see [Commit messages](#commit-messages)): it is squash-merged with the title as the commit subject, which release-please reads.
+- Say in the description what changes and why, and how you tested it. The PR validation check fails on a title that is not a Conventional Commit and on an empty or unfilled template.
 - A pull request merges once every check is green, the [CLA](#contributor-license-agreement) check included.
 
 ## Contributor License Agreement
