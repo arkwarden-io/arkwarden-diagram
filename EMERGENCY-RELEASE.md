@@ -15,10 +15,11 @@ how to report a vulnerability are in [SECURITY.md](SECURITY.md).
 4. **An upstream fix less than 24 hours old.** If `.npmrc` sets a minimum release age, an install refuses a
    version younger than that. Take the upstream fix as an exact version, record the exception and its expiry in
    the fix PR, and remove the exception once the version has aged past the gate.
-5. **Release.** Set the fixed version in `packages/cli/package.json` and its CHANGELOG section in the fix PR, or in a
-   follow-up PR. Then tag the merged commit on `main`: `git tag cli-vX.Y.Z && git push origin cli-vX.Y.Z`.
-   `release-cli.yml` checks that the tag matches the version and points at `main`, builds and tests the CLI,
-   attests the bundle's build provenance, and creates the release with `SHA256SUMS`.
+5. **Release.** Merging the `fix:` commit makes release-please refresh the release PR (`chore(main): release cli
+   X.Y.Z`) with the fixed version and its CHANGELOG entry; don't bump either by hand. Merge that PR as soon as its
+   checks pass. release-please then tags `cli-vX.Y.Z` and publishes the release, and `release-cli.yml` checks that
+   the tag matches the version and points at `main`, builds and tests the CLI, attests the bundle's build provenance,
+   and attaches it with `SHA256SUMS`.
 6. **Check what shipped.** `gh attestation verify arkwarden-diagram-X.Y.Z.mjs --repo arkwarden-io/arkwarden-diagram`
    passes, and the bundle's hash matches `SHA256SUMS`.
 7. **Publish the advisory.** Publish the draft advisory, naming the fixed version and the new bundle's SHA-256. Published advisories reach
