@@ -104,11 +104,10 @@ function edgeIdFor(source: string, target: string): string {
 }
 
 /**
- * A node id for a component. The only one of its kind keeps the kind as its id; with several, each takes its
- * Terraform name, so no id depends on what else the file declares or in what order.
+ * A node id for a component: its kind and its Terraform name, so no id depends on what else the file declares
+ * or in what order, and a component keeps its id when a second of its kind is added.
  */
-function nodeIdFor(kind: string, tfName: string, several: boolean, taken: ReadonlySet<string>): string {
-  if (!several) return uniqueNodeId(kind, taken);
+function nodeIdFor(kind: string, tfName: string, taken: ReadonlySet<string>): string {
   const slug = tfName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   // `object_storage_2`, what the emitter names a second bucket, reads back as `object-storage-2`.
   const base = slug === "" ? kind : slug === kind || slug.startsWith(`${kind}-`) ? slug : `${kind}-${slug}`;
@@ -180,7 +179,8 @@ export function parseTerraform(source: string): ParseResult {
     else unreadModules.push(block);
   }
 
-  if (resolved.length === 0) {
+  // A resource drawn flagged, or a module call drawn as one, is still something to draw.
+  if (resolved.length === 0 && unfolded.size === 0 && unreadModules.length === 0) {
     return {
       ok: false,
       error:
@@ -220,7 +220,7 @@ export function parseTerraform(source: string): ParseResult {
     // Ids follow the Terraform names, handed out in name order, so none depends on where in the files a block is.
     const ids = new Map<Resolved, string>();
     for (const seed of [...seeds].sort((a, b) => byText(`${a.type}.${a.name}`, `${b.type}.${b.name}`))) {
-      const id = nodeIdFor(kind, seed.name, seeds.length > 1, takenIds);
+      const id = nodeIdFor(kind, seed.name, takenIds);
       takenIds.add(id);
       ids.set(seed, id);
     }

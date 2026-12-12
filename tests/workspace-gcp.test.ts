@@ -95,25 +95,25 @@ describe("reading a Google Cloud file", () => {
   it("draws the references between resources as edges, and not the project every resource names", () => {
     const edges = parsed.model.edges.map((e) => `${e.source}->${e.target}`);
     for (const wire of [
-      "containers->postgres",
-      "containers->queue",
-      "containers->key-vault",
-      "containers->vnet",
-      "functions->object-storage-source",
-      "functions->queue",
-      "kubernetes->vnet",
-      "virtual-machine->vnet",
-      "redis-cache->vnet",
-      "dns->load-balancer",
+      "containers-api->postgres-orders",
+      "containers-api->queue-events",
+      "containers-api->key-vault-session",
+      "containers-api->vnet-main",
+      "functions-resize->object-storage-source",
+      "functions-resize->queue-events",
+      "kubernetes-batch->vnet-main",
+      "virtual-machine-bastion->vnet-main",
+      "redis-cache-sessions->vnet-main",
+      "dns-public->load-balancer-https",
     ]) {
       assert.ok(edges.includes(wire), `missing ${wire} in ${edges.join(", ")}`);
     }
-    assert.equal(parsed.model.edges.some((e) => e.target === "project"), false);
+    assert.equal(parsed.model.edges.some((e) => e.target === "project-app"), false);
     assert.equal(parsed.model.topology, "manual");
   });
 
   it("enters the picture at a component, not at the project", () => {
-    assert.equal(parsed.model.edges.find((e) => e.source === "internet")?.target, "dns");
+    assert.equal(parsed.model.edges.find((e) => e.source === "internet")?.target, "dns-public");
   });
 
   it("is the same every time", () => {

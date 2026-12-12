@@ -60,7 +60,7 @@ resource "aws_iam_role_policy" "ci" {
   policy = ${READ_DATA}
 }
 `);
-      assert.ok(typed(model).includes("principal-aws-role -> object-storage: unscoped"), `${role}: ${typed(model).join(" | ")}`);
+      assert.ok(typed(model).includes("principal-aws-role -> object-storage-data: unscoped"), `${role}: ${typed(model).join(" | ")}`);
       assert.equal(model.nodes.find((n) => n.id === "principal-aws-role")?.label, "An IAM role (not drawn)");
     }
   });
@@ -80,7 +80,7 @@ resource "aws_iam_policy_attachment" "many" {
 `);
     const edges = typed(model);
     assert.ok(edges.some((e) => e.startsWith(`principal-aws-role -> ${ANY_RESOURCE_ID}`)), edges.join(" | "));
-    assert.ok(edges.includes(`entra-id -> ${ANY_RESOURCE_ID}: admin`), "the drawn role in the list keeps its own edge");
+    assert.ok(edges.includes(`entra-id-fn -> ${ANY_RESOURCE_ID}: admin`), "the drawn role in the list keeps its own edge");
     assert.equal(edges.filter((e) => e.startsWith("principal-aws-role -> ")).length >= 1, true);
   });
 
@@ -91,7 +91,7 @@ resource "aws_iam_role_policy" "fn" {
   policy = ${READ_DATA}
 }
 `);
-    assert.ok(typed(model).includes("entra-id -> object-storage: read"), typed(model).join(" | "));
+    assert.ok(typed(model).includes("entra-id-fn -> object-storage-data: read"), typed(model).join(" | "));
     assert.equal(model.nodes.some((n) => n.id === "principal-aws-role"), false);
   });
 
@@ -119,12 +119,12 @@ resource "aws_iam_user_policy" "u" {
   policy = ${READ_DATA}
 }
 `);
-    assert.ok(typed(model).includes("principal-aws-user -> object-storage: unscoped"), typed(model).join(" | "));
+    assert.ok(typed(model).includes("principal-aws-user -> object-storage-data: unscoped"), typed(model).join(" | "));
   });
 });
 
 describe("a policy the reader cannot see may rewrite its own holder", () => {
-  const selfOf = (model: InfraModel, id = "entra-id") => model.nodes.find((n) => n.id === id)?.selfAccess;
+  const selfOf = (model: InfraModel, id = "entra-id-fn") => model.nodes.find((n) => n.id === id)?.selfAccess;
 
   it("records unscoped access to itself for a policy that is a variable or a file", () => {
     for (const policy of ["var.policy", `file("policy.json")`, "data.aws_iam_policy_document.gone.json"]) {
@@ -134,7 +134,7 @@ resource "aws_iam_role_policy" "fn" {
   policy = ${policy}
 }
 `);
-      assert.ok(typed(model).includes(`entra-id -> ${ANY_RESOURCE_ID}: unscoped`), policy);
+      assert.ok(typed(model).includes(`entra-id-fn -> ${ANY_RESOURCE_ID}: unscoped`), policy);
       assert.equal(selfOf(model), "unscoped", policy);
     }
   });
@@ -182,7 +182,7 @@ resource "aws_iam_role_policy" "fn" {
   policy = jsonencode({ Statement = [{ Effect = "Allow", Action = "${action}", Resource = aws_s3_bucket.data.arn }] })
 }
 `);
-    return model.edges.find((e) => e.source === "entra-id" && e.target === "object-storage")?.access;
+    return model.edges.find((e) => e.source === "entra-id-fn" && e.target === "object-storage-data")?.access;
   };
 
   it("ranks the attribute, public-access and sharing calls as admin", () => {
@@ -223,14 +223,14 @@ resource "aws_iam_role_policy" "fn" {
   policy = jsonencode({ Statement = [{ Effect = "Allow", Action = "${action}", Resource = ${resource} }] })
 }
 `).model,
-    ).filter((e) => e.startsWith("entra-id -> "));
+    ).filter((e) => e.startsWith("entra-id-fn -> "));
 
   it("matches an object of a drawn bucket, a drawn table and a drawn queue by name", () => {
-    assert.deepEqual(edgesFor(`"arn:aws:s3:::data-bucket/reports/2026.csv"`), ["entra-id -> object-storage: read"]);
-    assert.deepEqual(edgesFor(`"arn:aws:s3:::data-bucket"`, "s3:ListBucket"), ["entra-id -> object-storage: read"]);
-    assert.deepEqual(edgesFor(`"arn:aws:dynamodb:us-east-1:123456789012:table/orders"`, "dynamodb:PutItem"), ["entra-id -> nosql: write"]);
-    assert.deepEqual(edgesFor(`"arn:aws:dynamodb:us-east-1:123456789012:table/orders/index/by-date"`, "dynamodb:Query"), ["entra-id -> nosql: read"]);
-    assert.deepEqual(edgesFor(`["arn:aws:sqs:us-east-1:123456789012:jobs"]`, "sqs:SendMessage"), ["entra-id -> queue: write"]);
+    assert.deepEqual(edgesFor(`"arn:aws:s3:::data-bucket/reports/2026.csv"`), ["entra-id-fn -> object-storage-data: read"]);
+    assert.deepEqual(edgesFor(`"arn:aws:s3:::data-bucket"`, "s3:ListBucket"), ["entra-id-fn -> object-storage-data: read"]);
+    assert.deepEqual(edgesFor(`"arn:aws:dynamodb:us-east-1:123456789012:table/orders"`, "dynamodb:PutItem"), ["entra-id-fn -> nosql-orders: write"]);
+    assert.deepEqual(edgesFor(`"arn:aws:dynamodb:us-east-1:123456789012:table/orders/index/by-date"`, "dynamodb:Query"), ["entra-id-fn -> nosql-orders: read"]);
+    assert.deepEqual(edgesFor(`["arn:aws:sqs:us-east-1:123456789012:jobs"]`, "sqs:SendMessage"), ["entra-id-fn -> queue-jobs: write"]);
   });
 
   it("matches a drawn function and secret by the name in their ARN, and a resource the picture does not draw is any resource", () => {
@@ -255,7 +255,7 @@ resource "aws_iam_role_policy" "fn" {
   policy = jsonencode({ Statement = [{ Effect = "Allow", Action = "${action}", Resource = ${resource} }] })
 }
 `).model,
-      ).filter((e) => e.startsWith("entra-id -> "));
+      ).filter((e) => e.startsWith("entra-id-fn -> "));
     const target = (resource: string, action: string) => on(resource, action).map((e) => e.split(" -> ")[1].split(":")[0]);
     const topic = target(`"arn:aws:sns:us-east-1:123456789012:alerts"`, "sns:Publish");
     const fn = target(`"arn:aws:lambda:us-east-1:123456789012:function:api:live"`, "lambda:InvokeFunction");
@@ -277,9 +277,9 @@ resource "aws_iam_role_policy" "fn" {
   });
 
   it("draws any resource at the action's level for an ARN no drawn resource has", () => {
-    assert.deepEqual(edgesFor(`"arn:aws:s3:::other-bucket/key"`, "s3:PutObject"), [`entra-id -> ${ANY_RESOURCE_ID}: write`]);
-    assert.deepEqual(edgesFor(`"arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab"`, "kms:Decrypt"), [`entra-id -> ${ANY_RESOURCE_ID}: read`]);
-    assert.deepEqual(edgesFor(`"arn:aws:s3:::other-bucket/key"`, "s3:PutBucketPolicy"), [`entra-id -> ${ANY_RESOURCE_ID}: admin`]);
+    assert.deepEqual(edgesFor(`"arn:aws:s3:::other-bucket/key"`, "s3:PutObject"), [`entra-id-fn -> ${ANY_RESOURCE_ID}: write`]);
+    assert.deepEqual(edgesFor(`"arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab"`, "kms:Decrypt"), [`entra-id-fn -> ${ANY_RESOURCE_ID}: read`]);
+    assert.deepEqual(edgesFor(`"arn:aws:s3:::other-bucket/key"`, "s3:PutBucketPolicy"), [`entra-id-fn -> ${ANY_RESOURCE_ID}: admin`]);
   });
 
   it("does not guess when a drawn resource's name cannot be read: an ARN it may name is any resource", () => {
@@ -298,7 +298,7 @@ resource "aws_iam_role_policy" "fn" {
   policy = jsonencode({ Statement = [{ Effect = "Allow", Action = "s3:GetObject", Resource = "arn:aws:s3:::somewhere/key" }] })
 }
 `);
-    assert.deepEqual(typed(model), [`entra-id -> ${ANY_RESOURCE_ID}: read`]);
+    assert.deepEqual(typed(model), [`entra-id-fn -> ${ANY_RESOURCE_ID}: read`]);
   });
 });
 
@@ -367,13 +367,13 @@ resource "google_artifact_registry_repository_iam_member" "g" {
   depends_on = [google_project.app]
 }
 `),
-      ["principal-all-users -> object-storage: read"],
+      ["principal-all-users -> object-storage-data: read"],
     );
   });
 });
 
 describe("resource-based and trust policies draw edges into the resource from the principals they name", () => {
-  const edgesOf = (extra: string, keep = (e: string) => !e.startsWith("functions -> ")) => typed(read(BASE + extra).model).filter(keep);
+  const edgesOf = (extra: string, keep = (e: string) => !e.startsWith("functions-api -> ")) => typed(read(BASE + extra).model).filter(keep);
   const bucketPolicy = (statement: string) => `
 resource "aws_s3_bucket_policy" "p" {
   bucket = aws_s3_bucket.data.id
@@ -384,7 +384,7 @@ resource "aws_s3_bucket_policy" "p" {
   it("draws Principal \"*\" and {AWS: \"*\"} as Anyone (*)", () => {
     for (const principal of [`"*"`, `{ AWS = "*" }`, `{ AWS = ["*"] }`]) {
       const model = read(BASE + bucketPolicy(`{ Effect = "Allow", Principal = ${principal}, Action = "s3:GetObject", Resource = "arn:aws:s3:::data-bucket/*" }`)).model;
-      assert.ok(typed(model).includes("principal-aws-anyone -> object-storage: read"), `${principal}: ${typed(model).join(" | ")}`);
+      assert.ok(typed(model).includes("principal-aws-anyone -> object-storage-data: read"), `${principal}: ${typed(model).join(" | ")}`);
       assert.equal(model.nodes.find((n) => n.id === "principal-aws-anyone")?.label, "Anyone (*)");
     }
   });
@@ -392,17 +392,17 @@ resource "aws_s3_bucket_policy" "p" {
   it("keeps a condition as conditional and never lowers the level", () => {
     assert.deepEqual(
       edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = "*", Action = "s3:*", Resource = "*", Condition = { StringEquals = { "aws:SourceVpce" = "vpce-1" } } }`)),
-      ["principal-aws-anyone -> object-storage: admin, conditional"],
+      ["principal-aws-anyone -> object-storage-data: admin, conditional"],
     );
   });
 
   it("draws NotPrincipal, an unreadable Principal and a missing one as unscoped", () => {
     assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", NotPrincipal = { AWS = "arn:aws:iam::123456789012:root" }, Action = "s3:GetObject", Resource = "*" }`)), [
-      "principal-aws-anyone -> object-storage: unscoped",
+      "principal-aws-anyone -> object-storage-data: unscoped",
     ]);
-    assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = var.principal, Action = "s3:GetObject", Resource = "*" }`)), ["principal-other -> object-storage: unscoped"]);
-    assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Action = "s3:GetObject", Resource = "*" }`)), ["principal-other -> object-storage: unscoped"]);
-    assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = { AWS = var.arn }, Action = "s3:GetObject", Resource = "*" }`)), ["principal-other -> object-storage: unscoped"]);
+    assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = var.principal, Action = "s3:GetObject", Resource = "*" }`)), ["principal-other -> object-storage-data: unscoped"]);
+    assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Action = "s3:GetObject", Resource = "*" }`)), ["principal-other -> object-storage-data: unscoped"]);
+    assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = { AWS = var.arn }, Action = "s3:GetObject", Resource = "*" }`)), ["principal-other -> object-storage-data: unscoped"]);
   });
 
   it("draws an account, a service and a federated principal from their own stand-ins, and a drawn role as itself", () => {
@@ -411,27 +411,27 @@ resource "aws_s3_bucket_policy" "p" {
         bucketPolicy(`{ Effect = "Allow", Principal = { AWS = "arn:aws:iam::123456789012:root", Service = "cloudtrail.amazonaws.com", Federated = "cognito-identity.amazonaws.com" }, Action = "s3:PutObject", Resource = "*" }`),
       ).sort(),
       [
-        "principal-aws-account -> object-storage: write",
-        "principal-aws-service -> object-storage: write",
-        "principal-federated -> object-storage: write",
+        "principal-aws-account -> object-storage-data: write",
+        "principal-aws-service -> object-storage-data: write",
+        "principal-federated -> object-storage-data: write",
       ],
     );
-    assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = { AWS = aws_iam_role.fn.arn }, Action = "s3:GetObject", Resource = "*" }`)), ["entra-id -> object-storage: read"]);
+    assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = { AWS = aws_iam_role.fn.arn }, Action = "s3:GetObject", Resource = "*" }`)), ["entra-id-fn -> object-storage-data: read"]);
     // Only an account that is provably this one maps to a drawn role: here, the one the caller is in.
     assert.deepEqual(
       edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = { AWS = "arn:aws:iam::${"$"}{data.aws_caller_identity.current.account_id}:role/fn" }, Action = "s3:GetObject", Resource = "*" }`)),
-      ["entra-id -> object-storage: read"],
+      ["entra-id-fn -> object-storage-data: read"],
     );
   });
 
   it("does not map a principal ARN of another account to the drawn role of the same name", () => {
     const other = `"arn:aws:iam::210987654321:role/fn"`;
     assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = { AWS = ${other} }, Action = "s3:GetObject", Resource = "*" }`)), [
-      "principal-aws-account -> object-storage: read",
+      "principal-aws-account -> object-storage-data: read",
     ]);
     // A role whose account is a variable may be anyone's: it is not the drawn one either.
     assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = { AWS = "arn:aws:iam::${"$"}{var.account}:role/fn" }, Action = "s3:GetObject", Resource = "*" }`)), [
-      "principal-aws-account -> object-storage: read",
+      "principal-aws-account -> object-storage-data: read",
     ]);
     const trust = edgesOf(`
 resource "aws_iam_role" "t" {
@@ -461,11 +461,11 @@ resource "aws_s3_bucket_policy" "p" {
   policy = data.aws_iam_policy_document.p.json
 }
 `;
-    assert.deepEqual(typed(read(block('["*"]')).model).filter((e) => !e.startsWith("functions")), ["principal-aws-anyone -> object-storage: read"]);
-    assert.deepEqual(typed(read(block('["arn:aws:iam::123456789012:root"]')).model).filter((e) => !e.startsWith("functions")), ["principal-aws-anyone -> object-storage: unscoped"]);
-    assert.deepEqual(typed(read(block("var.who")).model).filter((e) => !e.startsWith("functions")), ["principal-aws-anyone -> object-storage: unscoped"]);
+    assert.deepEqual(typed(read(block('["*"]')).model).filter((e) => !e.startsWith("functions-api")), ["principal-aws-anyone -> object-storage-data: read"]);
+    assert.deepEqual(typed(read(block('["arn:aws:iam::123456789012:root"]')).model).filter((e) => !e.startsWith("functions-api")), ["principal-aws-anyone -> object-storage-data: unscoped"]);
+    assert.deepEqual(typed(read(block("var.who")).model).filter((e) => !e.startsWith("functions-api")), ["principal-aws-anyone -> object-storage-data: unscoped"]);
     for (const principal of [`"*"`, `{ "*" = "*" }`]) {
-      assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = ${principal}, Action = "s3:GetObject", Resource = "*" }`)), ["principal-aws-anyone -> object-storage: read"], principal);
+      assert.deepEqual(edgesOf(bucketPolicy(`{ Effect = "Allow", Principal = ${principal}, Action = "s3:GetObject", Resource = "*" }`)), ["principal-aws-anyone -> object-storage-data: read"], principal);
     }
   });
 
@@ -495,7 +495,7 @@ resource "aws_s3_bucket_policy" "p" {
   policy = data.aws_iam_policy_document.p.json
 }
 `).model;
-    assert.deepEqual(typed(model).filter((e) => !e.startsWith("functions")), ["principal-aws-anyone -> object-storage: unscoped"]);
+    assert.deepEqual(typed(model).filter((e) => !e.startsWith("functions-api")), ["principal-aws-anyone -> object-storage-data: unscoped"]);
   });
 
   it("draws a trust policy: the service that assumes a role runs as it, another account is admin, anyone is unscoped", () => {
@@ -561,10 +561,10 @@ resource "aws_ecr_repository_policy" "r" {
     const edges = typed(model);
     const ids = new Map(model.nodes.map((n) => [n.id, n.kind]));
     const into = (kind: string) => edges.filter((e) => e.startsWith("principal-aws-") && ids.get(e.split(" -> ")[1]?.split(":")[0] ?? "") === kind);
-    assert.deepEqual(into("functions"), ["principal-aws-anyone -> functions: write", "principal-aws-service -> functions: write, conditional"], edges.join(" | "));
-    assert.ok(edges.includes("principal-aws-anyone -> queue: write"), edges.join(" | "));
+    assert.deepEqual(into("functions"), ["principal-aws-anyone -> functions-api: write", "principal-aws-service -> functions-api: write, conditional"], edges.join(" | "));
+    assert.ok(edges.includes("principal-aws-anyone -> queue-jobs: write"), edges.join(" | "));
     // The key and the secret are one node, at the stronger of the two (the key's own policy); a repository the picture does not draw is any resource.
-    assert.ok(edges.includes("principal-aws-anyone -> key-vault: admin"), edges.join(" | "));
+    assert.ok(edges.includes("principal-aws-anyone -> key-vault-s: admin"), edges.join(" | "));
     assert.ok(edges.includes(`principal-aws-anyone -> ${ANY_RESOURCE_ID}: unscoped`), edges.join(" | "));
   });
 
@@ -625,7 +625,7 @@ resource "azurerm_role_assignment" "blob" {
   principal_id         = var.group
 }
 `),
-      ["principal-azure -> object-storage: unscoped"],
+      ["principal-azure -> object-storage-data: unscoped"],
     );
     assert.deepEqual(
       edgesOf(`
@@ -635,7 +635,7 @@ resource "azurerm_role_assignment" "blob" {
   principal_id         = azurerm_user_assigned_identity.app.principal_id
 }
 `),
-      ["entra-id -> object-storage: read"],
+      ["entra-id-app -> object-storage-data: read"],
     );
   });
 
@@ -648,7 +648,7 @@ resource "azurerm_role_assignment" "blob" {
   principal_id         = var.use_group ? var.group : azurerm_user_assigned_identity.app.principal_id
 }
 `),
-      ["entra-id -> object-storage: admin", "principal-azure -> object-storage: unscoped"],
+      ["entra-id-app -> object-storage-data: admin", "principal-azure -> object-storage-data: unscoped"],
     );
   });
 });
@@ -683,7 +683,7 @@ ${roles}`;
     const started = performance.now();
     const { model } = read(text);
     const elapsed = performance.now() - started;
-    assert.equal(model.edges.filter((e) => e.target === "object-storage" && e.access === "read").length, 150);
+    assert.equal(model.edges.filter((e) => e.target === "object-storage-data" && e.access === "read").length, 150);
     assert.ok(elapsed < 2500, `took ${Math.round(elapsed)} ms`);
   });
 

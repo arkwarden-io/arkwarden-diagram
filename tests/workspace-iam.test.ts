@@ -84,10 +84,10 @@ resource "aws_iam_role_policy" "fn" {
   })`),
     );
     assert.deepEqual(typed(model), [
-      "functions -> entra-id: runs-as",
-      "entra-id -> object-storage: read",
-      "entra-id -> nosql: write",
-      "entra-id -> queue: admin",
+      "functions-api -> entra-id-fn: runs-as",
+      "entra-id-fn -> object-storage-data: read",
+      "entra-id-fn -> nosql-orders: write",
+      "entra-id-fn -> queue-jobs: admin",
     ]);
     assert.deepEqual(untranslated, [], "a policy that became edges is not an untranslated block");
     assert.equal(model.nodes.some((n) => n.id === ANY_RESOURCE_ID), false);
@@ -107,7 +107,7 @@ resource "aws_iam_role_policy" "fn" {
 
   it("types a wildcard resource, NotResource, an unreadable policy and a managed policy it does not know as unscoped", () => {
     const wildcard = read(withPolicy(`jsonencode({ Statement = [{ Effect = "Allow", Action = "s3:GetObject", Resource = "*" }] })`));
-    assert.deepEqual(typed(wildcard.model), ["functions -> entra-id: runs-as", `entra-id -> ${ANY_RESOURCE_ID}: unscoped`]);
+    assert.deepEqual(typed(wildcard.model), ["functions-api -> entra-id-fn: runs-as", `entra-id-fn -> ${ANY_RESOURCE_ID}: unscoped`]);
     assert.equal(wildcard.model.nodes.find((n) => n.id === ANY_RESOURCE_ID)?.label, "Any resource (*)");
 
     for (const policy of [
@@ -118,7 +118,7 @@ resource "aws_iam_role_policy" "fn" {
       `jsonencode({ Statement = [{ Effect = "Allow", Action = "s3:GetObject", Resource = "arn:aws:s3:::*" }] })`,
     ]) {
       const { model } = read(withPolicy(policy));
-      assert.deepEqual(typed(model).slice(1), [`entra-id -> ${ANY_RESOURCE_ID}: unscoped`], policy);
+      assert.deepEqual(typed(model).slice(1), [`entra-id-fn -> ${ANY_RESOURCE_ID}: unscoped`], policy);
     }
 
     const admin = read(`${AWS_BASE}
@@ -127,7 +127,7 @@ resource "aws_iam_role_policy_attachment" "admin" {
   policy_arn = "arn:aws:iam::aws:policy/SomeNewManagedPolicy"
 }
 `);
-    assert.deepEqual(typed(admin.model).slice(1), [`entra-id -> ${ANY_RESOURCE_ID}: unscoped`]);
+    assert.deepEqual(typed(admin.model).slice(1), [`entra-id-fn -> ${ANY_RESOURCE_ID}: unscoped`]);
   });
 
   it("skips Deny statements and references to resources outside the picture", () => {
@@ -140,7 +140,7 @@ resource "aws_iam_role_policy_attachment" "admin" {
     ]
   })`),
     );
-    assert.deepEqual(typed(model), ["functions -> entra-id: runs-as"]);
+    assert.deepEqual(typed(model), ["functions-api -> entra-id-fn: runs-as"]);
   });
 
   it("levels an action by its name: read verbs, permission changes, wildcards and non-literals", () => {
@@ -148,7 +148,7 @@ resource "aws_iam_role_policy_attachment" "admin" {
       const { model } = read(
         withPolicy(`jsonencode({ Statement = [{ Effect = "Allow", Action = ${action}, Resource = aws_s3_bucket.data.arn }] })`),
       );
-      return typed(model).find((t) => t.startsWith("entra-id -> object-storage"))?.split(": ")[1];
+      return typed(model).find((t) => t.startsWith("entra-id-fn -> object-storage-data"))?.split(": ")[1];
     };
     assert.equal(level(`"s3:Get*"`), "read");
     assert.equal(level(`"dynamodb:BatchGetItem"`), "read");
@@ -176,7 +176,7 @@ resource "aws_iam_role_policy_attachment" "admin" {
     }
     EOT`),
     );
-    assert.deepEqual(typed(model).slice(1), ["entra-id -> object-storage: read", "entra-id -> nosql: read"]);
+    assert.deepEqual(typed(model).slice(1), ["entra-id-fn -> object-storage-data: read", "entra-id-fn -> nosql-orders: read"]);
   });
 
   it("reads a policy document data source and a policy attached by ARN", () => {
@@ -204,7 +204,7 @@ resource "aws_iam_role_policy_attachment" "queue" {
   policy_arn = aws_iam_policy.queue.arn
 }
 `);
-    assert.deepEqual(typed(model).slice(1), ["entra-id -> queue: write"]);
+    assert.deepEqual(typed(model).slice(1), ["entra-id-fn -> queue-jobs: write"]);
     assert.deepEqual(untranslated, []);
     assert.equal(model.nodes.some((n) => n.kind === "external" && !n.id.startsWith("principal-")), false, "the data source is read, not left as a block");
   });
@@ -220,7 +220,7 @@ resource "aws_iam_role_policy" "fn" {
   policy = data.aws_iam_policy_document.merged.json
 }
 `);
-    assert.deepEqual(typed(model).slice(1), [`entra-id -> ${ANY_RESOURCE_ID}: unscoped`]);
+    assert.deepEqual(typed(model).slice(1), [`entra-id-fn -> ${ANY_RESOURCE_ID}: unscoped`]);
   });
 
   it("reads an inline policy on the role", () => {
@@ -237,7 +237,7 @@ resource "aws_iam_role" "fn" {
   }
 }
 `);
-    assert.deepEqual(typed(model), ["entra-id -> object-storage: read"]);
+    assert.deepEqual(typed(model), ["entra-id-fn -> object-storage-data: read"]);
   });
 
   it("follows an instance profile to the role it holds", () => {
@@ -266,7 +266,7 @@ resource "aws_instance" "web" {
   iam_instance_profile = aws_iam_instance_profile.host.name
 }
 `);
-    assert.deepEqual(typed(model), ["app-service -> entra-id: runs-as", "entra-id -> object-storage: write"]);
+    assert.deepEqual(typed(model), ["app-service-web -> entra-id-host: runs-as", "entra-id-host -> object-storage-data: write"]);
     assert.deepEqual(untranslated, []);
   });
 
@@ -341,9 +341,9 @@ resource "azurerm_role_assignment" "vault" {
 `),
     );
     assert.deepEqual(typed(model), [
-      "app-service -> entra-id: runs-as",
-      "entra-id -> object-storage: read",
-      "entra-id -> key-vault: admin",
+      "app-service-web -> entra-id-app: runs-as",
+      "entra-id-app -> object-storage-data: read",
+      "entra-id-app -> key-vault-secrets: admin",
     ]);
     assert.deepEqual(untranslated, []);
   });
@@ -358,7 +358,7 @@ resource "azurerm_role_assignment" "own" {
 }
 `),
     );
-    assert.deepEqual(typed(model).slice(1), ["app-service -> object-storage: write"]);
+    assert.deepEqual(typed(model).slice(1), ["app-service-web -> object-storage-data: write"]);
   });
 
   it("types a subscription or resource group scope, an unknown role and a role id as unscoped", () => {
@@ -490,31 +490,31 @@ resource "aws_iam_role_policy" "fn" {
       { Effect = "Allow", Action = "s3:*", Resource = aws_s3_bucket.data.arn, Condition = { StringEquals = { "aws:RequestedRegion" = "eu-west-1" } } },
       { Effect = "Allow", Action = "sqs:SendMessage", Resource = aws_sqs_queue.jobs.arn },`),
     );
-    assert.deepEqual(marked(model), ["object-storage: admin (conditional)", "queue: write"]);
+    assert.deepEqual(marked(model), ["object-storage-data: admin (conditional)", "queue-jobs: write"]);
   });
 
   it("marks a wildcard or NotAction grant conditional but still unscoped, and never drops it", () => {
     const wildcard = read(withStatements(`{ Effect = "Allow", Action = "s3:GetObject", Resource = "*", Condition = { Bool = { "aws:SecureTransport" = "true" } } }`));
     assert.deepEqual(marked(wildcard.model), [`${ANY_RESOURCE_ID}: unscoped (conditional)`]);
     const notAction = read(withStatements(`{ Effect = "Allow", NotAction = "iam:*", Resource = aws_s3_bucket.data.arn, Condition = { Bool = { "x" = "y" } } }`));
-    assert.deepEqual(marked(notAction.model), ["object-storage: unscoped (conditional)"]);
+    assert.deepEqual(marked(notAction.model), ["object-storage-data: unscoped (conditional)"]);
   });
 
   it("is conditional only when every grant at the strongest level is", () => {
     const cond = `Condition = { StringEquals = { "aws:RequestedRegion" = "eu-west-1" } }`;
     const bucket = "Resource = aws_s3_bucket.data.arn";
     const both = read(withStatements(`{ Effect = "Allow", Action = "s3:GetObject", ${bucket}, ${cond} }, { Effect = "Allow", Action = "s3:ListBucket", ${bucket} }`));
-    assert.deepEqual(marked(both.model), ["object-storage: read"], "an unconditional grant at the same level wins");
+    assert.deepEqual(marked(both.model), ["object-storage-data: read"], "an unconditional grant at the same level wins");
     const stronger = read(withStatements(`{ Effect = "Allow", Action = "s3:PutObject", ${bucket}, ${cond} }, { Effect = "Allow", Action = "s3:GetObject", ${bucket} }`));
-    assert.deepEqual(marked(stronger.model), ["object-storage: write (conditional, read unconditional)"], "the level shown is the conditional one, and the floor under it");
+    assert.deepEqual(marked(stronger.model), ["object-storage-data: write (conditional, read unconditional)"], "the level shown is the conditional one, and the floor under it");
     const unconditionalAdmin = read(withStatements(`{ Effect = "Allow", Action = "s3:*", ${bucket} }, { Effect = "Allow", Action = "s3:GetObject", ${bucket}, ${cond} }`));
-    assert.deepEqual(marked(unconditionalAdmin.model), ["object-storage: admin"]);
+    assert.deepEqual(marked(unconditionalAdmin.model), ["object-storage-data: admin"]);
   });
 
   it("counts a condition only when it is a real one", () => {
     for (const condition of [`Condition = {}`, `Condition = { StringEquals = {} }`, `Condition = var.condition`, `Condition = "x"`, `Condition = []`]) {
       const { model } = read(withStatements(`{ Effect = "Allow", Action = "s3:PutObject", Resource = aws_s3_bucket.data.arn, ${condition} }`));
-      assert.deepEqual(marked(model), ["object-storage: write"], condition);
+      assert.deepEqual(marked(model), ["object-storage-data: write"], condition);
     }
   });
 
@@ -523,13 +523,13 @@ resource "aws_iam_role_policy" "fn" {
     const bucket = "Resource = aws_s3_bucket.data.arn";
     // An unconditional PutObject is not hidden behind a conditional PutBucketPolicy.
     const { model } = read(withStatements(`{ Effect = "Allow", Action = "s3:PutObject", ${bucket} }, { Effect = "Allow", Action = "s3:PutBucketPolicy", ${bucket}, ${cond} }`));
-    assert.deepEqual(marked(model), ["object-storage: admin (conditional, write unconditional)"]);
+    assert.deepEqual(marked(model), ["object-storage-data: admin (conditional, write unconditional)"]);
     // Order does not matter, and the strongest unconditional level wins.
     const reversed = read(withStatements(`{ Effect = "Allow", Action = "s3:PutBucketPolicy", ${bucket}, ${cond} }, { Effect = "Allow", Action = "s3:GetObject", ${bucket} }, { Effect = "Allow", Action = "s3:PutObject", ${bucket} }`));
-    assert.deepEqual(marked(reversed.model), ["object-storage: admin (conditional, write unconditional)"]);
+    assert.deepEqual(marked(reversed.model), ["object-storage-data: admin (conditional, write unconditional)"]);
     // Only conditional grants: no floor. An unconditional grant at the top level: not conditional at all.
     const none = read(withStatements(`{ Effect = "Allow", Action = "s3:PutBucketPolicy", ${bucket}, ${cond} }`));
-    assert.deepEqual(marked(none.model), ["object-storage: admin (conditional)"]);
+    assert.deepEqual(marked(none.model), ["object-storage-data: admin (conditional)"]);
     // The floor survives a second policy over the same pair (a role policy plus an attached managed one).
     const twice = read(`${withStatements(`{ Effect = "Allow", Action = "s3:PutObject", ${bucket} }, { Effect = "Allow", Action = "s3:PutBucketPolicy", ${bucket}, ${cond} }`)}
 resource "aws_iam_role_policy_attachment" "a" {
@@ -537,7 +537,7 @@ resource "aws_iam_role_policy_attachment" "a" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"
 }
 `);
-    assert.deepEqual(marked(twice.model).filter((m) => m.startsWith("object-storage")), ["object-storage: admin (conditional, write unconditional)"]);
+    assert.deepEqual(marked(twice.model).filter((m) => m.startsWith("object-storage-data")), ["object-storage-data: admin (conditional, write unconditional)"]);
     assert.match(JSON.stringify(model), /"unconditional":"write"/);
   });
 
@@ -552,11 +552,11 @@ resource "aws_iam_role_policy_attachment" "a" {
     ];
     for (const condition of alwaysTrue) {
       const { model } = read(withStatements(`{ Effect = "Allow", Action = "s3:PutObject", Resource = aws_s3_bucket.data.arn, ${condition} }`));
-      assert.deepEqual(marked(model), ["object-storage: write"], condition);
+      assert.deepEqual(marked(model), ["object-storage-data: write"], condition);
     }
     // One real key among the always-true ones still narrows the grant.
     const real = read(withStatements(`{ Effect = "Allow", Action = "s3:PutObject", Resource = aws_s3_bucket.data.arn, Condition = { Null = { "a" = "true" }, StringEquals = { "aws:RequestedRegion" = "eu-west-1" } } }`));
-    assert.deepEqual(marked(real.model), ["object-storage: write (conditional)"]);
+    assert.deepEqual(marked(real.model), ["object-storage-data: write (conditional)"]);
     // The same in a policy document data source.
     const block = (test: string, values: string) => `${AWS_BASE}
 data "aws_iam_policy_document" "fn" {
@@ -575,10 +575,10 @@ resource "aws_iam_role_policy" "fn" {
   policy = data.aws_iam_policy_document.fn.json
 }
 `;
-    assert.deepEqual(marked(read(block("StringLike", '["*"]')).model), ["object-storage: write"]);
-    assert.deepEqual(marked(read(block("Null", '["false"]')).model), ["object-storage: write"]);
-    assert.deepEqual(marked(read(block("StringEqualsIfExists", '["x"]')).model), ["object-storage: write"]);
-    assert.deepEqual(marked(read(block("StringLike", '["arn:aws:iam::123456789012:role/x"]')).model), ["object-storage: write (conditional)"]);
+    assert.deepEqual(marked(read(block("StringLike", '["*"]')).model), ["object-storage-data: write"]);
+    assert.deepEqual(marked(read(block("Null", '["false"]')).model), ["object-storage-data: write"]);
+    assert.deepEqual(marked(read(block("StringEqualsIfExists", '["x"]')).model), ["object-storage-data: write"]);
+    assert.deepEqual(marked(read(block("StringLike", '["arn:aws:iam::123456789012:role/x"]')).model), ["object-storage-data: write (conditional)"]);
   });
 
   it("reads a condition in a JSON heredoc and in a policy document data source", () => {
@@ -590,7 +590,7 @@ resource "aws_iam_role_policy" "fn" {
 EOT
 }
 `);
-    assert.deepEqual(marked(heredoc.model), ["object-storage: write (conditional)"]);
+    assert.deepEqual(marked(heredoc.model), ["object-storage-data: write (conditional)"]);
 
     const data = read(`${AWS_BASE}
 data "aws_iam_policy_document" "fn" {
@@ -621,7 +621,7 @@ resource "aws_iam_role_policy" "fn" {
   policy = data.aws_iam_policy_document.fn.json
 }
 `);
-    assert.deepEqual(marked(data.model), ["object-storage: write (conditional)", "queue: write"], "a generated condition is not counted");
+    assert.deepEqual(marked(data.model), ["object-storage-data: write (conditional)", "queue-jobs: write"], "a generated condition is not counted");
   });
 
   it("keeps the condition's text out of the model", () => {
@@ -696,11 +696,11 @@ resource "aws_iam_role_policy_attachment" "a" {
 
   it("types a service policy at its level on each drawn resource of that service", () => {
     // Every one also reaches "Any resource (*)" at the same level: the policy is on Resource `*`, not on the drawn buckets.
-    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"')), [`${ANY}: read`, "object-storage: read"]);
-    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonS3FullAccess"')), [`${ANY}: admin`, "object-storage: admin"]);
-    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonSQSReadOnlyAccess"')), [`${ANY}: read`, "queue: read"]);
-    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonSQSFullAccess"')), [`${ANY}: admin`, "queue: admin"]);
-    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonDynamoDBReadOnlyAccess"')).filter((g) => g.startsWith("nosql")), ["nosql: read"]);
+    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess"')), [`${ANY}: read`, "object-storage-data: read"]);
+    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonS3FullAccess"')), [`${ANY}: admin`, "object-storage-data: admin"]);
+    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonSQSReadOnlyAccess"')), [`${ANY}: read`, "queue-jobs: read"]);
+    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonSQSFullAccess"')), [`${ANY}: admin`, "queue-jobs: admin"]);
+    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonDynamoDBReadOnlyAccess"')).filter((g) => g.startsWith("nosql-orders")), ["nosql-orders: read"]);
   });
 
   it("shows the account-wide reach of a managed policy next to the drawn resources, never only the drawn ones", () => {
@@ -755,20 +755,20 @@ resource "aws_iam_role_policy_attachment" "a" {
   it("keeps a policy's strongest grant per resource and its conditions", () => {
     // Lambda full access: admin on the drawn function and, on Resource *, at any resource, where the conditional iam:PassRole joins it.
     // The helpers on services that are not drawn (logs, states, xray) are lower, so they do not change the pair's level.
-    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AWSLambda_FullAccess"')).sort(), [`${ANY}: admin`, "functions: admin"]);
+    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AWSLambda_FullAccess"')).sort(), [`${ANY}: admin`, "functions-api: admin"]);
     // DynamoDB full access: the same conditional PassRole, but DAX is admin without one, so the pair is not conditional.
-    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"')).sort(), [`${ANY}: admin`, "functions: write", "nosql: admin"]);
+    assert.deepEqual(grants(attach('"arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"')).sort(), [`${ANY}: admin`, "functions-api: write", "nosql-orders: admin"]);
   });
 
   it("reads the ARN written with the partition from a data source, and nothing else templated", () => {
     const partition = '"arn:${data.aws_partition.current.partition}:iam::aws:policy/AmazonS3ReadOnlyAccess"';
-    assert.deepEqual(grants(attach(partition)), [`${ANY}: read`, "object-storage: read"]);
-    assert.deepEqual(grants(attach(`[${partition}]`.slice(1, -1))), [`${ANY}: read`, "object-storage: read"]);
+    assert.deepEqual(grants(attach(partition)), [`${ANY}: read`, "object-storage-data: read"]);
+    assert.deepEqual(grants(attach(`[${partition}]`.slice(1, -1))), [`${ANY}: read`, "object-storage-data: read"]);
   });
 
   it("attaches through managed_policy_arns and the other attachment resource too, and consumes the block", () => {
     const onRole = AWS_BASE.replace('name = "fn"', 'name = "fn"\n  managed_policy_arns = ["arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess", "arn:aws:iam::aws:policy/AmazonSQSFullAccess"]');
-    assert.deepEqual(grants(onRole), [`${ANY}: admin`, "object-storage: read", "queue: admin"]);
+    assert.deepEqual(grants(onRole), [`${ANY}: admin`, "object-storage-data: read", "queue-jobs: admin"]);
     const shared = `${AWS_BASE}
 resource "aws_iam_policy_attachment" "a" {
   name       = "a"
@@ -777,7 +777,7 @@ resource "aws_iam_policy_attachment" "a" {
 }
 `;
     const result = read(shared);
-    assert.deepEqual(grants(shared), [`${ANY}: read`, "object-storage: read"]);
+    assert.deepEqual(grants(shared), [`${ANY}: read`, "object-storage-data: read"]);
     assert.deepEqual(result.untranslated, [], "a recognised attachment is understood, not left as a block");
   });
 
@@ -848,7 +848,7 @@ resource "aws_iam_policy_attachment" "a" {
 /* ------------------------------------------------------------ hostile input -- */
 
 describe("what the reader is not sure of is unscoped, never dropped", () => {
-  const ANY = `entra-id -> ${ANY_RESOURCE_ID}: unscoped`;
+  const ANY = `entra-id-fn -> ${ANY_RESOURCE_ID}: unscoped`;
   const withPolicy = (policy: string) => `${AWS_BASE}
 resource "aws_iam_role_policy" "fn" {
   role   = aws_iam_role.fn.id
@@ -940,7 +940,7 @@ resource "aws_iam_role_policy" "fn" {
   it("types an action with a character it cannot match, or more than service:name, as unscoped", () => {
     for (const action of [`"s3:Get?bject"`, `"s3:Get Object"`, `"s3:Get\\u0041"`, `"s3:GetObject:x"`, `"s3:"`, `"GetObject"`, `"s3:Get\${var.x}"`, `"s3:Get%{ if true }x%{ endif }"`]) {
       const found = grants(oneStatement(action, "aws_s3_bucket.data.arn"));
-      assert.deepEqual(found, ["entra-id -> object-storage: unscoped"], action);
+      assert.deepEqual(found, ["entra-id-fn -> object-storage-data: unscoped"], action);
     }
   });
 
@@ -967,15 +967,15 @@ resource "aws_iam_role_policy" "fn" {
       assert.ok(grants(oneStatement(`"s3:GetObject"`, resource)).includes(ANY), resource);
     }
     // the path under a drawn resource stays scoped
-    assert.deepEqual(grants(oneStatement(`"s3:GetObject"`, `"\${aws_s3_bucket.data.arn}/*"`)), ["entra-id -> object-storage: read"]);
-    assert.deepEqual(grants(oneStatement(`"s3:GetObject"`, `"\${aws_s3_bucket.data.arn}/a/b-*.txt"`)), ["entra-id -> object-storage: read"]);
+    assert.deepEqual(grants(oneStatement(`"s3:GetObject"`, `"\${aws_s3_bucket.data.arn}/*"`)), ["entra-id-fn -> object-storage-data: read"]);
+    assert.deepEqual(grants(oneStatement(`"s3:GetObject"`, `"\${aws_s3_bucket.data.arn}/a/b-*.txt"`)), ["entra-id-fn -> object-storage-data: read"]);
   });
 
   it("types a local, a variable, a module output and a function that does not resolve as unscoped", () => {
     for (const resource of ["local.arn", "var.arn", "module.nope.arn", "module.nope.outputs[0]", "format(\"%s/*\", aws_s3_bucket.data.arn)", "aws_s3_bucket.data.arn[*]", "each.value", "(aws_s3_bucket.data.arn)", "var.x ? aws_s3_bucket.data.arn : \"*\""]) {
       assert.ok(grants(oneStatement(`"s3:GetObject"`, resource)).includes(ANY), resource);
     }
-    assert.ok(grants(oneStatement(`"s3:GetObject"`, `[local.a, aws_s3_bucket.data.arn]`)).includes("entra-id -> object-storage: read"));
+    assert.ok(grants(oneStatement(`"s3:GetObject"`, `[local.a, aws_s3_bucket.data.arn]`)).includes("entra-id-fn -> object-storage-data: read"));
   });
 
   it("types a managed policy it cannot see as unscoped, and reads only a local one", () => {
@@ -1008,7 +1008,7 @@ resource "aws_iam_policy" "q" {
   policy = jsonencode({ Statement = [{ Effect = "Allow", Action = "sqs:SendMessage", Resource = aws_sqs_queue.jobs.arn }] })
 }
 `;
-    assert.deepEqual(grants(onRole), [ANY, "entra-id -> queue: write"]);
+    assert.deepEqual(grants(onRole), [ANY, "entra-id-fn -> queue-jobs: write"]);
   });
 
   it("marks a block consumed only once it drew an edge", () => {
@@ -1067,9 +1067,9 @@ resource "azurerm_role_assignment" "a" {
   const grants = (scope: string) => typed(read(assign(scope)).model);
 
   it("reads only the id of one drawn resource", () => {
-    assert.deepEqual(grants("azurerm_storage_account.data.id"), ["entra-id -> object-storage: read"]);
-    assert.deepEqual(grants(`"\${azurerm_storage_account.data.id}"`), ["entra-id -> object-storage: read"]);
-    assert.deepEqual(grants(`"\${azurerm_storage_account.data.id}/blobServices/default"`), ["entra-id -> object-storage: read"]);
+    assert.deepEqual(grants("azurerm_storage_account.data.id"), ["entra-id-app -> object-storage-data: read"]);
+    assert.deepEqual(grants(`"\${azurerm_storage_account.data.id}"`), ["entra-id-app -> object-storage-data: read"]);
+    assert.deepEqual(grants(`"\${azurerm_storage_account.data.id}/blobServices/default"`), ["entra-id-app -> object-storage-data: read"]);
   });
 
   it("types everything else as unscoped", () => {
@@ -1092,13 +1092,13 @@ resource "azurerm_role_assignment" "a" {
       `var.flag ? azurerm_storage_account.data.id : "/"`,
       "azurerm_storage_account.data[*].id",
     ]) {
-      assert.deepEqual(grants(scope), [`entra-id -> ${ANY_RESOURCE_ID}: unscoped`], scope);
+      assert.deepEqual(grants(scope), [`entra-id-app -> ${ANY_RESOURCE_ID}: unscoped`], scope);
     }
   });
 
   it("does not read a role name with a template in it", () => {
     const model = read(assign("azurerm_storage_account.data.id").replace('"Reader"', '"${var.x} Reader"')).model;
-    assert.deepEqual(typed(model), ["entra-id -> object-storage: unscoped"]);
+    assert.deepEqual(typed(model), ["entra-id-app -> object-storage-data: unscoped"]);
   });
 });
 
@@ -1116,7 +1116,7 @@ resource "aws_iam_role_policy" "fn" {
   policy = ${policy}
 }
 `;
-  const ANY = `entra-id -> ${ANY_RESOURCE_ID}: unscoped`;
+  const ANY = `entra-id-fn -> ${ANY_RESOURCE_ID}: unscoped`;
   const timed = <T>(run: () => T, limitMs: number): T => {
     const start = performance.now();
     const result = run();
@@ -1135,7 +1135,7 @@ resource "aws_iam_role_policy" "fn" {
     const real = `<<-EOT
     {"Statement": [{ "Effect": "Allow", "Action": "s3:GetObject", "Resource": "${"$"}{aws_s3_bucket.data.arn}" }]}
     EOT`;
-    assert.deepEqual(typed(read(withPolicy(real)).model).slice(0), ["entra-id -> object-storage: read"]);
+    assert.deepEqual(typed(read(withPolicy(real)).model).slice(0), ["entra-id-fn -> object-storage-data: read"]);
     const early = `<<EOT
     {"Statement": [{ "Effect": "Allow", "Action": "s3:GetObject", "Resource": "*" }]}
     EOT
@@ -1164,7 +1164,7 @@ resource "aws_iam_role_policy" "fn" {
   it("types a policy nested just inside the cap as readable and one just past it as unscoped", () => {
     const nest = (n: number) => `{ "Statement": [{ "Effect": "Allow", "Action": "s3:GetObject", "Resource": "${"$"}{aws_s3_bucket.data.arn}", "Condition": ${"[".repeat(n)}${"]".repeat(n)} }] }`;
     const model = (n: number) => typed(read(withPolicy(`<<EOT\n${nest(n)}\nEOT`)).model);
-    assert.deepEqual(model(10), ["entra-id -> object-storage: read"]);
+    assert.deepEqual(model(10), ["entra-id-fn -> object-storage-data: read"]);
     assert.deepEqual(model(200), [ANY]);
   });
 

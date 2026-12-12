@@ -748,10 +748,13 @@ describe("the sandbox's check, by shape", () => {
     // The Google Cloud plans of the emit gate's fixture, with the changes of `adaptForSandbox` (no project, no audit configuration, a load balancer that admits Cloud Run).
     // It also writes a Cloud Run service open to all ingress and a private service connection that is abandoned on destroy, which the sandbox never runs: both are named here.
     let main = readFileSync(new URL("./fixtures/gcp/golden/emit/main.tf", import.meta.url), "utf8");
-    main = dropBlock(dropBlock(main, "resource", ["google_project", "project"]), "resource", ["google_project_iam_audit_config", "project"]);
-    main = main.replaceAll("google_project.project.project_id", "var.project_id").replaceAll("google_project.project, ", "");
+    main = dropBlock(dropBlock(main, "resource", ["google_project", "project_app"]), "resource", ["google_project_iam_audit_config", "project_app"]);
+    main = main.replaceAll("google_project.project_app.project_id", "var.project_id").replaceAll("google_project.project_app, ", "");
     refusesSource(main, /ingress must be "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"/);
     main = main.replaceAll("INGRESS_TRAFFIC_ALL", "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER");
+    // The fixture's cluster is named for its Terraform name (`batch`); the sandbox's plans write the one cluster variable the check allows.
+    refusesSource(main, /master_ipv4_cidr_block must be var\.kubernetes_master_cidr/);
+    main = main.replaceAll("var.kubernetes_batch_master_cidr", "var.kubernetes_master_cidr");
     refusesSource(main, /deletion_policy is not an attribute of a google_service_networking_connection/);
     main = main.replace(/\n\s+deletion_policy\s+= "ABANDON"/, "");
     validateSource(main, "golden/main.tf");
