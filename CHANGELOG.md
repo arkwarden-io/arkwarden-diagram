@@ -5,6 +5,51 @@ All notable changes to ArkWarden Diagram are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0](https://github.com/arkwarden-io/arkwarden-diagram/compare/cli-v0.1.0...cli-v0.2.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* **engine:** name every component by its Terraform name, hand out same-kind ids in linear time and draw a file whose only components are flagged ([#28](https://github.com/arkwarden-io/arkwarden-diagram/issues/28))
+
+### Features
+
+* **brand:** write the product name as ArkWarden in all text ([#8](https://github.com/arkwarden-io/arkwarden-diagram/issues/8)) ([bce00ee](https://github.com/arkwarden-io/arkwarden-diagram/commit/bce00ee121ac0b2628bba75fb9a04e1ce2b935df8b862516ae3493103b830c94))
+* **diagram:** add a light theme beside the dark one ([#25](https://github.com/arkwarden-io/arkwarden-diagram/issues/25)) ([3e7a354](https://github.com/arkwarden-io/arkwarden-diagram/commit/3e7a354d1fbc46ac919a8495a3b27cb60be8d465dbd449c3f114b6399804af6a))
+* **diagram:** draw every picture in one dark theme with icon-tile cards, dashed boxes and round-ended lines ([#24](https://github.com/arkwarden-io/arkwarden-diagram/issues/24)) ([e5ae3ed](https://github.com/arkwarden-io/arkwarden-diagram/commit/e5ae3edc27312fd674cc189360c011dc59efe0985efc2cc059016ee71276e7d1))
+* **graph:** draw who can reach what in the Security view ([#19](https://github.com/arkwarden-io/arkwarden-diagram/issues/19)) ([13cf162](https://github.com/arkwarden-io/arkwarden-diagram/commit/13cf16261e24fa015d7a877524e3ae3784263b3a8452bfe01ffc43e10956bcb3))
+* **models:** sync the managed-model contract copy and list Claude Fable 5.2 as unserved ([#13](https://github.com/arkwarden-io/arkwarden-diagram/issues/13)) ([131ca8b](https://github.com/arkwarden-io/arkwarden-diagram/commit/131ca8bb55c0d3a1a6922894edb9f9859083a3df28774d1a346d23c6454a8be4))
+
+
+### Bug Fixes
+
+* **action:** leave generated function source alone, keep a comment per model and sign the whole evidence receipt ([#26](https://github.com/arkwarden-io/arkwarden-diagram/issues/26)) ([35a4333](https://github.com/arkwarden-io/arkwarden-diagram/commit/35a43332d0ea5d1e440f07909c6df393c6a57c66d61c5bb17d3ace356b19315a))
+* **deps:** move cross-spawn, brace-expansion, glob and minimatch to their patched releases ([#10](https://github.com/arkwarden-io/arkwarden-diagram/issues/10)) ([0561250](https://github.com/arkwarden-io/arkwarden-diagram/commit/0561250c1d803a10ed37cf9187a8a200190cddee91680b7f775ea15209c2f6bc))
+* **deps:** override c8's glob and minimatch to patched releases so npm audit is clean ([#11](https://github.com/arkwarden-io/arkwarden-diagram/issues/11)) ([dfe8214](https://github.com/arkwarden-io/arkwarden-diagram/commit/dfe82148fa46622933d22b772905257cd920f3c2338ca8ce7fffc52d9318765e))
+* **engine:** draw a resource of a type no component is built from as a flagged node ([#29](https://github.com/arkwarden-io/arkwarden-diagram/issues/29)) ([ebf1aee](https://github.com/arkwarden-io/arkwarden-diagram/commit/ebf1aeeb8634d199ac9d7814eed5ae05d4c010d0e88b07596e91cf92aaccae62))
+* **engine:** name every component by its Terraform name, hand out same-kind ids in linear time and draw a file whose only components are flagged ([#28](https://github.com/arkwarden-io/arkwarden-diagram/issues/28)) ([7d74ff0](https://github.com/arkwarden-io/arkwarden-diagram/commit/7d74ff09d6ffee90db06aa798f47e8f4a4d17d42110217d59a4e9ee68dc450da))
+* **engine:** read Mermaid flowchart lines in linear time so a long run of spaces cannot hang the importer ([#12](https://github.com/arkwarden-io/arkwarden-diagram/issues/12)) ([6e08028](https://github.com/arkwarden-io/arkwarden-diagram/commit/6e08028d5f8d92f0eba24713a6635c622611cead047dfcd350e0525be1cf6dfa))
+* **engine:** read nested template quotes, draw only wiring that was read and keep graph identity stable ([#27](https://github.com/arkwarden-io/arkwarden-diagram/issues/27)) ([a3c00db](https://github.com/arkwarden-io/arkwarden-diagram/commit/a3c00db0eb3e89e739a12cef522d14e448c91a0fd9208227a8dc5c1c36b968a7))
+* **explain:** stop stating a default region and public ingress the model doesn't hold ([#7](https://github.com/arkwarden-io/arkwarden-diagram/issues/7)) ([4e7d735](https://github.com/arkwarden-io/arkwarden-diagram/commit/4e7d735c565a81b7a0e7331f385f3b36b88e1003cf8dc3d2f48f20ec032b6f2d))
+
+
+### Documentation
+
+* add a trade marks section to the README ([#17](https://github.com/arkwarden-io/arkwarden-diagram/issues/17)) ([c362b0f](https://github.com/arkwarden-io/arkwarden-diagram/commit/c362b0f027aff826175b82f4909ad69ca6b5bab617b59ea789353f14ce8ec7c1))
+* drop the empty Unreleased section from the changelog ([#35](https://github.com/arkwarden-io/arkwarden-diagram/issues/35)) ([fb04f07](https://github.com/arkwarden-io/arkwarden-diagram/commit/fb04f073a3f172a290f8a21e795a87e32132ea8bdce9c88455b1b10d638e89da))
+* **env:** describe the managed-model proxy as UK-hosted (London) ([#33](https://github.com/arkwarden-io/arkwarden-diagram/issues/33)) ([fdb2b62](https://github.com/arkwarden-io/arkwarden-diagram/commit/fdb2b622c2a110de47342487dcfce6bb63080061945ed421fa6a9cb4e8cbe8e4))
+* **security:** acknowledge reports within 3 working days ([#14](https://github.com/arkwarden-io/arkwarden-diagram/issues/14)) ([f73999e](https://github.com/arkwarden-io/arkwarden-diagram/commit/f73999e52cc8c42099921d3fc6da5b129739482e83827bef45b2aa0222ac5bf5))
+* **security:** add the emergency-release flow and the severity-keyed fix targets ([#31](https://github.com/arkwarden-io/arkwarden-diagram/issues/31)) ([dc42687](https://github.com/arkwarden-io/arkwarden-diagram/commit/dc4268725a6b0987a035ba67b671885b91baea48732546fa73871637ef11f31e))
+
+
+### Build & Dependencies
+
+* **deps-dev:** bump oxlint from 1.94.0 to 1.95.0 in the npm-minor-patch group ([#21](https://github.com/arkwarden-io/arkwarden-diagram/issues/21)) ([ee9fb78](https://github.com/arkwarden-io/arkwarden-diagram/commit/ee9fb78f3c63a6bbb31a7ea87d4c633546b5c62fbb8115a8339467cee50b934f))
+* **deps-dev:** bump the npm-minor-patch group across 1 directory with 4 updates ([#2](https://github.com/arkwarden-io/arkwarden-diagram/issues/2)) ([b7a260b](https://github.com/arkwarden-io/arkwarden-diagram/commit/b7a260b88b0d34d01ccb9527e8ba89bcbfc88a4ec30351ff421fbd36b4f83eb1))
+* **deps-dev:** bump the npm-minor-patch group with 2 updates ([#16](https://github.com/arkwarden-io/arkwarden-diagram/issues/16)) ([b6f73fd](https://github.com/arkwarden-io/arkwarden-diagram/commit/b6f73fd76a4f0e9f727ea7d0e5de288f9daeb0a7d704fa08a53f7ca74e56cabe))
+* **deps:** bump Trivy to 0.76.2 and Semgrep to 1.186.0 in the security scan ([#9](https://github.com/arkwarden-io/arkwarden-diagram/issues/9)) ([3b7f722](https://github.com/arkwarden-io/arkwarden-diagram/commit/3b7f722036d289f2e544a42b0f4a65f0dfce3998e8cec6485f113d1badcbf63d))
+* **deps:** resolve only npm versions published at least a day ago ([#30](https://github.com/arkwarden-io/arkwarden-diagram/issues/30)) ([eed2ef2](https://github.com/arkwarden-io/arkwarden-diagram/commit/eed2ef2ed273c29d950706e23d0874f8657d5e12051e5dbf1146bebb3a31eff1))
+
 ## [0.1.0] - 2026-12-04
 
 First release of the ArkWarden Diagram CLI: plain English, diagrams and Terraform through one model, with a review gate and signed receipts.
