@@ -292,7 +292,6 @@ on the AGPL, and they are generated (`npm run schemas:gen`), not hand-written.
 | `npm run check:imports` | Import rules (dependency-cruiser) and the engine-reads-no-environment check |
 | `npm run knip` | Unused files, exports and dependencies |
 | `npm run build:packages` | Bundle the CLI (`packages/cli/dist/arkwarden-diagram.mjs`) and build the engine library (`packages/engine/dist`) |
-| `node scripts/release-cli.ts version [<tag>]` | The CLI's version; with a tag, fails unless the tag names it (the release workflow's gate) |
 | `npm run build:action` | Rebuild the committed Action bundle (`action/dist/index.mjs`) |
 | `npm run schemas:gen` / `schemas:check` | Write / verify `schemas/*.schema.json` |
 | `npm run validate:emit` | The generated-Terraform gate: `fmt`, `validate`, tflint, trivy and checkov over every brief and template, then ArkWarden Refactor's assess |

@@ -1,56 +1,89 @@
 name: Release CLI
 
-# Publishes the command line as one file on a GitHub release, for other projects'
-# workflows to download at a pinned version and check against a hash they hold:
+# Conventional-Commits-driven releases of the command line, published as one file on a
+# GitHub release for other projects' workflows to download at a pinned version and check
+# against a hash they hold:
 #
-#   git tag cli-v0.1.0 && git push origin cli-v0.1.0
+#   1. On every push to main, release-please opens or refreshes a "chore(main): release cli
+#      X.Y.Z" pull request that bumps the versions (package.json, packages/cli/package.json
+#      and their lockfile entries) and CHANGELOG.md. Merging that pull request is itself a
+#      push to main, and on it the same job instead creates the cli-vX.Y.Z tag and the GitHub
+#      release, with notes written from the commits. Versions are derived from the commit
+#      types, never typed by hand (release-please-config.json).
+#   2. Publishing that release starts this workflow again, at the tag: build bundles the
+#      CLI, runs the whole test suite on the fresh build, checks the bundle prints the
+#      released version and writes SHA256SUMS.
+#   3. publish attests the bundle's build provenance and attaches
+#      arkwarden-diagram-<version>.mjs and SHA256SUMS to the release.
 #
-# The tag must name the version in packages/cli/package.json (scripts/release-cli.ts) and
-# point at a commit on the default branch.
-# The release holds arkwarden-diagram-<version>.mjs, the bundle `npm run build:packages` makes,
-# and SHA256SUMS; the bundle's build provenance is attested, so
-# `gh attestation verify` can tie it to this workflow and this tag.
-#
-# Run by hand (Actions, Run workflow) it is a dry run: it builds, tests and uploads
-# the two files as a workflow artifact, and makes no release. To re-run a release whose
-# tag push failed before it was published, run it from that tag with dry-run off.
+# Steps 2 and 3 run from the release event, not from the push to main, so the provenance
+# names refs/tags/cli-v<version> as its source ref, as it always has: action/install-cli and
+# the README's `gh attestation verify --source-ref` depend on that, and on this file's name.
 #
 # The build job runs the tests and the build, but no dependency's install script
 # (`npm ci --ignore-scripts`: esbuild and @swc/core take their binaries from platform
-# packages), so it holds a read-only token and cannot mint the identity token the provenance is signed with.
-# The release job holds the write scopes and runs no repository code: it downloads
-# the files the build job made, attests them and creates the release.
+# packages), so it holds a read-only token and cannot mint the identity token the provenance
+# is signed with. The publish job holds the write scopes and runs no repository code: it
+# checks the files the build job made, attests them and uploads them.
 
 on:
   push:
-    tags: ["cli-v*.*.*"]
+    branches: [main]
+  release:
+    types: [published]
+  # Recovery lever: rebuild and re-attach the files of an EXISTING release whose automated
+  # run failed, or never started (a release made with GITHUB_TOKEN starts no workflow).
+  # Run it from the release's cli-v* tag ("Use workflow from"), so the provenance names the
+  # tag. It does not run release-please, and refuses anything but a released tag on main.
   workflow_dispatch:
-    inputs:
-      dry-run:
-        description: Build and upload the files as a workflow artifact only; no release. Off, it releases the tag it is run from
-        type: boolean
-        default: true
-
-# One release at a time; a second one waits rather than racing the first.
-concurrency:
-  group: release-cli
-  cancel-in-progress: false
 
 permissions: {}
 
+# Never cancel a release mid-flight: an interrupted run can leave a release without its files.
+concurrency:
+  group: release-cli-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  release-please:
+    name: Release PR / GitHub release
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # bump commit on the release branch, tag and GitHub release
+      pull-requests: write # open, refresh and label the release PR
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          # RELEASE_PLEASE_TOKEN is a fine-grained PAT (Contents and Pull requests read-write
+          # on this repository). With it the release PR runs its checks like any other PR, and
+          # the release it publishes starts the build and publish jobs below; GitHub starts no
+          # workflow for a PR or a release made with GITHUB_TOKEN. GITHUB_TOKEN can also only
+          # create a release targeting the branch head, so a retry after further pushes 403s
+          # ("Resource not accessible by integration"); the PAT makes retries work. Without the
+          # secret this falls back to GITHUB_TOKEN, and the files are attached by running this
+          # workflow by hand from the new tag.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          # Manifest mode with the single package at ".".
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
   build:
     name: Build and test
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
     outputs:
-      version: ${{ steps.version.outputs.version }}
+      version: ${{ steps.check.outputs.version }}
+      # sha256 of release/SHA256SUMS, handed to publish through a job output, a channel the
+      # artifact store does not control.
+      sums_sha256: ${{ steps.stage.outputs.sums_sha256 }}
     env:
       REF_TYPE: ${{ github.ref_type }}
-      REF_NAME: ${{ github.ref_name }}
-      DRY_RUN: ${{ inputs.dry-run }}
+      TAG: ${{ github.ref_name }}
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,28 +92,25 @@ jobs:
           # The whole history, to tell whether the tagged commit is on the default branch.
           fetch-depth: 0
 
-      # A release is attested and installed as "verified", so it is cut only from code that
-      # was reviewed and merged: a tag on a commit that is not on the default branch is refused.
-      - name: Check the tagged commit is on the default branch
-        if: ${{ github.ref_type == 'tag' }}
+      # A release is attested and installed as "verified", so it is cut only from code that was
+      # reviewed and merged, and only for a release release-please made: the tag must be on the
+      # default branch, have a GitHub release, and name the version in packages/cli/package.json
+      # (release-please writes both from the same manifest, so a mismatch means corrupt state).
+      - name: Check the tag against main, its release and packages/cli/package.json
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" "refs/remotes/origin/$DEFAULT_BRANCH"; then
-            echo "::error::$REF_NAME points at $GITHUB_SHA, which is not on $DEFAULT_BRANCH; merge it first and tag the merged commit"
-            exit 1
-          fi
-
-      # The tag has to name the package's version before anything is built from it.
-      - name: Check the tag against packages/cli/package.json
-        id: version
-        run: |
-          if [ "$REF_TYPE" = tag ]; then
-            version=$(node scripts/release-cli.ts version "$REF_NAME")
-          elif [ "$DRY_RUN" = true ]; then
-            version=$(node scripts/release-cli.ts version)
-          else
-            echo "::error::a release is made from a cli-v* tag, not from $REF_NAME; run this workflow from the tag, or leave dry-run on"
-            exit 1
-          fi
+          set -euo pipefail
+          [ "$REF_TYPE" = tag ] || { echo "::error::run this workflow from a cli-v* release tag, not from $TAG"; exit 1; }
+          [[ "$TAG" =~ ^cli-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $TAG"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" "refs/remotes/origin/$DEFAULT_BRANCH" \
+            || { echo "::error::$TAG points at $GITHUB_SHA, which is not on $DEFAULT_BRANCH"; exit 1; }
+          gh release view "$TAG" > /dev/null || { echo "::error::no GitHub release for $TAG"; exit 1; }
+          version="${TAG#cli-v}"
+          pkg="$(node -p "require('./packages/cli/package.json').version")"
+          [ "$version" = "$pkg" ] || { echo "::error::$TAG does not match packages/cli/package.json $pkg"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -106,37 +136,34 @@ jobs:
         run: npm test
 
       - name: Stage the release files
+        id: stage
         env:
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ steps.check.outputs.version }}
         run: |
+          set -euo pipefail
           mkdir release
           cp packages/cli/dist/arkwarden-diagram.mjs "release/arkwarden-diagram-$VERSION.mjs"
-          node scripts/release-cli.ts notes "$VERSION" release/NOTES.md
           cd release
-          sha256sum "arkwarden-diagram-$VERSION.mjs" > SHA256SUMS
-          cat SHA256SUMS
           # What is released is what runs: the staged file, on the Node the consumer needs.
           test "$(node "arkwarden-diagram-$VERSION.mjs" --version)" = "$VERSION"
+          sha256sum "arkwarden-diagram-$VERSION.mjs" > SHA256SUMS
+          cat SHA256SUMS
+          echo "sums_sha256=$(sha256sum SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cli-release
-          path: |
-            release/arkwarden-diagram-*.mjs
-            release/SHA256SUMS
-            release/NOTES.md
+          path: release/
           if-no-files-found: error
           retention-days: 14
 
-  release:
-    name: Attest and publish
+  publish:
+    name: Attest and attach to the release
     needs: build
-    # Not on a dry run; the tag check in the build job has already failed anything else.
-    if: ${{ github.ref_type == 'tag' && (github.event_name == 'push' || !inputs.dry-run) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # create the release
+      contents: write # attach the files to the release
       id-token: write # keyless signing of the provenance
       attestations: write # store it
     env:
@@ -150,23 +177,33 @@ jobs:
           name: cli-release
           path: release
 
-      # The hashes in SHA256SUMS are what the build job staged; check them before they are attested.
-      - name: Check the files against SHA256SUMS
+      # The artifact store is not trusted to hold what build uploaded: the manifest must hash
+      # to the value build published as a job output, the bundle must match it, and nothing
+      # may sit beside the two files.
+      - name: Check the files against the build's checksums
         working-directory: release
-        run: sha256sum --check --strict SHA256SUMS
+        env:
+          EXPECTED_SUMS_SHA256: ${{ needs.build.outputs.sums_sha256 }}
+        run: |
+          set -euo pipefail
+          [ -n "$EXPECTED_SUMS_SHA256" ] || { echo "::error::build published no checksum"; exit 1; }
+          [ "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = "$EXPECTED_SUMS_SHA256" ] \
+            || { echo "::error::SHA256SUMS does not match the build job's checksum"; exit 1; }
+          sha256sum --check --strict SHA256SUMS
+          files=(*)
+          [ "${#files[@]}" = "2" ] || { echo "::error::unexpected files in the artifact: ${files[*]}"; exit 1; }
 
       - name: Attest the bundle's build provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-checksums: release/SHA256SUMS
 
-      - name: Create the release
+      # release-please created the release and wrote its notes from the Conventional Commits;
+      # this attaches the files and keeps the release title the releases have always had.
+      # --clobber so the recovery run can replace a partial upload.
+      - name: Attach the files to the release
         working-directory: release
         run: |
-          flags=()
-          case "$VERSION" in *-*) flags+=(--prerelease) ;; esac
-          gh release create "$TAG" "arkwarden-diagram-$VERSION.mjs" SHA256SUMS \
-            --verify-tag \
-            --title "arkwarden-diagram $VERSION" \
-            --notes-file NOTES.md \
-            "${flags[@]}"
+          set -euo pipefail
+          gh release upload "$TAG" "arkwarden-diagram-$VERSION.mjs" SHA256SUMS --clobber
+          gh release edit "$TAG" --title "arkwarden-diagram $VERSION"

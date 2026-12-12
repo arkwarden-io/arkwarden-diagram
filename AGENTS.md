@@ -172,20 +172,26 @@ The bundle `packages/cli/dist/arkwarden-diagram.mjs` is released as `arkwarden-d
 release, with build provenance attested; other repositories' workflows download a pinned version with
 `action/install-cli` (version + sha256 pinned by the caller, attestation verified with `gh`).
 
-To cut a release:
+Releases are cut by release-please (`release-please-config.json`, `.release-please-manifest.json`), from the
+Conventional Commit types on `main`. Never bump a `version`, edit `CHANGELOG.md` or the manifest by hand, or push a `cli-v*` tag.
 
-1. Bump `version` in `packages/cli/package.json` (`--version` and the help read it) and, in `CHANGELOG.md`, rename
-   `## [Unreleased]` to `## [X.Y.Z] - date`, adding a new empty `Unreleased`. That section becomes the release notes.
-2. Merge it, then from `main`: `git tag cli-vX.Y.Z && git push origin cli-vX.Y.Z`. Never tag by hand from a branch.
-3. The workflow refuses a tag whose commit is not on the default branch, checks the tag equals the package version (`scripts/release-cli.ts`, tested in
-   `tests/release-cli.test.ts`), runs the whole test suite on a fresh build, then, in a second job that runs none of
-   the repository's code, attests the files and runs `gh release create`. A pre-release version (`X.Y.Z-rc.1`) is
-   marked as a pre-release. A failed run before the release exists can be re-run from the tag; a release that exists
-   is never replaced: bump the version instead.
-4. *Run workflow* from a branch is a dry run: it uploads the files as a workflow artifact and makes no release.
+1. Every push to `main` opens or refreshes the release PR, `chore(main): release cli X.Y.Z`. It bumps `package.json`,
+   `packages/cli/package.json` (`--version` and the help read it) and their `package-lock.json` entries, and prepends the
+   commits since the last release to `CHANGELOG.md`. While the version is below 1.0, `feat` and `fix` bump the patch and a
+   breaking change (`!`) the minor. `packages/engine` keeps its own version: nothing released reads it.
+2. Merging the release PR makes release-please tag `cli-vX.Y.Z` (component `cli`, `include-component-in-tag`) and publish
+   the GitHub release with notes from the commits.
+3. The published release starts the workflow at the tag: it refuses a tag that is not on the default branch, has no
+   release or does not equal the package version, runs the whole test suite on a fresh build, then, in a second job that
+   runs none of the repository's code, checks the files against the build job's checksum, attests them and
+   `gh release upload`s them. The release event is what keeps `refs/tags/cli-v<version>` as the provenance's source ref.
+4. The PR, and the release starting the build, both need `RELEASE_PLEASE_TOKEN` (an organisation secret): GitHub starts
+   no workflow for a release made with `GITHUB_TOKEN`. If a release has no files, *Run workflow* from its `cli-v*` tag
+   rebuilds and re-attaches them (`--clobber`); run from anything else it refuses.
 
-Keep `release-cli.yml` and `action/install-cli/action.yml` the only places that name the asset
-(`arkwarden-diagram-<version>.mjs`) and the tag (`cli-v<version>`); change them together. `action/install-cli` writes
+Keep `release-cli.yml` (by that file name: the attestation names it), `release-please-config.json` and
+`action/install-cli/action.yml` the only places that name the asset (`arkwarden-diagram-<version>.mjs`) and the tag
+(`cli-v<version>`); change them together. `action/install-cli` writes
 `GITHUB_PATH`, which zizmor flags in every composite action; the one inline `zizmor: ignore[github-env]` is the
 exception, and any other write still fails the build.
 

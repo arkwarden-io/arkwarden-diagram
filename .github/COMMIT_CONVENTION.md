@@ -140,10 +140,12 @@ file, inspects `git diff --cached`, and returns a paste-ready message.
 
 ## This repository
 
-**Types do not cut releases here** — this repo has no release-please setup and
-nothing is published from it yet. Pick the type accurately anyway: it is what makes
-`git log` and `git blame` readable, and it is the only signal of intent a
-reviewer gets before opening the diff.
+**Types cut the CLI's releases here.** release-please reads them on `main`: a
+`feat` or `fix` proposes the next version, `!` or a `BREAKING CHANGE:` footer a
+bigger one (minor while the version is below 1.0), and the visible types become
+the `CHANGELOG.md` entry and the release notes. Pick the type accurately: it is
+also what makes `git log` and `git blame` readable, and the only signal of intent
+a reviewer gets before opening the diff.
 
 **Scopes in use:** `action`, `ci`, `cli`, `deps`, `docs`, `engine`, `schemas`,
 `security`
