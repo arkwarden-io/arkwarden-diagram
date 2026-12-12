@@ -265,9 +265,9 @@ resource "aws_iam_role_policy" "fn" {
       assert.equal(got.length, 1, `${what}: ${got.join(", ")}`);
       assert.notEqual(got[0], ANY_RESOURCE_ID, `${what} is matched to its drawn node`);
     }
-    // Topics and container repositories are not drawn as nodes: a grant on one is on a resource the picture does not hold.
-    assert.deepEqual(topic, [ANY_RESOURCE_ID]);
-    assert.deepEqual(repo, [ANY_RESOURCE_ID]);
+    // No component is built from a topic or a container repository, but each is drawn flagged: a grant on one is on its node.
+    assert.deepEqual(topic, ["external-alerts"]);
+    assert.deepEqual(repo, ["external-images"]);
     // A function ARN without the "function:" part, an ECR ARN without "repository/" and a secret without "secret:"
     // name nothing drawn: any resource.
     assert.deepEqual(target(`"arn:aws:lambda:us-east-1:123456789012:layer:api:1"`, "lambda:GetLayerVersion"), [ANY_RESOURCE_ID]);
@@ -563,9 +563,9 @@ resource "aws_ecr_repository_policy" "r" {
     const into = (kind: string) => edges.filter((e) => e.startsWith("principal-aws-") && ids.get(e.split(" -> ")[1]?.split(":")[0] ?? "") === kind);
     assert.deepEqual(into("functions"), ["principal-aws-anyone -> functions-api: write", "principal-aws-service -> functions-api: write, conditional"], edges.join(" | "));
     assert.ok(edges.includes("principal-aws-anyone -> queue-jobs: write"), edges.join(" | "));
-    // The key and the secret are one node, at the stronger of the two (the key's own policy); a repository the picture does not draw is any resource.
+    // The key and the secret are one node, at the stronger of the two (the key's own policy); the repository is drawn flagged, and its policy is on it.
     assert.ok(edges.includes("principal-aws-anyone -> key-vault-s: admin"), edges.join(" | "));
-    assert.ok(edges.includes(`principal-aws-anyone -> ${ANY_RESOURCE_ID}: unscoped`), edges.join(" | "));
+    assert.ok(edges.includes("principal-aws-anyone -> external-r: read"), edges.join(" | "));
   });
 
   it("is unscoped when the policy is on something that is not drawn or cannot be read", () => {
