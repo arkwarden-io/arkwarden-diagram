@@ -17,8 +17,27 @@ Use GitHub's private vulnerability reporting for this repository
 - steps to reproduce (a proof-of-concept if possible),
 - affected component (engine, CLI, Action or schema) and version or commit.
 
-We aim to acknowledge within **3 working days** and to agree a remediation timeline after triage. Please give us
-a reasonable window to fix and release before any public disclosure (coordinated disclosure).
+## What to expect
+
+- **Acknowledgement** within 3 working days.
+- **Triage and initial assessment** within 10 working days of the report.
+- **Coordinated disclosure**: a fix in a new release and a GitHub security advisory, with a CVE where one
+  applies, on a timeline agreed with you. Reporters are credited unless they ask not to be.
+
+Once triaged, we aim to ship a fix within:
+
+| Severity | Target |
+| --- | --- |
+| Critical: actively exploited, or exploitable without authentication | 7 days |
+| High | 30 days |
+| Medium | 90 days |
+| Low | the next scheduled release |
+
+These are targets from triage, not guarantees; if we are going to miss one, we tell you rather than let the
+date pass quietly.
+
+How a security fix is released without waiting for the normal cadence is in
+[EMERGENCY-RELEASE.md](EMERGENCY-RELEASE.md).
 
 ## Safe harbour
 
