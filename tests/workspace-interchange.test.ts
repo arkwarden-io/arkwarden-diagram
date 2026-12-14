@@ -162,41 +162,50 @@ describe("parseMermaid", () => {
 });
 
 describe("parseMermaid on hostile lines", () => {
-  // Each line is 100,000 characters of the shape that used to make the pattern backtrack:
+  // Each line is `n` characters of the shape that used to make the pattern backtrack:
   // a stroke, a node opener or a comment marker followed by a long run of whitespace.
   // The old patterns took tens of seconds at 4,000; the scanners read the line in one pass.
-  const SPACES = " ".repeat(100_000);
-  const hostile: Array<[string, string]> = [
-    ["a stroke and spaces", `a --${SPACES}`],
-    ["a stroke, a label and spaces", `a -- x${SPACES}`],
-    ["an equals stroke and spaces", `a ==${SPACES}`],
-    ["spaces between nodes", `a${SPACES}b`],
-    ["spaces before an arrow that never comes", `a${SPACES}-`],
-    ["an opener and spaces", `a[${SPACES}`],
-    ["an opener, spaces and a closer", `a[${SPACES}]${SPACES}x`],
-    ["a dotted arrow with no end", `a -${".".repeat(100_000)}`],
-    ["a pipe label that never closes", `a --> ${SPACES}|x`],
-    ["a comment marker among carriage returns", `${"%%\r".repeat(33_000)}`],
-    ["repeated strokes", "a -- ".repeat(4_000)],
+  const LARGE = 100_000;
+  const hostile: Array<[string, (n: number) => string]> = [
+    ["a stroke and spaces", (n) => `a --${" ".repeat(n)}`],
+    ["a stroke, a label and spaces", (n) => `a -- x${" ".repeat(n)}`],
+    ["an equals stroke and spaces", (n) => `a ==${" ".repeat(n)}`],
+    ["spaces between nodes", (n) => `a${" ".repeat(n)}b`],
+    ["spaces before an arrow that never comes", (n) => `a${" ".repeat(n)}-`],
+    ["an opener and spaces", (n) => `a[${" ".repeat(n)}`],
+    ["an opener, spaces and a closer", (n) => `a[${" ".repeat(n)}]${" ".repeat(n)}x`],
+    ["a dotted arrow with no end", (n) => `a -${".".repeat(n)}`],
+    ["a pipe label that never closes", (n) => `a --> ${" ".repeat(n)}|x`],
+    ["a comment marker among carriage returns", (n) => "%%\r".repeat(n / 3)],
+    ["repeated strokes", (n) => "a -- ".repeat(n / 25)],
   ];
 
+  /** The fastest of five parses of a file with one hostile line of length `n`, so a busy host cannot make one run look slow. */
+  function best(line: (n: number) => string, n: number): number {
+    const source = `flowchart LR\n${line(n)}\nok --> done\n`;
+    let fastest = Number.POSITIVE_INFINITY;
+    for (let run = 0; run < 5; run++) {
+      const started = performance.now();
+      const res = parseMermaid(source);
+      fastest = Math.min(fastest, performance.now() - started);
+      assert.equal(res.ok, true);
+    }
+    return fastest;
+  }
+
   for (const [name, line] of hostile) {
-    it(`parses ${name} in well under 100 ms`, () => {
-      const source = `flowchart LR\n${line}\nok --> done\n`;
-      // Best of three, so a busy CI host cannot fail a linear parse; a quadratic one is seconds on every run.
-      let best = Number.POSITIVE_INFINITY;
-      for (let run = 0; run < 3; run++) {
-        const started = performance.now();
-        const res = parseMermaid(source);
-        best = Math.min(best, performance.now() - started);
-        assert.equal(res.ok, true);
-      }
-      assert.ok(best < 100, `took ${best.toFixed(1)} ms`);
+    // Not a wall-clock limit, which fails on a busy CI host: a linear parse takes four times as long on a line four times
+    // as long, a quadratic one sixteen times, whatever the host's speed. The floor keeps a parse of a few milliseconds
+    // from being judged on timer noise.
+    it(`parses ${name} in time linear in the line`, () => {
+      const small = best(line, LARGE / 4);
+      const large = best(line, LARGE);
+      assert.ok(large < 10 * Math.max(small, 5), `${small.toFixed(1)} ms at ${LARGE / 4} characters, ${large.toFixed(1)} ms at ${LARGE}`);
     });
   }
 
   it("still reads the lines around a hostile one", () => {
-    const { model } = ok(`flowchart LR\na --${SPACES}\ndb[(Postgres database)] --> web[Web app]\n`);
+    const { model } = ok(`flowchart LR\na --${" ".repeat(LARGE)}\ndb[(Postgres database)] --> web[Web app]\n`);
     assert.ok(model.nodes.some((n) => n.kind === "postgres"));
   });
 });
