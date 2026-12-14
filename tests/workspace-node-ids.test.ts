@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 
 import { uniqueNodeId } from "@arkwarden/diagram-engine/engine";
 import { parseMermaid } from "@arkwarden/diagram-engine/interchange";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 
 /** The ids as they were always handed out: the kind, then the first free `-2`, `-3`, ... */
 function probed(kind: string, taken: ReadonlySet<string>): string {
@@ -58,5 +59,51 @@ describe("uniqueNodeId", () => {
     const started = performance.now();
     parseMermaid(source);
     assert.ok(performance.now() - started < 3000, "4,000 lines should not take three seconds");
+  });
+});
+
+describe("node ids of a file read from Terraform", () => {
+  const TOPIC = `
+resource "aws_s3_bucket" "logs" {
+  bucket = "logs"
+}
+resource "aws_sns_topic" "app" {
+  name = "app"
+}
+resource "aws_iam_role" "fn" {
+  name               = "fn"
+  assume_role_policy = "{}"
+}
+resource "aws_iam_role_policy" "publish" {
+  role   = aws_iam_role.fn.name
+  policy = jsonencode({ Statement = [{ Effect = "Allow", Action = "sns:Publish", Resource = aws_sns_topic.app.arn }] })
+}
+`;
+  // A policy on a repository is read as a grant and is no node, but it has the Terraform name `app` too.
+  const REPOSITORY_POLICY = `
+resource "aws_ecr_repository_policy" "app" {
+  repository = var.repo
+  policy     = jsonencode({ Statement = [{ Effect = "Allow", Principal = "*", Action = "ecr:BatchGetImage" }] })
+}
+`;
+
+  function read(source: string) {
+    const result = parseTerraform(source);
+    assert.ok(result.ok, result.ok ? "" : result.error);
+    return result.model;
+  }
+
+  it("gives a node the same id whether or not a block that is read as a grant shares its name", () => {
+    const alone = read(TOPIC);
+    const beside = read(REPOSITORY_POLICY + TOPIC);
+    const external = (model: ReturnType<typeof read>) => model.nodes.filter((n) => n.kind === "external" && n.label.startsWith("aws_sns_topic")).map((n) => n.id);
+    assert.deepEqual(external(alone), ["external-app"]);
+    assert.deepEqual(external(beside), ["external-app"]);
+    // What was read under the first number follows the node: the role still reaches the topic.
+    for (const model of [alone, beside]) {
+      assert.ok(model.edges.some((e) => e.target === "external-app" && e.access), model.edges.map((e) => `${e.source}->${e.target}`).join());
+      assert.equal(new Set(model.nodes.map((n) => n.id)).size, model.nodes.length);
+    }
+    assert.deepEqual(beside.nodes.map((n) => n.id).filter((id) => !id.startsWith("principal-") && id !== "any-resource").sort(), alone.nodes.map((n) => n.id).sort());
   });
 });

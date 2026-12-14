@@ -214,7 +214,8 @@ export function parseTerraform(source: string): ParseResult {
   /* -- one node per primary block, secondary blocks attached to the nearest -- */
 
   const instances: Instance[] = [];
-  const takenIds = new Set<string>();
+  // Replaced, not emptied, when ids are handed out again (see below): `uniqueNodeId` memoises per Set and a Set it has seen only grows.
+  let takenIds = new Set<string>();
 
   const byKind = new Map<string, Resolved[]>();
   for (const item of resolved) {
@@ -344,14 +345,34 @@ export function parseTerraform(source: string): ParseResult {
   // What the policy reader takes as a grant is typed below and is not a wire of its own: a policy's resources are not what its holder points at.
   const iam = readIam(blocks, (address) => ownerByAddress.get(address));
   // A resource the policy reader took (a repository policy, an ACL) is a grant, not a component: the wiring passes through it again.
+  const provisionalIds = new Set(externalIds.values());
   for (const block of unmapped) {
     if (!iam.consumed.has(block)) continue;
     const label = resourceLabel(block);
     if (label) ownerByAddress.delete(`${label.type}.${label.name}`);
     unmapped.delete(block);
     unfolded.delete(block);
-    takenIds.delete(externalIds.get(block) ?? "");
     externalIds.delete(block);
+  }
+  // A grant that is no node must not have taken an id from a node that stays (`external-app-2` for a topic beside a policy
+  // that was also called `app`): no id depends on what else the file declares. The nodes that stay are numbered again, in
+  // name order, and what was read under the first numbers is renamed.
+  if (externalIds.size < provisionalIds.size) {
+    takenIds = new Set([...takenIds].filter((id) => !provisionalIds.has(id)));
+    const renamed = new Map<string, string>();
+    for (const { block, label } of external) {
+      const old = externalIds.get(block);
+      if (old === undefined) continue;
+      const id = uniqueNodeId(`external-${label.name}`, takenIds);
+      takenIds.add(id);
+      externalIds.set(block, id);
+      ownerByAddress.set(`${label.type}.${label.name}`, id);
+      if (id !== old) renamed.set(old, id);
+    }
+    for (const edge of [...iam.edges, ...iam.self]) {
+      edge.source = renamed.get(edge.source) ?? edge.source;
+      edge.target = renamed.get(edge.target) ?? edge.target;
+    }
   }
 
   // `local.<name>` is the expression the `locals` block gives it; a reference in one is a reference of whatever reads it.
