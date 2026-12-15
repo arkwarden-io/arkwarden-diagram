@@ -123,7 +123,7 @@ Warnings print to stderr as `warning: …` and are in the `notes` of `--json`.
 
 ## GitHub Action
 
-`arkwarden-io/arkwarden-diagram/action@<full commit SHA>` regenerates the Terraform from a `diagram.json`
+`arkwarden-io/arkwarden-diagram@<full commit SHA>` regenerates the Terraform from a `diagram.json`
 model file and fails the check when the committed Terraform differs, or writes the files. On a pull
 request it posts one comment with the model diff as a Mermaid diagram. Usage, inputs, outputs and the
 security notes are in [`action/README.md`](action/README.md).

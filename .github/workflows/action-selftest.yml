@@ -12,6 +12,7 @@ name: Action self-test
 on:
   pull_request:
     paths:
+      - action.yml
       - action/**
       - packages/**
       - tests/fixtures/action/**
@@ -37,7 +38,7 @@ jobs:
 
       - name: Terraform matches the model
         id: match
-        uses: ./action
+        uses: ./
         with:
           model: tests/fixtures/action/diagram.json
           terraform-dir: tests/fixtures/action/infra
@@ -62,7 +63,7 @@ jobs:
       - name: Terraform no longer matches
         id: drift
         continue-on-error: true
-        uses: ./action
+        uses: ./
         with:
           model: drifted/diagram.json
           terraform-dir: drifted/infra
