@@ -256,7 +256,7 @@ the CLI, so its output is a contract.
 
 ## The Action: `action/`
 
-`arkwarden-io/arkwarden-diagram/action@<sha>` (`action/action.yml`, runtime `node24`) is a second host of the engine. It reads
+`arkwarden-io/arkwarden-diagram@<sha>` (`action.yml`, runtime `node24`) is a second host of the engine. It reads
 a model file (default `diagram.json`), regenerates the Terraform in memory and either fails on drift (`check`, with a
 unified diff) or writes the files (`write`); on a pull request it posts one sticky comment with the model diff as Mermaid.
 Usage and the security notes are in `action/README.md`.

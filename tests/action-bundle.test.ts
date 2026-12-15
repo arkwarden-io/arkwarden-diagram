@@ -90,7 +90,7 @@ describe("the Action's source", () => {
 });
 
 describe("action.yml", () => {
-  const manifest = readFileSync(join(root, "action/action.yml"), "utf8");
+  const manifest = readFileSync(join(root, "action.yml"), "utf8");
 
   /** The top-level keys under `section:`, and the lines of each one's block. */
   function section(name: string): Map<string, string[]> {
@@ -114,7 +114,7 @@ describe("action.yml", () => {
   const defaultOf = (lines: string[] | undefined) => lines?.map((l) => /^ {4}default:\s*(.+)$/.exec(l)?.[1]).find(Boolean);
 
   it("runs the committed bundle on node24", () => {
-    assert.match(manifest, /^runs:\n {2}using: node24\n {2}main: dist\/index\.mjs\n/m);
+    assert.match(manifest, /^runs:\n {2}using: node24\n {2}main: action\/dist\/index\.mjs\n/m);
   });
 
   it("declares the inputs and outputs the code reads and writes, with the documented defaults", () => {

@@ -32,7 +32,7 @@ jobs:
           fetch-depth: 0 # the base commit must be present to diff the model
           persist-credentials: false
 
-      - uses: arkwarden-io/arkwarden-diagram/action@<full commit SHA> # pin the version you reviewed
+      - uses: arkwarden-io/arkwarden-diagram@<full commit SHA> # pin the version you reviewed
         with:
           model: diagram.json
           terraform-dir: infra/
@@ -48,7 +48,7 @@ Pin both actions to a full commit SHA. A tag or branch can be moved; a SHA canno
 
 ```yaml
       - id: diagram
-        uses: arkwarden-io/arkwarden-diagram/action@<full commit SHA>
+        uses: arkwarden-io/arkwarden-diagram@<full commit SHA>
         with:
           mode: write
       - if: steps.diagram.outputs.changed == 'true'
@@ -81,7 +81,7 @@ Set `control-plane-url` to keep each approved bundle (receipt, signature, model 
       contents: read
       id-token: write # GitHub's identity token, which proves which repository is sending
     steps:
-      - uses: arkwarden-io/arkwarden-diagram/action@<full commit SHA> # pin the version you reviewed
+      - uses: arkwarden-io/arkwarden-diagram@<full commit SHA> # pin the version you reviewed
         with:
           signing-key: ${{ secrets.DIAGRAM_SIGNING_KEY }}
           control-plane-url: https://control-plane.example
