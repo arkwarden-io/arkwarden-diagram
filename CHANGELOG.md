@@ -5,6 +5,23 @@ All notable changes to ArkWarden Diagram are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1](https://github.com/arkwarden-io/arkwarden-diagram/compare/cli-v0.2.0...cli-v0.2.1) (2026-12-15)
+
+
+### Features
+
+* **action:** serve the Action from the repository root so the GitHub Marketplace can list it ([#42](https://github.com/arkwarden-io/arkwarden-diagram/issues/42)) ([ac2b882](https://github.com/arkwarden-io/arkwarden-diagram/commit/ac2b8823b21d89bd31ec1b85eff9771476a75691de5e64fcd4f603aa897de82f))
+
+
+### Bug Fixes
+
+* **engine:** keep node ids independent of grants that are not drawn ([#39](https://github.com/arkwarden-io/arkwarden-diagram/issues/39)) ([4c01120](https://github.com/arkwarden-io/arkwarden-diagram/commit/4c0112049afe224b1fd5255ea27ab139ff6b6bc88be567b48ccfce4afdbb51f1))
+
+
+### Build & Dependencies
+
+* **deps-dev:** bump the npm-minor-patch group with 3 updates ([#37](https://github.com/arkwarden-io/arkwarden-diagram/issues/37)) ([7123fc0](https://github.com/arkwarden-io/arkwarden-diagram/commit/7123fc01d0d6cac903c60a8766026bd1e95ba41516f62c01e6f33233ee6faa7f))
+
 ## [0.2.0](https://github.com/arkwarden-io/arkwarden-diagram/compare/cli-v0.1.0...cli-v0.2.0) (2026-12-12)
 
 
