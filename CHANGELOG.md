@@ -5,6 +5,13 @@ All notable changes to ArkWarden Diagram are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.1...v0.2.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **release:** tag releases vX.Y.Z, as the other ArkWarden repositories do ([#43](https://github.com/arkwarden-io/arkwarden-diagram/issues/43)) ([42ec554](https://github.com/arkwarden-io/arkwarden-diagram/commit/42ec554345d877741963bd93e3a72471c9fb0d88cc1122420d782b2e32511651))
+
 ## [0.2.1](https://github.com/arkwarden-io/arkwarden-diagram/compare/cli-v0.2.0...cli-v0.2.1) (2026-12-15)
 
 
