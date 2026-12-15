@@ -29814,7 +29814,7 @@ var MODULE_VERSIONS = {
   "aws/elasticache": { source: "terraform-aws-modules/elasticache/aws", version: "1.11.2" },
   "aws/cloudwatch": { source: "terraform-aws-modules/cloudwatch/aws", version: "5.7.3" },
   "aws/alb": { source: "terraform-aws-modules/alb/aws", version: "10.5.1" },
-  "aws/ecs": { source: "terraform-aws-modules/ecs/aws", version: "7.8.0" },
+  "aws/ecs": { source: "terraform-aws-modules/ecs/aws", version: "7.9.0" },
   "aws/ec2-instance": { source: "terraform-aws-modules/ec2-instance/aws", version: "6.4.1" }
 };
 
