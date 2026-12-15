@@ -152,7 +152,7 @@ Report a vulnerability as described in the repository's [SECURITY.md](../SECURIT
 A separate action, `arkwarden-io/arkwarden-diagram/action/install-cli@<full commit SHA>`, downloads a released `arkwarden-diagram`
 command line for steps that call it. Inputs: `version` (for example `0.1.0`) and `sha256` (the hash of
 `arkwarden-diagram-<version>.mjs` from the release's `SHA256SUMS`), both required, and `verify-attestation` (default `true`):
-it runs `gh attestation verify` for the repository's `release-cli.yml` workflow and the tag `cli-v<version>`, and the
+it runs `gh attestation verify` for the repository's `release-cli.yml` workflow and the release tag (`v<version>`, or `cli-v<version>` up to 0.2.1), and the
 step fails when that fails. It needs Node 24 on the runner (run `actions/setup-node` first) and a Linux or macOS runner,
 and puts a `arkwarden-diagram` wrapper on `PATH`. The file is fetched with curl from the release, and nothing is installed
 when its SHA-256 differs from the one you pin. See the README's Install section for an example.

@@ -17,7 +17,7 @@ how to report a vulnerability are in [SECURITY.md](SECURITY.md).
    the fix PR, and remove the exception once the version has aged past the gate.
 5. **Release.** Merging the `fix:` commit makes release-please refresh the release PR (`chore(main): release cli
    X.Y.Z`) with the fixed version and its CHANGELOG entry; don't bump either by hand. Merge that PR as soon as its
-   checks pass. release-please then tags `cli-vX.Y.Z` and publishes the release, and `release-cli.yml` checks that
+   checks pass. release-please then tags `vX.Y.Z` and publishes the release, and `release-cli.yml` checks that
    the tag matches the version and points at `main`, builds and tests the CLI, attests the bundle's build provenance,
    and attaches it with `SHA256SUMS`.
 6. **Check what shipped.** `gh attestation verify arkwarden-diagram-X.Y.Z.mjs --repo arkwarden-io/arkwarden-diagram`

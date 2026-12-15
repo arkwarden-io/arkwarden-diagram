@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
   "bootstrap-sha": "56a519440cd3bbe815a611926520b8ce4c257543d4785343d25c65269b44fe84",
+  "last-release-sha": "1cb9b77fe5e8c7bded6566041c7d27500ca96468baafab5b255b8ca7e685868a",
   "pull-request-title-pattern": "chore${scope}: release${component} ${version}",
   "pull-request-header": "Automated release PR. Merging it tags the release and attaches the CLI bundle, SHA256SUMS and its build provenance to the GitHub release.",
   "packages": {
@@ -14,7 +15,7 @@
         { "type": "json", "path": "package-lock.json", "jsonpath": "$.packages['packages/cli'].version" }
       ],
       "include-v-in-tag": true,
-      "include-component-in-tag": true,
+      "include-component-in-tag": false,
       "tag-separator": "-",
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
