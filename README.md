@@ -30,18 +30,18 @@ Nothing here runs a service. Nothing is published to a registry yet: install the
 
 ## Install
 
-You need Node.js 24 or later. Each `cli-v<version>` tag publishes a
+You need Node.js 24 or later. Each `v<version>` tag publishes a
 [GitHub release](https://github.com/arkwarden-io/arkwarden-diagram/releases) with the command line as one file, with no
 runtime dependencies, beside a `SHA256SUMS` file:
 
 ```bash
-version=0.1.0
+version=0.2.2
 curl --fail --location --proto '=https' --tlsv1.2 --remote-name \
-  "https://github.com/arkwarden-io/arkwarden-diagram/releases/download/cli-v${version}/arkwarden-diagram-${version}.mjs"
+  "https://github.com/arkwarden-io/arkwarden-diagram/releases/download/v${version}/arkwarden-diagram-${version}.mjs"
 echo "<sha256 from the release's SHA256SUMS>  arkwarden-diagram-${version}.mjs" | sha256sum --check --strict
 gh attestation verify "arkwarden-diagram-${version}.mjs" --repo arkwarden-io/arkwarden-diagram \
   --signer-workflow arkwarden-io/arkwarden-diagram/.github/workflows/release-cli.yml \
-  --source-ref "refs/tags/cli-v${version}"
+  --source-ref "refs/tags/v${version}"
 node "arkwarden-diagram-${version}.mjs" --help
 ```
 

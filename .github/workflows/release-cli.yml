@@ -7,7 +7,7 @@ name: Release CLI
 #   1. On every push to main, release-please opens or refreshes a "chore(main): release cli
 #      X.Y.Z" pull request that bumps the versions (package.json, packages/cli/package.json
 #      and their lockfile entries) and CHANGELOG.md. Merging that pull request is itself a
-#      push to main, and on it the same job instead creates the cli-vX.Y.Z tag and the GitHub
+#      push to main, and on it the same job instead creates the vX.Y.Z tag and the GitHub
 #      release, with notes written from the commits. Versions are derived from the commit
 #      types, never typed by hand (release-please-config.json).
 #   2. Publishing that release starts this workflow again, at the tag: build bundles the
@@ -17,7 +17,7 @@ name: Release CLI
 #      arkwarden-diagram-<version>.mjs and SHA256SUMS to the release.
 #
 # Steps 2 and 3 run from the release event, not from the push to main, so the provenance
-# names refs/tags/cli-v<version> as its source ref, as it always has: action/install-cli and
+# names refs/tags/v<version> as its source ref (cli-v<version> up to 0.2.1): action/install-cli and
 # the README's `gh attestation verify --source-ref` depend on that, and on this file's name.
 #
 # The build job runs the tests and the build, but no dependency's install script
@@ -33,7 +33,7 @@ on:
     types: [published]
   # Recovery lever: rebuild and re-attach the files of an EXISTING release whose automated
   # run failed, or never started (a release made with GITHUB_TOKEN starts no workflow).
-  # Run it from the release's cli-v* tag ("Use workflow from"), so the provenance names the
+  # Run it from the release's v* tag ("Use workflow from"), so the provenance names the
   # tag. It does not run release-please, and refuses anything but a released tag on main.
   workflow_dispatch:
 
@@ -103,12 +103,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          [ "$REF_TYPE" = tag ] || { echo "::error::run this workflow from a cli-v* release tag, not from $TAG"; exit 1; }
-          [[ "$TAG" =~ ^cli-v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $TAG"; exit 1; }
+          [ "$REF_TYPE" = tag ] || { echo "::error::run this workflow from a v* release tag, not from $TAG"; exit 1; }
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::not a release tag: $TAG"; exit 1; }
           git merge-base --is-ancestor "$GITHUB_SHA" "refs/remotes/origin/$DEFAULT_BRANCH" \
             || { echo "::error::$TAG points at $GITHUB_SHA, which is not on $DEFAULT_BRANCH"; exit 1; }
           gh release view "$TAG" > /dev/null || { echo "::error::no GitHub release for $TAG"; exit 1; }
-          version="${TAG#cli-v}"
+          version="${TAG#v}"
           pkg="$(node -p "require('./packages/cli/package.json').version")"
           [ "$version" = "$pkg" ] || { echo "::error::$TAG does not match packages/cli/package.json $pkg"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"

@@ -11,7 +11,7 @@ branding:
 
 inputs:
   version:
-    description: The CLI version to install, as in the release tag cli-v<version> (for example 0.1.0).
+    description: The CLI version to install, as in the release tag v<version> (for example 0.2.2).
     required: true
   sha256:
     description: >-
@@ -21,7 +21,7 @@ inputs:
   verify-attestation:
     description: >-
       Also run `gh attestation verify` on the file, requiring that this repository's release-cli.yml workflow built it
-      from the tag cli-v<version>. When true and the check fails, the install fails. The check needs the gh CLI
+      from the version's release tag. When true and the check fails, the install fails. The check needs the gh CLI
       (preinstalled on GitHub-hosted runners); without gh it is skipped with a warning, and the SHA-256 check still runs.
     required: false
     default: "true"
@@ -84,9 +84,14 @@ runs:
         dir="$RUNNER_TEMP/arkwarden-diagram-cli-$VERSION"
         file="$dir/arkwarden-diagram-$VERSION.mjs"
         mkdir -p "$dir"
+        # Releases up to 0.2.1 were tagged cli-v<version>; later ones v<version>, as in the other ArkWarden repositories.
+        case "$VERSION" in
+          0.1.* | 0.2.0 | 0.2.1) tag="cli-v$VERSION" ;;
+          *) tag="v$VERSION" ;;
+        esac
 
         curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 --retry 3 \
-          --output "$file" "https://github.com/$repo/releases/download/cli-v$VERSION/arkwarden-diagram-$VERSION.mjs"
+          --output "$file" "https://github.com/$repo/releases/download/$tag/arkwarden-diagram-$VERSION.mjs"
 
         if command -v sha256sum > /dev/null; then
           actual=$(sha256sum "$file" | cut -d ' ' -f 1)
@@ -106,7 +111,7 @@ runs:
             # this repository's release workflow from the version's tag.
             gh attestation verify "$file" --repo "$repo" \
               --signer-workflow "$repo/.github/workflows/release-cli.yml" \
-              --source-ref "refs/tags/cli-v$VERSION"
+              --source-ref "refs/tags/$tag"
           else
             echo "::warning::gh is not installed, so the build provenance of arkwarden-diagram-$VERSION.mjs was not verified; its SHA-256 was"
           fi
