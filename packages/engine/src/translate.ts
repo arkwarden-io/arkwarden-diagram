@@ -4,7 +4,7 @@
 import { z } from "zod";
 
 import { type ComposeResult, composeFromPrompt } from "./engine.ts";
-import { EMPTY_MODEL, type InfraModel, infraModelSchema } from "./model.ts";
+import { type Cloud, EMPTY_MODEL, type InfraModel, infraModelSchema } from "./model.ts";
 import { type Logger, ManagedCapReachedError } from "./ports.ts";
 
 /** A translate request: a prompt plus the current model. */
@@ -26,6 +26,8 @@ export async function translateWithFallback(args: {
   prev?: InfraModel;
   managed: (() => Promise<ComposeResult>) | null;
   log: Logger;
+  /** The cloud the model is for, so the deterministic engine names new components as that cloud does. */
+  cloud?: Cloud;
 }): Promise<ComposeResult> {
   const prev = args.prev ?? EMPTY_MODEL;
   if (args.managed) {
@@ -44,5 +46,5 @@ export async function translateWithFallback(args: {
       }
     }
   }
-  return composeFromPrompt(args.prompt, prev);
+  return composeFromPrompt(args.prompt, prev, args.cloud);
 }

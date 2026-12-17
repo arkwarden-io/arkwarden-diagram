@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { PLAIN_HTTP_REASON, plainHttpFrontEnds } from "./gcp-kinds.ts";
-import { fieldsForKind, kindDefinition } from "./kinds.ts";
+import { fieldLabel, fieldsForKind, kindDefinition, optionLabel } from "./kinds.ts";
 import {
   CATEGORY_META,
   type Cloud,
@@ -49,13 +49,13 @@ function humanList(items: string[]): string {
   return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
-/** A node's chosen attributes as a readable clause, e.g. "Compute tier: Dev / Test". */
-function attributeClause(node: ModelNode): string {
-  const fields = fieldsForKind(node.kind);
+/** A node's chosen attributes as a readable clause in `cloud`'s words, e.g. "Compute tier: Dev / Test". */
+function attributeClause(node: ModelNode, cloud: Cloud): string {
+  const fields = fieldsForKind(node.kind, cloud);
   const chosen = fields
     .map((field) => {
       const value = node.attributes?.[field.key];
-      return value ? `${field.key.toLowerCase()} ${value}` : null;
+      return value ? `${fieldLabel(field, cloud).toLowerCase()} ${optionLabel(field, value, cloud)}` : null;
     })
     .filter((v): v is string => v !== null);
   return chosen.length > 0 ? ` (${humanList(chosen)})` : "";
@@ -132,7 +132,7 @@ export function explainModel(model: InfraModel, cloud: Cloud, regionLabel?: stri
   for (const category of CATEGORY_ORDER) {
     const inCategory = resources.filter((n) => n.category === category);
     if (inCategory.length === 0) continue;
-    const described = inCategory.map((n) => `${nodeLabel(n)}${attributeClause(n)}`);
+    const described = inCategory.map((n) => `${nodeLabel(n)}${attributeClause(n, cloud)}`);
     paragraphs.push(
       `${CATEGORY_META[category].label}: ${humanList(described)}.`,
     );

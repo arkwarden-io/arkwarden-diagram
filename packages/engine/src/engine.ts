@@ -8,6 +8,7 @@ import {
   isFronted,
   KIND_BY_ID,
   kindDefinition,
+  kindLabel,
   SERVING_KINDS,
 } from "./kinds.ts";
 import {
@@ -91,7 +92,7 @@ export function uniqueNodeId(kind: string, taken: Iterable<string>): string {
   return `${kind}-${n}`;
 }
 
-function nodeFromRequest(request: ComponentRequest, id: string): ModelNode {
+function nodeFromRequest(request: ComponentRequest, id: string, cloud?: Cloud): ModelNode {
   const def = kindDefinition(request.kind);
   const flag = request.flagReason
     ? { reason: request.flagReason.slice(0, 400) }
@@ -100,7 +101,7 @@ function nodeFromRequest(request: ComponentRequest, id: string): ModelNode {
     id,
     category: def?.category ?? "compute",
     kind: request.kind,
-    label: request.label?.slice(0, 160) || (def?.label ?? request.kind),
+    label: request.label?.slice(0, 160) || kindLabel(request.kind, cloud),
     flag,
   };
   const attributes = validAttributes(request.kind, request.attributes);
@@ -207,6 +208,8 @@ export function assembleModel(
   components: Iterable<string | ComponentRequest>,
   prev: InfraModel = EMPTY_MODEL,
   forceScaffold = false,
+  /** The cloud the model is for, when known: a new node without a label of its own is named as that cloud names it. */
+  cloud?: Cloud,
 ): { model: InfraModel; added: string[] } {
   const nodes = [...prev.nodes];
   const present = new Set(nodes.map((n) => n.kind));
@@ -218,7 +221,7 @@ export function assembleModel(
 
   const ensure = (request: ComponentRequest): boolean => {
     if (present.has(request.kind)) return false;
-    const node = nodeFromRequest(request, uniqueNodeId(request.kind, nodes.map((n) => n.id)));
+    const node = nodeFromRequest(request, uniqueNodeId(request.kind, nodes.map((n) => n.id)), cloud);
     nodes.push(node);
     present.add(request.kind);
     added.push(node.label);
@@ -367,8 +370,8 @@ export function attributesFromPrompt(kind: string, prompt: string): Record<strin
   return Object.keys(chosen).length > 0 ? chosen : undefined;
 }
 
-/** Fold a plain-English instruction into the model by keyword. */
-export function composeFromPrompt(prompt: string, prev: InfraModel = EMPTY_MODEL): ComposeResult {
+/** Fold a plain-English instruction into the model by keyword. `target` is the cloud the model is for, unless the brief names another. */
+export function composeFromPrompt(prompt: string, prev: InfraModel = EMPTY_MODEL, target?: Cloud): ComposeResult {
   const matched = matchKinds(prompt);
 
   // "A containerised API" names one application tier, not two. Keyword matching sees
@@ -390,8 +393,8 @@ export function composeFromPrompt(prompt: string, prev: InfraModel = EMPTY_MODEL
     const attributes = attributesFromPrompt(kind, prompt);
     return attributes ? { kind, attributes } : { kind };
   });
-  const { model, added } = assembleModel(requests, prev, forceScaffold);
   const cloud = detectCloud(prompt);
+  const { model, added } = assembleModel(requests, prev, forceScaffold, cloud ?? target);
   const read = requests
     .flatMap((r) => Object.entries(r.attributes ?? {}).map(([, v]) => v));
   let reply = describeTurn(added, model);
