@@ -4,9 +4,9 @@
 import { canvasSvg, cardSvg, dotSvg, esc, glyphSvg, num, pillSvg } from "./draw.ts";
 import { glyphOf } from "./graph/glyphs.ts";
 import { clip } from "./graph/text.ts";
-import { KIND_LABELS } from "./kinds.ts";
+import { KIND_BY_ID, kindLabel } from "./kinds.ts";
 import { layoutPositions, NODE_HEIGHT, NODE_WIDTH } from "./layout.ts";
-import { type CATEGORY_META, EDGE_ACCESS_META, type EdgeAccess, edgeAccessLabel, type InfraModel, selfAccessLabel } from "./model.ts";
+import { type CATEGORY_META, type Cloud, EDGE_ACCESS_META, type EdgeAccess, edgeAccessLabel, type InfraModel, selfAccessLabel } from "./model.ts";
 import { FONT_SANS, LINE_DASH, LINE_WIDTH, type Theme, type ThemeName, themeOf, type VisualCategory } from "./theme.ts";
 
 /**
@@ -44,16 +44,18 @@ function bezier(x1: number, y1: number, x2: number, y2: number, t: number): { x:
 /** The kinds that are databases: drawn with the data tint and the cylinder, as the graph draws a database, while a cache and a bucket keep the storage tint. */
 const DATABASE_KINDS: ReadonlySet<string> = new Set(["postgres", "mysql", "nosql", "data-warehouse"]);
 
-/** The kind's name in plain English; the category's role when that only says the node's own name again. */
-function kindRole(node: InfraModel["nodes"][number]): string {
-  // A node's kind is model text: an own entry only, so `constructor` or `__proto__` is no label.
-  const kind = Object.hasOwn(KIND_LABELS, node.kind) ? KIND_LABELS[node.kind] : undefined;
+/** The kind's name in plain English, as `cloud` names it; the category's role when that only says the node's own name again. */
+function kindRole(node: InfraModel["nodes"][number], cloud: Cloud | undefined): string {
+  // A node's kind is model text: a registered kind only, so `constructor` or `__proto__` is no label.
+  const kind = KIND_BY_ID.has(node.kind) ? kindLabel(node.kind, cloud) : undefined;
   return kind === undefined || kind.trim().toLowerCase() === node.label.trim().toLowerCase() ? CATEGORY_ROLE[node.category] : kind;
 }
 
 export type ModelSvgOptions = {
   /** The look: `dark` (the default) or `light`. The layout does not depend on it. */
   theme?: ThemeName;
+  /** The cloud the model is for: each card names its kind as that cloud does. Omitted, the cloud-neutral name. */
+  cloud?: Cloud;
 };
 
 export function modelToSvg(model: InfraModel, options: ModelSvgOptions = {}): string {
@@ -107,7 +109,7 @@ export function modelToSvg(model: InfraModel, options: ModelSvgOptions = {}): st
         (cx, cy, ink) => glyphSvg(glyphOf(visual), cx - 9, cy - 9, 18, ink),
         {
           name: clip(node.label, 24),
-          role: kindRole(node),
+          role: kindRole(node, options.cloud),
           mono: node.kind,
           line: selfLine,
         },

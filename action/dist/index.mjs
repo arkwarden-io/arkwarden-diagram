@@ -29960,7 +29960,12 @@ var APP_TIER_AWS = options({
 var APP_TIER_FIELD = {
   key: "Compute tier",
   options: APP_TIER_AZURE.labels,
-  fallback: "Standard (P1v3)"
+  fallback: "Standard (P1v3)",
+  // The options name Azure plans; the instance type or class each one becomes is named on the other clouds.
+  display: {
+    aws: { options: { "Dev / Test": "Dev / Test (t3.small)", "Standard (P1v3)": "Standard (t3.medium)", "Production (P3v3)": "Production (t3.xlarge)" } },
+    gcp: { options: { "Dev / Test": "Dev / Test (F1)", "Standard (P1v3)": "Standard (F2)", "Production (P3v3)": "Production (F4)" } }
+  }
 };
 var ENVIRONMENT = options({ "Dev / Test": "dev", Production: "production" });
 var ENVIRONMENT_FIELD = {
@@ -30023,7 +30028,18 @@ var REDIS_NODE_AWS = options({
 var REDIS_FIELD = {
   key: "Cache SKU",
   options: REDIS_SKU_AZURE.labels,
-  fallback: "Standard (C1)"
+  fallback: "Standard (C1)",
+  // The options name Azure SKUs; ElastiCache takes a node type and Memorystore a tier and size.
+  display: {
+    aws: {
+      name: "Node type",
+      options: { "Basic (C0)": "Basic (cache.t3.micro)", "Standard (C1)": "Standard (cache.t3.small)", "Premium (P1)": "Premium (cache.m6g.large)" }
+    },
+    gcp: {
+      name: "Tier",
+      options: { "Basic (C0)": "Basic (1 GB)", "Standard (C1)": "Standard HA (1 GB)", "Premium (P1)": "Standard HA (5 GB)" }
+    }
+  }
 };
 var REDUNDANCY = options({ "Local (LRS)": "LRS", "Zone (ZRS)": "ZRS", "Geo (GRS)": "GRS" });
 var RUNTIME = options({ "Node.js 22": "22", "Python 3.12": "3.12", "Java 21": "21" });
@@ -30587,6 +30603,7 @@ var KIND_DEFINITIONS = [
     kind: "dns",
     category: "network",
     label: "DNS Zone",
+    labels: { aws: "Route 53 Hosted Zone", gcp: "Cloud DNS Zone" },
     role: "ingress",
     order: 1,
     keywords: ["dns", "domain", "route 53", "route53", "hostname", "zone"],
@@ -30632,6 +30649,7 @@ var KIND_DEFINITIONS = [
     kind: "front-door",
     category: "network",
     label: "Front Door + WAF",
+    labels: { aws: "CloudFront + WAF", gcp: "Cloud CDN + Cloud Armor" },
     role: "ingress",
     order: 2,
     keywords: ["waf", "front door", "cdn", "firewall", "edge", "cloudfront"],
@@ -30931,6 +30949,7 @@ var KIND_DEFINITIONS = [
     kind: "load-balancer",
     category: "network",
     label: "Load Balancer",
+    labels: { aws: "Application Load Balancer", gcp: "Cloud Load Balancing" },
     role: "ingress",
     order: 3,
     keywords: ["load balancer", "load-balancer", "application gateway", "alb", "elb", "ingress"],
@@ -31070,6 +31089,7 @@ var KIND_DEFINITIONS = [
     kind: "app-service",
     category: "compute",
     label: "App Service",
+    labels: { aws: "EC2 Instance", gcp: "App Engine" },
     role: "serving",
     keywords: ["web app", "web tier", "app service", "api", "website", "web", "app", "service"],
     fields: [APP_TIER_FIELD],
@@ -31199,6 +31219,7 @@ var KIND_DEFINITIONS = [
     kind: "containers",
     category: "compute",
     label: "Containers",
+    labels: { aws: "ECS on Fargate", gcp: "Cloud Run" },
     role: "serving",
     flag: { reason: "Container orchestrator and sizing were not specified \u2014 confirm before generating." },
     keywords: ["container", "containers", "containerised", "containerized", "docker", "kubernetes", "aks", "eks", "ecs", "fargate"],
@@ -31340,6 +31361,7 @@ var KIND_DEFINITIONS = [
     kind: "functions",
     category: "compute",
     label: "Functions",
+    labels: { aws: "Lambda", gcp: "Cloud Run functions" },
     role: "serving",
     fronted: false,
     keywords: ["function", "functions", "serverless", "lambda", "event handler"],
@@ -31500,6 +31522,7 @@ var KIND_DEFINITIONS = [
     kind: "static-site",
     category: "compute",
     label: "Static Site",
+    labels: { aws: "S3 Static Website", gcp: "Cloud Storage Website" },
     role: "serving",
     keywords: ["static site", "static website", "spa", "single page", "jamstack", "gatsby", "static"],
     fields: [],
@@ -31564,6 +31587,7 @@ var KIND_DEFINITIONS = [
     kind: "queue",
     category: "network",
     label: "Message Queue",
+    labels: { aws: "SQS Queue", gcp: "Pub/Sub Topic" },
     role: "leaf",
     flag: { reason: "Delivery guarantees (ordering, dead-lettering) were not specified." },
     keywords: ["queue", "message", "messaging", "sqs", "service bus", "servicebus", "event", "pub/sub", "pubsub"],
@@ -31648,6 +31672,7 @@ var KIND_DEFINITIONS = [
     kind: "vnet",
     category: "network",
     label: "Virtual Network",
+    labels: { aws: "VPC", gcp: "VPC Network" },
     role: "leaf",
     keywords: ["vnet", "vpc", "virtual network", "subnet", "network", "private network"],
     fields: [CIDR_FIELD],
@@ -31742,6 +31767,7 @@ var KIND_DEFINITIONS = [
     kind: "redis-cache",
     category: "storage",
     label: "Cache for Redis",
+    labels: { aws: "ElastiCache for Redis", gcp: "Memorystore for Redis" },
     role: "leaf",
     flag: { reason: "Cache SKU and size were not specified in the prompt." },
     keywords: ["redis", "cache", "memcached", "elasticache"],
@@ -31820,6 +31846,7 @@ var KIND_DEFINITIONS = [
     kind: "postgres",
     category: "storage",
     label: "PostgreSQL",
+    labels: { aws: "RDS for PostgreSQL", gcp: "Cloud SQL for PostgreSQL" },
     role: "leaf",
     flag: { reason: "Compute tier is ambiguous \u2014 confirm sizing before generating." },
     keywords: ["postgres", "postgresql", "database", "db", "sql", "relational"],
@@ -31943,6 +31970,7 @@ var KIND_DEFINITIONS = [
     kind: "mysql",
     category: "storage",
     label: "MySQL",
+    labels: { aws: "RDS for MySQL", gcp: "Cloud SQL for MySQL" },
     role: "leaf",
     keywords: ["mysql", "mariadb"],
     fields: [MYSQL_FIELD, ENVIRONMENT_FIELD],
@@ -32041,6 +32069,7 @@ var KIND_DEFINITIONS = [
     kind: "nosql",
     category: "storage",
     label: "NoSQL Store",
+    labels: { aws: "DynamoDB", gcp: "Firestore" },
     role: "leaf",
     keywords: ["nosql", "cosmos", "cosmosdb", "dynamo", "dynamodb", "document db", "mongo"],
     fields: [ENVIRONMENT_FIELD],
@@ -32108,9 +32137,11 @@ var KIND_DEFINITIONS = [
     kind: "object-storage",
     category: "storage",
     label: "Object Storage",
+    labels: { aws: "S3 Bucket", gcp: "Cloud Storage Bucket" },
     role: "leaf",
     keywords: ["blob", "bucket", "object storage", "s3", "files", "uploads", "documents"],
-    fields: [{ key: "Redundancy", options: REDUNDANCY.labels, fallback: "Local (LRS)" }],
+    // Azure's storage account replication: an S3 or Cloud Storage bucket written here has no such choice.
+    fields: [{ key: "Redundancy", options: REDUNDANCY.labels, fallback: "Local (LRS)", clouds: ["azure"] }],
     azure: {
       type: "azurerm_storage_account",
       moduleSource: MODULE_VERSIONS["azure/storage-account"].source,
@@ -32184,6 +32215,7 @@ var KIND_DEFINITIONS = [
     kind: "entra-id",
     category: "identity",
     label: "Managed Identity",
+    labels: { aws: "IAM Role", gcp: "Service Account" },
     role: "leaf",
     keywords: ["entra", "identity", "sso", "oauth", "auth", "login", "iam", "role"],
     fields: [],
@@ -32237,6 +32269,7 @@ var KIND_DEFINITIONS = [
     kind: "key-vault",
     category: "identity",
     label: "Secret Store",
+    labels: { aws: "Secrets Manager + KMS", gcp: "Secret Manager + Cloud KMS" },
     role: "leaf",
     keywords: ["vault", "secret", "secrets", "kms", "key vault", "certificate"],
     fields: [],
@@ -32322,6 +32355,7 @@ var KIND_DEFINITIONS = [
     kind: "monitoring",
     category: "observability",
     label: "Monitoring",
+    labels: { aws: "CloudWatch", gcp: "Cloud Monitoring" },
     role: "leaf",
     keywords: ["monitoring", "observability", "logs", "logging", "metrics", "telemetry", "app insights", "cloudwatch", "alerting"],
     fields: [RETENTION_FIELD],
@@ -32413,6 +32447,7 @@ var KIND_DEFINITIONS = [
     kind: "kubernetes",
     category: "compute",
     label: "Kubernetes Cluster",
+    labels: { gcp: "GKE Cluster" },
     role: "serving",
     keywords: [],
     fields: [ENVIRONMENT_FIELD],
@@ -32429,6 +32464,7 @@ var KIND_DEFINITIONS = [
     kind: "virtual-machine",
     category: "compute",
     label: "Virtual Machine",
+    labels: { gcp: "Compute Engine VM" },
     role: "serving",
     keywords: [],
     fields: [],
@@ -32449,6 +32485,7 @@ var KIND_DEFINITIONS = [
     kind: "data-warehouse",
     category: "storage",
     label: "Data Warehouse",
+    labels: { gcp: "BigQuery Dataset" },
     role: "leaf",
     keywords: [],
     fields: [ENVIRONMENT_FIELD],
@@ -32488,6 +32525,11 @@ var MODEL_KIND_IDS = KIND_DEFINITIONS.filter(
 var KIND_LABELS = Object.fromEntries(
   KIND_DEFINITIONS.map((k) => [k.kind, k.label])
 );
+function kindLabel(kind, cloud) {
+  const def = KIND_BY_ID.get(kind);
+  if (!def) return kind;
+  return (cloud ? def.labels?.[cloud] : void 0) ?? def.label;
+}
 function kindDefinition(kind) {
   return KIND_BY_ID.get(kind);
 }
@@ -32497,8 +32539,16 @@ function cloudSpec(kind, cloud) {
   if (cloud === "gcp") return def.gcp?.emit ? def.gcp : null;
   return (cloud === "azure" ? def.azure : def.aws) ?? null;
 }
-function fieldsForKind(kind) {
-  return KIND_BY_ID.get(kind)?.fields ?? [];
+function fieldsForKind(kind, cloud) {
+  const fields = KIND_BY_ID.get(kind)?.fields ?? [];
+  return cloud ? fields.filter((field) => !field.clouds || field.clouds.includes(cloud)) : fields;
+}
+function fieldLabel(field, cloud) {
+  return (cloud ? field.display?.[cloud]?.name : void 0) ?? field.key;
+}
+function optionLabel(field, option, cloud) {
+  const names = cloud ? field.display?.[cloud]?.options : void 0;
+  return names && Object.hasOwn(names, option) ? names[option] ?? option : option;
 }
 function attributeProblems(nodes, cloud) {
   const problems = [];
@@ -32538,11 +32588,11 @@ function humanList(items) {
   if (items.length === 2) return `${items[0]} and ${items[1]}`;
   return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
-function attributeClause(node2) {
-  const fields = fieldsForKind(node2.kind);
+function attributeClause(node2, cloud) {
+  const fields = fieldsForKind(node2.kind, cloud);
   const chosen = fields.map((field) => {
     const value = node2.attributes?.[field.key];
-    return value ? `${field.key.toLowerCase()} ${value}` : null;
+    return value ? `${fieldLabel(field, cloud).toLowerCase()} ${optionLabel(field, value, cloud)}` : null;
   }).filter((v) => v !== null);
   return chosen.length > 0 ? ` (${humanList(chosen)})` : "";
 }
@@ -32593,7 +32643,7 @@ function explainModel(model, cloud, regionLabel) {
   for (const category of CATEGORY_ORDER) {
     const inCategory = resources.filter((n) => n.category === category);
     if (inCategory.length === 0) continue;
-    const described = inCategory.map((n) => `${nodeLabel(n)}${attributeClause(n)}`);
+    const described = inCategory.map((n) => `${nodeLabel(n)}${attributeClause(n, cloud)}`);
     paragraphs.push(
       `${CATEGORY_META[category].label}: ${humanList(described)}.`
     );
@@ -32706,7 +32756,7 @@ function assessFeasibility(model, cloud) {
     summary = `All ${built} components can be built on ${cloudLabel}.`;
   } else {
     summary = `${built} of ${components.length} components can be built on ${cloudLabel}. Not buildable: ${omitted.join(", ")}.`;
-    const hints = components.filter((c) => c.status === "unsupported" && c.suggestion).map((c) => `${c.label} could be ${KIND_LABELS[c.suggestion ?? ""] ?? c.suggestion}`);
+    const hints = components.filter((c) => c.status === "unsupported" && c.suggestion).map((c) => `${c.label} could be ${kindLabel(c.suggestion ?? "", cloud)}`);
     if (hints.length > 0) summary += ` ${hints.join("; ")} \u2014 pick a kind in the inspector to include it.`;
   }
   if (review > 0) {
@@ -33782,8 +33832,8 @@ function bezier(x1, y1, x2, y2, t) {
   return { x: u * u * u * x1 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x2, y: u * u * u * y1 + 3 * u * u * t * midY + 3 * u * t * t * midY + t * t * t * y2 };
 }
 var DATABASE_KINDS = /* @__PURE__ */ new Set(["postgres", "mysql", "nosql", "data-warehouse"]);
-function kindRole(node2) {
-  const kind = Object.hasOwn(KIND_LABELS, node2.kind) ? KIND_LABELS[node2.kind] : void 0;
+function kindRole(node2, cloud) {
+  const kind = KIND_BY_ID.has(node2.kind) ? kindLabel(node2.kind, cloud) : void 0;
   return kind === void 0 || kind.trim().toLowerCase() === node2.label.trim().toLowerCase() ? CATEGORY_ROLE[node2.category] : kind;
 }
 function modelToSvg(model, options2 = {}) {
@@ -33831,7 +33881,7 @@ function modelToSvg(model, options2 = {}) {
       (cx, cy, ink) => glyphSvg(glyphOf(visual), cx - 9, cy - 9, 18, ink),
       {
         name: clip(node2.label, 24),
-        role: kindRole(node2),
+        role: kindRole(node2, options2.cloud),
         mono: node2.kind,
         line: selfLine
       }

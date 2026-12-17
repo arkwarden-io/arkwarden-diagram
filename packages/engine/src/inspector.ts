@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { uniqueNodeId } from "./engine.ts";
-import { fieldsForKind, type KindField, kindDefinition } from "./kinds.ts";
-import type { InfraModel, ModelEdge, ModelNode } from "./model.ts";
+import { fieldLabel, fieldsForKind, type KindField, kindDefinition, kindLabel, optionLabel } from "./kinds.ts";
+import type { Cloud, InfraModel, ModelEdge, ModelNode } from "./model.ts";
 
 /**
  * Model edits made from the canvas and the node inspector.
@@ -15,7 +15,7 @@ import type { InfraModel, ModelEdge, ModelNode } from "./model.ts";
  * marked `manual`, so no later chat turn quietly re-derives the graph you drew.
  */
 
-export { fieldsForKind };
+export { fieldLabel, fieldsForKind, kindLabel, optionLabel };
 
 /** Current value of an attribute for a node — the reviewer's choice, else the fallback. */
 export function attributeValue(node: ModelNode, field: KindField): string {
@@ -62,11 +62,12 @@ export function setNodePosition(
 
 /* --------------------------------------------------------- structural edits -- */
 
-/** Add a node of `kind`, optionally at a canvas position. Marks topology manual. */
+/** Add a node of `kind`, optionally at a canvas position, named as `cloud` names the kind. Marks topology manual. */
 export function addNode(
   model: InfraModel,
   kind: string,
   position?: { x: number; y: number },
+  cloud?: Cloud,
 ): { model: InfraModel; id: string } | null {
   const definition = kindDefinition(kind);
   if (!definition || definition.role === "conceptual" || definition.role === "external") {
@@ -77,7 +78,7 @@ export function addNode(
     id,
     category: definition.category,
     kind,
-    label: definition.label,
+    label: kindLabel(kind, cloud),
     flag: definition.flag ?? null,
     ...(position ? { position } : {}),
   };

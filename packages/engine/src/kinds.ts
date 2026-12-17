@@ -63,6 +63,10 @@ export type KindField = {
    *  so the deterministic engine reads the same facts a reviewer would set by hand.
    *  First match wins; listed most specific first. */
   prompt?: ReadonlyArray<{ option: string; pattern: RegExp }>;
+  /** The clouds whose plan reads the field; omitted, every cloud's does. A field another cloud ignores is not offered there. */
+  clouds?: readonly Cloud[];
+  /** What a cloud calls the field and its options where its own words differ. Only the words change: the stored key and option are the same on every cloud. */
+  display?: Partial<Record<Cloud, { name?: string; options?: Readonly<Record<string, string>> }>>;
 };
 
 /**
@@ -273,6 +277,8 @@ export type KindDefinition = {
   kind: string;
   category: NodeCategory;
   label: string;
+  /** The kind's name on a cloud whose service has a name of its own (`CloudFront + WAF` on AWS); `label` is the name elsewhere. */
+  labels?: Partial<Record<Cloud, string>>;
   role: KindRole;
   /** Ingress ordering, lower is closer to the internet. Ingress kinds only. */
   order?: number;
@@ -315,6 +321,11 @@ const APP_TIER_FIELD: KindField = {
   key: "Compute tier",
   options: APP_TIER_AZURE.labels,
   fallback: "Standard (P1v3)",
+  // The options name Azure plans; the instance type or class each one becomes is named on the other clouds.
+  display: {
+    aws: { options: { "Dev / Test": "Dev / Test (t3.small)", "Standard (P1v3)": "Standard (t3.medium)", "Production (P3v3)": "Production (t3.xlarge)" } },
+    gcp: { options: { "Dev / Test": "Dev / Test (F1)", "Standard (P1v3)": "Standard (F2)", "Production (P3v3)": "Production (F4)" } },
+  },
 };
 
 /**
@@ -408,6 +419,17 @@ const REDIS_FIELD: KindField = {
   key: "Cache SKU",
   options: REDIS_SKU_AZURE.labels,
   fallback: "Standard (C1)",
+  // The options name Azure SKUs; ElastiCache takes a node type and Memorystore a tier and size.
+  display: {
+    aws: {
+      name: "Node type",
+      options: { "Basic (C0)": "Basic (cache.t3.micro)", "Standard (C1)": "Standard (cache.t3.small)", "Premium (P1)": "Premium (cache.m6g.large)" },
+    },
+    gcp: {
+      name: "Tier",
+      options: { "Basic (C0)": "Basic (1 GB)", "Standard (C1)": "Standard HA (1 GB)", "Premium (P1)": "Standard HA (5 GB)" },
+    },
+  },
 };
 
 const REDUNDANCY = options({ "Local (LRS)": "LRS", "Zone (ZRS)": "ZRS", "Geo (GRS)": "GRS" });
@@ -1218,6 +1240,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "dns",
     category: "network",
     label: "DNS Zone",
+    labels: { aws: "Route 53 Hosted Zone", gcp: "Cloud DNS Zone" },
     role: "ingress",
     order: 1,
     keywords: ["dns", "domain", "route 53", "route53", "hostname", "zone"],
@@ -1264,6 +1287,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "front-door",
     category: "network",
     label: "Front Door + WAF",
+    labels: { aws: "CloudFront + WAF", gcp: "Cloud CDN + Cloud Armor" },
     role: "ingress",
     order: 2,
     keywords: ["waf", "front door", "cdn", "firewall", "edge", "cloudfront"],
@@ -1568,6 +1592,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "load-balancer",
     category: "network",
     label: "Load Balancer",
+    labels: { aws: "Application Load Balancer", gcp: "Cloud Load Balancing" },
     role: "ingress",
     order: 3,
     keywords: ["load balancer", "load-balancer", "application gateway", "alb", "elb", "ingress"],
@@ -1709,6 +1734,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "app-service",
     category: "compute",
     label: "App Service",
+    labels: { aws: "EC2 Instance", gcp: "App Engine" },
     role: "serving",
     keywords: ["web app", "web tier", "app service", "api", "website", "web", "app", "service"],
     fields: [APP_TIER_FIELD],
@@ -1844,6 +1870,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "containers",
     category: "compute",
     label: "Containers",
+    labels: { aws: "ECS on Fargate", gcp: "Cloud Run" },
     role: "serving",
     flag: { reason: "Container orchestrator and sizing were not specified — confirm before generating." },
     keywords: ["container", "containers", "containerised", "containerized", "docker", "kubernetes", "aks", "eks", "ecs", "fargate"],
@@ -1989,6 +2016,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "functions",
     category: "compute",
     label: "Functions",
+    labels: { aws: "Lambda", gcp: "Cloud Run functions" },
     role: "serving",
     fronted: false,
     keywords: ["function", "functions", "serverless", "lambda", "event handler"],
@@ -2159,6 +2187,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "static-site",
     category: "compute",
     label: "Static Site",
+    labels: { aws: "S3 Static Website", gcp: "Cloud Storage Website" },
     role: "serving",
     keywords: ["static site", "static website", "spa", "single page", "jamstack", "gatsby", "static"],
     fields: [],
@@ -2224,6 +2253,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "queue",
     category: "network",
     label: "Message Queue",
+    labels: { aws: "SQS Queue", gcp: "Pub/Sub Topic" },
     role: "leaf",
     flag: { reason: "Delivery guarantees (ordering, dead-lettering) were not specified." },
     keywords: ["queue", "message", "messaging", "sqs", "service bus", "servicebus", "event", "pub/sub", "pubsub"],
@@ -2311,6 +2341,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "vnet",
     category: "network",
     label: "Virtual Network",
+    labels: { aws: "VPC", gcp: "VPC Network" },
     role: "leaf",
     keywords: ["vnet", "vpc", "virtual network", "subnet", "network", "private network"],
     fields: [CIDR_FIELD],
@@ -2405,6 +2436,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "redis-cache",
     category: "storage",
     label: "Cache for Redis",
+    labels: { aws: "ElastiCache for Redis", gcp: "Memorystore for Redis" },
     role: "leaf",
     flag: { reason: "Cache SKU and size were not specified in the prompt." },
     keywords: ["redis", "cache", "memcached", "elasticache"],
@@ -2484,6 +2516,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "postgres",
     category: "storage",
     label: "PostgreSQL",
+    labels: { aws: "RDS for PostgreSQL", gcp: "Cloud SQL for PostgreSQL" },
     role: "leaf",
     flag: { reason: "Compute tier is ambiguous — confirm sizing before generating." },
     keywords: ["postgres", "postgresql", "database", "db", "sql", "relational"],
@@ -2604,6 +2637,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "mysql",
     category: "storage",
     label: "MySQL",
+    labels: { aws: "RDS for MySQL", gcp: "Cloud SQL for MySQL" },
     role: "leaf",
     keywords: ["mysql", "mariadb"],
     fields: [MYSQL_FIELD, ENVIRONMENT_FIELD],
@@ -2698,6 +2732,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "nosql",
     category: "storage",
     label: "NoSQL Store",
+    labels: { aws: "DynamoDB", gcp: "Firestore" },
     role: "leaf",
     keywords: ["nosql", "cosmos", "cosmosdb", "dynamo", "dynamodb", "document db", "mongo"],
     fields: [ENVIRONMENT_FIELD],
@@ -2764,9 +2799,11 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "object-storage",
     category: "storage",
     label: "Object Storage",
+    labels: { aws: "S3 Bucket", gcp: "Cloud Storage Bucket" },
     role: "leaf",
     keywords: ["blob", "bucket", "object storage", "s3", "files", "uploads", "documents"],
-    fields: [{ key: "Redundancy", options: REDUNDANCY.labels, fallback: "Local (LRS)" }],
+    // Azure's storage account replication: an S3 or Cloud Storage bucket written here has no such choice.
+    fields: [{ key: "Redundancy", options: REDUNDANCY.labels, fallback: "Local (LRS)", clouds: ["azure"] }],
     azure: {
       type: "azurerm_storage_account",
       moduleSource: MODULE_VERSIONS["azure/storage-account"].source,
@@ -2842,6 +2879,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "entra-id",
     category: "identity",
     label: "Managed Identity",
+    labels: { aws: "IAM Role", gcp: "Service Account" },
     role: "leaf",
     keywords: ["entra", "identity", "sso", "oauth", "auth", "login", "iam", "role"],
     fields: [],
@@ -2889,6 +2927,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "key-vault",
     category: "identity",
     label: "Secret Store",
+    labels: { aws: "Secrets Manager + KMS", gcp: "Secret Manager + Cloud KMS" },
     role: "leaf",
     keywords: ["vault", "secret", "secrets", "kms", "key vault", "certificate"],
     fields: [],
@@ -2966,6 +3005,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "monitoring",
     category: "observability",
     label: "Monitoring",
+    labels: { aws: "CloudWatch", gcp: "Cloud Monitoring" },
     role: "leaf",
     keywords: ["monitoring", "observability", "logs", "logging", "metrics", "telemetry", "app insights", "cloudwatch", "alerting"],
     fields: [RETENTION_FIELD],
@@ -3058,6 +3098,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "kubernetes",
     category: "compute",
     label: "Kubernetes Cluster",
+    labels: { gcp: "GKE Cluster" },
     role: "serving",
     keywords: [],
     fields: [ENVIRONMENT_FIELD],
@@ -3075,6 +3116,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "virtual-machine",
     category: "compute",
     label: "Virtual Machine",
+    labels: { gcp: "Compute Engine VM" },
     role: "serving",
     keywords: [],
     fields: [],
@@ -3096,6 +3138,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     kind: "data-warehouse",
     category: "storage",
     label: "Data Warehouse",
+    labels: { gcp: "BigQuery Dataset" },
     role: "leaf",
     keywords: [],
     fields: [ENVIRONMENT_FIELD],
@@ -3168,9 +3211,17 @@ export const MODEL_KIND_IDS: readonly string[] = KIND_DEFINITIONS.filter(
   (k) => k.role !== "conceptual" && k.role !== "external" && (k.azure !== null || k.aws !== null || k.gcp?.emit !== undefined),
 ).map((k) => k.kind);
 
+/** Each kind's cloud-neutral name. A host that knows the cloud names a kind with `kindLabel`. */
 export const KIND_LABELS: Record<string, string> = Object.fromEntries(
   KIND_DEFINITIONS.map((k) => [k.kind, k.label]),
 );
+
+/** A kind's name on `cloud`: the cloud's own service name where it has one, else the kind's label; the kind itself when it is not one. */
+export function kindLabel(kind: string, cloud?: Cloud): string {
+  const def = KIND_BY_ID.get(kind);
+  if (!def) return kind;
+  return (cloud ? def.labels?.[cloud] : undefined) ?? def.label;
+}
 
 export function kindDefinition(kind: string): KindDefinition | undefined {
   return KIND_BY_ID.get(kind);
@@ -3194,9 +3245,21 @@ export function readSpec(kind: string, cloud: Cloud): ReadSpec | null {
   return def ? specOf(def, cloud) : null;
 }
 
-/** The editable fields the inspector shows for a kind. */
-export function fieldsForKind(kind: string): readonly KindField[] {
-  return KIND_BY_ID.get(kind)?.fields ?? [];
+/** The editable fields the inspector shows for a kind: on `cloud`, only those its plan reads. */
+export function fieldsForKind(kind: string, cloud?: Cloud): readonly KindField[] {
+  const fields = KIND_BY_ID.get(kind)?.fields ?? [];
+  return cloud ? fields.filter((field) => !field.clouds || field.clouds.includes(cloud)) : fields;
+}
+
+/** What a field is called on `cloud`. */
+export function fieldLabel(field: KindField, cloud?: Cloud): string {
+  return (cloud ? field.display?.[cloud]?.name : undefined) ?? field.key;
+}
+
+/** What a field's option (the stored value) is called on `cloud`. */
+export function optionLabel(field: KindField, option: string, cloud?: Cloud): string {
+  const names = cloud ? field.display?.[cloud]?.options : undefined;
+  return names && Object.hasOwn(names, option) ? (names[option] ?? option) : option;
 }
 
 /** Why a node's free-text attributes cannot be used, one message per bad value. */

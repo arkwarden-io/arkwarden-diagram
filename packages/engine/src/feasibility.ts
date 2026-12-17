@@ -3,7 +3,7 @@
 
 import { matchKinds } from "./engine.ts";
 import { PLAIN_HTTP_REASON, plainHttpFrontEnds } from "./gcp-kinds.ts";
-import { cloudSpec, KIND_LABELS } from "./kinds.ts";
+import { cloudSpec, kindLabel } from "./kinds.ts";
 import type { Cloud, InfraModel, ModelNode } from "./model.ts";
 
 /**
@@ -113,7 +113,7 @@ export function assessFeasibility(model: InfraModel, cloud: Cloud): Feasibility 
     summary = `${built} of ${components.length} components can be built on ${cloudLabel}. Not buildable: ${omitted.join(", ")}.`;
     const hints = components
       .filter((c) => c.status === "unsupported" && c.suggestion)
-      .map((c) => `${c.label} could be ${KIND_LABELS[c.suggestion ?? ""] ?? c.suggestion}`);
+      .map((c) => `${c.label} could be ${kindLabel(c.suggestion ?? "", cloud)}`);
     if (hints.length > 0) summary += ` ${hints.join("; ")} — pick a kind in the inspector to include it.`;
   }
   if (review > 0) {

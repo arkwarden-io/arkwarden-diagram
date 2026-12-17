@@ -16,7 +16,7 @@ import {
   type ManagedModelId,
   migrateManagedModelId,
 } from "./managed-models.ts";
-import { EMPTY_MODEL, GENERATED_CLOUDS, type InfraModel } from "./model.ts";
+import { type Cloud, EMPTY_MODEL, GENERATED_CLOUDS, type InfraModel } from "./model.ts";
 import type { MessagesRequest, ModelClient } from "./ports.ts";
 
 /**
@@ -179,6 +179,8 @@ export async function runManagedCompose(args: {
   prompt: string;
   prev?: InfraModel;
   model: ManagedModelId;
+  /** The cloud the model is for, unless the answer names another: a component the answer gives no label is named as that cloud names it. */
+  cloud?: Cloud;
 }): Promise<ComposeResult> {
   const prev = args.prev ?? EMPTY_MODEL;
   const block = await args.client.toolCall(buildRequest(args.model, args.prompt, prev));
@@ -193,7 +195,7 @@ export async function runManagedCompose(args: {
     ...(c.attributes ? { attributes: c.attributes } : {}),
     ...(c.flag_reason ? { flagReason: c.flag_reason } : {}),
   }));
-  const { model: nextModel, added } = assembleModel(components, prev, components.length > 0);
+  const { model: nextModel, added } = assembleModel(components, prev, components.length > 0, parsed.data.cloud ?? args.cloud);
   const reply = parsed.data.reply.trim() || describeTurn(added, nextModel);
   return {
     model: nextModel,
