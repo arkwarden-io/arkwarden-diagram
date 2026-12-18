@@ -41,13 +41,25 @@ const META_ARGUMENTS = new Set(["source", "version", "count", "for_each", "provi
 
 type RegistryInput = { name: string; required: boolean };
 
+/** A registry GET that waits out rate limiting: the registry answers 429 (or a 5xx) when a CI run checks
+ *  every pinned module back to back, which failed the check for reasons that say nothing about the modules.
+ *  Retries honour `Retry-After`, else back off 2, 4, 8, 16 s; the last answer is returned as it is. */
+async function registryGet(url: string, attempts = 5): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    const response = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(30_000) });
+    const retryable = response.status === 429 || response.status >= 500;
+    if (!retryable || attempt >= attempts) return response;
+    const after = Number(response.headers.get("retry-after"));
+    const waitMs = Number.isFinite(after) && after > 0 ? Math.min(after, 30) * 1000 : 2 ** attempt * 1000;
+    await response.body?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, waitMs));
+  }
+}
+
 /** Fetch one module version's root (or submodule) inputs. */
 async function fetchInputs(source: string, version: string): Promise<RegistryInput[]> {
   const [address, subdir] = source.split("//");
-  const response = await fetch(`${REGISTRY}/${address}/${version}`, {
-    headers: { accept: "application/json" },
-    signal: AbortSignal.timeout(30_000),
-  });
+  const response = await registryGet(`${REGISTRY}/${address}/${version}`);
   if (!response.ok) throw new Error(`${source} ${version}: registry returned ${response.status}`);
   const body = (await response.json()) as {
     root?: { inputs?: RegistryInput[] };
