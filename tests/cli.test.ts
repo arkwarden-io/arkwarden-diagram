@@ -92,7 +92,7 @@ describe("arkwarden-diagram generate matches the engine's emit path", () => {
         const result = await cli(["generate", "--prompt", brief, "--cloud", cloud, "-o", out]);
         assert.equal(result.code, 0, result.stderr);
 
-        const composed = composeFromPrompt(brief).model;
+        const composed = composeFromPrompt(brief, undefined, cloud, { targetWins: true }).model;
         const expected = emitTerraform(composed, cloud);
         const { "model.json": modelJson, ...terraform } = readTree(out);
         assert.deepEqual(
@@ -114,7 +114,7 @@ describe("arkwarden-diagram generate matches the engine's emit path", () => {
     const out = fresh("tofu");
     const result = await cli(["generate", "--prompt", BRIEF_WEB, "--cloud", "azure", "--tofu", "-o", out]);
     assert.equal(result.code, 0, result.stderr);
-    const expected = emitTerraform(composeFromPrompt(BRIEF_WEB).model, "azure", "opentofu");
+    const expected = emitTerraform(composeFromPrompt(BRIEF_WEB, undefined, "azure", { targetWins: true }).model, "azure", "opentofu");
     const written = readTree(out);
     for (const file of expected.files) assert.equal(written[file.name], file.content);
   });
@@ -688,5 +688,54 @@ describe("arguments, help and exit codes", () => {
     await cli(["generate", "--prompt", BRIEF_API, "--cloud", "aws", "-o", a]);
     await cli(["generate", "--prompt", BRIEF_API, "--cloud", "aws", "-o", b]);
     assert.deepEqual(readTree(a), readTree(b));
+  });
+});
+
+describe("arkwarden-diagram labels a generated diagram with the chosen cloud's services", () => {
+  const BRIEF = "A containerised API behind a CDN with a message queue";
+  const NAMES = {
+    aws: ["CloudFront + WAF", "ECS on Fargate", "SQS Queue"],
+    azure: ["Front Door + WAF", "Containers", "Message Queue"],
+    gcp: ["Cloud CDN + Cloud Armor", "Cloud Run", "Pub/Sub Topic"],
+  } as const;
+
+  for (const cloud of GENERATED_CLOUDS) {
+    it(`names the services as ${cloud} does in model.json, the SVG and the explanation`, async () => {
+      const out = fresh("labels");
+      assert.equal((await cli(["generate", "--prompt", BRIEF, "--cloud", cloud, "-o", out])).code, 0);
+      const modelPath = join(out, "model.json");
+
+      const model = JSON.parse(readFileSync(modelPath, "utf8")) as InfraModel;
+      const labels = model.nodes.map((n) => n.label);
+      for (const name of NAMES[cloud]) assert.ok(labels.includes(name), `${cloud} model.json: ${labels.join(", ")}`);
+
+      const svg = (await cli(["render", modelPath])).stdout;
+      const explained = (await cli(["explain", modelPath])).stdout;
+      for (const name of NAMES[cloud]) {
+        assert.ok(explained.includes(name), `${cloud} explain: ${explained}`);
+        assert.ok(svg.includes(`>${name.replaceAll("&", "&amp;")}<`), `${cloud} svg is missing ${name}`);
+      }
+      for (const other of GENERATED_CLOUDS.filter((c) => c !== cloud)) {
+        for (const name of NAMES[other]) {
+          if (NAMES[cloud].includes(name as never)) continue;
+          assert.ok(!labels.includes(name) && !explained.includes(name) && !svg.includes(`>${name}<`), `${cloud} output names ${name}`);
+        }
+      }
+    });
+  }
+
+  it("lets --cloud win over a different cloud the brief names", async () => {
+    const out = fresh("labels-conflict");
+    assert.equal((await cli(["generate", "--prompt", `${BRIEF} on AWS`, "--cloud", "gcp", "-o", out])).code, 0);
+    const labels = (JSON.parse(readFileSync(join(out, "model.json"), "utf8")) as InfraModel).nodes.map((n) => n.label);
+    for (const name of NAMES.gcp) assert.ok(labels.includes(name), labels.join(", "));
+    assert.ok(!labels.includes("SQS Queue"));
+  });
+
+  it("names the services as the cloud the brief names when --cloud is absent", async () => {
+    const out = fresh("labels-brief");
+    assert.equal((await cli(["generate", "--prompt", `${BRIEF} on AWS`, "-o", out])).code, 0);
+    const labels = (JSON.parse(readFileSync(join(out, "model.json"), "utf8")) as InfraModel).nodes.map((n) => n.label);
+    for (const name of NAMES.aws) assert.ok(labels.includes(name), labels.join(", "));
   });
 });

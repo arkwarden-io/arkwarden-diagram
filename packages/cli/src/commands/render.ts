@@ -37,8 +37,8 @@ export async function render(argv: string[], io: Io): Promise<number> {
   if (path === undefined || extra.length > 0) throw new UsageError("give exactly one model.json");
 
   if (values.theme !== undefined && !isThemeName(values.theme)) throw new UsageError(`--theme must be one of ${THEME_NAMES.join(", ")}`);
-  const { model } = readModel(io, path);
-  const svg = modelToSvg(model, values.theme === undefined ? {} : { theme: values.theme });
+  const { model, cloud } = readModel(io, path);
+  const svg = modelToSvg(model, { ...(values.theme === undefined ? {} : { theme: values.theme }), ...(cloud === undefined ? {} : { cloud }) });
   if (svg === "") throw new CommandError(`${path} has no components to draw`);
 
   if (values.output === undefined) {

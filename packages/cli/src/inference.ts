@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { composeFromPrompt, type ComposeResult } from "@arkwarden/diagram-engine/engine";
+import type { Cloud } from "@arkwarden/diagram-engine/model";
 
 /**
  * The seam for inference.
@@ -15,11 +16,12 @@ import { composeFromPrompt, type ComposeResult } from "@arkwarden/diagram-engine
  * one answer; it is the single place a flag or an environment variable will choose.
  */
 export interface Composer {
-  compose(prompt: string): Promise<ComposeResult>;
+  /** `cloud`: the cloud the caller chose; components are named as it names them, whatever cloud the brief mentions. */
+  compose(prompt: string, cloud?: Cloud): Promise<ComposeResult>;
 }
 
 const deterministicComposer: Composer = {
-  compose: async (prompt) => composeFromPrompt(prompt),
+  compose: async (prompt, cloud) => composeFromPrompt(prompt, undefined, cloud, { targetWins: true }),
 };
 
 export function composerFor(): Composer {

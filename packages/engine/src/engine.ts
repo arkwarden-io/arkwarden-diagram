@@ -371,7 +371,13 @@ export function attributesFromPrompt(kind: string, prompt: string): Record<strin
 }
 
 /** Fold a plain-English instruction into the model by keyword. `target` is the cloud the model is for, unless the brief names another. */
-export function composeFromPrompt(prompt: string, prev: InfraModel = EMPTY_MODEL, target?: Cloud): ComposeResult {
+export function composeFromPrompt(
+  prompt: string,
+  prev: InfraModel = EMPTY_MODEL,
+  target?: Cloud,
+  /** `targetWins`: name components for `target` even when the brief names another cloud, for a host whose user chose the cloud outright (the CLI's `--cloud`). Default: the brief's cloud wins. */
+  options: { targetWins?: boolean } = {},
+): ComposeResult {
   const matched = matchKinds(prompt);
 
   // "A containerised API" names one application tier, not two. Keyword matching sees
@@ -394,7 +400,12 @@ export function composeFromPrompt(prompt: string, prev: InfraModel = EMPTY_MODEL
     return attributes ? { kind, attributes } : { kind };
   });
   const cloud = detectCloud(prompt);
-  const { model, added } = assembleModel(requests, prev, forceScaffold, cloud ?? target);
+  const { model, added } = assembleModel(
+    requests,
+    prev,
+    forceScaffold,
+    options.targetWins ? (target ?? cloud ?? undefined) : (cloud ?? target),
+  );
   const read = requests
     .flatMap((r) => Object.entries(r.attributes ?? {}).map(([, v]) => v));
   let reply = describeTurn(added, model);
