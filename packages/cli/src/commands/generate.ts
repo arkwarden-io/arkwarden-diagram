@@ -56,7 +56,7 @@ export async function generate(argv: string[], io: Io): Promise<number> {
   let detectedCloud: Cloud | undefined;
   const notes: string[] = [];
   if (values.prompt !== undefined) {
-    const composed = await composerFor().compose(values.prompt);
+    const composed = await composerFor().compose(values.prompt, chosenCloud);
     model = composed.model;
     detectedCloud = composed.cloud;
   } else {
