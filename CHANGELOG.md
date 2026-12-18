@@ -5,6 +5,19 @@ All notable changes to ArkWarden Diagram are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.4](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.3...v0.2.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* **cli:** label a generated diagram with the chosen cloud's services ([#50](https://github.com/arkwarden-io/arkwarden-diagram/issues/50)) ([683f93b](https://github.com/arkwarden-io/arkwarden-diagram/commit/683f93b42a33fe1ae29e9c8da2ba198b9b9d2466b12bc151fdd9a58904b59400))
+* **engine:** name kinds and their fields in the target cloud's words ([#49](https://github.com/arkwarden-io/arkwarden-diagram/issues/49)) ([e9da3de](https://github.com/arkwarden-io/arkwarden-diagram/commit/e9da3dea5f74cb601d85400f5982406e2c9ad906523d5f2688e89c927d103699))
+
+
+### Documentation
+
+* **env:** use Claude Sonnet 5.5 as the example Bedrock model ([#47](https://github.com/arkwarden-io/arkwarden-diagram/issues/47)) ([abc4118](https://github.com/arkwarden-io/arkwarden-diagram/commit/abc411896c23dabd5d69ccbeb0a3e38ed38837585bb0ffa8c9759c323148fde8))
+
 ## [0.2.3](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.2...v0.2.3) (2026-12-15)
 
 
