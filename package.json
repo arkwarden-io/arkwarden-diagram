@@ -25,6 +25,7 @@
     "test:packages": "node --test tests/schemas.test.ts tests/cli.test.ts tests/cli-bundle.test.ts",
     "test:coverage": "c8 --all --src packages/engine/src --src packages/cli/src --include \"packages/engine/src/**\" --include \"packages/cli/src/**\" --exclude packages/cli/src/main.ts --check-coverage --lines 98 --statements 98 --branches 88 --functions 99 --reporter text --reporter text-summary node --test \"tests/**/*.test.ts\"",
     "validate:emit": "node scripts/validate-emit.ts",
+    "validate:emit:tofu": "node scripts/validate-emit.ts --bin=tofu --toolchain-only",
     "schemas:gen": "node scripts/gen-schemas.ts",
     "schemas:check": "node scripts/gen-schemas.ts --check",
     "refresh:providers": "node scripts/refresh-providers.mjs && npm run check:modules",

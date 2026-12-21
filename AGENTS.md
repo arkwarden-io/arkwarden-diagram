@@ -23,6 +23,7 @@ CI runs the same set, plus:
 - The **Generated Terraform** job: `validate:emit` runs `fmt`, `validate`, tflint, trivy and
   checkov over every brief and template and the Google Cloud plans of `scripts/emit-plans.ts`, and `check:modules` checks every pinned module call
   against its published interface.
+- The **Generated Terraform on OpenTofu** job: `validate:emit:tofu` (`--bin=tofu --toolchain-only`) runs the same documents, for all three clouds, through `tofu fmt`, `init` and `validate`. `nightly-toolchains.yml` repeats the fmt/init/validate gate every night on the newest OpenTofu (`<2.0.0`) and on the held Terraform; moving its Terraform row past 1.17.3 is the owner's decision (the hold). `tests/provider-pins.test.ts` writes out the provider constraint every plan carries (azurerm held on 4.x) so a bump is a visible edit.
 - `lint:lockfile`, `reuse lint`, pinact (SHA-pinned actions) and zizmor (workflow lint).
 - The diff-scoped security gates in `security-scan.yml`: Semgrep, Trivy secrets and the
   dep-CVE base-vs-head check.

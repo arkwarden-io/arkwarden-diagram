@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 
 import { assembleModel, composeFromPrompt } from "@arkwarden/diagram-engine/engine";
 import { KIND_DEFINITIONS } from "@arkwarden/diagram-engine/kinds";
+import { GENERATED_CLOUDS } from "@arkwarden/diagram-engine/model";
 import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 import { BRIEFS } from "../scripts/emit-briefs.ts";
@@ -13,9 +14,9 @@ import { GCP_PLANS } from "../scripts/emit-plans.ts";
 
 /**
  * `scripts/validate-emit.ts` runs the real toolchain over what these lists generate, so what the lists
- * leave out is never validated or scanned. These hold that every Google Cloud kind is in the gate, and
- * that the paths a reviewer asked about (GKE, BigQuery, the key store's Pub/Sub and bucket encryption) are
- * in what it reads.
+ * leave out is never validated or scanned. These hold that every kind of every generated cloud is in the gate
+ * (the gate emits each brief and template for all three clouds), and that the paths a reviewer asked about
+ * (GKE, BigQuery, the key store's Pub/Sub and bucket encryption) are in what it reads.
  */
 
 const main = (plan: (typeof GCP_PLANS)[number]): string =>
@@ -28,7 +29,7 @@ function resourceText(text: string, type: string, name: string): string {
   return text.slice(start, text.indexOf("\n}\n", start));
 }
 
-describe("the emit gate's Google Cloud documents", () => {
+describe("the emit gate's documents", () => {
   const gateKinds = new Set<string>();
   for (const brief of BRIEFS) for (const n of composeFromPrompt(brief).model.nodes) gateKinds.add(n.kind);
   for (const template of WORKSPACE_TEMPLATES) for (const n of templateModel(template).nodes) gateKinds.add(n.kind);
@@ -37,6 +38,24 @@ describe("the emit gate's Google Cloud documents", () => {
   it("generate every kind the registry writes for Google Cloud", () => {
     const missing = KIND_DEFINITIONS.filter((k) => k.gcp && !gateKinds.has(k.kind)).map((k) => k.kind);
     assert.deepEqual(missing, []);
+  });
+
+  it("generate every kind the registry writes for AWS and for Azure, and emit each of them there", () => {
+    for (const cloud of ["aws", "azure"] as const) {
+      const written = KIND_DEFINITIONS.filter((k) => k[cloud] !== null && k.role !== "conceptual" && k.role !== "external");
+      assert.ok(written.length > 0, cloud);
+      assert.deepEqual(written.filter((k) => !gateKinds.has(k.kind)).map((k) => k.kind), [], `${cloud} kinds the gate never emits`);
+    }
+  });
+
+  it("emit every brief and template for each generated cloud, which is what the toolchain then validates", () => {
+    assert.deepEqual([...GENERATED_CLOUDS].sort(), ["aws", "azure", "gcp"]);
+    for (const cloud of GENERATED_CLOUDS) {
+      for (const model of [...BRIEFS.map((b) => composeFromPrompt(b).model), ...WORKSPACE_TEMPLATES.map((t) => templateModel(t))]) {
+        const out = emitTerraform(model, cloud);
+        if (model.nodes.length > 0) assert.ok(out.files.some((f) => f.name === "main.tf" && f.content.length > 0), cloud);
+      }
+    }
   });
 
   it("have distinct ids, each naming a document of its own", () => {
