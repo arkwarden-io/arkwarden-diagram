@@ -38,6 +38,9 @@ jobs:
           - tool: terraform
             version: "1.17.3"
             bin: terraform
+          - tool: terraform
+            version: "<2.0.0"
+            bin: terraform
           - tool: opentofu
             version: "<2.0.0"
             bin: tofu
