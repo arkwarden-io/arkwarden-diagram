@@ -91,6 +91,33 @@ jobs:
       - name: Module interfaces
         run: npm run check:modules
 
+  # The same documents through OpenTofu: fmt, init and validate for AWS, Azure and Google Cloud. The scanners
+  # and assess read the same files whichever binary validated them, so they run once, above. The generated
+  # plans are for both tools (`--tofu`), and a plan only Terraform accepts is a defect.
+  generated-opentofu:
+    name: Generated Terraform on OpenTofu (fmt · validate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_wrapper: false
+          tofu_version: "1.13.12"
+      - name: Emit gate on OpenTofu
+        run: npm run validate:emit:tofu
+        env:
+          TF_IN_AUTOMATION: "1"
+
   # What a user installs rather than what runs from the repo: the generated JSON
   # Schemas are current, the CLI bundles into one file that runs on a bare Node with
   # no @arkwarden-io import left in it, the engine builds as ESM + declarations,

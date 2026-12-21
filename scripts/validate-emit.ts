@@ -55,6 +55,9 @@
  * The route each scanner took is printed in the summary, so "0 findings" can
  * always be told apart from "never ran".
  *
+ * `--bin=tofu` runs the same documents through OpenTofu, and `--toolchain-only` stops after fmt, init and
+ * validate (the OpenTofu leg of CI and the nightly newest-version legs use both).
+ *
  * This is a release gate, not a unit test: `init` reaches the registry for
  * providers and modules, so it needs the network and a `terraform` (or `tofu`)
  * binary. Exit code is the number of documents that failed.
@@ -76,7 +79,11 @@ import { SCANNER_SKIPS, skipsFor } from "./scanner-skips.ts";
 const keep = process.argv.includes("--keep");
 /** `--cloud gcp` runs one cloud's documents only, to iterate on it without the others' downloads. */
 const onlyCloud = process.argv.find((a) => a.startsWith("--cloud="))?.slice("--cloud=".length);
-const terraformBin = process.env.TERRAFORM_BIN ?? "terraform";
+/** `--bin=tofu` runs the same documents through OpenTofu; `TERRAFORM_BIN` does the same from the environment. */
+const terraformBin = process.argv.find((a) => a.startsWith("--bin="))?.slice("--bin=".length) ?? process.env.TERRAFORM_BIN ?? "terraform";
+/** `--toolchain-only` stops after fmt, init and validate: no scanners and no assess. The OpenTofu leg and the nightly
+ *  newest-version leg run it, because the scanners read the same files whichever binary validated them. */
+const toolchainOnly = process.argv.includes("--toolchain-only");
 
 /** Every timeout is explicit: `@arkwarden-io/sandbox` kills the process GROUP,
  *  so a `terraform init` wedged on a registry fetch cannot hang the gate. */
@@ -413,7 +420,7 @@ let failed = 0;
 /** tool id -> why it did not run. */
 const skipped = new Map<string, string>();
 
-await resolveRoutes();
+if (!toolchainOnly) await resolveRoutes();
 
 const RUN_PREFIX = "arkwarden-diagram-validate-";
 /** How many previous runs to leave on disk for debugging. */
@@ -450,6 +457,16 @@ function pruneOldRuns(): void {
 }
 
 pruneOldRuns();
+
+// Which binary and version judged these documents, first, so a log that ends in a failure says what failed it.
+{
+  const version = await run(terraformBin, ["version"], process.cwd(), PROBE_TIMEOUT_MS);
+  if (version.missing) {
+    console.error(`${terraformBin} is not installed: nothing here can be validated without it`);
+    process.exit(1);
+  }
+  console.log(`toolchain: ${version.detail.split("\n")[0]?.trim() ?? terraformBin}${toolchainOnly ? " (fmt, init and validate only)" : ""}\n`);
+}
 
 /** One root for the run; each document is a subdirectory. */
 const root = mkdtempSync(join(tmpdir(), RUN_PREFIX));
@@ -589,7 +606,9 @@ type Assessed = {
 const GATING = ["critical", "high", "medium"];
 
 const assessCli = join(process.cwd(), "node_modules", "@arkwarden", "refactor", "dist", "cli.mjs");
-if (!existsSync(assessCli)) {
+if (toolchainOnly) {
+  skipped.set("arkwarden", "--toolchain-only");
+} else if (!existsSync(assessCli)) {
   skipped.set("arkwarden", "not installed (npm i -D @arkwarden/refactor)");
 } else {
   /** Assess one document. A throw is a verdict of "no verdict", never a crash:
