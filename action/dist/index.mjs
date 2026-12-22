@@ -34081,6 +34081,7 @@ var REQUEST_TIMEOUT_MS2 = 3e4;
 var ATTEMPTS = 3;
 var BUNDLE_SCHEMA = "diagram.bundle/v1";
 var DEFAULT_AUDIENCE = "arkwarden-import-api";
+var NOT_KEPT_REASONS = ["approvers_required", "plan", "diagram_limit"];
 function controlPlaneBase(raw) {
   let parsed;
   try {
@@ -34206,9 +34207,11 @@ async function uploadBundle(request, seams) {
     const hint = response.status === 402 ? " (keeping uploaded approvals is part of the hosted evidence plan)" : response.status === 403 ? " (the token must be a repository's run token, from this Action's identity)" : "";
     throw new ActionError(`the control plane did not keep the bundle (status ${response.status}): ${reason}${hint}`);
   }
-  if (answer?.stored === false && answer.reason === "approvers_required") {
+  const notKept = answer?.stored === false ? NOT_KEPT_REASONS.find((reason) => reason === answer.reason) : void 0;
+  if (answer && notKept) {
     return {
       snapshotId: null,
+      reason: notKept,
       requiredApprovers: Number.isInteger(answer.required_approvers) ? answer.required_approvers : null,
       diagramUpdated: answer.workspace_updated === true
     };
@@ -35085,10 +35088,7 @@ async function execute(host, workflow) {
           { host, workflow }
         );
         if (sent.snapshotId === null) {
-          const people = sent.requiredApprovers === null ? "several people" : `${sent.requiredApprovers} people`;
-          workflow.log(
-            `the bundle was not kept as an approval: your organisation asks for ${people} to approve a diagram in the control plane` + (sent.diagramUpdated ? ", where it now shows this version" : "")
-          );
+          workflow.log(notKeptMessage(sent));
         } else {
           workflow.setOutput("snapshot-id", sent.snapshotId);
           workflow.log(`${sent.replayed ? "the control plane already had this bundle" : "uploaded the bundle"}: snapshot ${sent.snapshotId}`);
@@ -35103,6 +35103,17 @@ async function execute(host, workflow) {
   if (uploadFailed) return 1;
   workflow.log(inputs.mode === "check" ? `${inputs.terraformDir} matches ${inputs.model}` : "done");
   return 0;
+}
+function notKeptMessage(sent) {
+  const shown = sent.diagramUpdated ? ", where it now shows this version" : "";
+  if (sent.reason === "plan") {
+    return `the bundle was not kept as an approval: your organisation's plan does not keep approvals${sent.diagramUpdated ? ". The diagram in the control plane now shows this version" : ""}`;
+  }
+  if (sent.reason === "diagram_limit") {
+    return "the bundle was not kept: your organisation already has as many diagrams in the control plane as its plan allows";
+  }
+  const people = sent.requiredApprovers === null ? "several people" : `${sent.requiredApprovers} people`;
+  return `the bundle was not kept as an approval: your organisation asks for ${people} to approve a diagram in the control plane${shown}`;
 }
 async function postComment(host, workflow, token, issueNumber, body, marker) {
   const repository = host.env.GITHUB_REPOSITORY ?? "";

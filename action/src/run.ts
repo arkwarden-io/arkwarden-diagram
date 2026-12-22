@@ -23,7 +23,7 @@ import { type BaseState, commentBody, renderReport } from "./report.ts";
 import { loadSigner, maskableParts } from "./signer.ts";
 import { compareFiles, replaceDirectory, writeFiles } from "./terraform-files.ts";
 import { pushSkipReason } from "./push.ts";
-import { uploadBundle } from "./upload.ts";
+import { type UploadResult, uploadBundle } from "./upload.ts";
 import { ActionError, createWorkflow, type Host, type Workflow } from "./workflow.ts";
 
 /** Where the receipt bundle goes, under the workspace: for `arkwarden-diagram verify` and upload-artifact. */
@@ -190,11 +190,7 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
           { host, workflow },
         );
         if (sent.snapshotId === null) {
-          const people = sent.requiredApprovers === null ? "several people" : `${sent.requiredApprovers} people`;
-          workflow.log(
-            `the bundle was not kept as an approval: your organisation asks for ${people} to approve a diagram in the control plane` +
-              (sent.diagramUpdated ? ", where it now shows this version" : ""),
-          );
+          workflow.log(notKeptMessage(sent));
         } else {
           workflow.setOutput("snapshot-id", sent.snapshotId);
           workflow.log(`${sent.replayed ? "the control plane already had this bundle" : "uploaded the bundle"}: snapshot ${sent.snapshotId}`);
@@ -210,6 +206,19 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
   if (uploadFailed) return 1;
   workflow.log(inputs.mode === "check" ? `${inputs.terraformDir} matches ${inputs.model}` : "done");
   return 0;
+}
+
+/** What the log says about an upload the control plane accepted and did not keep as an approval. */
+function notKeptMessage(sent: Extract<UploadResult, { snapshotId: null }>): string {
+  const shown = sent.diagramUpdated ? ", where it now shows this version" : "";
+  if (sent.reason === "plan") {
+    return `the bundle was not kept as an approval: your organisation's plan does not keep approvals${sent.diagramUpdated ? ". The diagram in the control plane now shows this version" : ""}`;
+  }
+  if (sent.reason === "diagram_limit") {
+    return "the bundle was not kept: your organisation already has as many diagrams in the control plane as its plan allows";
+  }
+  const people = sent.requiredApprovers === null ? "several people" : `${sent.requiredApprovers} people`;
+  return `the bundle was not kept as an approval: your organisation asks for ${people} to approve a diagram in the control plane${shown}`;
 }
 
 async function postComment(host: Host, workflow: Workflow, token: string | undefined, issueNumber: number, body: string, marker: string): Promise<void> {
