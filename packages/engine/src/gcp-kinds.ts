@@ -1333,9 +1333,8 @@ export const GCP = {
             { key: "network", value: vpc },
             { key: "subnetwork", value: subnet },
             { key: "networking_mode", value: quote("VPC_NATIVE") },
-            // The node pool below is the only one: the pool a cluster is created with is removed, as the provider documents.
-            { key: "remove_default_node_pool", value: "true" },
-            { key: "initial_node_count", value: "1" },
+            // No `initial_node_count` and no `node_config`: the provider creates no default pool (GKE 1.36.4 and later),
+            // so the pool below is the only one and the deprecated `remove_default_node_pool` is not needed.
             { key: "enable_shielded_nodes", value: "true" },
             { key: "enable_intranode_visibility", value: "true" },
             { key: "enable_legacy_abac", value: "false" },

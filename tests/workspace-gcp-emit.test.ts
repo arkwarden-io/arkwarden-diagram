@@ -194,11 +194,13 @@ describe("what each kind asks the reviewer for", () => {
     assert.match(cluster, /enable_private_nodes\s+= true/);
   });
 
-  it("a cluster removes the node pool it is created with, as the provider documents, and runs its own", () => {
+  it("a cluster is created without a default node pool, with no deprecated argument, and runs its own", () => {
     const { main } = plan(modelOf("kubernetes").model);
     const cluster = /resource "google_container_cluster" "kubernetes" \{[\s\S]*?\n\}/.exec(main)?.[0] ?? "";
-    assert.match(cluster, /remove_default_node_pool\s+= true/);
-    assert.match(cluster, /initial_node_count\s+= 1\n/);
+    // The provider (8.x) skips the default pool when `initial_node_count` and `node_config` are omitted; `remove_default_node_pool` is deprecated.
+    assert.doesNotMatch(cluster, /remove_default_node_pool/);
+    assert.doesNotMatch(cluster, /initial_node_count/);
+    assert.doesNotMatch(cluster, /node_config|node_pool \{/);
     assert.match(main, /resource "google_container_node_pool" "kubernetes_nodes"/);
   });
 
