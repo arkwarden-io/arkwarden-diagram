@@ -146,10 +146,10 @@ function production(c: Pick<GcpContext, "attr">): boolean {
   return c.attr("Environment") === "Production";
 }
 
-/** The network a consumer joins: the model's, else variables Terraform asks for. */
-function netOrVars(net: GcpContext["net"]): { vpc: string; subnet: string; variables: VariableSpec[] } {
+/** The network a consumer joins: the model's, else the variables Terraform asks for, which are only the ones the consumer `uses`. */
+function netOrVars(net: GcpContext["net"], ...uses: ("vpc" | "subnet")[]): { vpc: string; subnet: string; variables: VariableSpec[] } {
   if (net) return { vpc: net.vpcId, subnet: net.privateSubnets, variables: [] };
-  return { vpc: "var.network_id", subnet: "var.subnetwork_id", variables: [NETWORK_ID, SUBNETWORK_ID] };
+  return { vpc: "var.network_id", subnet: "var.subnetwork_id", variables: uses.map((use) => (use === "vpc" ? NETWORK_ID : SUBNETWORK_ID)) };
 }
 
 function serviceAccount(name: string, id: string, description: string): HclBlock {
@@ -586,7 +586,7 @@ const MYSQL: Omit<SqlEngine, "version"> = {
  */
 function sqlInstance(c: GcpContext, engine: SqlEngine, prefix: string): GcpEmit {
   c.gcp.api("sqladmin.googleapis.com", "servicenetworking.googleapis.com", "compute.googleapis.com");
-  const { vpc, variables } = netOrVars(c.net);
+  const { vpc, variables } = netOrVars(c.net, "vpc");
   const connection = c.gcp.privateServices(vpc);
   const prod = production(c);
   const instance = block("resource", ["google_sql_database_instance", c.name], [
@@ -1266,7 +1266,7 @@ export const GCP = {
   virtualMachine: {
     emit: (c: GcpContext) => {
       c.gcp.api("compute.googleapis.com");
-      const { subnet, variables } = netOrVars(c.net);
+      const { subnet, variables } = netOrVars(c.net, "subnet");
       return {
         blocks: [
           block("resource", ["google_compute_instance", c.name], [
@@ -1319,7 +1319,7 @@ export const GCP = {
   kubernetes: {
     emit: (c: GcpContext) => {
       c.gcp.api("container.googleapis.com", "compute.googleapis.com");
-      const { vpc, subnet, variables } = netOrVars(c.net);
+      const { vpc, subnet, variables } = netOrVars(c.net, "vpc", "subnet");
       const prod = production(c);
       const location = prod ? "var.region" : `"\${var.region}-a"`;
       const nodes = `${c.name}_nodes`;
@@ -1705,7 +1705,7 @@ export const GCP = {
   redis: {
     emit: (c: GcpContext) => {
       c.gcp.api("redis.googleapis.com", "servicenetworking.googleapis.com", "compute.googleapis.com");
-      const { vpc, variables } = netOrVars(c.net);
+      const { vpc, variables } = netOrVars(c.net, "vpc");
       const connection = c.gcp.privateServices(vpc);
       const sku = REDIS_TIER[c.attr("Cache SKU")] ?? (REDIS_TIER["Standard (C1)"] as { tier: string; size: string });
       return {

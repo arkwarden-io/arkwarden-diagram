@@ -28461,9 +28461,9 @@ function accountId(slug) {
 function production(c) {
   return c.attr("Environment") === "Production";
 }
-function netOrVars(net) {
+function netOrVars(net, ...uses) {
   if (net) return { vpc: net.vpcId, subnet: net.privateSubnets, variables: [] };
-  return { vpc: "var.network_id", subnet: "var.subnetwork_id", variables: [NETWORK_ID, SUBNETWORK_ID] };
+  return { vpc: "var.network_id", subnet: "var.subnetwork_id", variables: uses.map((use) => use === "vpc" ? NETWORK_ID : SUBNETWORK_ID) };
 }
 function serviceAccount(name, id, description) {
   return block("resource", ["google_service_account", name], [
@@ -28556,7 +28556,7 @@ var MYSQL = {
 };
 function sqlInstance(c, engine, prefix) {
   c.gcp.api("sqladmin.googleapis.com", "servicenetworking.googleapis.com", "compute.googleapis.com");
-  const { vpc, variables } = netOrVars(c.net);
+  const { vpc, variables } = netOrVars(c.net, "vpc");
   const connection2 = c.gcp.privateServices(vpc);
   const prod = production(c);
   const instance = block("resource", ["google_sql_database_instance", c.name], [
@@ -29129,7 +29129,7 @@ var GCP = {
   virtualMachine: {
     emit: (c) => {
       c.gcp.api("compute.googleapis.com");
-      const { subnet, variables } = netOrVars(c.net);
+      const { subnet, variables } = netOrVars(c.net, "subnet");
       return {
         blocks: [
           block("resource", ["google_compute_instance", c.name], [
@@ -29181,7 +29181,7 @@ var GCP = {
   kubernetes: {
     emit: (c) => {
       c.gcp.api("container.googleapis.com", "compute.googleapis.com");
-      const { vpc, subnet, variables } = netOrVars(c.net);
+      const { vpc, subnet, variables } = netOrVars(c.net, "vpc", "subnet");
       const prod = production(c);
       const location = prod ? "var.region" : `"\${var.region}-a"`;
       const nodes = `${c.name}_nodes`;
@@ -29552,7 +29552,7 @@ var GCP = {
   redis: {
     emit: (c) => {
       c.gcp.api("redis.googleapis.com", "servicenetworking.googleapis.com", "compute.googleapis.com");
-      const { vpc, variables } = netOrVars(c.net);
+      const { vpc, variables } = netOrVars(c.net, "vpc");
       const connection2 = c.gcp.privateServices(vpc);
       const sku = REDIS_TIER[c.attr("Cache SKU")] ?? REDIS_TIER["Standard (C1)"];
       return {

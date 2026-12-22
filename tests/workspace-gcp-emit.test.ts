@@ -12,7 +12,7 @@ import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
 import { addNode, connectNodes as addEdge, setNodeAttribute } from "@arkwarden/diagram-engine/inspector";
 import { EMPTY_MODEL, type InfraModel } from "@arkwarden/diagram-engine/model";
 import { parseHcl } from "@arkwarden/diagram-engine/hcl";
-import { fieldsForKind, isScaffoldResource } from "@arkwarden/diagram-engine/kinds";
+import { fieldsForKind, isScaffoldResource, MODEL_KIND_IDS } from "@arkwarden/diagram-engine/kinds";
 import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 import { skipsFor } from "../scripts/scanner-skips.ts";
@@ -54,6 +54,19 @@ function plan(model: InfraModel): { main: string; variables: string; outputs: st
   const read = (name: string) => out.files.find((f) => f.name === name)?.content ?? "";
   return { main: read("main.tf"), variables: read("variables.tf"), outputs: read("outputs.tf"), files: out.files.map((f) => f.name) };
 }
+
+describe("the Google Cloud plan's variables", () => {
+  it("declares only the variables a kind uses, for each kind on its own", () => {
+    for (const kind of MODEL_KIND_IDS) {
+      const { files } = emitTerraform(modelOf(kind).model, "gcp");
+      const variables = files.find((f) => f.name === "variables.tf")?.content ?? "";
+      const main = files.filter((f) => f.name.endsWith(".tf")).map((f) => f.content).join("\n");
+      for (const [, name] of variables.matchAll(/^variable "([^"]+)"/gm)) {
+        assert.match(main, new RegExp(`\\bvar\\.${name}\\b`), `${kind}: variable "${name}" is declared but not used`);
+      }
+    }
+  });
+});
 
 describe("the Google Cloud plan generated from the fixture", () => {
   const parsed = parseTerraform(FIXTURE);
@@ -172,10 +185,15 @@ describe("a database or a cache reaches its network through private service acce
 
 describe("what each kind asks the reviewer for", () => {
   it("a database, a cache and a cluster ask for a network when there is none", () => {
-    for (const kind of ["redis-cache", "kubernetes", "virtual-machine"]) {
+    for (const [kind, asked] of [
+      ["redis-cache", "network_id"],
+      ["kubernetes", "network_id"],
+      ["kubernetes", "subnetwork_id"],
+      ["virtual-machine", "subnetwork_id"],
+    ] as const) {
       const { main, variables } = plan(modelOf(kind).model);
-      assert.match(variables, /variable "network_id"/, kind);
-      assert.match(main, /var\.network_id|var\.subnetwork_id/, kind);
+      assert.match(variables, new RegExp(`variable "${asked}"`), kind);
+      assert.match(main, new RegExp(`var\\.${asked}\\b`), kind);
     }
   });
 

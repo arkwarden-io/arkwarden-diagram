@@ -710,7 +710,7 @@ describe("the sandbox's check, by shape", () => {
     accepts("gcp-platform/variables.tf", /default\s+= "172\.16\.0\.0\/28"/, 'default = "192.168.0.0/28"');
     // The network the databases and the cache are placed in is the sandbox's, handed in by variable, and has no default to swap.
     tamper("gcp-data/variables.tf", /variable "network_id" \{/, 'variable "network_id" {\n  default = "projects/another/global/networks/x"', /variable network_id has a default/);
-    tamper("gcp-data/variables.tf", /variable "subnetwork_id" \{/, 'variable "subnetwork_id" {\n  default = "x"', /variable subnetwork_id has a default/);
+    tamper("gcp-data/variables.tf", /variable "network_id" \{/, 'variable "subnetwork_id" {\n  default = "x"\n}\n\nvariable "network_id" {', /variable subnetwork_id has a default/);
     tamper("gcp-data/main.tf", /authorized_network\s+= var\.network_id/, 'authorized_network = "projects/another/global/networks/x"', /authorized_network must be var\.network_id/);
     tamper("gcp-data/main.tf", /(resource "google_compute_global_address" "private_services" \{[\s\S]*?network\s+= )var\.network_id/, '$1"projects/another/global/networks/x"', /network must be var\.network_id/);
     // A subnetwork's range is what a firewall trusts, so it is a private one.
