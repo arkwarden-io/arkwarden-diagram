@@ -19,7 +19,7 @@ describe("kind names per cloud", () => {
   it("names a kind as the cloud names its service, and keeps the neutral name without one", () => {
     assert.equal(kindLabel("front-door", "aws"), "CloudFront + WAF");
     assert.equal(kindLabel("front-door", "gcp"), "Cloud CDN + Cloud Armor");
-    assert.equal(kindLabel("front-door", "azure"), "Front Door + WAF");
+    assert.equal(kindLabel("front-door", "azure"), "Azure Front Door + WAF");
     assert.equal(kindLabel("front-door"), "Front Door + WAF");
     assert.equal(kindLabel("app-service", "aws"), "EC2 Instance");
     assert.equal(kindLabel("redis-cache", "aws"), "ElastiCache for Redis");
@@ -41,6 +41,19 @@ describe("kind names per cloud", () => {
         assert.ok(readSpec(def.kind, cloud), `${def.kind} has a ${cloud} name but no ${cloud} spec`);
       }
     }
+  });
+
+  it("names every kind Azure builds as Microsoft names its service", () => {
+    for (const def of KIND_DEFINITIONS) {
+      if (!def.azure) continue;
+      assert.ok(def.labels?.azure, `${def.kind} has an Azure spec but no Azure name`);
+    }
+    assert.equal(kindLabel("containers", "azure"), "Azure Container Apps");
+    assert.equal(kindLabel("queue", "azure"), "Azure Service Bus Queue");
+    assert.equal(kindLabel("nosql", "azure"), "Azure Cosmos DB");
+    assert.equal(kindLabel("key-vault", "azure"), "Azure Key Vault");
+    // A kind Azure does not build keeps its neutral name there.
+    assert.equal(kindLabel("kubernetes", "azure"), "Kubernetes Cluster");
   });
 
   it("names a component added by hand as the diagram's cloud does", () => {

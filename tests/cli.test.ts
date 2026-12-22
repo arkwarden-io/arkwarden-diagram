@@ -695,7 +695,7 @@ describe("arkwarden-diagram labels a generated diagram with the chosen cloud's s
   const BRIEF = "A containerised API behind a CDN with a message queue";
   const NAMES = {
     aws: ["CloudFront + WAF", "ECS on Fargate", "SQS Queue"],
-    azure: ["Front Door + WAF", "Containers", "Message Queue"],
+    azure: ["Azure Front Door + WAF", "Azure Container Apps", "Azure Service Bus Queue"],
     gcp: ["Cloud CDN + Cloud Armor", "Cloud Run", "Pub/Sub Topic"],
   } as const;
 
