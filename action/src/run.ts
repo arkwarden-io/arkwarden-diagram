@@ -189,8 +189,16 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
           },
           { host, workflow },
         );
-        workflow.setOutput("snapshot-id", sent.snapshotId);
-        workflow.log(`${sent.replayed ? "the control plane already had this bundle" : "uploaded the bundle"}: snapshot ${sent.snapshotId}`);
+        if (sent.snapshotId === null) {
+          const people = sent.requiredApprovers === null ? "several people" : `${sent.requiredApprovers} people`;
+          workflow.log(
+            `the bundle was not kept as an approval: your organisation asks for ${people} to approve a diagram in the control plane` +
+              (sent.diagramUpdated ? ", where it now shows this version" : ""),
+          );
+        } else {
+          workflow.setOutput("snapshot-id", sent.snapshotId);
+          workflow.log(`${sent.replayed ? "the control plane already had this bundle" : "uploaded the bundle"}: snapshot ${sent.snapshotId}`);
+        }
       } catch (error) {
         uploadFailed = true;
         workflow.error(error instanceof ActionError ? error.message : `upload failed: ${(error as Error).message}`);

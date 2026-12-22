@@ -47,12 +47,21 @@ export type UploadRequest = {
   files: readonly BundleFile[];
 };
 
-export type UploadResult = {
-  snapshotId: string;
-  workspaceId: string;
-  /** True when this bundle had been kept before and nothing new was stored. */
-  replayed: boolean;
-};
+export type UploadResult =
+  | {
+      snapshotId: string;
+      workspaceId: string;
+      /** True when this bundle had been kept before and nothing new was stored. */
+      replayed: boolean;
+    }
+  | {
+      /** The organisation asks for several approvers, so the upload is not an approval and has no snapshot. */
+      snapshotId: null;
+      /** How many people must approve, when the control plane says. */
+      requiredApprovers: number | null;
+      /** True when the upload became the diagram's model, for those people to approve. */
+      diagramUpdated: boolean;
+    };
 
 type Seams = {
   host: Pick<Host, "env" | "fetch">;
@@ -198,6 +207,10 @@ export async function uploadBundle(request: UploadRequest, seams: Seams): Promis
     snapshot_id?: unknown;
     workspace_id?: unknown;
     replayed?: unknown;
+    stored?: unknown;
+    reason?: unknown;
+    required_approvers?: unknown;
+    workspace_updated?: unknown;
   } | null;
   if (!response.ok) {
     const reason = said(answer) || "no reason given";
@@ -208,6 +221,13 @@ export async function uploadBundle(request: UploadRequest, seams: Seams): Promis
           ? " (the token must be a repository's run token, from this Action's identity)"
           : "";
     throw new ActionError(`the control plane did not keep the bundle (status ${response.status}): ${reason}${hint}`);
+  }
+  if (answer?.stored === false && answer.reason === "approvers_required") {
+    return {
+      snapshotId: null,
+      requiredApprovers: Number.isInteger(answer.required_approvers) ? (answer.required_approvers as number) : null,
+      diagramUpdated: answer.workspace_updated === true,
+    };
   }
   if (typeof answer?.snapshot_id !== "string" || typeof answer.workspace_id !== "string") {
     throw new ActionError(`the control plane answered ${response.status} without saying what it kept`);
