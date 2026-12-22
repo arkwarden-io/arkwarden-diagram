@@ -56,7 +56,24 @@ export type ModelSvgOptions = {
   theme?: ThemeName;
   /** The cloud the model is for: each card names its kind as that cloud does. Omitted, the cloud-neutral name. */
   cloud?: Cloud;
+  /** The diagram's name, which is the picture's accessible title. Omitted, "Architecture diagram". */
+  title?: string;
 };
+
+/** A short, stable hash (FNV-1a) of the picture's own content, so each picture's ids differ from those of the others on the same page. */
+function idSuffix(text: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, "0");
+}
+
+/** What the picture holds in a sentence for a screen reader: the counts, then the first component names. */
+function describeModel(model: InfraModel): string {
+  const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+  const shown = model.nodes.slice(0, 10).map((n) => clip(n.label, 24));
+  const more = model.nodes.length > shown.length ? ` and ${model.nodes.length - shown.length} more` : "";
+  return `${count(model.nodes.length, "component")} and ${count(model.edges.length, "connection")}: ${shown.join(", ")}${more}.`;
+}
 
 export function modelToSvg(model: InfraModel, options: ModelSvgOptions = {}): string {
   const theme = themeOf(options.theme);
@@ -122,8 +139,14 @@ export function modelToSvg(model: InfraModel, options: ModelSvgOptions = {}): st
     })
     .join("");
 
-  const canvas = canvasSvg(theme, "dm", width, height);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  const title = options.title?.trim() || "Architecture diagram";
+  const description = describeModel(model);
+  // Ids repeat when several pictures share a page (a report, a pull request): each takes its own from what it draws.
+  const id = `dm-${idSuffix(JSON.stringify([title, model.nodes.map((n) => [n.id, n.kind, n.label]), model.edges.map((e) => [e.source, e.target, e.access])]))}`;
+  const canvas = canvasSvg(theme, id, width, height);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-title ${id}-desc">
+<title id="${id}-title">${esc(title)}</title>
+<desc id="${id}-desc">${esc(description)}</desc>
 <defs>${canvas.defs}</defs>
 ${canvas.body}
 ${edgeLines.map((e) => e.line).join("")}

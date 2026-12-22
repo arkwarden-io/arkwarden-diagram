@@ -321,10 +321,33 @@ describe("DIA-38: the drawn picture reads in both themes", () => {
     });
   }
 
-  it("the standalone SVG carries a title and a description for assistive technology", { todo: "modelToSvg writes no root <title>, <desc> or role=\"img\" (DIA-38)" }, () => {
+  it("the standalone SVG carries a title and a description for assistive technology", () => {
     const svg = modelToSvg(model, { theme: "light" });
     assert.match(svg, /<svg[^>]*role="img"/);
-    assert.match(svg, /<title>[^<]+<\/title>/);
-    assert.match(svg, /<desc>[^<]+<\/desc>/);
+    assert.match(svg, /<title[^>]*>[^<]+<\/title>/);
+    assert.match(svg, /<desc[^>]*>[^<]+<\/desc>/);
+    const labelled = /aria-labelledby="([^" ]+) ([^" ]+)"/.exec(svg);
+    assert.ok(labelled, "the root names its title and description");
+    assert.ok(svg.includes(`<title id="${labelled[1]}">`) && svg.includes(`<desc id="${labelled[2]}">`));
+  });
+
+  it("names the picture from the diagram's own name, escaped, and describes what it holds", () => {
+    const svg = modelToSvg(model, { title: 'Orders <script>alert("x")</script> & co' });
+    assert.match(svg, /<title id="[^"]+">Orders &lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt; &amp; co<\/title>/);
+    assert.doesNotMatch(svg, /<script>/);
+    assert.match(svg, /<desc id="[^"]+">[^<]*\b\d+ components?\b[^<]*<\/desc>/);
+    // Without a name the picture still has one.
+    assert.match(modelToSvg(model), /<title id="[^"]+">Architecture diagram<\/title>/);
+  });
+
+  it("keeps every id unique when several pictures share a page", () => {
+    const other = composeFromPrompt("A static site behind a CDN", undefined, "aws", { targetWins: true }).model;
+    const idsOf = (svg: string): string[] => [...svg.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1] as string);
+    const a = idsOf(modelToSvg(model));
+    const b = idsOf(modelToSvg(other));
+    const c = idsOf(modelToSvg(model, { title: "Another" }));
+    assert.equal(new Set(a).size, a.length, "no id repeats inside one picture");
+    for (const [x, y] of [[a, b], [a, c]] as const) assert.deepEqual(x.filter((id) => y.includes(id)), [], "no id is shared between pictures");
+    assert.deepEqual(idsOf(modelToSvg(model)), a, "the same picture always gets the same ids");
   });
 });
