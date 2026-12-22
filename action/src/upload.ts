@@ -47,6 +47,9 @@ export type UploadRequest = {
   files: readonly BundleFile[];
 };
 
+const NOT_KEPT_REASONS = ["approvers_required", "plan", "diagram_limit"] as const;
+type NotKeptReason = (typeof NOT_KEPT_REASONS)[number];
+
 export type UploadResult =
   | {
       snapshotId: string;
@@ -55,11 +58,13 @@ export type UploadResult =
       replayed: boolean;
     }
   | {
-      /** The organisation asks for several approvers, so the upload is not an approval and has no snapshot. */
+      /** The upload was accepted and is not an approval, so it has no snapshot. */
       snapshotId: null;
+      /** Why: several people must approve, the plan keeps no approvals, or the plan's diagrams are all in use. */
+      reason: NotKeptReason;
       /** How many people must approve, when the control plane says. */
       requiredApprovers: number | null;
-      /** True when the upload became the diagram's model, for those people to approve. */
+      /** True when the upload became the diagram's model. */
       diagramUpdated: boolean;
     };
 
@@ -222,9 +227,11 @@ export async function uploadBundle(request: UploadRequest, seams: Seams): Promis
           : "";
     throw new ActionError(`the control plane did not keep the bundle (status ${response.status}): ${reason}${hint}`);
   }
-  if (answer?.stored === false && answer.reason === "approvers_required") {
+  const notKept = answer?.stored === false ? NOT_KEPT_REASONS.find((reason) => reason === answer.reason) : undefined;
+  if (answer && notKept) {
     return {
       snapshotId: null,
+      reason: notKept,
       requiredApprovers: Number.isInteger(answer.required_approvers) ? (answer.required_approvers as number) : null,
       diagramUpdated: answer.workspace_updated === true,
     };

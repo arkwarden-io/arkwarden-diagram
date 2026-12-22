@@ -95,6 +95,7 @@ What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUE
 - The drift check reports before the comment and the upload, so a drifted repository is always reported and fails the step, and so does a failed upload. The bundle is uploaded only from a `push` to the repository's default branch (read from the event payload), and the step says so when it skips the upload. A push to another branch or a tag uploads nothing. A `pull_request` run (the model is not approved yet, and a fork's pull request gets no identity token anyway), a `workflow_dispatch`, a `schedule`, a `workflow_run` and every other event upload nothing: trigger the workflow from a push to the default branch, for instance with `on: push: branches: [main]`.
 - The `snapshot-id` output holds the id the control plane kept the bundle under.
 - Where your organisation asks for several approvers, an upload is not an approval: a push to the default branch updates the diagram for them to approve in the control plane, `snapshot-id` stays empty and the step passes.
+- Where your plan does not keep approvals (Free), a push to the default branch still updates the diagram in the control plane; a new diagram past the plan's limit is not created. Either way `snapshot-id` stays empty, the step passes and the log says why.
 
 ## Inputs
 
@@ -118,7 +119,7 @@ What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUE
 | `receipt-path` | `_diagram/receipt.json`, relative to the workspace. |
 | `content-hash` | The receipt's `sha256:` hash over the model and the generated Terraform. |
 | `diagram-path` | `_diagram/diagram.svg`, the picture of the model in the look the `theme` input names. |
-| `snapshot-id` | The id the control plane kept the uploaded bundle under; empty when nothing was uploaded, or when the upload is not an approval because several approvers are required. |
+| `snapshot-id` | The id the control plane kept the uploaded bundle under; empty when nothing was uploaded, or when the upload was not kept as an approval (several approvers are required, or the plan keeps none). |
 
 ## The receipt bundle
 

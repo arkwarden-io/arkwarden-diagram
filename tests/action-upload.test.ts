@@ -288,6 +288,30 @@ describe("uploading the bundle", () => {
       ));
   }
 
+  for (const [reason, updated, said] of [
+    ["plan", true, "your organisation's plan does not keep approvals. The diagram in the control plane now shows this version"],
+    ["plan", false, "your organisation's plan does not keep approvals"],
+    ["diagram_limit", false, "already has as many diagrams in the control plane as its plan allows"],
+  ] as const) {
+    it(`passes, with no snapshot, when the answer is "${reason}" and the diagram was ${updated ? "" : "not "}updated`, () =>
+      withPlane(
+        { ingest: [{ status: 200, body: { stored: false, reason, snapshot_id: null, workspace_id: null, workspace_updated: updated } }] },
+        async (plane) => {
+          const result = await runAction(workspace(), { "control-plane-url": plane.url }, runnerEnv(plane));
+          assert.equal(result.status, 0, result.stdout);
+          assert.ok(result.stdout.includes(said), result.stdout);
+          assert.equal(result.outputs["snapshot-id"], undefined);
+        },
+      ));
+  }
+
+  it("still fails when the control plane keeps nothing for a reason this version does not know", () =>
+    withPlane({ ingest: [{ status: 200, body: { stored: false, reason: "something_new", snapshot_id: null } }] }, async (plane) => {
+      const result = await runAction(workspace(), { "control-plane-url": plane.url }, runnerEnv(plane));
+      assert.equal(result.status, 1);
+      assert.ok(result.stdout.includes("without saying what it kept"), result.stdout);
+    }));
+
   it("asks GitHub for the audience the input names", () =>
     withPlane({}, async (plane) => {
       await runAction(workspace(), { "control-plane-url": plane.url, "control-plane-audience": "my-audience" }, runnerEnv(plane));
