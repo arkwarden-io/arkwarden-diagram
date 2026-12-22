@@ -219,16 +219,18 @@ const TRIVY_FINDINGS_EXIT = 2;
 const TRIVY_CHECKS =
   "mirror.gcr.io/aquasec/trivy-checks:2@sha256:1583562f8b90ed2a071b99f0e5ffff6b57e4ceb6ca3e4796577b4e6a339eb74c";
 
+/** tflint exits 0 for a clean document, 1 when it fails to run and 2 when it found issues. */
+const TFLINT_FINDINGS_EXIT = 2;
+
 const OPTIONAL_TOOLS: Optional[] = [
   {
     id: "tflint",
     cmd: "tflint",
-    args: () => ["--no-color", "--force"],
+    args: () => ["--no-color"],
     prepare: (t) => (t.cloud === "gcp" ? ["--init", "--no-color"] : null),
     image:
       "ghcr.io/terraform-linters/tflint:v0.64.0@sha256:1c595f42d794c32c45a6ea8b58655fd66433d4ca3b1bc631c574a48d120bd19f",
-    // `--force` keeps issues at exit 0, so anything else is tflint failing to run.
-    verdict: (code) => (code === 0 ? "clean" : "crash"),
+    verdict: (code) => (code === 0 ? "clean" : code === TFLINT_FINDINGS_EXIT ? "findings" : "crash"),
   },
   {
     id: "trivy",

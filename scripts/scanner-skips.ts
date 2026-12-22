@@ -209,9 +209,8 @@ export const SCANNER_SKIPS: readonly ScannerSkip[] = [
     reason:
       "The node pool sets workload_metadata_config.mode = GKE_METADATA, which turns the metadata server on " +
       "for every node the cluster runs, and checkov passes that resource. It also reads the cluster, which " +
-      "has no node_config of its own: it sets remove_default_node_pool, so the pool it is created with is " +
-      "deleted before any workload runs, and a node_config written only for that pool would configure " +
-      "nodes that never serve.",
+      "has no node_config of its own: it omits initial_node_count, so no default pool is created at all, " +
+      "and a node_config written only for that pool would configure nodes that never exist.",
   },
   {
     checkov: "CKV_GCP_102",

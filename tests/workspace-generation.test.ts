@@ -238,7 +238,7 @@ describe("feasibility", () => {
     assert.equal(kafka?.suggestion, "queue");
     assert.equal(f.components.find((c) => c.label === "Mainframe")?.suggestion, null);
     assert.match(f.summary, /1 of 3 components can be built on Azure/);
-    assert.match(f.summary, /Kafka topic could be Message Queue/);
+    assert.match(f.summary, /Kafka topic could be Azure Service Bus Queue/);
   });
 
   it("suggests the nearest kind for what the vocabulary does not name, and nothing for the rest", () => {

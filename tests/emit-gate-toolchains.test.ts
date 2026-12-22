@@ -78,3 +78,18 @@ describe("the nightly toolchain workflow", () => {
     for (const action of uses) assert.match(action, /@[0-9a-f]{40}$/, action);
   });
 });
+
+describe("the emit gate's tflint step", () => {
+  const gate = read("scripts/validate-emit.ts");
+  const tflint = gate.slice(gate.indexOf('id: "tflint"'), gate.indexOf('id: "trivy"'));
+
+  it("does not force tflint to exit 0, so an issue it finds fails the gate", () => {
+    assert.notEqual(tflint, "");
+    assert.doesNotMatch(tflint, /--force/);
+  });
+
+  it("reads tflint's exit 2 as findings and any other non-zero exit as a crash", () => {
+    assert.match(tflint, /code === 0 \? "clean" : code === TFLINT_FINDINGS_EXIT \? "findings" : "crash"/);
+    assert.match(gate, /const TFLINT_FINDINGS_EXIT = 2;/);
+  });
+});

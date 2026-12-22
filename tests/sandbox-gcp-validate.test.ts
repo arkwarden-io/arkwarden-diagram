@@ -623,8 +623,8 @@ describe("the sandbox's check, by shape", () => {
   it("refuses a cluster with inline nodes, or with its control plane open or not private", () => {
     tamper("gcp-platform/main.tf", /master_auth \{/, 'node_config {\n    metadata = { startup-script = "x" }\n  }\n  master_auth {', /the block node_config is not one of a google_container_cluster/);
     tamper("gcp-platform/main.tf", /master_auth \{/, "node_pool {\n  }\n  master_auth {", /the block node_pool is not one of a google_container_cluster/);
-    tamper("gcp-platform/main.tf", /remove_default_node_pool\s+= true/, "remove_default_node_pool = false", /remove_default_node_pool must be true/);
-    tamper("gcp-platform/main.tf", /\n\s+remove_default_node_pool\s+= true/, "", /must set remove_default_node_pool/);
+    tamper("gcp-platform/main.tf", /master_auth \{/, "initial_node_count = 1\n  master_auth {", /initial_node_count is not an attribute of a google_container_cluster/);
+    tamper("gcp-platform/main.tf", /master_auth \{/, "remove_default_node_pool = true\n  master_auth {", /remove_default_node_pool is not an attribute of a google_container_cluster/);
     tamper("gcp-platform/main.tf", /\n\s+private_cluster_config \{[^}]*\}/, "", /must set private_cluster_config/);
     tamper("gcp-platform/main.tf", /\n\s+master_authorized_networks_config \{[\s\S]*?\n {2}\}\n/, "\n", /must set master_authorized_networks_config/);
     tamper("gcp-platform/main.tf", /\n\s+cidr_blocks \{[\s\S]*?\n {4}\}\n/, "\n", /master_authorized_networks_config must set cidr_blocks/);
@@ -710,7 +710,7 @@ describe("the sandbox's check, by shape", () => {
     accepts("gcp-platform/variables.tf", /default\s+= "172\.16\.0\.0\/28"/, 'default = "192.168.0.0/28"');
     // The network the databases and the cache are placed in is the sandbox's, handed in by variable, and has no default to swap.
     tamper("gcp-data/variables.tf", /variable "network_id" \{/, 'variable "network_id" {\n  default = "projects/another/global/networks/x"', /variable network_id has a default/);
-    tamper("gcp-data/variables.tf", /variable "subnetwork_id" \{/, 'variable "subnetwork_id" {\n  default = "x"', /variable subnetwork_id has a default/);
+    tamper("gcp-data/variables.tf", /variable "network_id" \{/, 'variable "subnetwork_id" {\n  default = "x"\n}\n\nvariable "network_id" {', /variable subnetwork_id has a default/);
     tamper("gcp-data/main.tf", /authorized_network\s+= var\.network_id/, 'authorized_network = "projects/another/global/networks/x"', /authorized_network must be var\.network_id/);
     tamper("gcp-data/main.tf", /(resource "google_compute_global_address" "private_services" \{[\s\S]*?network\s+= )var\.network_id/, '$1"projects/another/global/networks/x"', /network must be var\.network_id/);
     // A subnetwork's range is what a firewall trusts, so it is a private one.

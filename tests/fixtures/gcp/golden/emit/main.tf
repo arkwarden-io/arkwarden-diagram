@@ -408,8 +408,6 @@ resource "google_container_cluster" "kubernetes_batch" {
   network                     = google_compute_network.vnet_main.id
   subnetwork                  = google_compute_subnetwork.vnet_main.id
   networking_mode             = "VPC_NATIVE"
-  remove_default_node_pool    = true
-  initial_node_count          = 1
   enable_shielded_nodes       = true
   enable_intranode_visibility = true
   enable_legacy_abac          = false

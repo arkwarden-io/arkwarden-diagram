@@ -28461,9 +28461,9 @@ function accountId(slug) {
 function production(c) {
   return c.attr("Environment") === "Production";
 }
-function netOrVars(net) {
+function netOrVars(net, ...uses) {
   if (net) return { vpc: net.vpcId, subnet: net.privateSubnets, variables: [] };
-  return { vpc: "var.network_id", subnet: "var.subnetwork_id", variables: [NETWORK_ID, SUBNETWORK_ID] };
+  return { vpc: "var.network_id", subnet: "var.subnetwork_id", variables: uses.map((use) => use === "vpc" ? NETWORK_ID : SUBNETWORK_ID) };
 }
 function serviceAccount(name, id, description) {
   return block("resource", ["google_service_account", name], [
@@ -28556,7 +28556,7 @@ var MYSQL = {
 };
 function sqlInstance(c, engine, prefix) {
   c.gcp.api("sqladmin.googleapis.com", "servicenetworking.googleapis.com", "compute.googleapis.com");
-  const { vpc, variables } = netOrVars(c.net);
+  const { vpc, variables } = netOrVars(c.net, "vpc");
   const connection2 = c.gcp.privateServices(vpc);
   const prod = production(c);
   const instance = block("resource", ["google_sql_database_instance", c.name], [
@@ -29129,7 +29129,7 @@ var GCP = {
   virtualMachine: {
     emit: (c) => {
       c.gcp.api("compute.googleapis.com");
-      const { subnet, variables } = netOrVars(c.net);
+      const { subnet, variables } = netOrVars(c.net, "subnet");
       return {
         blocks: [
           block("resource", ["google_compute_instance", c.name], [
@@ -29181,7 +29181,7 @@ var GCP = {
   kubernetes: {
     emit: (c) => {
       c.gcp.api("container.googleapis.com", "compute.googleapis.com");
-      const { vpc, subnet, variables } = netOrVars(c.net);
+      const { vpc, subnet, variables } = netOrVars(c.net, "vpc", "subnet");
       const prod = production(c);
       const location = prod ? "var.region" : `"\${var.region}-a"`;
       const nodes = `${c.name}_nodes`;
@@ -29194,9 +29194,8 @@ var GCP = {
             { key: "network", value: vpc },
             { key: "subnetwork", value: subnet },
             { key: "networking_mode", value: quote("VPC_NATIVE") },
-            // The node pool below is the only one: the pool a cluster is created with is removed, as the provider documents.
-            { key: "remove_default_node_pool", value: "true" },
-            { key: "initial_node_count", value: "1" },
+            // No `initial_node_count` and no `node_config`: the provider creates no default pool (GKE 1.36.4 and later),
+            // so the pool below is the only one and the deprecated `remove_default_node_pool` is not needed.
             { key: "enable_shielded_nodes", value: "true" },
             { key: "enable_intranode_visibility", value: "true" },
             { key: "enable_legacy_abac", value: "false" },
@@ -29553,7 +29552,7 @@ var GCP = {
   redis: {
     emit: (c) => {
       c.gcp.api("redis.googleapis.com", "servicenetworking.googleapis.com", "compute.googleapis.com");
-      const { vpc, variables } = netOrVars(c.net);
+      const { vpc, variables } = netOrVars(c.net, "vpc");
       const connection2 = c.gcp.privateServices(vpc);
       const sku = REDIS_TIER[c.attr("Cache SKU")] ?? REDIS_TIER["Standard (C1)"];
       return {
@@ -30603,7 +30602,7 @@ var KIND_DEFINITIONS = [
     kind: "dns",
     category: "network",
     label: "DNS Zone",
-    labels: { aws: "Route 53 Hosted Zone", gcp: "Cloud DNS Zone" },
+    labels: { azure: "Azure DNS Zone", aws: "Route 53 Hosted Zone", gcp: "Cloud DNS Zone" },
     role: "ingress",
     order: 1,
     keywords: ["dns", "domain", "route 53", "route53", "hostname", "zone"],
@@ -30649,7 +30648,7 @@ var KIND_DEFINITIONS = [
     kind: "front-door",
     category: "network",
     label: "Front Door + WAF",
-    labels: { aws: "CloudFront + WAF", gcp: "Cloud CDN + Cloud Armor" },
+    labels: { azure: "Azure Front Door + WAF", aws: "CloudFront + WAF", gcp: "Cloud CDN + Cloud Armor" },
     role: "ingress",
     order: 2,
     keywords: ["waf", "front door", "cdn", "firewall", "edge", "cloudfront"],
@@ -30949,7 +30948,7 @@ var KIND_DEFINITIONS = [
     kind: "load-balancer",
     category: "network",
     label: "Load Balancer",
-    labels: { aws: "Application Load Balancer", gcp: "Cloud Load Balancing" },
+    labels: { azure: "Azure Load Balancer", aws: "Application Load Balancer", gcp: "Cloud Load Balancing" },
     role: "ingress",
     order: 3,
     keywords: ["load balancer", "load-balancer", "application gateway", "alb", "elb", "ingress"],
@@ -31089,7 +31088,7 @@ var KIND_DEFINITIONS = [
     kind: "app-service",
     category: "compute",
     label: "App Service",
-    labels: { aws: "EC2 Instance", gcp: "App Engine" },
+    labels: { azure: "Azure App Service", aws: "EC2 Instance", gcp: "App Engine" },
     role: "serving",
     keywords: ["web app", "web tier", "app service", "api", "website", "web", "app", "service"],
     fields: [APP_TIER_FIELD],
@@ -31219,7 +31218,7 @@ var KIND_DEFINITIONS = [
     kind: "containers",
     category: "compute",
     label: "Containers",
-    labels: { aws: "ECS on Fargate", gcp: "Cloud Run" },
+    labels: { azure: "Azure Container Apps", aws: "ECS on Fargate", gcp: "Cloud Run" },
     role: "serving",
     flag: { reason: "Container orchestrator and sizing were not specified \u2014 confirm before generating." },
     keywords: ["container", "containers", "containerised", "containerized", "docker", "kubernetes", "aks", "eks", "ecs", "fargate"],
@@ -31361,7 +31360,7 @@ var KIND_DEFINITIONS = [
     kind: "functions",
     category: "compute",
     label: "Functions",
-    labels: { aws: "Lambda", gcp: "Cloud Run functions" },
+    labels: { azure: "Azure Functions", aws: "Lambda", gcp: "Cloud Run functions" },
     role: "serving",
     fronted: false,
     keywords: ["function", "functions", "serverless", "lambda", "event handler"],
@@ -31522,7 +31521,7 @@ var KIND_DEFINITIONS = [
     kind: "static-site",
     category: "compute",
     label: "Static Site",
-    labels: { aws: "S3 Static Website", gcp: "Cloud Storage Website" },
+    labels: { azure: "Azure Static Web Apps", aws: "S3 Static Website", gcp: "Cloud Storage Website" },
     role: "serving",
     keywords: ["static site", "static website", "spa", "single page", "jamstack", "gatsby", "static"],
     fields: [],
@@ -31587,7 +31586,7 @@ var KIND_DEFINITIONS = [
     kind: "queue",
     category: "network",
     label: "Message Queue",
-    labels: { aws: "SQS Queue", gcp: "Pub/Sub Topic" },
+    labels: { azure: "Azure Service Bus Queue", aws: "SQS Queue", gcp: "Pub/Sub Topic" },
     role: "leaf",
     flag: { reason: "Delivery guarantees (ordering, dead-lettering) were not specified." },
     keywords: ["queue", "message", "messaging", "sqs", "service bus", "servicebus", "event", "pub/sub", "pubsub"],
@@ -31672,7 +31671,7 @@ var KIND_DEFINITIONS = [
     kind: "vnet",
     category: "network",
     label: "Virtual Network",
-    labels: { aws: "VPC", gcp: "VPC Network" },
+    labels: { azure: "Azure Virtual Network", aws: "VPC", gcp: "VPC Network" },
     role: "leaf",
     keywords: ["vnet", "vpc", "virtual network", "subnet", "network", "private network"],
     fields: [CIDR_FIELD],
@@ -31767,7 +31766,7 @@ var KIND_DEFINITIONS = [
     kind: "redis-cache",
     category: "storage",
     label: "Cache for Redis",
-    labels: { aws: "ElastiCache for Redis", gcp: "Memorystore for Redis" },
+    labels: { azure: "Azure Cache for Redis", aws: "ElastiCache for Redis", gcp: "Memorystore for Redis" },
     role: "leaf",
     flag: { reason: "Cache SKU and size were not specified in the prompt." },
     keywords: ["redis", "cache", "memcached", "elasticache"],
@@ -31846,7 +31845,7 @@ var KIND_DEFINITIONS = [
     kind: "postgres",
     category: "storage",
     label: "PostgreSQL",
-    labels: { aws: "RDS for PostgreSQL", gcp: "Cloud SQL for PostgreSQL" },
+    labels: { azure: "Azure Database for PostgreSQL", aws: "RDS for PostgreSQL", gcp: "Cloud SQL for PostgreSQL" },
     role: "leaf",
     flag: { reason: "Compute tier is ambiguous \u2014 confirm sizing before generating." },
     keywords: ["postgres", "postgresql", "database", "db", "sql", "relational"],
@@ -31970,7 +31969,7 @@ var KIND_DEFINITIONS = [
     kind: "mysql",
     category: "storage",
     label: "MySQL",
-    labels: { aws: "RDS for MySQL", gcp: "Cloud SQL for MySQL" },
+    labels: { azure: "Azure Database for MySQL", aws: "RDS for MySQL", gcp: "Cloud SQL for MySQL" },
     role: "leaf",
     keywords: ["mysql", "mariadb"],
     fields: [MYSQL_FIELD, ENVIRONMENT_FIELD],
@@ -32069,7 +32068,7 @@ var KIND_DEFINITIONS = [
     kind: "nosql",
     category: "storage",
     label: "NoSQL Store",
-    labels: { aws: "DynamoDB", gcp: "Firestore" },
+    labels: { azure: "Azure Cosmos DB", aws: "DynamoDB", gcp: "Firestore" },
     role: "leaf",
     keywords: ["nosql", "cosmos", "cosmosdb", "dynamo", "dynamodb", "document db", "mongo"],
     fields: [ENVIRONMENT_FIELD],
@@ -32137,7 +32136,7 @@ var KIND_DEFINITIONS = [
     kind: "object-storage",
     category: "storage",
     label: "Object Storage",
-    labels: { aws: "S3 Bucket", gcp: "Cloud Storage Bucket" },
+    labels: { azure: "Azure Blob Storage", aws: "S3 Bucket", gcp: "Cloud Storage Bucket" },
     role: "leaf",
     keywords: ["blob", "bucket", "object storage", "s3", "files", "uploads", "documents"],
     // Azure's storage account replication: an S3 or Cloud Storage bucket written here has no such choice.
@@ -32215,7 +32214,7 @@ var KIND_DEFINITIONS = [
     kind: "entra-id",
     category: "identity",
     label: "Managed Identity",
-    labels: { aws: "IAM Role", gcp: "Service Account" },
+    labels: { azure: "Managed Identity", aws: "IAM Role", gcp: "Service Account" },
     role: "leaf",
     keywords: ["entra", "identity", "sso", "oauth", "auth", "login", "iam", "role"],
     fields: [],
@@ -32269,7 +32268,7 @@ var KIND_DEFINITIONS = [
     kind: "key-vault",
     category: "identity",
     label: "Secret Store",
-    labels: { aws: "Secrets Manager + KMS", gcp: "Secret Manager + Cloud KMS" },
+    labels: { azure: "Azure Key Vault", aws: "Secrets Manager + KMS", gcp: "Secret Manager + Cloud KMS" },
     role: "leaf",
     keywords: ["vault", "secret", "secrets", "kms", "key vault", "certificate"],
     fields: [],
@@ -32355,7 +32354,7 @@ var KIND_DEFINITIONS = [
     kind: "monitoring",
     category: "observability",
     label: "Monitoring",
-    labels: { aws: "CloudWatch", gcp: "Cloud Monitoring" },
+    labels: { azure: "Azure Monitor", aws: "CloudWatch", gcp: "Cloud Monitoring" },
     role: "leaf",
     keywords: ["monitoring", "observability", "logs", "logging", "metrics", "telemetry", "app insights", "cloudwatch", "alerting"],
     fields: [RETENTION_FIELD],
@@ -33836,6 +33835,17 @@ function kindRole(node2, cloud) {
   const kind = KIND_BY_ID.has(node2.kind) ? kindLabel(node2.kind, cloud) : void 0;
   return kind === void 0 || kind.trim().toLowerCase() === node2.label.trim().toLowerCase() ? CATEGORY_ROLE[node2.category] : kind;
 }
+function idSuffix(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0;
+  return h.toString(16).padStart(8, "0");
+}
+function describeModel(model) {
+  const count = (n, noun) => `${n} ${noun}${n === 1 ? "" : "s"}`;
+  const shown = model.nodes.slice(0, 10).map((n) => clip(n.label, 24));
+  const more = model.nodes.length > shown.length ? ` and ${model.nodes.length - shown.length} more` : "";
+  return `${count(model.nodes.length, "component")} and ${count(model.edges.length, "connection")}: ${shown.join(", ")}${more}.`;
+}
 function modelToSvg(model, options2 = {}) {
   const theme = themeOf(options2.theme);
   const positions = layoutPositions(model);
@@ -33891,8 +33901,13 @@ function modelToSvg(model, options2 = {}) {
 ${card}${flag}
 </g>`;
   }).join("");
-  const canvas = canvasSvg(theme, "dm", width, height);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+  const title = options2.title?.trim() || "Architecture diagram";
+  const description = describeModel(model);
+  const id = `dm-${idSuffix(JSON.stringify([title, model.nodes.map((n) => [n.id, n.kind, n.label]), model.edges.map((e) => [e.source, e.target, e.access])]))}`;
+  const canvas = canvasSvg(theme, id, width, height);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-title ${id}-desc">
+<title id="${id}-title">${esc2(title)}</title>
+<desc id="${id}-desc">${esc2(description)}</desc>
 <defs>${canvas.defs}</defs>
 ${canvas.body}
 ${edgeLines.map((e) => e.line).join("")}
