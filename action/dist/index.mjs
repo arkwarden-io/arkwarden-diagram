@@ -34206,6 +34206,13 @@ async function uploadBundle(request, seams) {
     const hint = response.status === 402 ? " (keeping uploaded approvals is part of the hosted evidence plan)" : response.status === 403 ? " (the token must be a repository's run token, from this Action's identity)" : "";
     throw new ActionError(`the control plane did not keep the bundle (status ${response.status}): ${reason}${hint}`);
   }
+  if (answer?.stored === false && answer.reason === "approvers_required") {
+    return {
+      snapshotId: null,
+      requiredApprovers: Number.isInteger(answer.required_approvers) ? answer.required_approvers : null,
+      diagramUpdated: answer.workspace_updated === true
+    };
+  }
   if (typeof answer?.snapshot_id !== "string" || typeof answer.workspace_id !== "string") {
     throw new ActionError(`the control plane answered ${response.status} without saying what it kept`);
   }
@@ -35077,8 +35084,15 @@ async function execute(host, workflow) {
           },
           { host, workflow }
         );
-        workflow.setOutput("snapshot-id", sent.snapshotId);
-        workflow.log(`${sent.replayed ? "the control plane already had this bundle" : "uploaded the bundle"}: snapshot ${sent.snapshotId}`);
+        if (sent.snapshotId === null) {
+          const people = sent.requiredApprovers === null ? "several people" : `${sent.requiredApprovers} people`;
+          workflow.log(
+            `the bundle was not kept as an approval: your organisation asks for ${people} to approve a diagram in the control plane` + (sent.diagramUpdated ? ", where it now shows this version" : "")
+          );
+        } else {
+          workflow.setOutput("snapshot-id", sent.snapshotId);
+          workflow.log(`${sent.replayed ? "the control plane already had this bundle" : "uploaded the bundle"}: snapshot ${sent.snapshotId}`);
+        }
       } catch (error62) {
         uploadFailed = true;
         workflow.error(error62 instanceof ActionError ? error62.message : `upload failed: ${error62.message}`);

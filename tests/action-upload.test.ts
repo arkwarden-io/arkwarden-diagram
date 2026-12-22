@@ -258,6 +258,36 @@ describe("uploading the bundle", () => {
       },
     ));
 
+  for (const [updated, ending] of [
+    [true, ", where it now shows this version"],
+    [false, ""],
+  ] as const) {
+    it(`passes, with no snapshot, when several approvers are required and the diagram was ${updated ? "" : "not "}updated`, () =>
+      withPlane(
+        {
+          ingest: [
+            {
+              status: 200,
+              body: {
+                stored: false,
+                reason: "approvers_required",
+                required_approvers: 2,
+                snapshot_id: null,
+                workspace_id: updated ? "ws-1" : null,
+                workspace_updated: updated,
+              },
+            },
+          ],
+        },
+        async (plane) => {
+          const result = await runAction(workspace(), { "control-plane-url": plane.url }, runnerEnv(plane));
+          assert.equal(result.status, 0, result.stdout);
+          assert.ok(result.stdout.includes(`asks for 2 people to approve a diagram in the control plane${ending}`), result.stdout);
+          assert.equal(result.outputs["snapshot-id"], undefined);
+        },
+      ));
+  }
+
   it("asks GitHub for the audience the input names", () =>
     withPlane({}, async (plane) => {
       await runAction(workspace(), { "control-plane-url": plane.url, "control-plane-audience": "my-audience" }, runnerEnv(plane));
