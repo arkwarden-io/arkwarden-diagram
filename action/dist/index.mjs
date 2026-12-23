@@ -33724,11 +33724,14 @@ function tileSvg(theme, x, y, category, picture) {
 function cardSvg(theme, box, look, category, picture, text) {
   const { x, y, width, height } = box;
   const strike = text.strike ? ' text-decoration="line-through"' : "";
-  const lines2 = [
+  const body = [
     `<rect x="${x}" y="${y + 2}" width="${width}" height="${height}" rx="${RADIUS_CARD}" fill="${theme.lift.colour}" opacity="${theme.lift.opacity}"/>`,
     `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${RADIUS_CARD}" fill="${look.fill ?? theme.surface}" stroke="${look.stroke ?? theme.border}" stroke-width="${look.strokeWidth ?? 1}"${look.dash ? ` stroke-dasharray="${look.dash}"` : ""}/>`,
-    tileSvg(theme, x + CARD_INSET, y + CARD_INSET, category, picture),
-    `<text x="${x + CARD_INSET + TILE_SIZE + 12}" y="${y + CARD_INSET + 20}" font-family="${FONT_SANS}" font-size="13" font-weight="700" fill="${theme.text}"${strike}>${esc2(text.name)}</text>`,
+    tileSvg(theme, x + CARD_INSET, y + CARD_INSET, category, picture)
+  ].join("\n");
+  const lines2 = [
+    look.fade === void 0 ? body : `<g opacity="${look.fade}">${body}</g>`,
+    `<text x="${x + CARD_INSET + TILE_SIZE + 12}" y="${y + CARD_INSET + 20}" font-family="${FONT_SANS}" font-size="13" font-weight="700" fill="${look.fade === void 0 ? theme.text : theme.textRole}"${strike}>${esc2(text.name)}</text>`,
     `<text x="${x + CARD_INSET}" y="${y + 62}" font-family="${FONT_SANS}" font-size="12" fill="${theme.textRole}">${esc2(text.role)}</text>`
   ];
   if (text.line) lines2.push(`<text x="${x + CARD_INSET}" y="${y + 78}" font-family="${FONT_MONO}" font-size="10" font-weight="600" fill="${text.line.colour}">${esc2(text.line.text)}</text>`);

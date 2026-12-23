@@ -24,7 +24,7 @@ const CLASS_STYLE: Record<string, string> = {
   added: "fill:#f0fdf4,stroke:#15803d,color:#14532d",
   removed: "fill:#fef2f2,stroke:#b91c1c,color:#7f1d1d,stroke-dasharray:4 3",
   changed: "fill:#fffbeb,stroke:#b45309,color:#78350f",
-  context: "fill:#ffffff,stroke:#a8a090,color:#665e4f,opacity:0.6",
+  context: "fill:#ffffff,stroke:#a8a090,color:#665e4f",
   critical: "stroke:#7f1d1d,stroke-width:3px",
   high: "stroke:#b91c1c,stroke-width:3px",
   medium: "stroke:#b45309,stroke-width:3px",
