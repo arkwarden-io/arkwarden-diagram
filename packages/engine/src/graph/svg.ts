@@ -161,7 +161,7 @@ function nodeSvg(theme: Theme, node: LayoutNode, security: boolean, focused: boo
   const findings = security ? node.badges.findings : null;
   // The Security view: a resource with findings is outlined in its worst severity (thick, with a halo), one that is only next to a subject is fainter.
   const stroke = findings ? theme.severity[findings.worst] : focused ? theme.accent : (style.stroke ?? theme.border);
-  const faded = node.status === "context" ? ' opacity="0.65"' : node.relation === "adjacent" ? ' opacity="0.72"' : "";
+  const fade = node.status === "context" ? 0.65 : node.relation === "adjacent" ? 0.72 : undefined;
   const halo = findings ? `<rect x="${node.x - 3}" y="${node.y - 3}" width="${node.width + 6}" height="${node.height + 6}" rx="${RADIUS_CARD + 2}" fill="none" stroke="${stroke}" stroke-width="3" opacity="0.3"/>` : "";
   const ring = focused && !findings ? `<rect x="${node.x - 4}" y="${node.y - 4}" width="${node.width + 8}" height="${node.height + 8}" rx="${RADIUS_CARD + 3}" fill="none" stroke="${theme.accent}" stroke-width="1.5" opacity="0.55"/>` : "";
   const { x, y } = node;
@@ -172,7 +172,7 @@ function nodeSvg(theme: Theme, node: LayoutNode, security: boolean, focused: boo
   const card = cardSvg(
     theme,
     node,
-    { fill: style.fill, stroke, strokeWidth: findings ? 3 : focused ? 1.5 : 1, dash: style.dash },
+    { fill: style.fill, stroke, strokeWidth: findings ? 3 : focused ? 1.5 : 1, dash: style.dash, fade },
     node.category,
     pictureOf(node),
     {
@@ -183,7 +183,7 @@ function nodeSvg(theme: Theme, node: LayoutNode, security: boolean, focused: boo
       strike: node.status === "removed",
     },
   );
-  return `<g${faded}><title>${esc(node.title)}</title>${halo}${ring}
+  return `<g><title>${esc(node.title)}</title>${halo}${ring}
 ${card}${overview ? chipsSvg(theme, node) : ""}${mark}${node.badges.findings ? marker(theme, node.badges.findings, x + node.width - 6, y) : ""}
 </g>`;
 }
