@@ -31,7 +31,7 @@ feat(engine): add an Azure storage kind
 ci: pin actions to commit SHAs
 ```
 
-Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `style`, `ci`, `build`, `chore`, `revert`. A breaking change takes `!` and a `BREAKING CHANGE:` footer saying what users must change. Describe only what the diff changes.
+Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `style`, `ci`, `build`, `chore`, `revert`. Never mark a change as breaking, with `!` or a `BREAKING CHANGE:` footer: the title check refuses `!`. Say in the pull request what users must change, for the release and upgrade notes. Describe only what the diff changes.
 
 The types cut the releases: release-please reads them on `main` to propose the next CLI version and write
 `CHANGELOG.md` (see "Releasing the CLI" in [AGENTS.md](AGENTS.md)). Never bump a `version` or edit `CHANGELOG.md` by hand.
