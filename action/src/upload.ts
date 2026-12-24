@@ -29,16 +29,16 @@ const ATTEMPTS = 3;
 /** The wire id of the document sent. */
 const BUNDLE_SCHEMA = "diagram.bundle/v1";
 
-/** The audience the control plane's session endpoint accepts unless it is configured otherwise. */
-export const DEFAULT_AUDIENCE = "arkwarden-import-api";
+/** The prefix of the default audience; the control plane's origin follows it, so the token is good there only. */
+const AUDIENCE_PREFIX = "arkwarden-import-api";
 
 type BundleFile = { name: string; content: string };
 
 export type UploadRequest = {
   /** The `control-plane-url` input. */
   url: string;
-  /** The `control-plane-audience` input: what the identity token is issued for. */
-  audience: string;
+  /** The `control-plane-audience` input: what the identity token is issued for, when not the default. */
+  audience: string | undefined;
   /** The model file's path in the repository, with forward slashes. */
   modelPath: string;
   /** The commit the workflow ran on (`GITHUB_SHA`), as the Action reads it. */
@@ -183,7 +183,7 @@ async function sessionToken(seams: Seams, base: string, identity: string): Promi
  */
 export async function uploadBundle(request: UploadRequest, seams: Seams): Promise<UploadResult> {
   const base = controlPlaneBase(request.url);
-  const identity = await identityToken(seams, request.audience);
+  const identity = await identityToken(seams, request.audience ?? `${AUDIENCE_PREFIX}:${new URL(base).origin}`);
   const token = await sessionToken(seams, base, identity);
 
   const document = {

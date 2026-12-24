@@ -138,7 +138,8 @@ describe("action.yml", () => {
     assert.equal(defaultOf(inputs.get("comment")), '"true"');
     assert.equal(defaultOf(inputs.get("github-token")), "${{ github.token }}");
     assert.equal(defaultOf(inputs.get("signing-key")), undefined);
-    assert.equal(defaultOf(inputs.get("control-plane-audience")), "arkwarden-import-api");
+    // No default here: the runner would pass it in, and it depends on control-plane-url.
+    assert.equal(defaultOf(inputs.get("control-plane-audience")), undefined);
     assert.equal(defaultOf(inputs.get("control-plane-url")), undefined);
     for (const [name, lines] of inputs) assert.ok(!lines.includes("    required: true"), `${name} must be optional`);
   });

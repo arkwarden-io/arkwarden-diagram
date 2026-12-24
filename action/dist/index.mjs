@@ -33999,9 +33999,6 @@ async function upsertStickyComment(target, body, marker = COMMENT_MARKER) {
 // src/inputs.ts
 import { isAbsolute, relative, resolve } from "node:path";
 
-// src/upload.ts
-import { gzipSync } from "node:zlib";
-
 // src/workflow.ts
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -34094,152 +34091,6 @@ ${delimiter}
   };
 }
 
-// src/upload.ts
-var REQUEST_TIMEOUT_MS2 = 3e4;
-var ATTEMPTS = 3;
-var BUNDLE_SCHEMA = "diagram.bundle/v1";
-var DEFAULT_AUDIENCE = "arkwarden-import-api";
-var NOT_KEPT_REASONS = ["approvers_required", "plan", "diagram_limit"];
-function controlPlaneBase(raw) {
-  let parsed;
-  try {
-    parsed = new URL(raw);
-  } catch {
-    throw new ActionError(`control-plane-url "${raw}" is not a URL`);
-  }
-  const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
-  if (parsed.protocol !== "https:" && !(parsed.protocol === "http:" && loopback)) {
-    throw new ActionError("control-plane-url must be an https:// address");
-  }
-  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
-    throw new ActionError("control-plane-url must be an address only: no credentials, query or fragment");
-  }
-  return `${parsed.origin}${parsed.pathname.replace(/\/+$/, "")}`;
-}
-function said(body) {
-  const text = typeof body?.error === "string" ? body.error : "";
-  const plain = Array.from(text, (char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127 ? " " : char).join("");
-  return plain.replace(/ {2,}/g, " ").trim().slice(0, 300);
-}
-async function json2(response) {
-  try {
-    return await response.json();
-  } catch {
-    return null;
-  }
-}
-async function send(seams, what, make) {
-  const sleep = seams.sleep ?? ((ms) => new Promise((resolve4) => setTimeout(resolve4, ms)));
-  let lastProblem = "";
-  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
-    try {
-      const response = await make();
-      if (response.status !== 429 && response.status < 500) return response;
-      lastProblem = `answered ${response.status}`;
-      if (attempt === ATTEMPTS) return response;
-    } catch (error62) {
-      lastProblem = `could not be reached (${error62.name === "TimeoutError" ? "timed out" : "network error"})`;
-      if (attempt === ATTEMPTS) throw new ActionError(`${what} ${lastProblem} after ${ATTEMPTS} attempts`);
-    }
-    seams.workflow.log(`${what} ${lastProblem}; trying again`);
-    await sleep(500 * attempt);
-  }
-  throw new ActionError(`${what} ${lastProblem}`);
-}
-async function identityToken(seams, audience) {
-  const { ACTIONS_ID_TOKEN_REQUEST_URL: requestUrl, ACTIONS_ID_TOKEN_REQUEST_TOKEN: requestToken } = seams.host.env;
-  if (!requestUrl || !requestToken) {
-    throw new ActionError(
-      "uploading needs the job's identity token, which GitHub only issues when the job has `permissions: id-token: write` (a pull request from a fork never gets one)"
-    );
-  }
-  const url2 = new URL(requestUrl);
-  url2.searchParams.set("audience", audience);
-  const response = await send(
-    seams,
-    "GitHub's identity-token endpoint",
-    () => seams.host.fetch(url2, {
-      headers: { authorization: `Bearer ${requestToken}`, accept: "application/json" },
-      redirect: "error",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
-    })
-  );
-  const body = await json2(response);
-  if (!response.ok || typeof body?.value !== "string" || body.value === "") {
-    throw new ActionError(`GitHub would not issue an identity token for the audience "${audience}" (status ${response.status})`);
-  }
-  seams.workflow.mask(body.value);
-  return body.value;
-}
-async function sessionToken(seams, base, identity) {
-  const response = await send(
-    seams,
-    "the control plane's session endpoint",
-    () => seams.host.fetch(`${base}/api/v1/session`, {
-      method: "POST",
-      headers: { "x-github-oidc-token": identity, accept: "application/json" },
-      redirect: "error",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
-    })
-  );
-  const body = await json2(response);
-  if (!response.ok) {
-    throw new ActionError(`the control plane refused the job's identity (status ${response.status}): ${said(body) || "no reason given"}`);
-  }
-  if (typeof body?.token !== "string" || body.token === "") {
-    throw new ActionError("the control plane's session answer carried no token");
-  }
-  seams.workflow.mask(body.token);
-  return body.token;
-}
-async function uploadBundle(request, seams) {
-  const base = controlPlaneBase(request.url);
-  const identity = await identityToken(seams, request.audience);
-  const token = await sessionToken(seams, base, identity);
-  const document = {
-    schema: BUNDLE_SCHEMA,
-    model_path: request.modelPath,
-    ...request.sha && /^[0-9a-f]{7,64}$/.test(request.sha) ? { sha: request.sha } : {},
-    entries: request.files.map((file2) => ({ name: file2.name, content: file2.content }))
-  };
-  const body = gzipSync(JSON.stringify(document));
-  const response = await send(
-    seams,
-    "the control plane's ingest endpoint",
-    () => seams.host.fetch(`${base}/api/v1/ingest/diagram`, {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${token}`,
-        "content-type": "application/json",
-        "content-encoding": "gzip",
-        accept: "application/json"
-      },
-      body,
-      redirect: "error",
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
-    })
-  );
-  const answer = await json2(response);
-  if (!response.ok) {
-    const reason = said(answer) || "no reason given";
-    const hint = response.status === 402 ? " (keeping uploaded approvals is part of the hosted evidence plan)" : response.status === 403 ? " (the token must be a repository's run token, from this Action's identity)" : "";
-    throw new ActionError(`the control plane did not keep the bundle (status ${response.status}): ${reason}${hint}`);
-  }
-  const notKept = answer?.stored === false ? NOT_KEPT_REASONS.find((reason) => reason === answer.reason) : void 0;
-  if (answer && notKept) {
-    return {
-      snapshotId: null,
-      reason: notKept,
-      requiredApprovers: Number.isInteger(answer.required_approvers) ? answer.required_approvers : null,
-      diagramUpdated: answer.workspace_updated === true
-    };
-  }
-  if (typeof answer?.snapshot_id !== "string" || typeof answer.workspace_id !== "string") {
-    throw new ActionError(`the control plane answered ${response.status} without saying what it kept`);
-  }
-  return { snapshotId: answer.snapshot_id, workspaceId: answer.workspace_id, replayed: answer.replayed === true };
-}
-
 // src/inputs.ts
 function input2(env, name) {
   const value = env[`INPUT_${name.replaceAll(" ", "_").toUpperCase()}`]?.trim();
@@ -34266,7 +34117,7 @@ function readInputs(env) {
     theme,
     signingKey: input2(env, "signing-key"),
     controlPlaneUrl: input2(env, "control-plane-url"),
-    controlPlaneAudience: input2(env, "control-plane-audience") ?? DEFAULT_AUDIENCE,
+    controlPlaneAudience: input2(env, "control-plane-audience"),
     githubToken: input2(env, "github-token")
   };
 }
@@ -34978,6 +34829,153 @@ function pushSkipReason(host) {
   }
   if (ref === `refs/heads/${defaultBranch}`) return null;
   return `the bundle was not uploaded: this push is to ${JSON.stringify(ref)}, not the default branch (${JSON.stringify(defaultBranch)}). Upload from a push to the default branch.`;
+}
+
+// src/upload.ts
+import { gzipSync } from "node:zlib";
+var REQUEST_TIMEOUT_MS2 = 3e4;
+var ATTEMPTS = 3;
+var BUNDLE_SCHEMA = "diagram.bundle/v1";
+var AUDIENCE_PREFIX = "arkwarden-import-api";
+var NOT_KEPT_REASONS = ["approvers_required", "plan", "diagram_limit"];
+function controlPlaneBase(raw) {
+  let parsed;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    throw new ActionError(`control-plane-url "${raw}" is not a URL`);
+  }
+  const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
+  if (parsed.protocol !== "https:" && !(parsed.protocol === "http:" && loopback)) {
+    throw new ActionError("control-plane-url must be an https:// address");
+  }
+  if (parsed.username || parsed.password || parsed.search || parsed.hash) {
+    throw new ActionError("control-plane-url must be an address only: no credentials, query or fragment");
+  }
+  return `${parsed.origin}${parsed.pathname.replace(/\/+$/, "")}`;
+}
+function said(body) {
+  const text = typeof body?.error === "string" ? body.error : "";
+  const plain = Array.from(text, (char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127 ? " " : char).join("");
+  return plain.replace(/ {2,}/g, " ").trim().slice(0, 300);
+}
+async function json2(response) {
+  try {
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+async function send(seams, what, make) {
+  const sleep = seams.sleep ?? ((ms) => new Promise((resolve4) => setTimeout(resolve4, ms)));
+  let lastProblem = "";
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    try {
+      const response = await make();
+      if (response.status !== 429 && response.status < 500) return response;
+      lastProblem = `answered ${response.status}`;
+      if (attempt === ATTEMPTS) return response;
+    } catch (error62) {
+      lastProblem = `could not be reached (${error62.name === "TimeoutError" ? "timed out" : "network error"})`;
+      if (attempt === ATTEMPTS) throw new ActionError(`${what} ${lastProblem} after ${ATTEMPTS} attempts`);
+    }
+    seams.workflow.log(`${what} ${lastProblem}; trying again`);
+    await sleep(500 * attempt);
+  }
+  throw new ActionError(`${what} ${lastProblem}`);
+}
+async function identityToken(seams, audience) {
+  const { ACTIONS_ID_TOKEN_REQUEST_URL: requestUrl, ACTIONS_ID_TOKEN_REQUEST_TOKEN: requestToken } = seams.host.env;
+  if (!requestUrl || !requestToken) {
+    throw new ActionError(
+      "uploading needs the job's identity token, which GitHub only issues when the job has `permissions: id-token: write` (a pull request from a fork never gets one)"
+    );
+  }
+  const url2 = new URL(requestUrl);
+  url2.searchParams.set("audience", audience);
+  const response = await send(
+    seams,
+    "GitHub's identity-token endpoint",
+    () => seams.host.fetch(url2, {
+      headers: { authorization: `Bearer ${requestToken}`, accept: "application/json" },
+      redirect: "error",
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
+    })
+  );
+  const body = await json2(response);
+  if (!response.ok || typeof body?.value !== "string" || body.value === "") {
+    throw new ActionError(`GitHub would not issue an identity token for the audience "${audience}" (status ${response.status})`);
+  }
+  seams.workflow.mask(body.value);
+  return body.value;
+}
+async function sessionToken(seams, base, identity) {
+  const response = await send(
+    seams,
+    "the control plane's session endpoint",
+    () => seams.host.fetch(`${base}/api/v1/session`, {
+      method: "POST",
+      headers: { "x-github-oidc-token": identity, accept: "application/json" },
+      redirect: "error",
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
+    })
+  );
+  const body = await json2(response);
+  if (!response.ok) {
+    throw new ActionError(`the control plane refused the job's identity (status ${response.status}): ${said(body) || "no reason given"}`);
+  }
+  if (typeof body?.token !== "string" || body.token === "") {
+    throw new ActionError("the control plane's session answer carried no token");
+  }
+  seams.workflow.mask(body.token);
+  return body.token;
+}
+async function uploadBundle(request, seams) {
+  const base = controlPlaneBase(request.url);
+  const identity = await identityToken(seams, request.audience ?? `${AUDIENCE_PREFIX}:${new URL(base).origin}`);
+  const token = await sessionToken(seams, base, identity);
+  const document = {
+    schema: BUNDLE_SCHEMA,
+    model_path: request.modelPath,
+    ...request.sha && /^[0-9a-f]{7,64}$/.test(request.sha) ? { sha: request.sha } : {},
+    entries: request.files.map((file2) => ({ name: file2.name, content: file2.content }))
+  };
+  const body = gzipSync(JSON.stringify(document));
+  const response = await send(
+    seams,
+    "the control plane's ingest endpoint",
+    () => seams.host.fetch(`${base}/api/v1/ingest/diagram`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${token}`,
+        "content-type": "application/json",
+        "content-encoding": "gzip",
+        accept: "application/json"
+      },
+      body,
+      redirect: "error",
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS2)
+    })
+  );
+  const answer = await json2(response);
+  if (!response.ok) {
+    const reason = said(answer) || "no reason given";
+    const hint = response.status === 402 ? " (keeping uploaded approvals is part of the hosted evidence plan)" : response.status === 403 ? " (the token must be a repository's run token, from this Action's identity)" : "";
+    throw new ActionError(`the control plane did not keep the bundle (status ${response.status}): ${reason}${hint}`);
+  }
+  const notKept = answer?.stored === false ? NOT_KEPT_REASONS.find((reason) => reason === answer.reason) : void 0;
+  if (answer && notKept) {
+    return {
+      snapshotId: null,
+      reason: notKept,
+      requiredApprovers: Number.isInteger(answer.required_approvers) ? answer.required_approvers : null,
+      diagramUpdated: answer.workspace_updated === true
+    };
+  }
+  if (typeof answer?.snapshot_id !== "string" || typeof answer.workspace_id !== "string") {
+    throw new ActionError(`the control plane answered ${response.status} without saying what it kept`);
+  }
+  return { snapshotId: answer.snapshot_id, workspaceId: answer.workspace_id, replayed: answer.replayed === true };
 }
 
 // src/run.ts

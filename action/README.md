@@ -87,7 +87,7 @@ Set `control-plane-url` to keep each approved bundle (receipt, signature, model 
           control-plane-url: https://control-plane.example
 ```
 
-What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUEST_URL` for the audience `control-plane-audience` (default `arkwarden-import-api`); sends it in `X-GitHub-OIDC-Token` to `POST <url>/api/v1/session`, which answers a run token; then sends the bundle, gzip-compressed, to `POST <url>/api/v1/ingest/diagram` with that token as the bearer. The control plane checks the receipt against the engine (its schema, the content hash recomputed from the model and plan, and the signatures) and keeps it as an approval of the diagram for this repository and model path. The same bundle again is a replay, not a second approval.
+What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUEST_URL` for the audience `control-plane-audience` (default `arkwarden-import-api:` and the origin of `control-plane-url`, such as `arkwarden-import-api:https://cp.example.com`: the URL's scheme, host and port, in lower case, without the scheme's own port or any path, so the token is good at that control plane only); sends it in `X-GitHub-OIDC-Token` to `POST <url>/api/v1/session`, which answers a run token; then sends the bundle, gzip-compressed, to `POST <url>/api/v1/ingest/diagram` with that token as the bearer. The control plane checks the receipt against the engine (its schema, the content hash recomputed from the model and plan, and the signatures) and keeps it as an approval of the diagram for this repository and model path. The same bundle again is a replay, not a second approval.
 
 - Both tokens are masked in the log the moment they are received, and neither is written anywhere.
 - The address must be `https://` (a machine's own loopback excepted), with no credentials or query. Redirects are not followed, so a token is never sent to a place you did not name.
@@ -108,7 +108,7 @@ What it does, in order: requests the identity token from `ACTIONS_ID_TOKEN_REQUE
 | `theme` | `dark` | The look of the picture of the model written to `_diagram/diagram.svg`: `dark` or `light`. The Mermaid diagram in the comment is drawn by GitHub and keeps its own neutral colours either way. |
 | `signing-key` | none | Ed25519 private key to sign the receipt with. |
 | `control-plane-url` | none | Address of a control plane to upload the bundle to after the check; see above. Needs `id-token: write`. |
-| `control-plane-audience` | `arkwarden-import-api` | The audience the identity token is requested for. The control plane must accept it. |
+| `control-plane-audience` | `arkwarden-import-api:` and the origin of `control-plane-url` | The audience the identity token is requested for. Set it only to use another audience the control plane accepts. |
 | `github-token` | `${{ github.token }}` | Token for the comment. It needs `pull-requests: write` and nothing else. |
 
 ## Outputs

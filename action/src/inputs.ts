@@ -5,7 +5,6 @@ import { isAbsolute, relative, resolve } from "node:path";
 
 import { DEFAULT_THEME, isThemeName, THEME_NAMES, type ThemeName } from "@arkwarden/diagram-engine/theme";
 
-import { DEFAULT_AUDIENCE } from "./upload.ts";
 import { ActionError } from "./workflow.ts";
 
 type Mode = "check" | "write";
@@ -20,8 +19,8 @@ export type Inputs = {
   theme: ThemeName;
   signingKey: string | undefined;
   controlPlaneUrl: string | undefined;
-  /** What the identity token sent to the control plane is issued for. */
-  controlPlaneAudience: string;
+  /** What the identity token sent to the control plane is issued for; unset is the default for its address. */
+  controlPlaneAudience: string | undefined;
   githubToken: string | undefined;
 };
 
@@ -52,7 +51,7 @@ export function readInputs(env: Readonly<Record<string, string | undefined>>): I
     theme,
     signingKey: input(env, "signing-key"),
     controlPlaneUrl: input(env, "control-plane-url"),
-    controlPlaneAudience: input(env, "control-plane-audience") ?? DEFAULT_AUDIENCE,
+    controlPlaneAudience: input(env, "control-plane-audience"),
     githubToken: input(env, "github-token"),
   };
 }
