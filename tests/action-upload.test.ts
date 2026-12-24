@@ -183,7 +183,7 @@ describe("uploading the bundle", () => {
       );
       const [oidc, session, ingest] = plane.seen;
       assert.equal(oidc?.headers.authorization, "Bearer request-secret");
-      assert.match(oidc?.path ?? "", /audience=arkwarden-import-api/);
+      assert.equal(new URL(oidc?.path ?? "", plane.url).searchParams.get("audience"), `arkwarden-import-api:${plane.url}`);
       assert.match(oidc?.path ?? "", /api-version=2\.0/, "the runner's own query is kept");
       assert.equal(session?.headers["x-github-oidc-token"], "oidc-secret-jwt");
       assert.equal(ingest?.headers.authorization, "Bearer run-secret-token");
@@ -315,8 +315,30 @@ describe("uploading the bundle", () => {
   it("asks GitHub for the audience the input names", () =>
     withPlane({}, async (plane) => {
       await runAction(workspace(), { "control-plane-url": plane.url, "control-plane-audience": "my-audience" }, runnerEnv(plane));
-      assert.match(plane.seen[0]?.path ?? "", /audience=my-audience/);
+      assert.equal(new URL(plane.seen[0]?.path ?? "", plane.url).searchParams.get("audience"), "my-audience");
     }));
+
+  // ArkWarden Cloud accepts `arkwarden-import-api:` and its own origin: scheme, host and a non-default port.
+  const audiences: [string, string][] = [
+    ["https://cp.example.com", "https://cp.example.com"],
+    ["https://cp.example.com/", "https://cp.example.com"],
+    ["https://CP.Example.com:8443/base/path/", "https://cp.example.com:8443"],
+    ["https://cp.example.com:443/cloud", "https://cp.example.com"],
+    ["http://localhost:3000/x//", "http://localhost:3000"],
+  ];
+  for (const [address, origin] of audiences) {
+    it(`asks for the audience of the origin of ${address} by default`, () =>
+      withPlane({}, async (plane) => {
+        // The address is not reachable: GitHub's endpoint is the fake, and refusing there ends the run.
+        const result = await runAction(
+          workspace(),
+          { "control-plane-url": address },
+          runnerEnv(plane, { ACTIONS_ID_TOKEN_REQUEST_URL: `${plane.url}/refused` }),
+        );
+        assert.equal(result.status, 1, result.stdout);
+        assert.equal(new URL(plane.seen[0]?.path ?? "", plane.url).searchParams.get("audience"), `arkwarden-import-api:${origin}`);
+      }));
+  }
 
   it("keeps a path prefix on the address", () =>
     withPlane({}, async (plane) => {
@@ -337,7 +359,7 @@ describe("uploading the bundle", () => {
     }));
 
   const refusals: [string, Plan, RegExp][] = [
-    ["GitHub refuses the identity token", { oidc: [{ status: 403, body: {} }] }, /would not issue an identity token for the audience "arkwarden-import-api" \(status 403\)/],
+    ["GitHub refuses the identity token", { oidc: [{ status: 403, body: {} }] }, /would not issue an identity token for the audience "arkwarden-import-api:http:\/\/127\.0\.0\.1:\d+" \(status 403\)/],
     [
       "the control plane does not know the repository's owner",
       { session: [{ status: 403, body: { error: 'No active GitHub App installation for "acme"' } }] },

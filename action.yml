@@ -47,10 +47,11 @@ inputs:
     required: false
   control-plane-audience:
     description: >-
-      The audience the job's identity token is requested for, which the control plane must accept.
-      Only used with control-plane-url.
+      The audience the job's identity token is requested for. Empty, it is arkwarden-import-api:<the
+      origin of control-plane-url>, such as arkwarden-import-api:https://cp.example.com, so the token is
+      good at that control plane only. The control plane checks it, so a value set here must be one it
+      accepts. Only used with control-plane-url.
     required: false
-    default: arkwarden-import-api
   github-token:
     description: >-
       Token for the pull-request comment. The default is the job token, which needs
