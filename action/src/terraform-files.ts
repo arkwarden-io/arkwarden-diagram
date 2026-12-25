@@ -1,8 +1,8 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { lstatSync, rmSync } from "node:fs";
-import { resolve } from "node:path";
+import { existsSync, lstatSync, readdirSync, rmSync } from "node:fs";
+import { join, resolve } from "node:path";
 
 import type { TerraformFile } from "@arkwarden/diagram-engine/terraform";
 
@@ -19,13 +19,17 @@ import { ActionError } from "./workflow.ts";
  * Only `.tf` files are managed: the model owns them. The other generated files (the
  * placeholder source of a Lambda or Cloud Function, `src/<name>/...`) are scaffolds the
  * developer is told to replace, so they are created when missing and never compared with
- * or overwritten once they exist.
+ * or overwritten once they exist. A placeholder deleted from a source directory that holds
+ * the developer's own code was replaced, which check mode does not call drift.
  */
 
 export type FileState = {
   name: string;
-  /** `missing`: not in the directory at all. `different`: there, with other content. */
-  status: "same" | "missing" | "different";
+  /**
+   * `missing`: not in the directory at all. `different`: there, with other content.
+   * `replaced`: a placeholder that is gone, beside the developer's own code; write mode still creates it.
+   */
+  status: "same" | "missing" | "different" | "replaced";
   /** Unified diff from the committed file to the regenerated one; "" when the same. */
   diff: string;
 };
@@ -42,6 +46,28 @@ function pathUnder(dir: string, name: string): string {
   return target;
 }
 
+/** Whether a check fails on this file. */
+export const isDrift = (file: FileState): boolean => file.status === "missing" || file.status === "different";
+
+/**
+ * Whether the source directory of the placeholder `name` (`src/<component>`) holds a file that
+ * is not an untouched placeholder. Symlinks are neither followed nor counted.
+ */
+function hasOwnCode(root: string, dir: string, name: string, generated: readonly TerraformFile[]): boolean {
+  const placeholders = new Map(generated.map((f) => [pathUnder(dir, f.name), f.content]));
+  const holdsOwn = (folder: string): boolean =>
+    readdirSync(folder, { withFileTypes: true }).some((entry) => {
+      const path = join(folder, entry.name);
+      if (entry.isDirectory()) return holdsOwn(path);
+      if (!entry.isFile()) return false;
+      const stub = placeholders.get(path);
+      return stub === undefined || readRegularFile(root, path, name) !== stub;
+    });
+  const source = pathUnder(dir, name.split("/").slice(0, 2).join("/"));
+  assertNoSymlinks(root, source, name);
+  return existsSync(source) && lstatSync(source).isDirectory() && holdsOwn(source);
+}
+
 /**
  * `root` is the workspace: every path from it to a file is checked for symlinks, since
  * a pull request can commit one in place of a Terraform file or the directory itself.
@@ -51,7 +77,8 @@ export function compareFiles(root: string, dir: string, shownDir: string, genera
     const target = pathUnder(dir, file.name);
     const shown = `${shownDir.replace(/\/+$/, "")}/${file.name}`;
     if (!regularFileExists(root, target, shown)) {
-      return { name: file.name, status: "missing", diff: unifiedDiff("", file.content, "/dev/null", `b/${shown}`) };
+      const status = !isManaged(file.name) && hasOwnCode(root, dir, file.name, generated) ? "replaced" : "missing";
+      return { name: file.name, status, diff: unifiedDiff("", file.content, "/dev/null", `b/${shown}`) };
     }
     if (!isManaged(file.name)) return { name: file.name, status: "same", diff: "" };
     const committed = readRegularFile(root, target, shown);

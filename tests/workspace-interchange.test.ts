@@ -198,8 +198,13 @@ describe("parseMermaid on hostile lines", () => {
     // as long, a quadratic one sixteen times, whatever the host's speed. The floor keeps a parse of a few milliseconds
     // from being judged on timer noise.
     it(`parses ${name} in time linear in the line`, () => {
-      const small = best(line, LARGE / 4);
-      const large = best(line, LARGE);
+      let small = best(line, LARGE / 4);
+      let large = best(line, LARGE);
+      // A host that is busy during the long parses only looks quadratic; one that is quadratic stays so when measured again.
+      for (let retry = 0; retry < 4 && large >= 10 * Math.max(small, 5); retry++) {
+        small = best(line, LARGE / 4);
+        large = Math.min(large, best(line, LARGE));
+      }
       assert.ok(large < 10 * Math.max(small, 5), `${small.toFixed(1)} ms at ${LARGE / 4} characters, ${large.toFixed(1)} ms at ${LARGE}`);
     });
   }
