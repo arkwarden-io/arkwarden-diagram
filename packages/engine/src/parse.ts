@@ -33,8 +33,11 @@ import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, type Mod
  * whatever component happens to be listed first.
  */
 
+/** A resource the file declares that the diagram has no node for. Each is in `untranslated` too. */
+type NotDrawn = { type: string; address: string; reason: string };
+
 export type ParseResult =
-  | { ok: true; model: InfraModel; cloud: Cloud; untranslated: string[] }
+  | { ok: true; model: InfraModel; cloud: Cloud; untranslated: string[]; notDrawn: NotDrawn[] }
   | { ok: false; error: string };
 
 type Instance = {
@@ -187,9 +190,13 @@ export function parseTerraform(source: string): ParseResult {
       // A type some kind is built from, whose block no kind accepted: it is a component the reader cannot tell apart, not one it does not know.
       const known = resourceTypeToKind(label.type, undefined);
       if (known && readSpec(known.kind, known.cloud)?.type === label.type) {
+        const engine = stringValue(attributeOf(block, "engine"));
         unfolded.set(block, {
           kind: label.type,
-          reason: `This ${label.type} is a component the reader knows, but what tells which one it is (its engine, its version) is not written out as a plain value, so it is drawn on its own.`,
+          reason:
+            engine !== undefined && engine !== null && !engine.includes("${")
+              ? `No component is built from a ${label.type} with engine "${engine.slice(0, 60)}", so it is drawn on its own.`
+              : `This ${label.type} is a component the reader knows, but what tells which one it is (its engine, its version) is not written out as a plain value, so it is drawn on its own.`,
         });
       } else if (isUnmappedComponent(label.type, fileTypes)) unmapped.add(block);
     }
@@ -555,7 +562,15 @@ export function parseTerraform(source: string): ParseResult {
   }
   const tooBig = modelSizeProblem(model);
   if (tooBig) return { ok: false, error: tooBig };
-  return { ok: true, model, cloud, untranslated };
+  const notDrawn = [...unknown]
+    .filter(([, block]) => !externalIds.has(block) && !iam.consumed.has(block))
+    .map(([address, block]): NotDrawn => {
+      const type = block.labels[0] ?? "";
+      const reason = isGlue(type) || serviceOf(type).known ? "read for its wiring only, not as a component of its own" : "the reader does not know this type";
+      return { type, address, reason };
+    })
+    .sort((a, b) => byText(a.address, b.address));
+  return { ok: true, model, cloud, untranslated, notDrawn };
 }
 
 /**

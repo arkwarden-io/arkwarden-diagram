@@ -33966,23 +33966,34 @@ function byActionsBot(comment) {
   return comment.user?.type === "Bot" && comment.user.login === "github-actions[bot]" && (app == null || app.slug === "github-actions");
 }
 async function findOurs(target, marker, self2) {
+  const ours = [];
   const marked = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const path = `/repos/${target.repository}/issues/${target.issueNumber}/comments?per_page=${PAGE}&page=${page}`;
     const comments = await call(target, "GET", path);
     const byUs = (c) => self2 === void 0 ? byActionsBot(c) : c.user?.type === "Bot" && c.user.login === self2;
-    const ours = comments.find((c) => byUs(c) && c.body?.includes(marker));
-    if (ours) return ours;
+    ours.push(...comments.filter((c) => byUs(c) && c.body?.includes(marker)));
     marked.push(...comments.filter((c) => c.body?.includes(marker) && c.user?.type === "User"));
     if (comments.length < PAGE) break;
   }
-  if (marked.length === 0) return null;
+  if (ours.length > 0 || marked.length === 0) return ours;
   try {
     const login = (await call(target, "GET", "/user"))?.login;
-    if (typeof login === "string" && login !== "") return marked.find((c) => c.user?.login === login) ?? null;
+    if (typeof login === "string" && login !== "") return marked.filter((c) => c.user?.login === login);
   } catch {
   }
-  return null;
+  return [];
+}
+async function removeNewer(target, marker, keep, ours, posted) {
+  const newer = new Set(ours.filter((c) => c.id > keep && c.user?.type === "Bot" && c.body?.startsWith(`${marker}
+`)).map((c) => c.id));
+  if (posted !== void 0 && posted !== keep) newer.add(posted);
+  for (const id of newer) {
+    try {
+      await call(target, "DELETE", `/repos/${target.repository}/issues/comments/${id}`);
+    } catch {
+    }
+  }
 }
 async function upsertStickyComment(target, body, marker = COMMENT_MARKER) {
   if (!body.includes(marker)) throw new Error("the comment body does not carry the marker");
@@ -33994,19 +34005,25 @@ async function upsertStickyComment(target, body, marker = COMMENT_MARKER) {
     await call(target, "PATCH", `/repos/${target.repository}/issues/comments/${id}`, { body: text });
     return { action: "updated", id };
   };
-  const existing = await findOurs(target, marker);
-  if (existing) return update(existing.id);
+  const earlier = await findOurs(target, marker);
+  if (earlier[0]) {
+    const updated = await update(earlier[0].id);
+    await removeNewer(target, marker, updated.id, earlier);
+    return updated;
+  }
   const created = await call(target, "POST", `/repos/${target.repository}/issues/${target.issueNumber}/comments`, {
     body: text
   });
   try {
     const self2 = created.user?.type === "Bot" ? created.user.login : void 0;
-    const oldest = await findOurs(target, marker, self2);
+    const ours = await findOurs(target, marker, self2);
+    const oldest = ours[0];
     if (oldest && oldest.id < created.id) {
       const updated = await update(oldest.id);
-      await call(target, "DELETE", `/repos/${target.repository}/issues/comments/${created.id}`);
+      await removeNewer(target, marker, oldest.id, ours, created.id);
       return updated;
     }
+    await removeNewer(target, marker, created.id, ours);
   } catch {
   }
   return { action: "created", id: created.id };

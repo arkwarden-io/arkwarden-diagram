@@ -13,6 +13,9 @@ import { createHash } from "node:crypto";
  * and so could any other app's bot. A token of another GitHub App cannot ask GitHub for its
  * own login, but the comment it posts names it: the Action then goes back to the older
  * comment of that same account and removes the one it just posted.
+ *
+ * Parallel jobs on one model need no lock: every job keeps the oldest comment, which no job ever deletes, and removes newer
+ * copies a bot account of its own posted. A copy a job could not yet see, or failed to remove, goes on the next run.
  */
 
 export const COMMENT_MARKER = "<!-- diagram-action:sticky -->";
@@ -88,28 +91,45 @@ function byActionsBot(comment: Comment): boolean {
   return comment.user?.type === "Bot" && comment.user.login === "github-actions[bot]" && (app == null || app.slug === "github-actions");
 }
 
-/** The oldest comment with the marker that this token wrote (GitHub lists oldest first); `self` is the bot it is known to be. */
-async function findOurs(target: CommentTarget, marker: string, self?: string): Promise<Comment | null> {
+/** The comments with the marker that this token wrote, oldest first (as GitHub lists them); `self` is the bot it is known to be. */
+async function findOurs(target: CommentTarget, marker: string, self?: string): Promise<Comment[]> {
+  const ours: Comment[] = [];
   const marked: Comment[] = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const path = `/repos/${target.repository}/issues/${target.issueNumber}/comments?per_page=${PAGE}&page=${page}`;
     const comments = (await call(target, "GET", path)) as Comment[];
     const byUs = (c: Comment) => (self === undefined ? byActionsBot(c) : c.user?.type === "Bot" && c.user.login === self);
-    const ours = comments.find((c) => byUs(c) && c.body?.includes(marker));
-    if (ours) return ours;
+    ours.push(...comments.filter((c) => byUs(c) && c.body?.includes(marker)));
     marked.push(...comments.filter((c) => c.body?.includes(marker) && c.user?.type === "User"));
     if (comments.length < PAGE) break;
   }
-  if (marked.length === 0) return null;
+  if (ours.length > 0 || marked.length === 0) return ours;
   // A personal access token's comments are authored by its user, not a bot: match that login.
   // (A repository token cannot read /user; then there is no such comment to find.)
   try {
     const login = ((await call(target, "GET", "/user")) as { login?: unknown } | null)?.login;
-    if (typeof login === "string" && login !== "") return marked.find((c) => c.user?.login === login) ?? null;
+    if (typeof login === "string" && login !== "") return marked.filter((c) => c.user?.login === login);
   } catch {
     // Not a user token.
   }
-  return null;
+  return [];
+}
+
+/**
+ * Delete the newer copies of the comment kept: those `ours` lists from a bot whose body starts with the marker, as every report
+ * this Action writes does, and `posted`, the one this job just created. A person's comment is never one of them: under a personal
+ * access token a pasted report cannot be told from a posted one.
+ */
+async function removeNewer(target: CommentTarget, marker: string, keep: number, ours: Comment[], posted?: number): Promise<void> {
+  const newer = new Set(ours.filter((c) => c.id > keep && c.user?.type === "Bot" && c.body?.startsWith(`${marker}\n`)).map((c) => c.id));
+  if (posted !== undefined && posted !== keep) newer.add(posted);
+  for (const id of newer) {
+    try {
+      await call(target, "DELETE", `/repos/${target.repository}/issues/comments/${id}`);
+    } catch {
+      // Already removed by a parallel job (404), or refused: the next run tries again.
+    }
+  }
 }
 
 /** Create the comment, or update the one this Action posted before for this `marker`. `body` must carry it. */
@@ -124,22 +144,27 @@ export async function upsertStickyComment(
     await call(target, "PATCH", `/repos/${target.repository}/issues/comments/${id}`, { body: text });
     return { action: "updated", id };
   };
-  const existing = await findOurs(target, marker);
-  if (existing) return update(existing.id);
+  const earlier = await findOurs(target, marker);
+  if (earlier[0]) {
+    const updated = await update(earlier[0].id);
+    await removeNewer(target, marker, updated.id, earlier);
+    return updated;
+  }
   const created = (await call(target, "POST", `/repos/${target.repository}/issues/${target.issueNumber}/comments`, {
     body: text,
   })) as Comment;
-  // A parallel job on the same model may have posted between the search and this post. Every job
-  // keeps the oldest comment, so the one that finds an older one removes its own and updates that. The same step finds the
-  // comment of an earlier run when the token is another GitHub App's.
+  // A parallel job on the same model may have posted between the search and this post. The job that finds an older comment
+  // updates that one and removes its own. The same step finds the comment of an earlier run when the token is another GitHub App's.
   try {
     const self = created.user?.type === "Bot" ? created.user.login : undefined;
-    const oldest = await findOurs(target, marker, self);
+    const ours = await findOurs(target, marker, self);
+    const oldest = ours[0];
     if (oldest && oldest.id < created.id) {
       const updated = await update(oldest.id);
-      await call(target, "DELETE", `/repos/${target.repository}/issues/comments/${created.id}`);
+      await removeNewer(target, marker, oldest.id, ours, created.id);
       return updated;
     }
+    await removeNewer(target, marker, created.id, ours);
   } catch {
     // The report is posted; a second comment is the worst that is left.
   }
