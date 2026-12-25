@@ -142,14 +142,15 @@ describe("upsertStickyComment", () => {
 });
 
 /** A GitHub that keeps what it is sent, for several writers at once. */
-function statefulGitHub(existing: Existing[] = [], author: Existing["user"] = ACTIONS) {
+function statefulGitHub(existing: Existing[] = [], author: Existing["user"] = ACTIONS, list: (comments: Existing[], read: number) => Existing[] = (all) => all) {
   const comments = [...existing];
   const writes: string[] = [];
   let next = 1000;
+  let reads = 0;
   const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(String(input));
     const method = init?.method ?? "GET";
-    if (method === "GET") return Response.json(comments);
+    if (method === "GET") return Response.json(list(comments, ++reads));
     const id = Number(url.pathname.split("/").at(-1));
     writes.push(`${method} ${url.pathname}`);
     const sent = init?.body ? (JSON.parse(String(init.body)) as { body: string }) : undefined;
@@ -159,6 +160,7 @@ function statefulGitHub(existing: Existing[] = [], author: Existing["user"] = AC
       return Response.json(comment, { status: 201 });
     }
     const at = comments.findIndex((c) => c.id === id);
+    if (at < 0) return Response.json({ message: "Not Found" }, { status: 404 });
     if (method === "DELETE") {
       comments.splice(at, 1);
       return new Response(null, { status: 204 });
@@ -176,6 +178,49 @@ describe("the comments the Action touches", () => {
     assert.equal(gh.comments.length, 1);
     assert.deepEqual(results.map((r) => r.id), [1000, 1000]);
     assert.equal(gh.comments[0]?.body, `${body}job 2`);
+  });
+
+  it("removes on the next run a second comment that neither parallel job could see", async () => {
+    // The first four reads (both jobs' search and re-read) show only the reader's own post, as a lagging replica would.
+    const gh = statefulGitHub([], ACTIONS, (all, read) => (read <= 2 ? [] : read <= 4 ? all.slice(read - 3, read - 2) : all));
+    await Promise.all([1, 2].map((job) => upsertStickyComment(target(gh.fetchImpl), `${body}job ${job}`)));
+    assert.equal(gh.comments.length, 2);
+    assert.deepEqual(await upsertStickyComment(target(gh.fetchImpl), `${body}next run`), { action: "updated", id: 1000 });
+    assert.deepEqual(gh.comments, [bot(1000, `${body}next run`)]);
+  });
+
+  it("does not fail when a parallel job removed the duplicate first", async () => {
+    const gh = statefulGitHub([], ACTIONS, (all, read) => (read <= 3 ? [] : [...all]));
+    const results = await Promise.all([1, 2, 3].map((job) => upsertStickyComment(target(gh.fetchImpl), `${body}job ${job}`)));
+    assert.equal(gh.comments.length, 1);
+    assert.deepEqual(results.map((r) => r.id), [1000, 1000, 1000]);
+  });
+
+  it("removes only newer copies a bot of its own wrote, never a person's or another bot's", async () => {
+    const others: Existing[] = [
+      { id: 2, body, user: { type: "User", login: "mallory" } },
+      { id: 3, body, user: { type: "Bot", login: "review-bot[bot]" } },
+      { id: 4, body, user: ACTIONS, performed_via_github_app: { slug: "another-app" } },
+      bot(5, `Quoting the report:\n${body}`),
+    ];
+    const gh = statefulGitHub([bot(1), ...others, bot(6)]);
+    await upsertStickyComment(target(gh.fetchImpl), `${body}new`);
+    assert.deepEqual(gh.writes, ["PATCH /repos/acme/infra/issues/comments/1", "DELETE /repos/acme/infra/issues/comments/6"]);
+    assert.deepEqual(gh.comments, [bot(1, `${body}new`), ...others]);
+  });
+
+  it("never deletes a person's comment under a personal access token, even one by the token's own login", async () => {
+    const mine = (id: number): Existing => ({ id, body, user: { type: "User", login: "octo" } });
+    const writes: string[] = [];
+    const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
+      const path = new URL(String(input)).pathname;
+      if (path === "/user") return Response.json({ login: "octo" });
+      if ((init?.method ?? "GET") === "GET") return Response.json([mine(1), mine(2)]);
+      writes.push(`${init?.method} ${path}`);
+      return Response.json({ id: 1 });
+    }) as typeof fetch;
+    await upsertStickyComment(target(fetchImpl), `${body}new`);
+    assert.deepEqual(writes, ["PATCH /repos/acme/infra/issues/comments/1"]);
   });
 
   it("keeps one comment over many runs with another GitHub App's token, and leaves other bots' alone", async () => {
