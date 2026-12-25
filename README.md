@@ -5,6 +5,8 @@ Terraform or OpenTofu for AWS, Azure and Google Cloud, and reads Terraform back 
 This repository holds the TypeScript engine that does it, a command line over that engine, and a GitHub
 Action that keeps a repository's Terraform in line with a model file.
 
+ArkWarden Diagram draws; [ArkWarden Blastmap](https://github.com/arkwarden-io/arkwarden-blastmap) explains impact.
+
 > Licensed under [AGPL-3.0-only](./LICENSE). The JSON Schemas under [`schemas/`](schemas/) are Apache-2.0.
 >
 > A commercial licence is also available for organisations that cannot use ArkWarden Diagram under the AGPL, for example to embed it in a closed-source product or to run a modified version as a service without publishing the changes. Contact contact@arkwarden.io.
