@@ -275,3 +275,34 @@ describe("parseTerraform: the model fits the model", () => {
     assert.match(result.ok ? "" : result.error, /350 components are more than the 300/);
   });
 });
+
+describe("parseTerraform: what is not drawn is said", () => {
+  it("reports a resource with no node, with its type and why", () => {
+    const result = parseTerraform(`
+resource "aws_instance" "web" {
+  ami = "ami-1"
+}
+resource "acme_widget" "w" {
+  target = aws_instance.web.id
+}
+resource "random_id" "suffix" {
+  byte_length = 4
+}
+`);
+    if (!result.ok) assert.fail(result.error);
+    assert.deepEqual(result.notDrawn, [
+      { type: "acme_widget", address: "acme_widget.w", reason: "the reader does not know this type" },
+      { type: "random_id", address: "random_id.suffix", reason: "read for its wiring only, not as a component of its own" },
+    ]);
+  });
+
+  it("names a written-out engine no component is built from, rather than calling it unreadable", () => {
+    const { model } = parsed(`
+resource "aws_db_instance" "legacy" {
+  engine = "mariadb"
+}
+`);
+    const node = model.nodes.find((n) => n.id === "external-legacy");
+    assert.match(node?.flag?.reason ?? "", /with engine "mariadb"/);
+  });
+});

@@ -8,11 +8,14 @@ import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 import { CommandError, type Io, isDirectory, listDirectory, readText, UsageError, writeText } from "../io.ts";
 import { modelDocument } from "../model-file.ts";
 
+/** How many resources with no node are named on stderr before the rest are counted. */
+const MAX_NOT_DRAWN = 20;
+
 const PARSE_HELP = `Usage: arkwarden-diagram parse <dir | file.tf ...> [-o model.json] [options]
 
 Read Terraform and write the diagram model it describes. A directory contributes its
 *.tf and *.tofu files (JSON-syntax *.tf.json files are listed on stderr as not read); resources
-the registry has no component for are listed on stderr, not silently dropped.
+the registry has no component for are listed on stderr, saying which are not drawn.
 
 Options:
   -o, --output <file>  where to write model.json (default: standard output)
@@ -68,7 +71,12 @@ export async function parse(argv: string[], io: Io): Promise<number> {
   if (!read.ok) throw new CommandError(read.error);
 
   const document = modelDocument(read.model, read.cloud);
-  for (const item of read.untranslated) io.err(`not translated: ${item}\n`);
+  const notDrawn = new Set(read.notDrawn.map((r) => r.address));
+  for (const item of read.untranslated) if (!notDrawn.has(item)) io.err(`not translated: ${item}\n`);
+  for (const r of read.notDrawn.slice(0, MAX_NOT_DRAWN)) io.err(`not drawn: ${r.address} (${r.reason})\n`);
+  if (read.notDrawn.length > MAX_NOT_DRAWN) {
+    io.err(`not drawn: and ${read.notDrawn.length - MAX_NOT_DRAWN} more (--json with -o lists them all)\n`);
+  }
   if (read.model.edges.length === 0) io.err("no reference between the components was read, so no connection is drawn\n");
 
   if (values.output === undefined) {
@@ -83,6 +91,7 @@ export async function parse(argv: string[], io: Io): Promise<number> {
       nodes: read.model.nodes.length,
       edges: read.model.edges.length,
       untranslated: read.untranslated,
+      notDrawn: read.notDrawn,
     };
     io.out(`${JSON.stringify(summary, null, 2)}\n`);
   } else {

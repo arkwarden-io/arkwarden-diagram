@@ -197,6 +197,18 @@ describe("arkwarden-diagram generate matches the engine's emit path", () => {
 });
 
 describe("arkwarden-diagram parse, render and explain", () => {
+  it("names the resources it did not draw, on stderr and in the summary, capped on stderr", async () => {
+    const dir = fresh("notdrawn");
+    const widgets = Array.from({ length: 25 }, (_, i) => `resource "acme_widget" "w${String(i).padStart(2, "0")}" {}`).join("\n");
+    writeFileSync(join(dir, "main.tf"), `resource "aws_instance" "web" {}\n${widgets}\n`);
+    const result = await cli(["parse", dir, "-o", join(dir, "model.json"), "--json"]);
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(result.stderr.match(/^not drawn: acme_widget\./gm)?.length, 20);
+    assert.match(result.stderr, /not drawn: and 5 more/);
+    assert.doesNotMatch(result.stderr, /not translated: acme_widget/);
+    assert.equal((JSON.parse(result.stdout) as { notDrawn: unknown[] }).notDrawn.length, 25);
+  });
+
   it("parses a directory the way the engine parses Terraform", async () => {
     const dir = fresh("tf");
     writeFileSync(join(dir, "main.tf"), SAMPLE_TERRAFORM);
