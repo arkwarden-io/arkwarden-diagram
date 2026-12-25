@@ -37,7 +37,7 @@ You need Node.js 24 or later. Each `v<version>` tag publishes a
 runtime dependencies, beside a `SHA256SUMS` file:
 
 ```bash
-version=0.2.4 # x-release-please-version
+version=0.2.5 # x-release-please-version
 curl --fail --location --proto '=https' --tlsv1.2 --remote-name \
   "https://github.com/arkwarden-io/arkwarden-diagram/releases/download/v${version}/arkwarden-diagram-${version}.mjs"
 echo "<sha256 from the release's SHA256SUMS>  arkwarden-diagram-${version}.mjs" | sha256sum --check --strict
@@ -60,7 +60,7 @@ download, both checks and puts `arkwarden-diagram` on `PATH`; it needs Node 24 o
     node-version: "24"
 - uses: arkwarden-io/arkwarden-diagram/action/install-cli@<full commit SHA>
   with:
-    version: "0.2.4" # x-release-please-version
+    version: "0.2.5" # x-release-please-version
     sha256: "<sha256 from the release's SHA256SUMS>"
     # verify-attestation: "true" (default) fails the step when `gh attestation verify` fails
 - run: arkwarden-diagram generate --mermaid diagram.mmd -o infra/
