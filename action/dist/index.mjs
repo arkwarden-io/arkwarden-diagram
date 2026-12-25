@@ -33961,14 +33961,19 @@ async function call(target, method, path, body) {
   }
   return response.status === 204 ? null : response.json();
 }
-async function findOurs(target, marker) {
+function byActionsBot(comment) {
+  const app = comment.performed_via_github_app;
+  return comment.user?.type === "Bot" && comment.user.login === "github-actions[bot]" && (app == null || app.slug === "github-actions");
+}
+async function findOurs(target, marker, self2) {
   const marked = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const path = `/repos/${target.repository}/issues/${target.issueNumber}/comments?per_page=${PAGE}&page=${page}`;
     const comments = await call(target, "GET", path);
-    const ours = comments.find((c) => c.user?.type === "Bot" && c.body?.includes(marker));
+    const byUs = (c) => self2 === void 0 ? byActionsBot(c) : c.user?.type === "Bot" && c.user.login === self2;
+    const ours = comments.find((c) => byUs(c) && c.body?.includes(marker));
     if (ours) return ours;
-    marked.push(...comments.filter((c) => c.body?.includes(marker)));
+    marked.push(...comments.filter((c) => c.body?.includes(marker) && c.user?.type === "User"));
     if (comments.length < PAGE) break;
   }
   if (marked.length === 0) return null;
@@ -33985,14 +33990,25 @@ async function upsertStickyComment(target, body, marker = COMMENT_MARKER) {
 
 (truncated)
 ` : body;
+  const update = async (id) => {
+    await call(target, "PATCH", `/repos/${target.repository}/issues/comments/${id}`, { body: text });
+    return { action: "updated", id };
+  };
   const existing = await findOurs(target, marker);
-  if (existing) {
-    await call(target, "PATCH", `/repos/${target.repository}/issues/comments/${existing.id}`, { body: text });
-    return { action: "updated", id: existing.id };
-  }
+  if (existing) return update(existing.id);
   const created = await call(target, "POST", `/repos/${target.repository}/issues/${target.issueNumber}/comments`, {
     body: text
   });
+  try {
+    const self2 = created.user?.type === "Bot" ? created.user.login : void 0;
+    const oldest = await findOurs(target, marker, self2);
+    if (oldest && oldest.id < created.id) {
+      const updated = await update(oldest.id);
+      await call(target, "DELETE", `/repos/${target.repository}/issues/comments/${created.id}`);
+      return updated;
+    }
+  } catch {
+  }
   return { action: "created", id: created.id };
 }
 
@@ -34400,262 +34416,9 @@ function readBaseModel(host, root, baseSha, modelPath) {
   return { state: "found", document: parsed.document };
 }
 
-// src/report.ts
-var MAX_LISTED = 12;
-var MAX_DIFF_CHARS = 24e3;
-function markdownText(text) {
-  return text.replace(/\s+/g, " ").trim().replace(/[\\`*_{}[\]<>()#+!|~&@]/g, (char) => `&#${char.codePointAt(0)};`).replace(/:(?=\/\/)/g, "&#58;").replace(/www\./gi, (match) => `${match.slice(0, 3)}&#46;`);
-}
-function listed(items, render) {
-  const shown = items.slice(0, MAX_LISTED).map((item) => `- ${render(item)}`);
-  if (items.length > MAX_LISTED) shown.push(`- and ${items.length - MAX_LISTED} more`);
-  return shown;
-}
-var RANK_PUBLIC = 0;
-var RANK_NARROWED = 4;
-var RANK_REMOVED = 5;
-var levelRank = (access) => access === "unscoped" ? 1 : access === "admin" ? 2 : 3;
-function accessRows(diff) {
-  const names = /* @__PURE__ */ new Map();
-  const everyNode = [...diff.nodes.unchanged, ...diff.nodes.added, ...diff.nodes.removed, ...diff.nodes.changed.flatMap((c) => [c.before, c.after])];
-  for (const n of everyNode) names.set(n.id, n.label);
-  const name = (id) => {
-    const label = names.get(id);
-    return label && label !== id ? `${markdownText(label)} (${markdownText(id)})` : markdownText(id);
-  };
-  const phrase = (access) => EDGE_ACCESS_META[access].phrase;
-  const everyEdge = [...diff.edges.unchanged, ...diff.edges.added, ...diff.edges.removed, ...diff.edges.changed.flatMap((c) => [c.before, c.after])];
-  const outgoing = /* @__PURE__ */ new Map();
-  for (const e of everyEdge) if (e.access) outgoing.set(e.source, [...outgoing.get(e.source) ?? [], e]);
-  const selfLevels = /* @__PURE__ */ new Map();
-  for (const n of everyNode) if (n.selfAccess) selfLevels.set(n.id, strongerAccess(selfLevels.get(n.id), n.selfAccess));
-  const widestOf = (id, path = /* @__PURE__ */ new Set()) => {
-    if (path.has(id)) return void 0;
-    const next = new Set(path).add(id);
-    let best = selfLevels.get(id);
-    for (const e of outgoing.get(id) ?? []) {
-      const level = e.access === "runs-as" ? widestOf(e.target, next) : e.access;
-      if (level) best = strongerAccess(best, level);
-    }
-    return best;
-  };
-  const levelOf = (e) => e.access === "runs-as" ? widestOf(e.target) ?? "admin" : e.access ?? "runs-as";
-  const rows = [];
-  const row = (source, target, rank, kind, level, text) => rows.push({ rank, key: `${source}\0${target}`, text, kind, level });
-  const widestRank = (e) => PUBLIC_PRINCIPAL_IDS.has(e.source) ? RANK_PUBLIC : levelRank(levelOf(e));
-  const when = (e) => e.conditional ? e.unconditional ? ` (conditional; ${e.unconditional} without the condition)` : " (conditional)" : "";
-  for (const e of diff.edges.added) {
-    if (e.access) row(e.source, e.target, widestRank(e), "added", levelOf(e), `**Added** ${name(e.source)} ${phrase(e.access)} ${name(e.target)}${when(e)}`);
-  }
-  for (const e of diff.edges.removed) {
-    if (e.access) row(e.source, e.target, RANK_REMOVED, "removed", levelOf(e), `**Removed** ${name(e.source)} ${phrase(e.access)} ${name(e.target)}${when(e)}`);
-  }
-  for (const { before, after } of diff.edges.changed) {
-    if (before.access === after.access && Boolean(before.conditional) === Boolean(after.conditional) && before.unconditional === after.unconditional) continue;
-    const describe3 = (e) => e.access ? edgeAccessLabel({ access: e.access, conditional: e.conditional, unconditional: e.unconditional }) : "a plain connection";
-    const from = describe3(before);
-    const to = describe3(after);
-    const floor = (e) => unconditionalLevel(e) ?? "runs-as";
-    const widened = after.access !== void 0 && (before.access === after.access ? floor(before) !== floor(after) && strongerAccess(floor(before), floor(after)) === floor(after) : strongerAccess(before.access, after.access) === after.access);
-    row(
-      after.source,
-      after.target,
-      widened ? widestRank(after) : RANK_NARROWED,
-      widened ? "widened" : "narrowed",
-      levelOf(after),
-      `**${widened ? "Widened" : "Narrowed"}** ${name(after.source)} to ${name(after.target)}: ${from} to ${to}`
-    );
-  }
-  const selfOf = (n) => n?.selfAccess ? selfAccessPhrase(n) : void 0;
-  const selfRank = (access) => access === "unscoped" ? 2 : access === "admin" ? 1 : 0;
-  const selfLevel = (n) => levelRank(n?.selfAccess);
-  const own2 = (n) => n.selfAccess ?? "admin";
-  for (const n of diff.nodes.added) {
-    const now = selfOf(n);
-    if (now) row(n.id, n.id, selfLevel(n), "added", own2(n), `**Added** ${name(n.id)} ${now}`);
-  }
-  for (const n of diff.nodes.removed) {
-    const was = selfOf(n);
-    if (was) row(n.id, n.id, RANK_REMOVED, "removed", own2(n), `**Removed** ${name(n.id)} ${was}`);
-  }
-  for (const { before, after } of diff.nodes.changed) {
-    const was = selfOf(before);
-    const now = selfOf(after);
-    if (was === now) continue;
-    if (now && !was) row(after.id, after.id, selfLevel(after), "added", own2(after), `**Added** ${name(after.id)} ${now}`);
-    else if (was && !now) row(after.id, after.id, RANK_REMOVED, "removed", own2(before), `**Removed** ${name(after.id)} ${was}`);
-    else {
-      const floor = (n) => n.selfConditional ? n.selfUnconditional === void 0 ? 0 : selfRank(n.selfUnconditional) : selfRank(n.selfAccess);
-      const widened = selfRank(after.selfAccess) > selfRank(before.selfAccess) || floor(after) > floor(before);
-      row(after.id, after.id, widened ? selfLevel(after) : RANK_NARROWED, widened ? "widened" : "narrowed", own2(after), `**${widened ? "Widened" : "Narrowed"}** ${name(after.id)}: ${was} to ${now}`);
-    }
-  }
-  rows.sort((a, b) => a.rank - b.rank || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
-  return rows;
-}
-function accessLines(diff) {
-  const rows = accessRows(diff);
-  const shown = rows.slice(0, MAX_LISTED).map((r) => `- ${r.text}`);
-  const cut = rows.slice(MAX_LISTED);
-  if (cut.length > 0) {
-    const kinds = ["added", "widened", "narrowed", "removed"].map((kind) => [kind, cut.filter((r) => r.kind === kind).length]).filter(([, count]) => count > 0).map(([kind, count]) => `${count} ${kind}`);
-    const widest = cut.map((r) => r.level).reduce((best, level) => strongerAccess(best, level), void 0);
-    shown.push(`- and ${cut.length} more not shown: ${kinds.join(", ")}${widest ? ` (widest: ${widest})` : ""}`);
-  }
-  return shown;
-}
-function selfOnlyLine(before, after) {
-  const id = markdownText(before.id);
-  const was = selfAccessLabel(before);
-  const now = selfAccessLabel(after);
-  const may = after.selfConditional || after.selfAccess === "unscoped" ? "may" : "can";
-  if (now === void 0) return `${id} no longer ${before.selfConditional || before.selfAccess === "unscoped" ? "may" : "can"} widen its own access (was ${was ?? "none"})`;
-  return was === void 0 ? `${id} ${may} now widen its own access: ${now}` : `${id} ${may} widen its own access: ${was} to ${now}`;
-}
-function statusLine(input3) {
-  const dir = `\`${input3.terraformDir}\``;
-  const drifted = input3.files.filter((f) => f.status !== "same").length;
-  if (input3.mode === "write") {
-    return input3.written.length > 0 ? `Regenerated ${dir}: ${input3.written.length} ${input3.written.length === 1 ? "file" : "files"} written.` : `${dir} already matches the model: nothing written.`;
-  }
-  return drifted === 0 ? `${dir} matches \`${input3.modelPath}\`.` : `${dir} differs from \`${input3.modelPath}\` in ${drifted} ${drifted === 1 ? "file" : "files"}. Regenerate it and commit the result.`;
-}
-function modelSection(input3) {
-  const { base, diff, diagram } = input3;
-  if (base.state === "none") return [];
-  const out = ["### Model changes", ""];
-  if (base.state === "unavailable") {
-    out.push(`The model could not be compared with the base: ${markdownText(base.reason)}.`, "");
-    return out;
-  }
-  if (base.state === "new") out.push(`\`${input3.modelPath}\` is new in this pull request, so every component is added.`, "");
-  if (!diff || !hasModelChanges(diff)) {
-    out.push("The model is unchanged.", "");
-    return out;
-  }
-  if (diagram.mermaid) {
-    out.push("```mermaid", diagram.mermaid, "```", "");
-    out.push(
-      diagram.scope === "changes" ? "The model is too large to draw whole, so only what changed and the components beside it are shown." : "",
-      "Green: added. Red, dashed: removed. Amber: changed.",
-      ""
-    );
-  } else if (diagram.scope === "omitted") {
-    out.push("The diagram is too large to draw; the table below has the counts.", "");
-  }
-  const nodes = diff.nodes;
-  const edges = diff.edges;
-  out.push(
-    "| | Added | Removed | Changed |",
-    "| --- | ---: | ---: | ---: |",
-    `| Nodes | ${nodes.added.length} | ${nodes.removed.length} | ${nodes.changed.length} |`,
-    `| Edges | ${edges.added.length} | ${edges.removed.length} | ${edges.changed.length} |`,
-    ""
-  );
-  out.push(`Access is compared as recorded in the model file \`${input3.modelPath}\` on each side; it is not read back from the Terraform.`, "");
-  if (nodes.changed.length > 0) {
-    out.push(
-      ...listed(nodes.changed, ({ before, after }) => {
-        if (onlySelfAccessChanged(before, after)) return selfOnlyLine(before, after);
-        const what = before.label !== after.label ? `"${markdownText(before.label)}" to "${markdownText(after.label)}"` : `${markdownText(before.kind)} to ${markdownText(after.kind)}`;
-        return `${markdownText(before.id)} changed: ${what}`;
-      }),
-      ""
-    );
-  }
-  const access = accessLines(diff);
-  if (access.length > 0) {
-    out.push("#### Access changes", "", ...access, "");
-  }
-  return out;
-}
-function renderReport(input3) {
-  const lines2 = ["## Diagram", "", statusLine(input3), ""];
-  lines2.push(...modelSection(input3));
-  const hasBase = input3.base.state === "compared" || input3.base.state === "new";
-  lines2.push("### Summary", "", "| | |", "| --- | --- |");
-  lines2.push(`| Cloud | ${input3.cloud} |`);
-  lines2.push(`| Feasibility warnings | ${input3.warnings.length} |`);
-  if (hasBase) {
-    lines2.push(`| Terraform files changed by this model change | ${input3.terraformChanged.length} |`);
-  }
-  const drifted = input3.files.filter((f) => f.status !== "same");
-  lines2.push(`| Terraform files differing from \`${input3.terraformDir}\` | ${drifted.length} |`);
-  lines2.push(`| Receipt | \`${input3.contentHash}\` (${input3.signed ? "signed" : "unsigned"}) |`, "");
-  if (input3.warnings.length > 0) {
-    lines2.push("<details><summary>Feasibility warnings</summary>", "", ...listed(input3.warnings, markdownText), "", "</details>", "");
-  }
-  if (hasBase && input3.terraformChanged.length > 0) {
-    lines2.push(
-      "<details><summary>Terraform files changed by this model change</summary>",
-      "",
-      ...listed(input3.terraformChanged, (name) => `\`${markdownText(name)}\``),
-      "",
-      "</details>",
-      ""
-    );
-  }
-  if (drifted.length > 0 && input3.mode === "check") {
-    let budget = MAX_DIFF_CHARS;
-    const diffs = [];
-    for (const file2 of drifted) {
-      const text = file2.diff.length > budget ? `${file2.diff.slice(0, Math.max(0, budget))}
-(diff cut short)
-` : file2.diff;
-      budget -= text.length;
-      const longest = Math.max(2, ...[...text.matchAll(/`+/g)].map((m) => m[0].length));
-      const fence = "`".repeat(longest + 1);
-      diffs.push(`${fence}diff
-${text}${fence}`);
-      if (budget <= 0) break;
-    }
-    lines2.push("<details><summary>Difference from the committed Terraform</summary>", "", ...diffs, "", "</details>", "");
-  }
-  return `${lines2.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}
-`;
-}
-function commentBody(report, marker = COMMENT_MARKER) {
-  return `${marker}
-${report}`;
-}
-
-// src/signer.ts
-import { createHash as createHash2, createPrivateKey, createPublicKey, sign } from "node:crypto";
-function maskableParts(raw) {
-  const text = raw.trim();
-  const parts = /* @__PURE__ */ new Set([text]);
-  for (const line of text.split(/\r?\n/)) {
-    const trimmed = line.trim();
-    if (trimmed.length > 0 && !trimmed.startsWith("-----")) parts.add(trimmed);
-  }
-  const body = text.split(/\r?\n/).filter((line) => !line.startsWith("-----")).join("").trim();
-  if (body.length > 0) parts.add(body);
-  return [...parts];
-}
-function loadSigner(raw, signedAt) {
-  const value = raw.trim();
-  const pem = value.includes("-----BEGIN") ? value : Buffer.from(value, "base64").toString("utf8");
-  let privateKey;
-  try {
-    privateKey = createPrivateKey(pem);
-  } catch {
-    throw new ActionError("signing-key is not a private key in PEM (PKCS#8) form");
-  }
-  if (privateKey.asymmetricKeyType !== "ed25519") throw new ActionError("signing-key must be an Ed25519 private key");
-  const publicKey = createPublicKey(privateKey);
-  const der = publicKey.export({ type: "spki", format: "der" });
-  return {
-    keyId: `diagram-action-${createHash2("sha256").update(der).digest("hex").slice(0, 12)}`,
-    signedAt,
-    publicKey: der.toString("base64"),
-    publicKeyPem: publicKey.export({ type: "spki", format: "pem" }).toString(),
-    sign: (bytes) => sign(null, Buffer.from(bytes, "utf8"), privateKey).toString("base64")
-  };
-}
-
 // src/terraform-files.ts
-import { lstatSync as lstatSync2, rmSync } from "node:fs";
-import { resolve as resolve3 } from "node:path";
+import { existsSync as existsSync2, lstatSync as lstatSync2, readdirSync, rmSync } from "node:fs";
+import { join, resolve as resolve3 } from "node:path";
 
 // src/text-diff.ts
 var MAX_EDIT_DISTANCE = 3e3;
@@ -34773,12 +34536,27 @@ function pathUnder(dir, name) {
   }
   return target;
 }
+var isDrift = (file2) => file2.status === "missing" || file2.status === "different";
+function hasOwnCode(root, dir, name, generated) {
+  const placeholders = new Map(generated.map((f) => [pathUnder(dir, f.name), f.content]));
+  const holdsOwn = (folder) => readdirSync(folder, { withFileTypes: true }).some((entry) => {
+    const path = join(folder, entry.name);
+    if (entry.isDirectory()) return holdsOwn(path);
+    if (!entry.isFile()) return false;
+    const stub = placeholders.get(path);
+    return stub === void 0 || readRegularFile(root, path, name) !== stub;
+  });
+  const source = pathUnder(dir, name.split("/").slice(0, 2).join("/"));
+  assertNoSymlinks(root, source, name);
+  return existsSync2(source) && lstatSync2(source).isDirectory() && holdsOwn(source);
+}
 function compareFiles(root, dir, shownDir, generated) {
   return generated.map((file2) => {
     const target = pathUnder(dir, file2.name);
     const shown = `${shownDir.replace(/\/+$/, "")}/${file2.name}`;
     if (!regularFileExists(root, target, shown)) {
-      return { name: file2.name, status: "missing", diff: unifiedDiff("", file2.content, "/dev/null", `b/${shown}`) };
+      const status = !isManaged(file2.name) && hasOwnCode(root, dir, file2.name, generated) ? "replaced" : "missing";
+      return { name: file2.name, status, diff: unifiedDiff("", file2.content, "/dev/null", `b/${shown}`) };
     }
     if (!isManaged(file2.name)) return { name: file2.name, status: "same", diff: "" };
     const committed = readRegularFile(root, target, shown);
@@ -34808,6 +34586,259 @@ function replaceDirectory(root, dir, entries) {
   for (const entry of entries) {
     writeRegularFile(root, pathUnder(dir, entry.name), entry.content, entry.name);
   }
+}
+
+// src/report.ts
+var MAX_LISTED = 12;
+var MAX_DIFF_CHARS = 24e3;
+function markdownText(text) {
+  return text.replace(/\s+/g, " ").trim().replace(/[\\`*_{}[\]<>()#+!|~&@]/g, (char) => `&#${char.codePointAt(0)};`).replace(/:(?=\/\/)/g, "&#58;").replace(/www\./gi, (match) => `${match.slice(0, 3)}&#46;`);
+}
+function listed(items, render) {
+  const shown = items.slice(0, MAX_LISTED).map((item) => `- ${render(item)}`);
+  if (items.length > MAX_LISTED) shown.push(`- and ${items.length - MAX_LISTED} more`);
+  return shown;
+}
+var RANK_PUBLIC = 0;
+var RANK_NARROWED = 4;
+var RANK_REMOVED = 5;
+var levelRank = (access) => access === "unscoped" ? 1 : access === "admin" ? 2 : 3;
+function accessRows(diff) {
+  const names = /* @__PURE__ */ new Map();
+  const everyNode = [...diff.nodes.unchanged, ...diff.nodes.added, ...diff.nodes.removed, ...diff.nodes.changed.flatMap((c) => [c.before, c.after])];
+  for (const n of everyNode) names.set(n.id, n.label);
+  const name = (id) => {
+    const label = names.get(id);
+    return label && label !== id ? `${markdownText(label)} (${markdownText(id)})` : markdownText(id);
+  };
+  const phrase = (access) => EDGE_ACCESS_META[access].phrase;
+  const everyEdge = [...diff.edges.unchanged, ...diff.edges.added, ...diff.edges.removed, ...diff.edges.changed.flatMap((c) => [c.before, c.after])];
+  const outgoing = /* @__PURE__ */ new Map();
+  for (const e of everyEdge) if (e.access) outgoing.set(e.source, [...outgoing.get(e.source) ?? [], e]);
+  const selfLevels = /* @__PURE__ */ new Map();
+  for (const n of everyNode) if (n.selfAccess) selfLevels.set(n.id, strongerAccess(selfLevels.get(n.id), n.selfAccess));
+  const widestOf = (id, path = /* @__PURE__ */ new Set()) => {
+    if (path.has(id)) return void 0;
+    const next = new Set(path).add(id);
+    let best = selfLevels.get(id);
+    for (const e of outgoing.get(id) ?? []) {
+      const level = e.access === "runs-as" ? widestOf(e.target, next) : e.access;
+      if (level) best = strongerAccess(best, level);
+    }
+    return best;
+  };
+  const levelOf = (e) => e.access === "runs-as" ? widestOf(e.target) ?? "admin" : e.access ?? "runs-as";
+  const rows = [];
+  const row = (source, target, rank, kind, level, text) => rows.push({ rank, key: `${source}\0${target}`, text, kind, level });
+  const widestRank = (e) => PUBLIC_PRINCIPAL_IDS.has(e.source) ? RANK_PUBLIC : levelRank(levelOf(e));
+  const when = (e) => e.conditional ? e.unconditional ? ` (conditional; ${e.unconditional} without the condition)` : " (conditional)" : "";
+  for (const e of diff.edges.added) {
+    if (e.access) row(e.source, e.target, widestRank(e), "added", levelOf(e), `**Added** ${name(e.source)} ${phrase(e.access)} ${name(e.target)}${when(e)}`);
+  }
+  for (const e of diff.edges.removed) {
+    if (e.access) row(e.source, e.target, RANK_REMOVED, "removed", levelOf(e), `**Removed** ${name(e.source)} ${phrase(e.access)} ${name(e.target)}${when(e)}`);
+  }
+  for (const { before, after } of diff.edges.changed) {
+    if (before.access === after.access && Boolean(before.conditional) === Boolean(after.conditional) && before.unconditional === after.unconditional) continue;
+    const describe3 = (e) => e.access ? edgeAccessLabel({ access: e.access, conditional: e.conditional, unconditional: e.unconditional }) : "a plain connection";
+    const from = describe3(before);
+    const to = describe3(after);
+    const floor = (e) => unconditionalLevel(e) ?? "runs-as";
+    const widened = after.access !== void 0 && (before.access === after.access ? floor(before) !== floor(after) && strongerAccess(floor(before), floor(after)) === floor(after) : strongerAccess(before.access, after.access) === after.access);
+    row(
+      after.source,
+      after.target,
+      widened ? widestRank(after) : RANK_NARROWED,
+      widened ? "widened" : "narrowed",
+      levelOf(after),
+      `**${widened ? "Widened" : "Narrowed"}** ${name(after.source)} to ${name(after.target)}: ${from} to ${to}`
+    );
+  }
+  const selfOf = (n) => n?.selfAccess ? selfAccessPhrase(n) : void 0;
+  const selfRank = (access) => access === "unscoped" ? 2 : access === "admin" ? 1 : 0;
+  const selfLevel = (n) => levelRank(n?.selfAccess);
+  const own2 = (n) => n.selfAccess ?? "admin";
+  for (const n of diff.nodes.added) {
+    const now = selfOf(n);
+    if (now) row(n.id, n.id, selfLevel(n), "added", own2(n), `**Added** ${name(n.id)} ${now}`);
+  }
+  for (const n of diff.nodes.removed) {
+    const was = selfOf(n);
+    if (was) row(n.id, n.id, RANK_REMOVED, "removed", own2(n), `**Removed** ${name(n.id)} ${was}`);
+  }
+  for (const { before, after } of diff.nodes.changed) {
+    const was = selfOf(before);
+    const now = selfOf(after);
+    if (was === now) continue;
+    if (now && !was) row(after.id, after.id, selfLevel(after), "added", own2(after), `**Added** ${name(after.id)} ${now}`);
+    else if (was && !now) row(after.id, after.id, RANK_REMOVED, "removed", own2(before), `**Removed** ${name(after.id)} ${was}`);
+    else {
+      const floor = (n) => n.selfConditional ? n.selfUnconditional === void 0 ? 0 : selfRank(n.selfUnconditional) : selfRank(n.selfAccess);
+      const widened = selfRank(after.selfAccess) > selfRank(before.selfAccess) || floor(after) > floor(before);
+      row(after.id, after.id, widened ? selfLevel(after) : RANK_NARROWED, widened ? "widened" : "narrowed", own2(after), `**${widened ? "Widened" : "Narrowed"}** ${name(after.id)}: ${was} to ${now}`);
+    }
+  }
+  rows.sort((a, b) => a.rank - b.rank || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  return rows;
+}
+function accessLines(diff) {
+  const rows = accessRows(diff);
+  const shown = rows.slice(0, MAX_LISTED).map((r) => `- ${r.text}`);
+  const cut = rows.slice(MAX_LISTED);
+  if (cut.length > 0) {
+    const kinds = ["added", "widened", "narrowed", "removed"].map((kind) => [kind, cut.filter((r) => r.kind === kind).length]).filter(([, count]) => count > 0).map(([kind, count]) => `${count} ${kind}`);
+    const widest = cut.map((r) => r.level).reduce((best, level) => strongerAccess(best, level), void 0);
+    shown.push(`- and ${cut.length} more not shown: ${kinds.join(", ")}${widest ? ` (widest: ${widest})` : ""}`);
+  }
+  return shown;
+}
+function selfOnlyLine(before, after) {
+  const id = markdownText(before.id);
+  const was = selfAccessLabel(before);
+  const now = selfAccessLabel(after);
+  const may = after.selfConditional || after.selfAccess === "unscoped" ? "may" : "can";
+  if (now === void 0) return `${id} no longer ${before.selfConditional || before.selfAccess === "unscoped" ? "may" : "can"} widen its own access (was ${was ?? "none"})`;
+  return was === void 0 ? `${id} ${may} now widen its own access: ${now}` : `${id} ${may} widen its own access: ${was} to ${now}`;
+}
+function statusLine(input3) {
+  const dir = `\`${input3.terraformDir}\``;
+  const drifted = input3.files.filter(isDrift).length;
+  if (input3.mode === "write") {
+    return input3.written.length > 0 ? `Regenerated ${dir}: ${input3.written.length} ${input3.written.length === 1 ? "file" : "files"} written.` : `${dir} already matches the model: nothing written.`;
+  }
+  return drifted === 0 ? `${dir} matches \`${input3.modelPath}\`.` : `${dir} differs from \`${input3.modelPath}\` in ${drifted} ${drifted === 1 ? "file" : "files"}. Regenerate it and commit the result.`;
+}
+function modelSection(input3) {
+  const { base, diff, diagram } = input3;
+  if (base.state === "none") return [];
+  const out = ["### Model changes", ""];
+  if (base.state === "unavailable") {
+    out.push(`The model could not be compared with the base: ${markdownText(base.reason)}.`, "");
+    return out;
+  }
+  if (base.state === "new") out.push(`\`${input3.modelPath}\` is new in this pull request, so every component is added.`, "");
+  if (!diff || !hasModelChanges(diff)) {
+    out.push("The model is unchanged.", "");
+    return out;
+  }
+  if (diagram.mermaid) {
+    out.push("```mermaid", diagram.mermaid, "```", "");
+    out.push(
+      diagram.scope === "changes" ? "The model is too large to draw whole, so only what changed and the components beside it are shown." : "",
+      "Green: added. Red, dashed: removed. Amber: changed.",
+      ""
+    );
+  } else if (diagram.scope === "omitted") {
+    out.push("The diagram is too large to draw; the table below has the counts.", "");
+  }
+  const nodes = diff.nodes;
+  const edges = diff.edges;
+  out.push(
+    "| | Added | Removed | Changed |",
+    "| --- | ---: | ---: | ---: |",
+    `| Nodes | ${nodes.added.length} | ${nodes.removed.length} | ${nodes.changed.length} |`,
+    `| Edges | ${edges.added.length} | ${edges.removed.length} | ${edges.changed.length} |`,
+    ""
+  );
+  out.push(`Access is compared as recorded in the model file \`${input3.modelPath}\` on each side; it is not read back from the Terraform.`, "");
+  if (nodes.changed.length > 0) {
+    out.push(
+      ...listed(nodes.changed, ({ before, after }) => {
+        if (onlySelfAccessChanged(before, after)) return selfOnlyLine(before, after);
+        const what = before.label !== after.label ? `"${markdownText(before.label)}" to "${markdownText(after.label)}"` : `${markdownText(before.kind)} to ${markdownText(after.kind)}`;
+        return `${markdownText(before.id)} changed: ${what}`;
+      }),
+      ""
+    );
+  }
+  const access = accessLines(diff);
+  if (access.length > 0) {
+    out.push("#### Access changes", "", ...access, "");
+  }
+  return out;
+}
+function renderReport(input3) {
+  const lines2 = ["## Diagram", "", statusLine(input3), ""];
+  lines2.push(...modelSection(input3));
+  const hasBase = input3.base.state === "compared" || input3.base.state === "new";
+  lines2.push("### Summary", "", "| | |", "| --- | --- |");
+  lines2.push(`| Cloud | ${input3.cloud} |`);
+  lines2.push(`| Feasibility warnings | ${input3.warnings.length} |`);
+  if (hasBase) {
+    lines2.push(`| Terraform files changed by this model change | ${input3.terraformChanged.length} |`);
+  }
+  const drifted = input3.files.filter(isDrift);
+  lines2.push(`| Terraform files differing from \`${input3.terraformDir}\` | ${drifted.length} |`);
+  lines2.push(`| Receipt | \`${input3.contentHash}\` (${input3.signed ? "signed" : "unsigned"}) |`, "");
+  if (input3.warnings.length > 0) {
+    lines2.push("<details><summary>Feasibility warnings</summary>", "", ...listed(input3.warnings, markdownText), "", "</details>", "");
+  }
+  if (hasBase && input3.terraformChanged.length > 0) {
+    lines2.push(
+      "<details><summary>Terraform files changed by this model change</summary>",
+      "",
+      ...listed(input3.terraformChanged, (name) => `\`${markdownText(name)}\``),
+      "",
+      "</details>",
+      ""
+    );
+  }
+  if (drifted.length > 0 && input3.mode === "check") {
+    let budget = MAX_DIFF_CHARS;
+    const diffs = [];
+    for (const file2 of drifted) {
+      const text = file2.diff.length > budget ? `${file2.diff.slice(0, Math.max(0, budget))}
+(diff cut short)
+` : file2.diff;
+      budget -= text.length;
+      const longest = Math.max(2, ...[...text.matchAll(/`+/g)].map((m) => m[0].length));
+      const fence = "`".repeat(longest + 1);
+      diffs.push(`${fence}diff
+${text}${fence}`);
+      if (budget <= 0) break;
+    }
+    lines2.push("<details><summary>Difference from the committed Terraform</summary>", "", ...diffs, "", "</details>", "");
+  }
+  return `${lines2.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}
+`;
+}
+function commentBody(report, marker = COMMENT_MARKER) {
+  return `${marker}
+${report}`;
+}
+
+// src/signer.ts
+import { createHash as createHash2, createPrivateKey, createPublicKey, sign } from "node:crypto";
+function maskableParts(raw) {
+  const text = raw.trim();
+  const parts = /* @__PURE__ */ new Set([text]);
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (trimmed.length > 0 && !trimmed.startsWith("-----")) parts.add(trimmed);
+  }
+  const body = text.split(/\r?\n/).filter((line) => !line.startsWith("-----")).join("").trim();
+  if (body.length > 0) parts.add(body);
+  return [...parts];
+}
+function loadSigner(raw, signedAt) {
+  const value = raw.trim();
+  const pem = value.includes("-----BEGIN") ? value : Buffer.from(value, "base64").toString("utf8");
+  let privateKey;
+  try {
+    privateKey = createPrivateKey(pem);
+  } catch {
+    throw new ActionError("signing-key is not a private key in PEM (PKCS#8) form");
+  }
+  if (privateKey.asymmetricKeyType !== "ed25519") throw new ActionError("signing-key must be an Ed25519 private key");
+  const publicKey = createPublicKey(privateKey);
+  const der = publicKey.export({ type: "spki", format: "der" });
+  return {
+    keyId: `diagram-action-${createHash2("sha256").update(der).digest("hex").slice(0, 12)}`,
+    signedAt,
+    publicKey: der.toString("base64"),
+    publicKeyPem: publicKey.export({ type: "spki", format: "pem" }).toString(),
+    sign: (bytes) => sign(null, Buffer.from(bytes, "utf8"), privateKey).toString("base64")
+  };
 }
 
 // src/push.ts
@@ -35016,7 +35047,7 @@ async function execute(host, workflow) {
   if (resourceNodes(model).length === 0) throw new ActionError(`${inputs.model} has no components to build`);
   const terraform = emitTerraform(model, cloud, "terraform");
   const files = compareFiles(root, terraformDir, inputs.terraformDir, terraform.files);
-  const drifted = files.filter((f) => f.status !== "same");
+  const drifted = files.filter(isDrift);
   const written = inputs.mode === "write" ? writeFiles(root, terraformDir, terraform.files, files) : [];
   const signer = inputs.signingKey ? loadSigner(inputs.signingKey, host.now().toISOString()) : null;
   const { receipt, attestation } = await buildEvidenceReceipt(model, cloud, "deterministic", "diagram-action", host.now().toISOString(), {

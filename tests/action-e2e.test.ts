@@ -232,6 +232,17 @@ describe("placeholder source files", () => {
     assert.equal(action(ws, { mode: "write" }).outputs.changed, "true");
     assert.ok(existsSync(join(ws, stub)));
   });
+
+  it("does not call a deleted placeholder drift once the developer's own code is beside it, and write still creates it", () => {
+    const { ws, stub } = withFunction();
+    writeFileSync(join(ws, "infra/src/functions/handler.py"), "def handler(event, context): return {}\n");
+    rmSync(join(ws, stub));
+    const check = action(ws);
+    assert.equal(check.status, 0, check.stdout);
+    assert.equal(check.outputs.changed, "false");
+    assert.equal(action(ws, { mode: "write" }).outputs.changed, "true");
+    assert.ok(existsSync(join(ws, stub)));
+  });
 });
 
 describe("signing", () => {
@@ -346,7 +357,7 @@ describe("refusals and seams", () => {
 type Posted = { method: string; path: string; auth: string | undefined };
 
 async function fakeGitHub(status = 200) {
-  const comments: { id: number; body: string; user: { type: string } }[] = [];
+  const comments: { id: number; body: string; user: { type: string; login?: string } }[] = [];
   const seen: Posted[] = [];
   const server: Server = createServer((req, res) => {
     const chunks: Buffer[] = [];
@@ -364,7 +375,7 @@ async function fakeGitHub(status = 200) {
       if (req.method === "GET") {
         res.end(JSON.stringify(comments));
       } else if (req.method === "POST") {
-        comments.push({ id: comments.length + 1, body: body?.body ?? "", user: { type: "Bot" } });
+        comments.push({ id: comments.length + 1, body: body?.body ?? "", user: { type: "Bot", login: "github-actions[bot]" } });
         res.end(JSON.stringify({ id: comments.length }));
       } else {
         const comment = comments.find((c) => req.url?.endsWith(`/${c.id}`));

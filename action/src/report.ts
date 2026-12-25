@@ -8,7 +8,7 @@ import { COMMENT_MARKER } from "./comment.ts";
 import type { Inputs } from "./inputs.ts";
 import type { Diagram } from "./mermaid.ts";
 import { hasModelChanges, type ModelDiff, onlySelfAccessChanged } from "./model-diff.ts";
-import type { FileState } from "./terraform-files.ts";
+import { type FileState, isDrift } from "./terraform-files.ts";
 
 /**
  * The markdown the Action reports with: the sticky pull-request comment and the job's
@@ -206,7 +206,7 @@ function selfOnlyLine(before: ModelNode, after: ModelNode): string {
 
 function statusLine(input: ReportInput): string {
   const dir = `\`${input.terraformDir}\``;
-  const drifted = input.files.filter((f) => f.status !== "same").length;
+  const drifted = input.files.filter(isDrift).length;
   if (input.mode === "write") {
     return input.written.length > 0
       ? `Regenerated ${dir}: ${input.written.length} ${input.written.length === 1 ? "file" : "files"} written.`
@@ -283,7 +283,7 @@ export function renderReport(input: ReportInput): string {
   if (hasBase) {
     lines.push(`| Terraform files changed by this model change | ${input.terraformChanged.length} |`);
   }
-  const drifted = input.files.filter((f) => f.status !== "same");
+  const drifted = input.files.filter(isDrift);
   lines.push(`| Terraform files differing from \`${input.terraformDir}\` | ${drifted.length} |`);
   lines.push(`| Receipt | \`${input.contentHash}\` (${input.signed ? "signed" : "unsigned"}) |`, "");
 

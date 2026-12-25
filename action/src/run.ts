@@ -21,7 +21,7 @@ import { parseModelDocument } from "./model-file.ts";
 import { type BaseModel, readBaseModel, readPullRequest } from "./pull-request.ts";
 import { type BaseState, commentBody, renderReport } from "./report.ts";
 import { loadSigner, maskableParts } from "./signer.ts";
-import { compareFiles, replaceDirectory, writeFiles } from "./terraform-files.ts";
+import { compareFiles, isDrift, replaceDirectory, writeFiles } from "./terraform-files.ts";
 import { pushSkipReason } from "./push.ts";
 import { type UploadResult, uploadBundle } from "./upload.ts";
 import { ActionError, createWorkflow, type Host, type Workflow } from "./workflow.ts";
@@ -79,7 +79,7 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
   // terraform directory in check mode.
   const terraform = emitTerraform(model, cloud, "terraform");
   const files = compareFiles(root, terraformDir, inputs.terraformDir, terraform.files);
-  const drifted = files.filter((f) => f.status !== "same");
+  const drifted = files.filter(isDrift);
   const written = inputs.mode === "write" ? writeFiles(root, terraformDir, terraform.files, files) : [];
 
   const signer = inputs.signingKey ? loadSigner(inputs.signingKey, host.now().toISOString()) : null;

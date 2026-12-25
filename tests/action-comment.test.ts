@@ -9,7 +9,7 @@ import { COMMENT_MARKER, type CommentTarget, GitHubApiError, stickyMarker, upser
 /** The sticky comment against a fake GitHub: what it sends, and which comment it dares to edit. */
 
 type Seen = { method: string; path: string; body: unknown; auth: string | null };
-type Existing = { id: number; body: string; user: { type: string; login?: string } };
+type Existing = { id: number; body: string; user: { type: string; login?: string }; performed_via_github_app?: { slug: string } };
 
 function fakeGitHub(existing: Existing[][], failOn?: { method: string; status: number }, viewer?: string) {
   const seen: Seen[] = [];
@@ -51,7 +51,8 @@ const target = (fetchImpl: typeof fetch): CommentTarget => ({
   issueNumber: 12,
 });
 const body = `${COMMENT_MARKER}\n## Diagram\n`;
-const bot = (id: number, text = body): Existing => ({ id, body: text, user: { type: "Bot" } });
+const ACTIONS = { type: "Bot", login: "github-actions[bot]" };
+const bot = (id: number, text = body): Existing => ({ id, body: text, user: ACTIONS });
 
 describe("upsertStickyComment", () => {
   it("creates the comment when there is none, with the token and the API headers", async () => {
@@ -59,7 +60,12 @@ describe("upsertStickyComment", () => {
     assert.deepEqual(await upsertStickyComment(target(gh.fetchImpl), body), { action: "created", id: 999 });
     assert.deepEqual(
       gh.seen.map((s) => `${s.method} ${s.path}`),
-      ["GET /repos/acme/infra/issues/12/comments?per_page=100&page=1", "POST /repos/acme/infra/issues/12/comments"],
+      [
+        "GET /repos/acme/infra/issues/12/comments?per_page=100&page=1",
+        "POST /repos/acme/infra/issues/12/comments",
+        // again, for a parallel job's comment
+        "GET /repos/acme/infra/issues/12/comments?per_page=100&page=1",
+      ],
     );
     assert.equal(gh.seen[1]?.auth, "Bearer ghs_token");
     assert.deepEqual(gh.seen[1]?.body, { body });
@@ -118,7 +124,7 @@ describe("upsertStickyComment", () => {
   it("cuts a body over GitHub's limit and refuses one without the marker", async () => {
     const gh = fakeGitHub([[]]);
     await upsertStickyComment(target(gh.fetchImpl), `${body}${"x".repeat(70_000)}`);
-    const sent = (gh.seen.at(-1)?.body as { body: string } | undefined)?.body ?? "";
+    const sent = (gh.seen.find((c) => c.method === "POST")?.body as { body: string } | undefined)?.body ?? "";
     assert.ok(sent.length < 65_536 && sent.startsWith(COMMENT_MARKER));
     await assert.rejects(upsertStickyComment(target(gh.fetchImpl), "no marker"), /marker/);
   });
@@ -132,5 +138,62 @@ describe("upsertStickyComment", () => {
       assert.doesNotMatch(error.message, /ghs_token/);
       return true;
     });
+  });
+});
+
+/** A GitHub that keeps what it is sent, for several writers at once. */
+function statefulGitHub(existing: Existing[] = [], author: Existing["user"] = ACTIONS) {
+  const comments = [...existing];
+  const writes: string[] = [];
+  let next = 1000;
+  const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
+    const url = new URL(String(input));
+    const method = init?.method ?? "GET";
+    if (method === "GET") return Response.json(comments);
+    const id = Number(url.pathname.split("/").at(-1));
+    writes.push(`${method} ${url.pathname}`);
+    const sent = init?.body ? (JSON.parse(String(init.body)) as { body: string }) : undefined;
+    if (method === "POST") {
+      const comment = { id: next++, body: sent?.body ?? "", user: author };
+      comments.push(comment);
+      return Response.json(comment, { status: 201 });
+    }
+    const at = comments.findIndex((c) => c.id === id);
+    if (method === "DELETE") {
+      comments.splice(at, 1);
+      return new Response(null, { status: 204 });
+    }
+    comments[at] = { ...(comments[at] as Existing), ...sent };
+    return Response.json(comments[at]);
+  }) as typeof fetch;
+  return { comments, writes, fetchImpl };
+}
+
+describe("the comments the Action touches", () => {
+  it("leaves one comment when two jobs on one model post at once", async () => {
+    const gh = statefulGitHub();
+    const results = await Promise.all([1, 2].map((job) => upsertStickyComment(target(gh.fetchImpl), `${body}job ${job}`)));
+    assert.equal(gh.comments.length, 1);
+    assert.deepEqual(results.map((r) => r.id), [1000, 1000]);
+    assert.equal(gh.comments[0]?.body, `${body}job 2`);
+  });
+
+  it("keeps one comment over many runs with another GitHub App's token, and leaves other bots' alone", async () => {
+    const other: Existing = { id: 2, body, user: { type: "Bot", login: "review-bot[bot]" } };
+    const gh = statefulGitHub([other], { type: "Bot", login: "acme-ci[bot]" });
+    for (const run of [1, 2, 3]) await upsertStickyComment(target(gh.fetchImpl), `${body}run ${run}`);
+    assert.deepEqual(gh.comments, [other, { id: 1000, body: `${body}run 3`, user: { type: "Bot", login: "acme-ci[bot]" } }]);
+  });
+
+  it("changes only the body of its own comment, and nobody else's that carries the marker", async () => {
+    const others: Existing[] = [
+      { id: 1, body, user: { type: "User", login: "mallory" } },
+      { id: 2, body, user: { type: "Bot", login: "review-bot[bot]" } },
+      { id: 3, body, user: ACTIONS, performed_via_github_app: { slug: "another-app" } },
+    ];
+    const gh = statefulGitHub([...others, bot(4)]);
+    await upsertStickyComment(target(gh.fetchImpl), `${body}new`);
+    assert.deepEqual(gh.writes, ["PATCH /repos/acme/infra/issues/comments/4"]);
+    assert.deepEqual(gh.comments, [...others, bot(4, `${body}new`)]);
   });
 });
