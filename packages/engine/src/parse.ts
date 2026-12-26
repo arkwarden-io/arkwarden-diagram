@@ -15,7 +15,7 @@ import {
 import { uniqueNodeId } from "./engine.ts";
 import { DEFAULT_GLUE, glueMatcher } from "./graph/glue.ts";
 import { serviceOf } from "./graph/services.ts";
-import { ACCESS_RANK, ANY_RESOURCE_ID, mergeAccess, OVERFLOW_PRINCIPAL_ID, OVERFLOW_PRINCIPAL_LABEL, readIam, runsAsAddresses } from "./iam.ts";
+import { ACCESS_RANK, ANY_RESOURCE_ID, instanceProfileRoles, mergeAccess, OVERFLOW_PRINCIPAL_ID, OVERFLOW_PRINCIPAL_LABEL, readIam, runsAsAddresses } from "./iam.ts";
 import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, type ModelEdge, type ModelNode, modelSizeProblem } from "./model.ts";
 
 /**
@@ -247,6 +247,7 @@ export function parseTerraform(source: string): ParseResult {
         (i.type === "module" && moduleSource(i.block) === spec?.moduleSource),
     );
     const seeds = primaries.length > 0 ? primaries : [items[0] as Resolved];
+    const seeded = new Set(seeds);
 
     // Ids follow the Terraform names, handed out in name order, so none depends on where in the files a block is.
     const ids = new Map<Resolved, string>();
@@ -278,7 +279,7 @@ export function parseTerraform(source: string): ParseResult {
     // Terraform name is the same, or the longest one that prefixes it, else the first by name.
     const own = instances.filter((i) => i.node.kind === kind).sort((a, b) => byText(a.tfName, b.tfName));
     for (const item of items) {
-      if (seeds.includes(item)) continue;
+      if (seeded.has(item)) continue;
       const named = expressions(item.block)
         .flatMap(extractReferences)
         .map((address) => primaryByAddress.get(address))
@@ -477,9 +478,10 @@ export function parseTerraform(source: string): ParseResult {
     edges.push(edge);
   };
   const kindOf = new Map(instances.map((i) => [i.node.id, i.node.kind]));
+  const profiles = instanceProfileRoles(blocks);
   for (const instance of instances) {
     if (instance.node.kind === "entra-id") continue;
-    for (const address of runsAsAddresses(instance.blocks, blocks)) {
+    for (const address of runsAsAddresses(instance.blocks, blocks, profiles)) {
       const identity = ownerByAddress.get(address);
       if (identity && kindOf.get(identity) === "entra-id") typeEdge(instance.node.id, identity, "runs-as");
     }
@@ -502,11 +504,9 @@ export function parseTerraform(source: string): ParseResult {
       if ((edge.unconditional === "admin" || edge.unconditional === "unscoped") && edge.unconditional !== edge.access) node.selfUnconditional = edge.unconditional;
     }
   }
+  const consumedResources = new Set([...iam.consumed].filter((b) => b.type === "resource").map((b) => `${b.labels[0]}.${b.labels[1]}`));
   for (let i = untranslated.length - 1; i >= 0; i--) {
-    const [type, name] = (untranslated[i] ?? "").split(".");
-    if ([...iam.consumed].some((b) => b.type === "resource" && b.labels[0] === type && b.labels[1] === name)) {
-      untranslated.splice(i, 1);
-    }
+    if (consumedResources.has(untranslated[i] ?? "")) untranslated.splice(i, 1);
   }
 
   /* -- untranslated modules and data sources stay on the diagram, flagged -- */

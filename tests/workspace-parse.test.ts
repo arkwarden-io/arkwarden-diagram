@@ -246,3 +246,35 @@ describe("graph-aware emit", () => {
     assert.match(main, /DATABASE_HOST\s*=\s*module\.postgres\.fqdn/);
   });
 });
+
+describe("a very large file", () => {
+  // Far more than a model holds, so the answer is a refusal: it has to come in time that grows with the file, not with its square.
+  const refusedIn = (block: (i: number) => string): number => {
+    const source = Array.from({ length: 8000 }, (_, i) => block(i)).join("\n");
+    const started = Date.now();
+    const result = parseTerraform(source);
+    assert.equal(!result.ok && /more than the \d+ a model holds/.test(result.error), true);
+    return Date.now() - started;
+  };
+
+  it("of AWS roles, their policies and buckets is refused quickly", () => {
+    const took = refusedIn(
+      (i) => `resource "aws_s3_bucket" "b${i}" {
+  bucket = "b${i}"
+}
+resource "aws_iam_role" "r${i}" {
+  name = "r${i}"
+}
+resource "aws_iam_role_policy" "p${i}" {
+  role   = aws_iam_role.r${i}.id
+  policy = jsonencode({ Statement = [{ Effect = "Allow", Action = ["s3:GetObject"], Resource = "\${aws_s3_bucket.b${i}.arn}/*" }] })
+}`,
+    );
+    assert.ok(took < 5000, `${took}ms`);
+  });
+
+  it("of Google Cloud buckets is refused quickly", () => {
+    const took = refusedIn((i) => `resource "google_storage_bucket" "b${i}" {\n  name = "b${i}"\n}`);
+    assert.ok(took < 3000, `${took}ms`);
+  });
+});

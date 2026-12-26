@@ -2028,18 +2028,23 @@ const RUNS_AS_KEYS = new Set([
   "service_account_name",
 ]);
 
-/**
- * The addresses of the roles and managed identities a workload runs under: what its
- * `role`, `task_role_arn`, `iam_instance_profile` (followed to the profile's role) or
- * `identity_ids` point at.
- */
-export function runsAsAddresses(workload: HclBlock[], all: HclBlock[]): string[] {
+/** The roles each instance profile of the file holds, by the profile's address. */
+export function instanceProfileRoles(all: HclBlock[]): Map<string, string[]> {
   const profiles = new Map<string, string[]>();
   for (const b of all) {
     if (b.type === "resource" && b.labels[0] === "aws_iam_instance_profile") {
       profiles.set(`aws_iam_instance_profile.${b.labels[1]}`, extractReferences(attributeOf(b, "role") ?? ""));
     }
   }
+  return profiles;
+}
+
+/**
+ * The addresses of the roles and managed identities a workload runs under: what its
+ * `role`, `task_role_arn`, `iam_instance_profile` (followed to the profile's role) or
+ * `identity_ids` point at. A caller with many workloads passes the profiles, so the file is read for them once.
+ */
+export function runsAsAddresses(workload: HclBlock[], all: HclBlock[], profiles = instanceProfileRoles(all)): string[] {
   const found: string[] = [];
   const visit = (block: HclBlock) => {
     for (const a of block.attributes) {

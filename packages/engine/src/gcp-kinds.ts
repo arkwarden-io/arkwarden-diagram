@@ -213,6 +213,10 @@ const hasBlocks = (b: HclBlock, types: readonly string[]): boolean => b.blocks.l
 
 const compact = (value: string | undefined): string => (value ?? "").replace(/\s+/g, "");
 
+/** Whether a bucket has the attributes the generator writes on the buckets it adds, and no others: read from the block alone. */
+const hasScaffoldBucketKeys = (b: HclBlock): boolean =>
+  hasExactly(b, ["name", "location", "storage_class", "uniform_bucket_level_access", "public_access_prevention", "force_destroy", "labels"], true);
+
 /**
  * Whether a bucket is exactly one the generator adds around a component, and is tied to it: its
  * attributes are the generator's and no others, its labels are the single purpose label, and the bucket
@@ -223,7 +227,7 @@ const compact = (value: string | undefined): string => (value ?? "").replace(/\s
 function isScaffoldBucket(all: readonly HclBlock[], name: string): boolean {
   const b = all.find((x) => x.type === "resource" && x.labels[0] === "google_storage_bucket" && x.labels[1] === name);
   if (!b) return false;
-  if (!hasExactly(b, ["name", "location", "storage_class", "uniform_bucket_level_access", "public_access_prevention", "force_destroy", "labels"], true)) return false;
+  if (!hasScaffoldBucketKeys(b)) return false;
   const v = (key: string) => attributeOf(b, key);
   if (v("location") !== "var.region" || v("storage_class") !== '"STANDARD"' || v("uniform_bucket_level_access") !== "true") return false;
   if (v("public_access_prevention") !== '"enforced"' || !/^(true|false)$/.test(v("force_destroy") ?? "")) return false;
@@ -363,7 +367,8 @@ export function isGcpScaffold(b: HclBlock, all: readonly HclBlock[]): boolean {
         privateServicesInUse(all)
       );
     case "google_storage_bucket":
-      return isScaffoldBucket(all, name);
+      // The block is looked at before the file is searched, so a file of many buckets is not searched once for each.
+      return hasScaffoldBucketKeys(b) && isScaffoldBucket(all, name);
     case "google_storage_bucket_object": {
       const bucket = bucketNamed(attributeOf(b, "bucket"));
       return (
