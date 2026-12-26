@@ -7,6 +7,8 @@ Action that keeps a repository's Terraform in line with a model file.
 
 ArkWarden Diagram draws; [ArkWarden Blastmap](https://github.com/arkwarden-io/arkwarden-blastmap) explains impact.
 
+See what it draws on the [product page](https://arkwarden.io/products/diagram?utm_source=github-readme&utm_campaign=diagram), or read the [guide](https://arkwarden.io/docs/diagram?utm_source=github-readme&utm_campaign=diagram).
+
 > Licensed under [AGPL-3.0-only](./LICENSE). The JSON Schemas under [`schemas/`](schemas/) are Apache-2.0.
 >
 > A commercial licence is also available for organisations that cannot use ArkWarden Diagram under the AGPL, for example to embed it in a closed-source product or to run a modified version as a service without publishing the changes. Contact contact@arkwarden.io.
