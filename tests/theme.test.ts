@@ -38,9 +38,18 @@ for (const name of THEME_NAMES) {
       for (const [status, c] of Object.entries(theme.change)) for (const ink of [theme.text, theme.textRole, theme.textFaint]) atLeast(ink, c.fill, AA, `the words on a ${status} card`);
     });
 
-    it("holds the focus ring, the brand accent, to 3 to 1 on the canvas and the card", () => {
+    it("holds the focus ring to 3 to 1 on the canvas and the card", () => {
       atLeast(theme.accent, theme.canvas, 3, "accent on the canvas");
       atLeast(theme.accent, theme.surface, 3, "accent on the card");
+    });
+
+    it("keeps the page, its cards, boxes and lines grey, so a colour always means something", () => {
+      const { scope, environment, module, outside } = theme.boxOutline;
+      const neutral = { canvas: theme.canvas, gridDot: theme.gridDot, surface: theme.surface, border: theme.border, lift: theme.lift.colour, text: theme.text, textRole: theme.textRole, textFaint: theme.textFaint, textMuted: theme.textMuted, accent: theme.accent, line: theme.line, boxFill: theme.boxFill, scope, environment, module, outside };
+      for (const [token, colour] of Object.entries(neutral)) {
+        const channels = [1, 3, 5].map((i) => Number.parseInt(colour.slice(i, i + 2), 16));
+        assert.ok(Math.max(...channels) - Math.min(...channels) <= 13, `${token} ${colour} is not a grey`);
+      }
     });
 
     it("draws each glyph on its tile at 4.5 to 1", () => {
@@ -113,7 +122,7 @@ describe("the themes are one look over the same tokens", () => {
   });
 
   it("keeps Mermaid neutral: it takes no theme", () => {
-    assert.ok(!/#f7f5f1|#0b0b0d/i.test(readFileSync(new URL("./fixtures/graph/golden/medium.mmd", import.meta.url), "utf8")));
+    assert.ok(!/#f6f7f8|#0b0b0d/i.test(readFileSync(new URL("./fixtures/graph/golden/medium.mmd", import.meta.url), "utf8")));
   });
 });
 
