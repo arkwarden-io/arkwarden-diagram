@@ -5,6 +5,34 @@ All notable changes to ArkWarden Diagram are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.5](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.4...v0.2.5) (2026-12-28)
+
+
+### Bug Fixes
+
+* **action:** ask for the audience of the control plane's origin by default ([#60](https://github.com/arkwarden-io/arkwarden-diagram/issues/60)) ([fd27fcb](https://github.com/arkwarden-io/arkwarden-diagram/commit/fd27fcb25bc182f2de63ea42988ae1770b6f0530e45713e4bf9a9e1b801e4362))
+* **action:** keep one comment of its own per model, and pass check when your code replaced a placeholder ([#61](https://github.com/arkwarden-io/arkwarden-diagram/issues/61)) ([34eb1ef](https://github.com/arkwarden-io/arkwarden-diagram/commit/34eb1efa19f0219f7775908cd03d6fef93116a94145fa758f065b4174a4ca490))
+* **engine:** keep the text of faded graph cards readable ([#59](https://github.com/arkwarden-io/arkwarden-diagram/issues/59)) ([7282ff5](https://github.com/arkwarden-io/arkwarden-diagram/commit/7282ff5f01c47db1c32870e89dce5a9037da40fe9114fef3cfe83ae38df9237a))
+* **engine:** name the settings a model does not keep, and mark what was read from another cloud for review ([#70](https://github.com/arkwarden-io/arkwarden-diagram/issues/70)) ([90d6a4d](https://github.com/arkwarden-io/arkwarden-diagram/commit/90d6a4d59f78be166e5f8ffabe20c45b82a761ca1a840f889a18b4fe2949b44b))
+* say which resources are not drawn and remove duplicate pull request comments ([#63](https://github.com/arkwarden-io/arkwarden-diagram/issues/63)) ([3b2316a](https://github.com/arkwarden-io/arkwarden-diagram/commit/3b2316a6f89e9f3f46fb71d4f51e90cbcc325430be67fdde8b4369678396e233))
+
+
+### Performance
+
+* **engine:** read very large Terraform files in time that grows with the file, not its square ([#67](https://github.com/arkwarden-io/arkwarden-diagram/issues/67)) ([ecbc02c](https://github.com/arkwarden-io/arkwarden-diagram/commit/ecbc02cda48ea8022884cfdbc861560076344c6caada4f1ddb10a0bd3a5fcd82))
+
+
+### Documentation
+
+* link the README to the Diagram guide and product page ([#66](https://github.com/arkwarden-io/arkwarden-diagram/issues/66)) ([649030e](https://github.com/arkwarden-io/arkwarden-diagram/commit/649030e4f6cd8e6fc82f036d0e711248d9fa4455c04bc96e07180df4ef4175e3))
+* say how Diagram and Blastmap differ ([#62](https://github.com/arkwarden-io/arkwarden-diagram/issues/62)) ([e5a5549](https://github.com/arkwarden-io/arkwarden-diagram/commit/e5a5549bbcb30325a963c5d008a42b1820c30b02cc2aebe4080e81a0224f2607))
+
+
+### Build & Dependencies
+
+* **deps-dev:** bump the npm-minor-patch group with 6 updates ([#51](https://github.com/arkwarden-io/arkwarden-diagram/issues/51)) ([c9d549e](https://github.com/arkwarden-io/arkwarden-diagram/commit/c9d549ead9f582f5af55230a9db254af5df14a33007a7401c825813674bded43))
+* **deps:** validate with OpenTofu 1.13.13 and update semver to 7.8.6 ([#64](https://github.com/arkwarden-io/arkwarden-diagram/issues/64)) ([26932a6](https://github.com/arkwarden-io/arkwarden-diagram/commit/26932a6b925a9b3e49bea53f27738168bd180ad9bc7aaefd753f39028f67a730))
+
 ## [0.2.4](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.3...v0.2.4) (2026-12-22)
 
 
