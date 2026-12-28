@@ -10,8 +10,8 @@
  *
  * In both themes every text colour holds at least 4.5 to 1 against the surface it is drawn on (`canvas`, `surface`,
  * a box's fill or the tile a glyph sits on; `tests/theme.test.ts` checks both). A line, a border and a box outline
- * are not text and are deliberately quiet. The brand accents are for focus and for the highlight of a write line,
- * nothing else. Pure data and two small colour helpers: no imports, so any module may import it.
+ * are not text and are deliberately quiet. The page, its boxes and the focus ring are neutral in both, so a colour
+ * always means something: a category, a kind of access, a change or a severity. Pure data and two small colour helpers: no imports, so any module may import it.
  */
 
 export const THEME_NAMES = ["dark", "light"] as const;
@@ -47,7 +47,7 @@ export type Theme = {
   textRole: string;
   textFaint: string;
   textMuted: string;
-  /** The brand accent for focus (the ring round the node a view is about). `accentLine` is the highlight of a write line and its words. */
+  /** The ring round the node a view is about: the ink itself, never a hue. `accentLine` is the highlight of a write line and its words. */
   accent: string;
   accentLine: string;
   /** The line between two cards, a plain reference. */
@@ -80,7 +80,7 @@ const DARK: Theme = {
   textRole: "#a9a9b5",
   textFaint: "#8d8d99",
   textMuted: "#8d8d99",
-  accent: "#b25522",
+  accent: "#f4f4f6",
   accentLine: "#e8915c",
   line: "#868693",
   boxFill: "#0d0d10",
@@ -116,30 +116,30 @@ const DARK: Theme = {
   modelAccess: { "runs-as": "#a1a1ad", read: "#6aa8ff", write: "#e8915c", admin: "#ff6b7a", unscoped: "#ff6b7a" },
 };
 
-/** Warm off-white page, white cards with hairline borders, muted grey lines, flat boxes a shade darker than the page; chocolate for focus, orange for a write line. */
+/** White page and cards with hairline borders, grey lines, flat boxes a shade darker than the page; ink for focus, orange for a write line. */
 const LIGHT: Theme = {
   name: "light",
-  canvas: "#f7f5f1",
-  gridDot: "#dcd7cd",
+  canvas: "#ffffff",
+  gridDot: "#d9dcdf",
   surface: "#ffffff",
-  border: "#e3dfd6",
-  lift: { colour: "#4a2f22", opacity: 0.07 },
-  text: "#1d1814",
-  textRole: "#585049",
-  textFaint: "#6c645b",
-  textMuted: "#6c645b",
-  accent: "#4a2f22",
+  border: "#d9dcdf",
+  lift: { colour: "#111417", opacity: 0.06 },
+  text: "#111417",
+  textRole: "#43484c",
+  textFaint: "#5c6165",
+  textMuted: "#5c6165",
+  accent: "#111417",
   accentLine: "#b25522",
-  line: "#7b766e",
-  boxFill: "#f2efe9",
+  line: "#7d8287",
+  boxFill: "#f6f7f8",
   boxOutline: {
-    scope: "#cbc5b9",
-    environment: "#cdc7bc",
-    module: "#cfc9be",
+    scope: "#c3c7cb",
+    environment: "#c6cace",
+    module: "#c9cdd0",
     network: "#b4c4da",
     subnet: "#b6cdbd",
     edge: "#c9bcdb",
-    outside: "#cbc5b9",
+    outside: "#c3c7cb",
   },
   categoryTint: {
     network: "#1f5fbf",
@@ -160,7 +160,7 @@ const LIGHT: Theme = {
   onBright: "#ffffff",
   severity: { critical: "#c4183c", high: "#c2410c", medium: "#a15c07", low: "#0b6cb0", info: "#586274" },
   graphAccess: { "can-assume": "#6b43c4", "can-read": "#1d63c1", "can-write": "#b25522" },
-  modelAccess: { "runs-as": "#6f6a63", read: "#1d63c1", write: "#b25522", admin: "#c4183c", unscoped: "#c4183c" },
+  modelAccess: { "runs-as": "#5c6165", read: "#1d63c1", write: "#b25522", admin: "#c4183c", unscoped: "#c4183c" },
 };
 
 /** Both themes by name: what a viewer indexes with the page's mode (`THEMES[prefersDark ? "dark" : "light"]`). */

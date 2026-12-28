@@ -12,6 +12,8 @@ import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { THEMES } from "@arkwarden/diagram-engine/theme";
+
 import { stickyMarker } from "../action/src/comment.ts";
 import { run as arkwardenDiagram } from "../packages/cli/src/cli.ts";
 import type { Io } from "../packages/cli/src/io.ts";
@@ -130,7 +132,7 @@ describe("check mode", () => {
     const light = workspace();
     assert.equal(action(light, { theme: "light" }).status, 0);
     const svg = read(light, "_diagram/diagram.svg");
-    assert.ok(svg.includes("#f7f5f1") && !svg.includes("#0b0b0d"));
+    assert.ok(svg.includes(THEMES.light.canvas) && !svg.includes(THEMES.dark.canvas));
     assert.equal(JSON.parse(read(light, "_diagram/receipt.json")).contentHash, JSON.parse(read(dark, "_diagram/receipt.json")).contentHash, "the theme is not in the receipt");
   });
 

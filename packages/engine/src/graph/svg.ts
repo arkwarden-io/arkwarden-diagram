@@ -35,7 +35,7 @@ const BOX_DASH = "6 5";
  * kind of box (every box has the same flat fill, a hair off the canvas, and differs by its outline only: dashed and quiet, with a hint of hue for
  * a network, a subnet and the gateways); the line of a reference by status; and the line of an access line while nothing changed in it: a colour of
  * its own that holds against the canvas (4.5 to 1 or more, so its words can wear it), and a line style that is not colour: dotted to assume,
- * plain to read, thick to write. The write line wears the brand accent. The words on the line say the same.
+ * plain to read, thick to write. The write line is orange. The words on the line say the same.
  */
 function stylesFor(theme: Theme) {
   const { change } = theme;
