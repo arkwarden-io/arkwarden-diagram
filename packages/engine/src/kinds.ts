@@ -290,6 +290,8 @@ export type KindDefinition = {
   fields: readonly KindField[];
   azure: CloudSpec | null;
   aws: CloudSpec | null;
+  /** What the kind reads back from on a cloud it is not built on: an EKS cluster is Kubernetes, not the container service AWS has beside it. */
+  reads?: { azure?: ReadSpec; aws?: ReadSpec };
   /** Google Cloud. With an `emit` the kind is built; without one it is read, drawn and explained only. */
   gcp?: GcpSpec | null;
 };
@@ -1873,11 +1875,11 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     labels: { azure: "Azure Container Apps", aws: "ECS on Fargate", gcp: "Cloud Run" },
     role: "serving",
     flag: { reason: "Container orchestrator and sizing were not specified — confirm before generating." },
-    keywords: ["container", "containers", "containerised", "containerized", "docker", "kubernetes", "aks", "eks", "ecs", "fargate"],
+    keywords: ["container", "containers", "containerised", "containerized", "docker", "ecs", "fargate"],
     fields: [CONTAINER_SIZE_FIELD],
     azure: {
       type: "azurerm_container_app",
-      matches: ["azurerm_container_app_environment", "azurerm_kubernetes_cluster"],
+      matches: ["azurerm_container_app_environment"],
       moduleSource: MODULE_VERSIONS["azure/container-app"].source,
       moduleMatches: [MODULE_VERSIONS["azure/container-environment"].source],
       emit: (c) => ({
@@ -1951,7 +1953,7 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     },
     aws: {
       type: "aws_ecs_service",
-      matches: ["aws_ecs_cluster", "aws_ecs_task_definition", "aws_eks_cluster"],
+      matches: ["aws_ecs_cluster", "aws_ecs_task_definition"],
       moduleSource: `${MODULE_VERSIONS["aws/ecs"].source}//modules/service`,
       moduleMatches: [`${MODULE_VERSIONS["aws/ecs"].source}//modules/cluster`],
       // The service module owns what the raw trio left out — execution and task
@@ -2619,7 +2621,11 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
         variables: [NAME_PREFIX, DB_USERNAME],
         outputs: [{ name: `${c.name}_endpoint`, value: `module.${c.name}.db_instance_endpoint` }],
       }),
-      read: (b) => readOne(b, "engine_version", "PostgreSQL version", (v) => PG_VERSION.from(v)),
+      read: (b) => ({
+        // RDS names a minor (`15.7`); the model keeps the major.
+        ...readOne(b, "engine_version", "PostgreSQL version", (v) => PG_VERSION.from(v.split(".")[0])),
+        ...readOne(b, "multi_az", "Environment", (v) => (v === "true" ? "Production" : undefined)),
+      }),
       connection: (ref) => ({ key: "DATABASE_HOST", value: refAddress(ref, "db_instance_address") }),
     },
     gcp: {
@@ -2628,7 +2634,10 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
       moduleSource: GCP_MODULES.postgres,
       matches: ["google_sql_database", "google_sql_user"],
       emit: (c) => GCP.postgres.emit({ ...c, gcp: gcpPlan(c) }),
-      read: (b) => readOne(b, "database_version", "PostgreSQL version", (v) => PG_VERSION.from(v.replace(/^POSTGRES_/, ""))),
+      read: (b) => ({
+        ...readOne(b, "database_version", "PostgreSQL version", (v) => PG_VERSION.from(v.replace(/^POSTGRES_/, ""))),
+        ...readRegional(b),
+      }),
       connection: (ref) => ({ key: "DATABASE_HOST", value: refAddress(ref, "private_ip_address") }),
     },
   },
@@ -2714,7 +2723,10 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
           variables: [NAME_PREFIX, DB_USERNAME],
         };
       },
-      read: (b) => readOne(b, "engine_version", "MySQL version", (v) => MYSQL_VERSION_AWS.from(v)),
+      read: (b) => ({
+        ...readOne(b, "engine_version", "MySQL version", (v) => MYSQL_VERSION_AWS.from(v.split(".").slice(0, 2).join("."))),
+        ...readOne(b, "multi_az", "Environment", (v) => (v === "true" ? "Production" : undefined)),
+      }),
       connection: (ref) => ({ key: "MYSQL_HOST", value: refAddress(ref, "db_instance_address") }),
     },
     gcp: {
@@ -2723,8 +2735,10 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
       moduleSource: GCP_MODULES.mysql,
       emit: (c) => GCP.mysql.emit({ ...c, gcp: gcpPlan(c) }),
       connection: (ref) => ({ key: "MYSQL_HOST", value: refAddress(ref, "private_ip_address") }),
-      read: (b) =>
-        readOne(b, "database_version", "MySQL version", (v) => MYSQL_VERSION_AWS.from(v.replace(/^MYSQL_/, "").replace("_", "."))),
+      read: (b) => ({
+        ...readOne(b, "database_version", "MySQL version", (v) => MYSQL_VERSION_AWS.from(v.replace(/^MYSQL_/, "").replace("_", "."))),
+        ...readRegional(b),
+      }),
     },
   },
 
@@ -3100,10 +3114,23 @@ export const KIND_DEFINITIONS: readonly KindDefinition[] = [
     label: "Kubernetes Cluster",
     labels: { gcp: "GKE Cluster" },
     role: "serving",
-    keywords: [],
+    // "kubernetes cluster" is there for its length: it puts the kind before `containers` for a label that names both.
+    keywords: ["kubernetes cluster", "kubernetes", "k8s", "aks", "eks", "gke"],
     fields: [ENVIRONMENT_FIELD],
     azure: null,
     aws: null,
+    reads: {
+      azure: {
+        type: "azurerm_kubernetes_cluster",
+        matches: ["azurerm_kubernetes_cluster_node_pool"],
+        moduleSource: "Azure/avm-res-containerservice-managedcluster/azurerm",
+      },
+      aws: {
+        type: "aws_eks_cluster",
+        matches: ["aws_eks_node_group", "aws_eks_fargate_profile"],
+        moduleSource: "terraform-aws-modules/eks/aws",
+      },
+    },
     gcp: {
       type: "google_container_cluster",
       matches: ["google_container_node_pool"],
@@ -3191,6 +3218,11 @@ function readEither(
   return mapped ? { [fieldKey]: mapped } : {};
 }
 
+/** A Cloud SQL instance with a standby in another zone is one somebody runs in production. */
+function readRegional(b: HclBlock): Record<string, string> {
+  return readOne(childBlock(b, "settings") ?? b, "availability_type", "Environment", (v) => (v === "REGIONAL" ? "Production" : undefined));
+}
+
 /** Derive a /24 inside the given address space so the subnet is always inside it. */
 function subnetOf(cidr: string): string {
   const match = /^(\d+)\.(\d+)\./.exec(cidr.trim());
@@ -3236,10 +3268,10 @@ export function cloudSpec(kind: string, cloud: Cloud): CloudSpec | null {
 }
 
 function specOf(def: KindDefinition, cloud: Cloud): ReadSpec | null {
-  return (cloud === "azure" ? def.azure : cloud === "aws" ? def.aws : def.gcp) ?? null;
+  return (cloud === "azure" ? def.azure : cloud === "aws" ? def.aws : def.gcp) ?? (cloud === "gcp" ? null : (def.reads?.[cloud] ?? null));
 }
 
-/** What a kind reads back from on a cloud: its emit spec, or, on Google Cloud, its read spec. */
+/** What a kind reads back from on a cloud: its emit spec, or, where it is not built, its read spec. */
 export function readSpec(kind: string, cloud: Cloud): ReadSpec | null {
   const def = KIND_BY_ID.get(kind);
   return def ? specOf(def, cloud) : null;

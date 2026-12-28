@@ -3,6 +3,7 @@
 
 import { parseArgs } from "node:util";
 
+import { notKeptText } from "@arkwarden/diagram-engine/not-kept";
 import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 
 import { CommandError, type Io, isDirectory, listDirectory, readText, UsageError, writeText } from "../io.ts";
@@ -15,13 +16,17 @@ const PARSE_HELP = `Usage: arkwarden-diagram parse <dir | file.tf ...> [-o model
 
 Read Terraform and write the diagram model it describes. A directory contributes its
 *.tf and *.tofu files (JSON-syntax *.tf.json files are listed on stderr as not read); resources
-the registry has no component for are listed on stderr, saying which are not drawn.
+the registry has no component for are listed on stderr, saying which are not drawn, and so are
+settings (size, backups, high availability, version, time limits) that the model does not keep.
 
 Options:
   -o, --output <file>  where to write model.json (default: standard output)
   --json               with -o, print a machine-readable summary
   -h, --help           show this help
 `;
+
+/** How many settings that were not kept are named on stderr before the rest are counted. */
+const MAX_NOT_KEPT_LINES = 40;
 
 /** Terraform written as JSON (`*.tf.json`, `*.tofu.json`): a different syntax the reader does not take. */
 const isJsonSyntax = (name: string) => name.endsWith(".tf.json") || name.endsWith(".tofu.json");
@@ -77,6 +82,10 @@ export async function parse(argv: string[], io: Io): Promise<number> {
   if (read.notDrawn.length > MAX_NOT_DRAWN) {
     io.err(`not drawn: and ${read.notDrawn.length - MAX_NOT_DRAWN} more (--json with -o lists them all)\n`);
   }
+  for (const s of read.notKept.slice(0, MAX_NOT_KEPT_LINES)) io.err(`not kept: ${s.address}: ${notKeptText(s)}\n`);
+  if (read.notKept.length > MAX_NOT_KEPT_LINES) {
+    io.err(`not kept: and ${read.notKept.length - MAX_NOT_KEPT_LINES} more settings (--json with -o lists them all)\n`);
+  }
   if (read.model.edges.length === 0) io.err("no reference between the components was read, so no connection is drawn\n");
 
   if (values.output === undefined) {
@@ -92,6 +101,7 @@ export async function parse(argv: string[], io: Io): Promise<number> {
       edges: read.model.edges.length,
       untranslated: read.untranslated,
       notDrawn: read.notDrawn,
+      notKept: read.notKept,
     };
     io.out(`${JSON.stringify(summary, null, 2)}\n`);
   } else {

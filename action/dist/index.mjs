@@ -28272,6 +28272,7 @@ var reviewFlagSchema = external_exports.object({
   reason: external_exports.string().max(400)
 });
 var SELF_ACCESS = ["admin", "unscoped"];
+var MAX_NOT_KEPT = 20;
 var modelNodeSchema = external_exports.object({
   id: external_exports.string().min(1).max(80),
   category: external_exports.enum(NODE_CATEGORIES),
@@ -28284,6 +28285,10 @@ var modelNodeSchema = external_exports.object({
    *  set in the node inspector. Keys come from the fixed inspector field set, so the
    *  bounds here are a hostile-payload guard, not a UX limit. */
   attributes: external_exports.record(external_exports.string().max(40), external_exports.string().max(120)).optional(),
+  /** The Terraform type (or module source) a node was read from, when it was read from code. It says which cloud the code was for. */
+  readFrom: external_exports.string().max(120).optional().describe("The Terraform resource type or module source the component was read from. Absent when it was drawn or described rather than read from code."),
+  /** Settings the code has that the model does not keep, so Terraform written from it has other values: `instance_class (size)`. Their names only: no value of the file is in the model. */
+  notKept: external_exports.array(external_exports.string().max(80)).max(MAX_NOT_KEPT).optional().describe("Settings of the code it was read from that the model does not keep, each as `name (what it decides)`, without its value. Terraform written from the model has other values for them."),
   /** Canvas coordinates, once the node has been placed. Nodes without one are laid
    *  out by dagre; nodes with one keep where the user dragged them, so the mental
    *  map survives a turn. */
@@ -31221,11 +31226,11 @@ var KIND_DEFINITIONS = [
     labels: { azure: "Azure Container Apps", aws: "ECS on Fargate", gcp: "Cloud Run" },
     role: "serving",
     flag: { reason: "Container orchestrator and sizing were not specified \u2014 confirm before generating." },
-    keywords: ["container", "containers", "containerised", "containerized", "docker", "kubernetes", "aks", "eks", "ecs", "fargate"],
+    keywords: ["container", "containers", "containerised", "containerized", "docker", "ecs", "fargate"],
     fields: [CONTAINER_SIZE_FIELD],
     azure: {
       type: "azurerm_container_app",
-      matches: ["azurerm_container_app_environment", "azurerm_kubernetes_cluster"],
+      matches: ["azurerm_container_app_environment"],
       moduleSource: MODULE_VERSIONS["azure/container-app"].source,
       moduleMatches: [MODULE_VERSIONS["azure/container-environment"].source],
       emit: (c) => ({
@@ -31297,7 +31302,7 @@ var KIND_DEFINITIONS = [
     },
     aws: {
       type: "aws_ecs_service",
-      matches: ["aws_ecs_cluster", "aws_ecs_task_definition", "aws_eks_cluster"],
+      matches: ["aws_ecs_cluster", "aws_ecs_task_definition"],
       moduleSource: `${MODULE_VERSIONS["aws/ecs"].source}//modules/service`,
       moduleMatches: [`${MODULE_VERSIONS["aws/ecs"].source}//modules/cluster`],
       // The service module owns what the raw trio left out — execution and task
@@ -31952,7 +31957,11 @@ var KIND_DEFINITIONS = [
         variables: [NAME_PREFIX2, DB_USERNAME],
         outputs: [{ name: `${c.name}_endpoint`, value: `module.${c.name}.db_instance_endpoint` }]
       }),
-      read: (b) => readOne(b, "engine_version", "PostgreSQL version", (v) => PG_VERSION.from(v)),
+      read: (b) => ({
+        // RDS names a minor (`15.7`); the model keeps the major.
+        ...readOne(b, "engine_version", "PostgreSQL version", (v) => PG_VERSION.from(v.split(".")[0])),
+        ...readOne(b, "multi_az", "Environment", (v) => v === "true" ? "Production" : void 0)
+      }),
       connection: (ref) => ({ key: "DATABASE_HOST", value: refAddress(ref, "db_instance_address") })
     },
     gcp: {
@@ -31961,7 +31970,10 @@ var KIND_DEFINITIONS = [
       moduleSource: GCP_MODULES.postgres,
       matches: ["google_sql_database", "google_sql_user"],
       emit: (c) => GCP.postgres.emit({ ...c, gcp: gcpPlan(c) }),
-      read: (b) => readOne(b, "database_version", "PostgreSQL version", (v) => PG_VERSION.from(v.replace(/^POSTGRES_/, ""))),
+      read: (b) => ({
+        ...readOne(b, "database_version", "PostgreSQL version", (v) => PG_VERSION.from(v.replace(/^POSTGRES_/, ""))),
+        ...readRegional(b)
+      }),
       connection: (ref) => ({ key: "DATABASE_HOST", value: refAddress(ref, "private_ip_address") })
     }
   },
@@ -32052,7 +32064,10 @@ var KIND_DEFINITIONS = [
           variables: [NAME_PREFIX2, DB_USERNAME]
         };
       },
-      read: (b) => readOne(b, "engine_version", "MySQL version", (v) => MYSQL_VERSION_AWS.from(v)),
+      read: (b) => ({
+        ...readOne(b, "engine_version", "MySQL version", (v) => MYSQL_VERSION_AWS.from(v.split(".").slice(0, 2).join("."))),
+        ...readOne(b, "multi_az", "Environment", (v) => v === "true" ? "Production" : void 0)
+      }),
       connection: (ref) => ({ key: "MYSQL_HOST", value: refAddress(ref, "db_instance_address") })
     },
     gcp: {
@@ -32061,7 +32076,10 @@ var KIND_DEFINITIONS = [
       moduleSource: GCP_MODULES.mysql,
       emit: (c) => GCP.mysql.emit({ ...c, gcp: gcpPlan(c) }),
       connection: (ref) => ({ key: "MYSQL_HOST", value: refAddress(ref, "private_ip_address") }),
-      read: (b) => readOne(b, "database_version", "MySQL version", (v) => MYSQL_VERSION_AWS.from(v.replace(/^MYSQL_/, "").replace("_", ".")))
+      read: (b) => ({
+        ...readOne(b, "database_version", "MySQL version", (v) => MYSQL_VERSION_AWS.from(v.replace(/^MYSQL_/, "").replace("_", "."))),
+        ...readRegional(b)
+      })
     }
   },
   {
@@ -32448,10 +32466,23 @@ var KIND_DEFINITIONS = [
     label: "Kubernetes Cluster",
     labels: { gcp: "GKE Cluster" },
     role: "serving",
-    keywords: [],
+    // "kubernetes cluster" is there for its length: it puts the kind before `containers` for a label that names both.
+    keywords: ["kubernetes cluster", "kubernetes", "k8s", "aks", "eks", "gke"],
     fields: [ENVIRONMENT_FIELD],
     azure: null,
     aws: null,
+    reads: {
+      azure: {
+        type: "azurerm_kubernetes_cluster",
+        matches: ["azurerm_kubernetes_cluster_node_pool"],
+        moduleSource: "Azure/avm-res-containerservice-managedcluster/azurerm"
+      },
+      aws: {
+        type: "aws_eks_cluster",
+        matches: ["aws_eks_node_group", "aws_eks_fargate_profile"],
+        moduleSource: "terraform-aws-modules/eks/aws"
+      }
+    },
     gcp: {
       type: "google_container_cluster",
       matches: ["google_container_node_pool"],
@@ -32510,6 +32541,9 @@ function readEither(b, hclKeys, fieldKey, map2) {
   const plain = stringValue(raw) ?? raw.trim();
   const mapped = map2(plain);
   return mapped ? { [fieldKey]: mapped } : {};
+}
+function readRegional(b) {
+  return readOne(childBlock(b, "settings") ?? b, "availability_type", "Environment", (v) => v === "REGIONAL" ? "Production" : void 0);
 }
 function subnetOf(cidr) {
   const match = /^(\d+)\.(\d+)\./.exec(cidr.trim());
@@ -32712,10 +32746,34 @@ var NEAREST = [
   { pattern: /\b(?:sftp|file share|nfs|efs)\b/i, kind: "object-storage" },
   { pattern: /\b(?:nat gateway|internet gateway|transit gateway)\b/i, kind: "vnet" },
   { pattern: /\b(?:api gateway|reverse proxy)\b/i, kind: "front-door" },
+  { pattern: /\b(?:kubernetes|k8s|eks|aks|gke)\b/i, kind: "containers" },
   { pattern: /\b(?:vm|virtual machine|ec2|server)\b/i, kind: "app-service" }
 ];
-function suggestionFor(node2) {
-  return matchKinds(node2.label)[0] ?? NEAREST.find((n) => n.pattern.test(node2.label))?.kind ?? null;
+function suggestionFor(node2, cloud) {
+  const builds = (kind) => cloudSpec(kind, cloud) !== null;
+  return matchKinds(node2.label).find(builds) ?? NEAREST.find((n) => n.pattern.test(node2.label) && builds(n.kind))?.kind ?? null;
+}
+var CLOUD_LABEL2 = { aws: "AWS", azure: "Azure", gcp: "Google Cloud" };
+function cloudReadFrom(node2) {
+  const from = node2.readFrom ?? "";
+  if (from.startsWith("aws_") || from.startsWith("terraform-aws-modules/")) return "aws";
+  if (from.startsWith("azurerm_") || from.startsWith("azuread_") || from.startsWith("Azure/")) return "azure";
+  if (from.startsWith("google_") || from.startsWith("terraform-google-modules/") || from.startsWith("GoogleCloudPlatform/")) return "gcp";
+  return null;
+}
+function readBackReasons(node2, cloud) {
+  const reasons = [];
+  const from = cloudReadFrom(node2);
+  if (from !== null && from !== cloud) {
+    const target = kindLabel(node2.kind, cloud);
+    reasons.push(
+      node2.readFrom === "aws_instance" && node2.kind === "app-service" ? `This was a virtual machine (aws_instance) on AWS. ${target} is a different kind of service: what runs on the machine may not run there.` : `This was ${node2.readFrom} on ${CLOUD_LABEL2[from]}. ${target} is the nearest service on ${CLOUD_LABEL2[cloud]}, not a copy: check how it behaves and what it is set to.`
+    );
+  }
+  if (node2.notKept && node2.notKept.length > 0) {
+    reasons.push(`The code it was read from has settings that are not kept, so the generated Terraform has other values: ${node2.notKept.join("; ")}.`);
+  }
+  return reasons;
 }
 function assessFeasibility(model, cloud) {
   const components = [];
@@ -32730,29 +32788,34 @@ function assessFeasibility(model, cloud) {
         kind: node2.kind,
         status: "unsupported",
         reason: node2.flag?.reason ?? "No matching component in the component vocabulary.",
-        suggestion: suggestionFor(node2)
+        suggestion: suggestionFor(node2, cloud)
       });
       continue;
     }
+    const reasons = [...node2.flag ? [node2.flag.reason] : plainHttp.has(node2.id) ? [PLAIN_HTTP_REASON] : [], ...readBackReasons(node2, cloud)];
     components.push({
       id: node2.id,
       label: node2.label,
       kind: node2.kind,
-      status: node2.flag || plainHttp.has(node2.id) ? "needs-review" : "buildable",
-      reason: node2.flag?.reason ?? (plainHttp.has(node2.id) ? PLAIN_HTTP_REASON : null),
+      status: reasons.length > 0 ? "needs-review" : "buildable",
+      reason: reasons.length > 0 ? reasons.join(" ") : null,
       suggestion: null
     });
   }
   const omitted = components.filter((c) => c.status === "unsupported").map((c) => c.label);
   const built = components.length - omitted.length;
   const verdict = components.length === 0 || built === 0 ? "none" : omitted.length > 0 ? "partial" : "full";
-  const cloudLabel = cloud === "aws" ? "AWS" : cloud === "gcp" ? "Google Cloud" : "Azure";
+  const cloudLabel = CLOUD_LABEL2[cloud];
+  const moved = model.nodes.some((n) => {
+    const from = cloudReadFrom(n);
+    return from !== null && from !== cloud;
+  });
   const review = components.filter((c) => c.status === "needs-review").length;
   let summary;
   if (verdict === "none") {
     summary = components.length === 0 ? "Nothing in this diagram maps to a component it can build." : `None of the ${components.length} components map to something it can build on ${cloudLabel}.`;
   } else if (verdict === "full") {
-    summary = `All ${built} components can be built on ${cloudLabel}.`;
+    summary = moved ? `All ${built} components have a nearest service on ${cloudLabel}. This is a starting point, not a migration.` : `All ${built} components can be built on ${cloudLabel}.`;
   } else {
     summary = `${built} of ${components.length} components can be built on ${cloudLabel}. Not buildable: ${omitted.join(", ")}.`;
     const hints = components.filter((c) => c.status === "unsupported" && c.suggestion).map((c) => `${c.label} could be ${kindLabel(c.suggestion ?? "", cloud)}`);

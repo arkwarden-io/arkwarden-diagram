@@ -33,6 +33,7 @@
     "./managed-models": "./src/managed-models.ts",
     "./model": "./src/model.ts",
     "./module-versions": "./src/module-versions.ts",
+    "./not-kept": "./src/not-kept.ts",
     "./parse": "./src/parse.ts",
     "./ports": "./src/ports.ts",
     "./provider-versions": "./src/provider-versions.ts",

@@ -1,0 +1,7 @@
+%% SPDX-FileCopyrightText: 2026 Gabriel Ignat
+%% SPDX-License-Identifier: AGPL-3.0-only
+flowchart LR
+  web[Load balancer] --> api[Container app]
+  api --> db[(Postgres database)]
+  api --> files[Object storage]
+  api --> jobs[Queue]

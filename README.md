@@ -93,6 +93,14 @@ arkwarden-diagram graph graph.json -o estate.svg                                
 arkwarden-diagram verify bundle/ --key signer.pem                                             # offline receipt check
 ```
 
+`parse` keeps what the inspector shows of a component, not every argument. Settings it reads and does not keep
+(size, high availability, backups, version, protection, time limits) are named on stderr as `not kept: aws_db_instance.main:
+instance_class = db.r7g.2xlarge (size)`; the model holds their names only, never their values. A component read
+from one cloud's code and written for another is always marked for review: the result is a starting point, not a migration.
+A Kubernetes cluster is built for Google Cloud (GKE); for AWS and Azure it is reported as left out, not swapped for their container service.
+
+[`examples/design.mmd`](examples/design.mmd) is a small design to try: `arkwarden-diagram generate --mermaid examples/design.mmd --cloud aws -o infra`.
+
 `verify` reports "verified" only when the content hash recomputed from `model.json` and `plan/`
 matches **and** the receipt's signature verifies against a public key you hold: `--key signer.pem`,
 or `--trust keys.json` (a JSON object of key id to PEM, picked by the receipt's key id). The key must

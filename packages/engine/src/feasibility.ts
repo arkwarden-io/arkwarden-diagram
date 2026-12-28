@@ -60,11 +60,43 @@ const NEAREST: ReadonlyArray<{ pattern: RegExp; kind: string }> = [
   { pattern: /\b(?:sftp|file share|nfs|efs)\b/i, kind: "object-storage" },
   { pattern: /\b(?:nat gateway|internet gateway|transit gateway)\b/i, kind: "vnet" },
   { pattern: /\b(?:api gateway|reverse proxy)\b/i, kind: "front-door" },
+  { pattern: /\b(?:kubernetes|k8s|eks|aks|gke)\b/i, kind: "containers" },
   { pattern: /\b(?:vm|virtual machine|ec2|server)\b/i, kind: "app-service" },
 ];
 
-function suggestionFor(node: ModelNode): string | null {
-  return matchKinds(node.label)[0] ?? NEAREST.find((n) => n.pattern.test(node.label))?.kind ?? null;
+/** The nearest kind that the target cloud can build: naming the one it already has, and cannot, would help nobody. */
+function suggestionFor(node: ModelNode, cloud: Cloud): string | null {
+  const builds = (kind: string) => cloudSpec(kind, cloud) !== null;
+  return matchKinds(node.label).find(builds) ?? NEAREST.find((n) => n.pattern.test(node.label) && builds(n.kind))?.kind ?? null;
+}
+
+const CLOUD_LABEL: Record<Cloud, string> = { aws: "AWS", azure: "Azure", gcp: "Google Cloud" };
+
+/** The cloud the code a node was read from is for, by its resource type or module source. */
+function cloudReadFrom(node: ModelNode): Cloud | null {
+  const from = node.readFrom ?? "";
+  if (from.startsWith("aws_") || from.startsWith("terraform-aws-modules/")) return "aws";
+  if (from.startsWith("azurerm_") || from.startsWith("azuread_") || from.startsWith("Azure/")) return "azure";
+  if (from.startsWith("google_") || from.startsWith("terraform-google-modules/") || from.startsWith("GoogleCloudPlatform/")) return "gcp";
+  return null;
+}
+
+/** Why a component that was read from code needs a look before it is written again: another cloud, another sort of service, settings left behind. */
+function readBackReasons(node: ModelNode, cloud: Cloud): string[] {
+  const reasons: string[] = [];
+  const from = cloudReadFrom(node);
+  if (from !== null && from !== cloud) {
+    const target = kindLabel(node.kind, cloud);
+    reasons.push(
+      node.readFrom === "aws_instance" && node.kind === "app-service"
+        ? `This was a virtual machine (aws_instance) on AWS. ${target} is a different kind of service: what runs on the machine may not run there.`
+        : `This was ${node.readFrom} on ${CLOUD_LABEL[from]}. ${target} is the nearest service on ${CLOUD_LABEL[cloud]}, not a copy: check how it behaves and what it is set to.`,
+    );
+  }
+  if (node.notKept && node.notKept.length > 0) {
+    reasons.push(`The code it was read from has settings that are not kept, so the generated Terraform has other values: ${node.notKept.join("; ")}.`);
+  }
+  return reasons;
 }
 
 export function assessFeasibility(model: InfraModel, cloud: Cloud): Feasibility {
@@ -81,16 +113,17 @@ export function assessFeasibility(model: InfraModel, cloud: Cloud): Feasibility 
         kind: node.kind,
         status: "unsupported",
         reason: node.flag?.reason ?? "No matching component in the component vocabulary.",
-        suggestion: suggestionFor(node),
+        suggestion: suggestionFor(node, cloud),
       });
       continue;
     }
+    const reasons = [...(node.flag ? [node.flag.reason] : plainHttp.has(node.id) ? [PLAIN_HTTP_REASON] : []), ...readBackReasons(node, cloud)];
     components.push({
       id: node.id,
       label: node.label,
       kind: node.kind,
-      status: node.flag || plainHttp.has(node.id) ? "needs-review" : "buildable",
-      reason: node.flag?.reason ?? (plainHttp.has(node.id) ? PLAIN_HTTP_REASON : null),
+      status: reasons.length > 0 ? "needs-review" : "buildable",
+      reason: reasons.length > 0 ? reasons.join(" ") : null,
       suggestion: null,
     });
   }
@@ -98,7 +131,11 @@ export function assessFeasibility(model: InfraModel, cloud: Cloud): Feasibility 
   const omitted = components.filter((c) => c.status === "unsupported").map((c) => c.label);
   const built = components.length - omitted.length;
   const verdict = components.length === 0 || built === 0 ? "none" : omitted.length > 0 ? "partial" : "full";
-  const cloudLabel = cloud === "aws" ? "AWS" : cloud === "gcp" ? "Google Cloud" : "Azure";
+  const cloudLabel = CLOUD_LABEL[cloud];
+  const moved = model.nodes.some((n) => {
+    const from = cloudReadFrom(n);
+    return from !== null && from !== cloud;
+  });
   const review = components.filter((c) => c.status === "needs-review").length;
 
   let summary: string;
@@ -108,7 +145,9 @@ export function assessFeasibility(model: InfraModel, cloud: Cloud): Feasibility 
         ? "Nothing in this diagram maps to a component it can build."
         : `None of the ${components.length} components map to something it can build on ${cloudLabel}.`;
   } else if (verdict === "full") {
-    summary = `All ${built} components can be built on ${cloudLabel}.`;
+    summary = moved
+      ? `All ${built} components have a nearest service on ${cloudLabel}. This is a starting point, not a migration.`
+      : `All ${built} components can be built on ${cloudLabel}.`;
   } else {
     summary = `${built} of ${components.length} components can be built on ${cloudLabel}. Not buildable: ${omitted.join(", ")}.`;
     const hints = components

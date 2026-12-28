@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import { checkAzureSkus } from "@arkwarden/diagram-engine/azure-sku";
 import { assessFeasibility } from "@arkwarden/diagram-engine/feasibility";
 import { parseMermaid } from "@arkwarden/diagram-engine/interchange";
+import { kindLabel } from "@arkwarden/diagram-engine/kinds";
 import { type Cloud, GENERATED_CLOUDS, type InfraModel, resourceNodes } from "@arkwarden/diagram-engine/model";
 import { emitTerraform } from "@arkwarden/diagram-engine/terraform";
 
@@ -73,8 +74,10 @@ export async function generate(argv: string[], io: Io): Promise<number> {
   const cloud = chosenCloud ?? detectedCloud ?? DEFAULT_CLOUD;
   const tool = values.tofu ? "opentofu" : "terraform";
   const terraform = emitTerraform(model, cloud, tool);
-  const { omitted } = assessFeasibility(model, cloud);
-  for (const label of omitted) notes.push(`left out, not buildable on ${cloud}: ${label}`);
+  const { omitted, components } = assessFeasibility(model, cloud);
+  for (const { label, suggestion } of components.filter((c) => c.status === "unsupported")) {
+    notes.push(`left out, not buildable on ${cloud}: ${label}${suggestion ? ` (nearest component: ${kindLabel(suggestion, cloud)})` : ""}`);
+  }
   for (const finding of checkAzureSkus(terraform.files)) notes.push(`warning: ${finding.message}`);
 
   // Built first: a model over the size every reader accepts stops here, before any file is written.
