@@ -44,6 +44,9 @@ export type ReviewFlag = z.infer<typeof reviewFlagSchema>;
 const SELF_ACCESS = ["admin", "unscoped"] as const;
 export type SelfAccess = (typeof SELF_ACCESS)[number];
 
+/** How many settings that were not kept a node names. */
+export const MAX_NOT_KEPT = 20;
+
 const modelNodeSchema = z.object({
   id: z.string().min(1).max(80),
   category: z.enum(NODE_CATEGORIES),
@@ -56,6 +59,10 @@ const modelNodeSchema = z.object({
    *  set in the node inspector. Keys come from the fixed inspector field set, so the
    *  bounds here are a hostile-payload guard, not a UX limit. */
   attributes: z.record(z.string().max(40), z.string().max(120)).optional(),
+  /** The Terraform type (or module source) a node was read from, when it was read from code. It says which cloud the code was for. */
+  readFrom: z.string().max(120).optional().describe("The Terraform resource type or module source the component was read from. Absent when it was drawn or described rather than read from code."),
+  /** Settings the code has that the model does not keep, so Terraform written from it has other values: `instance_class (size)`. Their names only: no value of the file is in the model. */
+  notKept: z.array(z.string().max(80)).max(MAX_NOT_KEPT).optional().describe("Settings of the code it was read from that the model does not keep, each as `name (what it decides)`, without its value. Terraform written from the model has other values for them."),
   /** Canvas coordinates, once the node has been placed. Nodes without one are laid
    *  out by dagre; nodes with one keep where the user dragged them, so the mental
    *  map survives a turn. */

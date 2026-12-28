@@ -67,6 +67,20 @@
               "maxLength": 120
             }
           },
+          "readFrom": {
+            "description": "The Terraform resource type or module source the component was read from. Absent when it was drawn or described rather than read from code.",
+            "type": "string",
+            "maxLength": 120
+          },
+          "notKept": {
+            "description": "Settings of the code it was read from that the model does not keep, each as `name (what it decides)`, without its value. Terraform written from the model has other values for them.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
           "position": {
             "type": "object",
             "properties": {

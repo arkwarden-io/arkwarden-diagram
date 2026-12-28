@@ -16,7 +16,8 @@ import { uniqueNodeId } from "./engine.ts";
 import { DEFAULT_GLUE, glueMatcher } from "./graph/glue.ts";
 import { serviceOf } from "./graph/services.ts";
 import { ACCESS_RANK, ANY_RESOURCE_ID, instanceProfileRoles, mergeAccess, OVERFLOW_PRINCIPAL_ID, OVERFLOW_PRINCIPAL_LABEL, readIam, runsAsAddresses } from "./iam.ts";
-import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, type ModelEdge, type ModelNode, modelSizeProblem } from "./model.ts";
+import { type NotKept, notKeptName, settingsNotKept } from "./not-kept.ts";
+import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, MAX_NOT_KEPT, type ModelEdge, type ModelNode, modelSizeProblem } from "./model.ts";
 
 /**
  * Terraform → model. Reads a real document rather than pattern-matching resource
@@ -37,7 +38,8 @@ import { type Cloud, type EdgeAccess, type InfraModel, MAX_MODEL_EDGES, type Mod
 type NotDrawn = { type: string; address: string; reason: string };
 
 export type ParseResult =
-  | { ok: true; model: InfraModel; cloud: Cloud; untranslated: string[]; notDrawn: NotDrawn[] }
+  /** `notKept`: the settings of the components that were read and that the model does not keep, all of them (a node names its first `MAX_NOT_KEPT`). */
+  | { ok: true; model: InfraModel; cloud: Cloud; notKept: NotKept[]; untranslated: string[]; notDrawn: NotDrawn[] }
   | { ok: false; error: string };
 
 type Instance = {
@@ -67,7 +69,7 @@ function moduleSource(block: HclBlock): string {
 /** Majority vote on provider prefix (and module namespace), so a mixed file still
  *  picks a target. A tie goes to Azure, then AWS. Google Cloud is read only, so it is the
  *  cloud only for a file with no AWS or Azure in it: a file that has any is for the one of those it has most of. */
-function detectCloud(types: string[], sources: string[]): Cloud {
+function detectCloud(types: string[], sources: string[], providers: string[]): Cloud {
   let azure = 0;
   let aws = 0;
   let gcp = 0;
@@ -81,8 +83,24 @@ function detectCloud(types: string[], sources: string[]): Cloud {
     if (source.startsWith("terraform-aws-modules/")) aws++;
     if (source.startsWith("terraform-google-modules/") || source.startsWith("GoogleCloudPlatform/")) gcp++;
   }
+  if (azure + aws + gcp === 0) {
+    // Only calls to modules of the file's own: the providers it configures say which cloud it is for.
+    if (providers.includes("aws")) aws++;
+    if (providers.some((p) => p === "azurerm" || p === "azuread" || p === "azapi")) azure++;
+    if (providers.some((p) => p === "google" || p === "google-beta")) gcp++;
+  }
   if (azure + aws === 0 && gcp > 0) return "gcp";
   return aws > azure ? "aws" : "azure";
+}
+
+/** The providers a file configures or requires, by local name. */
+function providerNames(blocks: readonly HclBlock[]): string[] {
+  const configured = blocks.filter((b) => b.type === "provider").flatMap((b) => b.labels.slice(0, 1));
+  const required = blocks
+    .filter((b) => b.type === "terraform")
+    .flatMap((b) => b.blocks.filter((child) => child.type === "required_providers"))
+    .flatMap((b) => b.attributes.map((a) => a.key));
+  return [...configured, ...required];
 }
 
 /** `data.<type>.<name>` inside an expression. */
@@ -156,6 +174,7 @@ export function parseTerraform(source: string): ParseResult {
   const cloud = detectCloud(
     resources.flatMap((b) => resourceLabel(b)?.type ?? []),
     modules.map(moduleSource),
+    providerNames(blocks),
   );
 
   // Resolve every resource and module block to a kind, keeping what we could not
@@ -302,6 +321,19 @@ export function parseTerraform(source: string): ParseResult {
     if (!spec?.read || !instance.primary) continue;
     const attributes = spec.read(instance.primary);
     if (Object.keys(attributes).length > 0) instance.node.attributes = attributes;
+  }
+
+  // Where each component came from, and what of it the model does not keep, so a plan written from it is never taken for the same thing.
+  const notKept: NotKept[] = [];
+  for (const { node, primary, blocks: own } of instances) {
+    const from = primary ?? own[0];
+    if (!from) continue;
+    const type = from.type === "module" ? moduleSource(from) : (from.labels[0] ?? "");
+    if (type !== "" && type.length <= 120) node.readFrom = type;
+    const lost = settingsNotKept(node, own, cloud);
+    if (lost.length === 0) continue;
+    notKept.push(...lost);
+    node.notKept = [...new Set(lost.map(notKeptName))].slice(0, MAX_NOT_KEPT);
   }
 
   // A resource of a type no kind is built from that points at a component of its own service (a record in a zone, a user of
@@ -570,7 +602,7 @@ export function parseTerraform(source: string): ParseResult {
       return { type, address, reason };
     })
     .sort((a, b) => byText(a.address, b.address));
-  return { ok: true, model, cloud, untranslated, notDrawn };
+  return { ok: true, model, cloud, notKept, untranslated, notDrawn };
 }
 
 /**
