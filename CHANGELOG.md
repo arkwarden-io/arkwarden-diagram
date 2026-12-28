@@ -5,6 +5,18 @@ All notable changes to ArkWarden Diagram are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.6](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.5...v0.2.6) (2026-12-28)
+
+
+### Features
+
+* **engine:** draw the light theme in white and grey and the focus ring in the text colour ([#74](https://github.com/arkwarden-io/arkwarden-diagram/issues/74)) ([f6c2ba9](https://github.com/arkwarden-io/arkwarden-diagram/commit/f6c2ba946440bd6eb77d5a8242846be3c537ef54ee5938d6a20cf1f0ca963957))
+
+
+### Documentation
+
+* show the black and white logo in the README and make the Marketplace badge black ([#72](https://github.com/arkwarden-io/arkwarden-diagram/issues/72)) ([79bf4a2](https://github.com/arkwarden-io/arkwarden-diagram/commit/79bf4a2453bd7f51fc782dc02c4b0088c308568165650109d961d361c475712a))
+
 ## [0.2.5](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.4...v0.2.5) (2026-12-28)
 
 
