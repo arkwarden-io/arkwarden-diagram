@@ -37,13 +37,12 @@ const HEADER = /^(flowchart|graph)\b/i;
  * is a node id instead (`style --> db`), and so is one with more id characters
  * after it (`class-a`).
  */
-const keyword = (names: string): RegExp => new RegExp(`^(?:${names})(?=\\s|:|\\{|$)(?!\\s*(?:--|==|-\\.|<|&))`, "i");
 
 /** Styling: the rest of the line belongs to it, `;` included. */
-const STYLING = keyword("classDef|style|linkStyle|accTitle|accDescr");
+const STYLING = /^(?:classDef|style|linkStyle|accTitle|accDescr)(?=\s|:|\{|$)(?!\s*(?:--|==|-\.|<|&))/i;
 
 /** Boundaries, classes and click handlers: only this statement is skipped. */
-const SKIPPED = keyword("subgraph|end|direction|class|click");
+const SKIPPED = /^(?:subgraph|end|direction|class|click)(?=\s|:|\{|$)(?!\s*(?:--|==|-\.|<|&))/i;
 
 /** A header on its own, with its optional direction. */
 const HEADER_STATEMENT = /^(?:flowchart(?:-elk)?|graph)(?:\s+(?:TB|TD|BT|RL|LR|[<>^v]))?$/i;
