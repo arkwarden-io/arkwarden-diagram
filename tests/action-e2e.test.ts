@@ -107,6 +107,29 @@ function verify(args: string[]): Promise<{ code: number; stdout: string }> {
 }
 
 describe("check mode", () => {
+  it("fails on an override file beside matching Terraform, and names other configuration files", () => {
+    const ws = workspace();
+    writeFileSync(join(ws, "infra/extra.tf"), "# marker\n");
+    const tfvars = ["terraform.tfvars", "terraform.tfvars.json", "x.auto.tfvars", "x.auto.tfvars.json"];
+    for (const name of tfvars) writeFileSync(join(ws, "infra", name), "{}\n");
+    writeFileSync(join(ws, "infra/prod.tfvars"), "# not loaded by itself\n");
+    const named = action(ws);
+    assert.equal(named.status, 0, named.stdout);
+    assert.match(named.summary, /Terraform files not compared[\s\S]*- extra\.tf/);
+    for (const name of tfvars) assert.ok(named.summary.includes(name), name);
+    assert.ok(!named.summary.includes("prod.tfvars"));
+
+    for (const name of ["override.tf", "zz_override.tf", "zz_override.tf.json", "main.tofu"]) {
+      const dir = workspace();
+      writeFileSync(join(dir, "infra", name), "{}\n");
+      const result = action(dir);
+      assert.equal(result.status, 1, `${name}: ${result.stdout}`);
+      assert.equal(result.outputs.changed, "true", name);
+      assert.match(result.summary, /overrides the generated Terraform/, name);
+      assert.doesNotMatch(result.summary, /`infra` matches/, name);
+    }
+  });
+
   it("passes on Terraform that matches the model, and writes a receipt that verifies", async () => {
     const ws = workspace();
     const result = action(ws);

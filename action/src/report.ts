@@ -8,7 +8,7 @@ import { COMMENT_MARKER } from "./comment.ts";
 import type { Inputs } from "./inputs.ts";
 import type { Diagram } from "./mermaid.ts";
 import { hasModelChanges, type ModelDiff, onlySelfAccessChanged } from "./model-diff.ts";
-import { type FileState, isDrift } from "./terraform-files.ts";
+import { type FileState, isDrift, type OtherConfiguration } from "./terraform-files.ts";
 
 /**
  * The markdown the Action reports with: the sticky pull-request comment and the job's
@@ -36,6 +36,8 @@ export type ReportInput = {
   /** Generated files whose content differs between the base model's Terraform and the head's. */
   terraformChanged: string[];
   files: FileState[];
+  /** Configuration files in the directory that the Action did not generate. */
+  other?: OtherConfiguration;
   /** Files `write` mode changed. */
   written: string[];
   contentHash: string;
@@ -212,6 +214,9 @@ function statusLine(input: ReportInput): string {
       ? `Regenerated ${dir}: ${input.written.length} ${input.written.length === 1 ? "file" : "files"} written.`
       : `${dir} already matches the model: nothing written.`;
   }
+  if (drifted === 0 && input.other?.overrides.length) {
+    return `${dir} does not match \`${input.modelPath}\`: it holds a file that overrides the generated Terraform.`;
+  }
   return drifted === 0
     ? `${dir} matches \`${input.modelPath}\`.`
     : `${dir} differs from \`${input.modelPath}\` in ${drifted} ${drifted === 1 ? "file" : "files"}. Regenerate it and commit the result.`;
@@ -274,6 +279,13 @@ function modelSection(input: ReportInput): string[] {
 
 export function renderReport(input: ReportInput): string {
   const lines: string[] = ["## Diagram", "", statusLine(input), ""];
+  const { overrides, unmanaged } = input.other ?? { overrides: [], unmanaged: [] };
+  if (overrides.length > 0) {
+    lines.push("### Files that override the generated Terraform", "", ...listed(overrides, markdownText), "");
+  }
+  if (unmanaged.length > 0) {
+    lines.push("### Terraform files not compared", "", "Terraform reads these too. They are not generated from the model, so review them.", "", ...listed(unmanaged, markdownText), "");
+  }
   lines.push(...modelSection(input));
 
   const hasBase = input.base.state === "compared" || input.base.state === "new";

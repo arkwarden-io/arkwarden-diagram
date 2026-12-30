@@ -32828,9 +32828,13 @@ function assessFeasibility(model, cloud) {
 }
 
 // ../packages/engine/src/receipt.ts
-var RECEIPT_SCHEMA = "diagram.receipt/v4";
+var RECEIPT_SCHEMA = "diagram.receipt/v5";
+var RECEIPT_SCHEMA_V4 = "diagram.receipt/v4";
 var RECEIPT_SCHEMA_V3 = "diagram.receipt/v3";
-var CANONICAL_HASH_SCHEMAS = [RECEIPT_SCHEMA, RECEIPT_SCHEMA_V3];
+var CANONICAL_HASH_SCHEMAS = [RECEIPT_SCHEMA, RECEIPT_SCHEMA_V4, RECEIPT_SCHEMA_V3];
+function hashCoversAccess(schema) {
+  return schema === RECEIPT_SCHEMA;
+}
 var RECEIPT_FILE = "receipt.json";
 var RECEIPT_SIGNATURE_FILE = "receipt.json.sig";
 var SIGNING_KEY_FILE = "signing-key.pem";
@@ -32851,15 +32855,28 @@ function receiptSigningInput(receipt) {
 }
 function canonicalPayload(args, schema) {
   const text = (row) => JSON.stringify(row);
+  const full = hashCoversAccess(schema);
   const nodes = args.model.nodes.map((n) => [
     n.id,
     n.category,
     n.kind,
     n.label,
     Object.entries(n.attributes ?? {}).sort(([a, x], [b, y]) => compareText(a, b) || compareText(x, y)),
-    Boolean(n.flag)
+    ...full ? [
+      n.flag ? n.flag.reason : null,
+      n.selfAccess ?? null,
+      Boolean(n.selfConditional),
+      n.selfUnconditional ?? null,
+      n.readFrom ?? null,
+      [...n.notKept ?? []].sort(compareText)
+    ] : [Boolean(n.flag)]
   ]).sort((a, b) => compareText(text(a), text(b)));
-  const edges = args.model.edges.map((e) => [e.source, e.target, e.origin]).sort((a, b) => compareText(text(a), text(b)));
+  const edges = args.model.edges.map((e) => [
+    e.source,
+    e.target,
+    e.origin,
+    ...full ? [e.access ?? null, Boolean(e.conditional), e.unconditional ?? null] : []
+  ]).sort((a, b) => compareText(text(a), text(b)));
   const plan = args.order.map((name) => [name, args.files.find((f) => f.name === name)?.content ?? null]);
   return JSON.stringify([schema, args.cloud, nodes, edges, plan]);
 }
@@ -34644,6 +34661,24 @@ function compareFiles(root, dir, shownDir, generated) {
     return { name: file2.name, status: diff === "" ? "same" : "different", diff };
   });
 }
+var CONFIGURATION = /\.(tf|tofu)(\.json)?$|(^terraform|\.auto)\.tfvars(\.json)?$/;
+var OVERRIDE = /(^|_)override\.(tf|tofu)(\.json)?$/;
+function otherConfiguration(root, dir, generated) {
+  const found = { overrides: [], unmanaged: [] };
+  assertNoSymlinks(root, dir, "terraform-dir");
+  if (!existsSync2(dir) || !lstatSync2(dir).isDirectory()) return found;
+  const names = new Set(generated.map((f) => f.name));
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const { name } = entry;
+    if (entry.isDirectory() || names.has(name) || !CONFIGURATION.test(name)) continue;
+    if (name.startsWith(".") || name.startsWith("#") && name.endsWith("#")) continue;
+    const replaces = name.endsWith(".tofu") && names.has(`${name.slice(0, -".tofu".length)}.tf`);
+    found[OVERRIDE.test(name) || replaces ? "overrides" : "unmanaged"].push(name);
+  }
+  found.overrides.sort();
+  found.unmanaged.sort();
+  return found;
+}
 function writeFiles(root, dir, generated, states) {
   const written = [];
   for (const file2 of generated) {
@@ -34786,6 +34821,9 @@ function statusLine(input3) {
   if (input3.mode === "write") {
     return input3.written.length > 0 ? `Regenerated ${dir}: ${input3.written.length} ${input3.written.length === 1 ? "file" : "files"} written.` : `${dir} already matches the model: nothing written.`;
   }
+  if (drifted === 0 && input3.other?.overrides.length) {
+    return `${dir} does not match \`${input3.modelPath}\`: it holds a file that overrides the generated Terraform.`;
+  }
   return drifted === 0 ? `${dir} matches \`${input3.modelPath}\`.` : `${dir} differs from \`${input3.modelPath}\` in ${drifted} ${drifted === 1 ? "file" : "files"}. Regenerate it and commit the result.`;
 }
 function modelSection(input3) {
@@ -34839,6 +34877,13 @@ function modelSection(input3) {
 }
 function renderReport(input3) {
   const lines2 = ["## Diagram", "", statusLine(input3), ""];
+  const { overrides, unmanaged } = input3.other ?? { overrides: [], unmanaged: [] };
+  if (overrides.length > 0) {
+    lines2.push("### Files that override the generated Terraform", "", ...listed(overrides, markdownText), "");
+  }
+  if (unmanaged.length > 0) {
+    lines2.push("### Terraform files not compared", "", "Terraform reads these too. They are not generated from the model, so review them.", "", ...listed(unmanaged, markdownText), "");
+  }
   lines2.push(...modelSection(input3));
   const hasBase = input3.base.state === "compared" || input3.base.state === "new";
   lines2.push("### Summary", "", "| | |", "| --- | --- |");
@@ -35128,6 +35173,8 @@ async function execute(host, workflow) {
   const terraform = emitTerraform(model, cloud, "terraform");
   const files = compareFiles(root, terraformDir, inputs.terraformDir, terraform.files);
   const drifted = files.filter(isDrift);
+  const other = otherConfiguration(root, terraformDir, terraform.files);
+  const overridden = inputs.mode === "check" ? other.overrides : [];
   const written = inputs.mode === "write" ? writeFiles(root, terraformDir, terraform.files, files) : [];
   const signer = inputs.signingKey ? loadSigner(inputs.signingKey, host.now().toISOString()) : null;
   const { receipt, attestation } = await buildEvidenceReceipt(model, cloud, "deterministic", "diagram-action", host.now().toISOString(), {
@@ -35172,12 +35219,14 @@ async function execute(host, workflow) {
     warnings,
     terraformChanged,
     files,
+    other,
     written,
     contentHash: receipt.contentHash,
     signed: receipt.signed
   });
   workflow.summary(report);
-  const changed = inputs.mode === "check" ? drifted.length > 0 : written.length > 0;
+  const failed = drifted.length > 0 || overridden.length > 0;
+  const changed = inputs.mode === "check" ? failed : written.length > 0;
   workflow.setOutput("changed", String(changed));
   workflow.setOutput("receipt-path", receiptPath);
   workflow.setOutput("content-hash", receipt.contentHash);
@@ -35191,6 +35240,10 @@ async function execute(host, workflow) {
       const shown = `${inputs.terraformDir.replace(/\/+$/, "")}/${file2.name}`;
       workflow.group(`${shown} ${file2.status === "missing" ? "is missing" : "differs from the model"}`, file2.diff.split("\n"));
       workflow.error(`${shown} ${file2.status === "missing" ? "is missing" : "does not match"} ${inputs.model}. Regenerate it (mode: write) and commit the result.`, shown);
+    }
+    for (const name of overridden) {
+      const shown = `${inputs.terraformDir.replace(/\/+$/, "")}/${name}`;
+      workflow.error(`${shown} overrides the Terraform generated from ${inputs.model}. Remove it, and record its settings in the model.`, shown);
     }
   }
   if (inputs.comment && pr) {
@@ -35226,7 +35279,7 @@ async function execute(host, workflow) {
       }
     }
   }
-  if (inputs.mode === "check" && drifted.length > 0) return 1;
+  if (inputs.mode === "check" && failed) return 1;
   if (uploadFailed) return 1;
   workflow.log(inputs.mode === "check" ? `${inputs.terraformDir} matches ${inputs.model}` : "done");
   return 0;
