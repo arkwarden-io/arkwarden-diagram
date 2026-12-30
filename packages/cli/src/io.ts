@@ -1,7 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, normalize, resolve } from "node:path";
 
 /** Where a command's output goes. Injected so tests run commands in-process. */
@@ -65,6 +65,18 @@ export function listFiles(io: Io, path: string): string[] {
     .filter((entry) => entry.isFile())
     .map((entry) => join(entry.parentPath, entry.name).slice(root.length + 1).replaceAll("\\", "/"))
     .sort();
+}
+
+/** The first path at or under `path` that is neither a regular file nor a directory, links not followed; undefined when there is none or nothing is there. */
+export function strayEntry(io: Io, path: string): string | undefined {
+  const stat = lstatSync(resolve(io.cwd, path), { throwIfNoEntry: false });
+  if (stat === undefined || stat.isFile()) return undefined;
+  if (!stat.isDirectory()) return path;
+  for (const name of listDirectory(io, path)) {
+    const found = strayEntry(io, join(path, name));
+    if (found !== undefined) return found;
+  }
+  return undefined;
 }
 
 /**

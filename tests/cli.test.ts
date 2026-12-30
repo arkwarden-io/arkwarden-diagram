@@ -4,7 +4,7 @@
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign as signBytes } from "node:crypto";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
@@ -507,6 +507,21 @@ describe("arkwarden-diagram verify", () => {
     assert.match(result.stdout, /NOT verified/);
   });
 
+  it("does not verify a bundle whose plan/ holds a link, or is one", async () => {
+    const { dir, trustedKey } = await bundleDir({ signed: true });
+    writeFileSync(join(dir, "extra.txt"), "# marker\n");
+    symlinkSync(join(dir, "extra.txt"), join(dir, "plan", "zz_extra.tf"));
+    const linked = await cli(["verify", dir, "--key", trustedKey]);
+    assert.equal(linked.code, 1, linked.stdout);
+    assert.match(linked.stderr, /zz_extra\.tf is not a regular file/);
+
+    unlinkSync(join(dir, "plan", "zz_extra.tf"));
+    renameSync(join(dir, "plan"), join(dir, "elsewhere"));
+    symlinkSync(join(dir, "elsewhere"), join(dir, "plan"));
+    const whole = await cli(["verify", dir, "--key", trustedKey]);
+    assert.equal(whole.code, 1, whole.stdout);
+  });
+
   it("fails when receipt.json changed after it was signed", async () => {
     const { dir, trustedKey } = await bundleDir({ signed: true });
     const path = join(dir, "receipt.json");
@@ -539,9 +554,9 @@ describe("arkwarden-diagram verify", () => {
       ["the provenance", (r) => { r.provenance = { model: null, node: "v1.0.0", scanners: [{ tool: "trivy", version: "0.1" }] }; }],
     ];
     for (const [name, change] of forgeries) {
-      it(`does not verify a v4 receipt whose ${name} was rewritten, even with the detached signature deleted`, async () => {
+      it(`does not verify a v5 receipt whose ${name} was rewritten, even with the detached signature deleted`, async () => {
         const { dir, trustedKey } = await bundleDir({ signed: true });
-        assert.equal(JSON.parse(readFileSync(join(dir, "receipt.json"), "utf8")).schema, "diagram.receipt/v4");
+        assert.equal(JSON.parse(readFileSync(join(dir, "receipt.json"), "utf8")).schema, "diagram.receipt/v5");
         assert.equal((await cli(["verify", dir, "--key", trustedKey])).code, 0);
         rewrite(dir, change);
         const result = await cli(["verify", dir, "--key", trustedKey]);
@@ -550,7 +565,7 @@ describe("arkwarden-diagram verify", () => {
       });
     }
 
-    it("verifies a v4 receipt without its detached signature, since the receipt's own signature covers every field", async () => {
+    it("verifies a v5 receipt without its detached signature, since the receipt's own signature covers every field", async () => {
       const { dir, trustedKey } = await bundleDir({ signed: true });
       unlinkSync(join(dir, "receipt.json.sig"));
       assert.equal((await cli(["verify", dir, "--key", trustedKey])).code, 0);
