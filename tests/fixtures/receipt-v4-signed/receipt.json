@@ -1,0 +1,67 @@
+{
+  "schema": "diagram.receipt/v4",
+  "contentHash": "sha256:7d1253eefd4080251ee55ed82988cf0b41b0c435e1154711b1c6480f2e139e93",
+  "signed": true,
+  "keyId": "test-key",
+  "signedAt": "2026-09-11T00:00:00Z",
+  "signature": "lLtTMtsZ9HM8QKiEtcwKBHO74uE7ZjtIK6Z60QZRzBG+0p+gD6yRZHnheD3wZA17ujZFa68nLlmeLn3MSOSKDg==",
+  "publicKey": "MCowBQYDK2VwAyEAa3Jb7rOZkPkG1SCVuj5sDK8+u6ikOxig9CKVlfQj2G4=",
+  "approver": "alice@example.test",
+  "approvedAt": "2026-09-11T00:00:00Z",
+  "cloud": "azure",
+  "region": "uksouth",
+  "regionLabel": "UK South",
+  "tool": "terraform",
+  "engine": "deterministic",
+  "resourceCount": 4,
+  "sbom": [
+    {
+      "name": "diagram-engine",
+      "version": "0.1.0"
+    },
+    {
+      "name": "azurerm",
+      "version": "4.81.0"
+    },
+    {
+      "name": "Azure/avm-res-network-virtualnetwork/azurerm",
+      "version": "0.22.3"
+    },
+    {
+      "name": "Azure/avm-res-network-privatednszone/azurerm",
+      "version": "0.5.0"
+    },
+    {
+      "name": "Azure/avm-res-cdn-profile/azurerm",
+      "version": "0.1.9"
+    },
+    {
+      "name": "Azure/avm-res-web-serverfarm/azurerm",
+      "version": "2.1.0"
+    },
+    {
+      "name": "Azure/avm-res-web-site/azurerm",
+      "version": "0.22.0"
+    },
+    {
+      "name": "Azure/avm-res-cache-redis/azurerm",
+      "version": "0.4.0"
+    },
+    {
+      "name": "Azure/avm-res-dbforpostgresql-flexibleserver/azurerm",
+      "version": "0.2.3"
+    }
+  ],
+  "omitted": [],
+  "explanation": "This design targets Azure in UK South. It has 4 components.\n\nRequests arrive from the public internet and pass through Front Door + WAF, App Service and Cache for Redis.\n\nCompute: App Service.\n\nNetwork: Front Door + WAF.\n\nStorage: Cache for Redis and PostgreSQL.\n\nCan widen its own access: Internet has admin access to itself.\n\nNeeds confirming before this becomes code: Cache for Redis — Cache SKU and size were not specified in the prompt. PostgreSQL — Compute tier is ambiguous — confirm sizing before generating.",
+  "plan": [
+    "main.tf",
+    "variables.tf",
+    "outputs.tf"
+  ],
+  "provenance": {
+    "model": null,
+    "node": "v24.22.3",
+    "scanners": []
+  }
+}

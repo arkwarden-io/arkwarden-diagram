@@ -354,7 +354,7 @@ describe("bundle zip round-trip", () => {
 describe("receipt provenance", () => {
   it("says which runtime produced it, and that nothing scanned it", async () => {
     const { receipt } = await signedBundle();
-    assert.equal(receipt.schema, "diagram.receipt/v4");
+    assert.equal(receipt.schema, "diagram.receipt/v5");
     assert.equal(receipt.provenance.node, process.version);
     assert.deepEqual(
       receipt.provenance.scanners,
@@ -443,7 +443,7 @@ describe("receipt provenance", () => {
     const { bundle } = await signedBundle();
     const foreign = bundle.map((entry) =>
       entry.name === "receipt.json"
-        ? { ...entry, content: entry.content.replace("diagram.receipt/v4", "diagram.receipt/v9") }
+        ? { ...entry, content: entry.content.replace("diagram.receipt/v5", "diagram.receipt/v9") }
         : entry,
     );
     const report = await verifyBundle(foreign);

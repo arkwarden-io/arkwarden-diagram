@@ -49,7 +49,7 @@ function validator(file: string) {
 }
 
 const validModel = validator("model.v1.schema.json");
-const validReceipt = validator("receipt.v4.schema.json");
+const validReceipt = validator("receipt.v5.schema.json");
 const validV3Receipt = validator("receipt.v3.schema.json");
 const validLegacyReceipt = validator("receipt.v2.schema.json");
 
@@ -115,7 +115,7 @@ describe("schemas/model.v1.schema.json", () => {
 
 describe("the cloud a document names", () => {
   it("says in both schemas that gcp joined the enum inside the same schema id, and leaves the other two as they were", () => {
-    for (const file of ["model.v1.schema.json", "receipt.v3.schema.json", "receipt.v4.schema.json"]) {
+    for (const file of ["model.v1.schema.json", "receipt.v3.schema.json", "receipt.v4.schema.json", "receipt.v5.schema.json"]) {
       const schema = JSON.parse(readFileSync(new URL(`../schemas/${file}`, import.meta.url), "utf8"));
       assert.deepEqual(schema.properties.cloud.enum, ["azure", "aws", "gcp"]);
       assert.match(schema.properties.cloud.description, /closed list must accept `gcp`/);
@@ -125,7 +125,7 @@ describe("the cloud a document names", () => {
   });
 });
 
-describe("schemas/receipt.v4.schema.json", () => {
+describe("schemas/receipt.v5.schema.json", () => {
   it("accepts the receipts the engine writes, signed or not", async () => {
     const { model } = composeFromPrompt("A web app with a Postgres database and Redis cache");
     const unsigned = await buildEvidenceReceipt(

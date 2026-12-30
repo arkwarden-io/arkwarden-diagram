@@ -16,7 +16,11 @@ import type { TerraformFile, TerraformTool } from "./terraform.ts";
  * verifies and the code that signs can never disagree about what was hashed.
  */
 
-export const RECEIPT_SCHEMA = "diagram.receipt/v4" as const;
+export const RECEIPT_SCHEMA = "diagram.receipt/v5" as const;
+
+/** The schema id of receipts whose content hash leaves out what the model says about access (and the flag
+ *  reason, `readFrom` and `notKept`). They are never written any more, but receipts already issued keep verifying. */
+export const RECEIPT_SCHEMA_V4 = "diagram.receipt/v4" as const;
 
 /** The schema id of receipts whose signature covers the content hash only. They are never written
  *  any more, but receipts already issued keep verifying, by the algorithm they were signed under. */
@@ -27,15 +31,25 @@ export const RECEIPT_SCHEMA_V3 = "diagram.receipt/v3" as const;
  *  verifying, by the algorithm they were signed under. */
 export const LEGACY_RECEIPT_SCHEMA = "diagram.receipt/v2" as const;
 
-/** Schemas this build verifies, each by the hash its id names: `diagram.receipt/v4` and `diagram.receipt/v3`
- *  by the canonical form below (v4 signs the whole receipt, v3 the hash only), `diagram.receipt/v2` by the original one. A caller
+/** Schemas this build verifies, each by the hash its id names: `diagram.receipt/v5`, `v4` and `v3`
+ *  by the canonical form below (v5 and v4 sign the whole receipt, v3 the hash only), `diagram.receipt/v2` by the original one. A caller
  *  holding receipts written under other ids (an older schema name) may pass those ids
  *  to `verifyBundle`, and they verify by the original hash, the only one that existed
  *  before v3. Any other id is refused. */
-export const VERIFIABLE_RECEIPT_SCHEMAS: readonly string[] = [RECEIPT_SCHEMA, RECEIPT_SCHEMA_V3, LEGACY_RECEIPT_SCHEMA];
+export const VERIFIABLE_RECEIPT_SCHEMAS: readonly string[] = [RECEIPT_SCHEMA, RECEIPT_SCHEMA_V4, RECEIPT_SCHEMA_V3, LEGACY_RECEIPT_SCHEMA];
 
 /** Receipts of these ids hash the model and plan by the canonical form below; any other verifiable id by the original one. */
-const CANONICAL_HASH_SCHEMAS: readonly string[] = [RECEIPT_SCHEMA, RECEIPT_SCHEMA_V3];
+const CANONICAL_HASH_SCHEMAS: readonly string[] = [RECEIPT_SCHEMA, RECEIPT_SCHEMA_V4, RECEIPT_SCHEMA_V3];
+
+/** Whether a receipt under `schema` carries a signature over every field, not only over its content hash. */
+export function signsWholeReceipt(schema: string): boolean {
+  return schema === RECEIPT_SCHEMA || schema === RECEIPT_SCHEMA_V4;
+}
+
+/** Whether the content hash of `schema` covers what the model records about access, and the flag reasons. */
+export function hashCoversAccess(schema: string): boolean {
+  return schema === RECEIPT_SCHEMA;
+}
 
 /** The detached signature's filename inside the bundle, and the key beside it.
  *  Named by `@arkwarden-io/attest`'s convention: the signature covers the
@@ -129,7 +143,7 @@ function canonicalJson(value: unknown): string {
 }
 
 /**
- * The text a `diagram.receipt/v4` signature covers: the whole receipt, in canonical JSON, with
+ * The text a `diagram.receipt/v5` or `v4` signature covers: the whole receipt, in canonical JSON, with
  * `signature` blanked to null (it cannot sign itself). `contentHash` is in it, so the signature
  * vouches for the model and plan through the hash, and for everything else directly: the approver,
  * the approval time, the region, the tool, the SBOM, the omitted list, the explanation and the provenance.
@@ -138,33 +152,37 @@ export function receiptSigningInput(receipt: object): string {
   return canonicalJson({ ...receipt, signature: null });
 }
 
-/** The text the in-receipt signature of a receipt under `schema` covers: the whole receipt from v4,
+/** The text the in-receipt signature of a receipt under `schema` covers: the whole receipt from v4 on,
  *  the content hash alone before it. */
 export function signedTextOf(receipt: Pick<EvidenceReceipt, "contentHash">, schema: string): string {
-  return schema === RECEIPT_SCHEMA ? receiptSigningInput(receipt) : receipt.contentHash;
+  return signsWholeReceipt(schema) ? receiptSigningInput(receipt) : receipt.contentHash;
 }
 
 /**
- * The canonical form the v3 and v4 content hash covers: one JSON document, written by
+ * The canonical form the v3, v4 and v5 content hash covers: one JSON document, written by
  * `JSON.stringify`, which escapes every delimiter inside a string, so two different
  * inputs can never serialise alike.
  *
  *     [schema id, cloud, nodes, edges, plan]
  *
- *     node = [id, category, kind, label, [[attribute key, value], ...], flagged]
- *     edge = [source, target, origin]
+ *     v3, v4  node = [id, category, kind, label, [[attribute key, value], ...], flagged]
+ *             edge = [source, target, origin]
+ *     v5      node = [id, category, kind, label, [[attribute key, value], ...], flag reason or null,
+ *                     selfAccess or null, selfConditional, selfUnconditional or null,
+ *                     readFrom or null, [notKept, ...]]
+ *             edge = [source, target, origin, access or null, conditional, unconditional or null]
  *     plan = [[file name, content or null when the file is missing], ...]
  *
- * Nodes, edges and attributes are sorted by comparing their JSON text in UTF-16
+ * Nodes, edges, attributes and `notKept` are sorted by comparing their text in UTF-16
  * code-unit order (never a locale's), which is the same on every machine; plan files
  * stay in the order the receipt records, and are hashed with their names so text cannot
  * move from one file to the next unnoticed. Ordering and canvas positions of the model
- * do not participate, because moving a box does not change what will be built; ids,
- * categories, kinds, labels, attributes, review flags and edges all do. The string is
+ * do not participate, because moving a box does not change what will be built. The string is
  * encoded as UTF-8 and hashed with SHA-256.
  */
 function canonicalPayload(args: { model: InfraModel; cloud: Cloud; files: TerraformFile[]; order: string[] }, schema: string): string {
   const text = (row: unknown[]) => JSON.stringify(row);
+  const full = hashCoversAccess(schema);
   const nodes = args.model.nodes
     .map((n) => [
       n.id,
@@ -172,11 +190,25 @@ function canonicalPayload(args: { model: InfraModel; cloud: Cloud; files: Terraf
       n.kind,
       n.label,
       Object.entries(n.attributes ?? {}).sort(([a, x], [b, y]) => compareText(a, b) || compareText(x, y)),
-      Boolean(n.flag),
+      ...(full
+        ? [
+            n.flag ? n.flag.reason : null,
+            n.selfAccess ?? null,
+            Boolean(n.selfConditional),
+            n.selfUnconditional ?? null,
+            n.readFrom ?? null,
+            [...(n.notKept ?? [])].sort(compareText),
+          ]
+        : [Boolean(n.flag)]),
     ])
     .sort((a, b) => compareText(text(a), text(b)));
   const edges = args.model.edges
-    .map((e) => [e.source, e.target, e.origin])
+    .map((e) => [
+      e.source,
+      e.target,
+      e.origin,
+      ...(full ? [e.access ?? null, Boolean(e.conditional), e.unconditional ?? null] : []),
+    ])
     .sort((a, b) => compareText(text(a), text(b)));
   const plan = args.order.map((name) => [name, args.files.find((f) => f.name === name)?.content ?? null]);
   return JSON.stringify([schema, args.cloud, nodes, edges, plan]);
@@ -224,7 +256,7 @@ async function sha256Hex(input: string): Promise<string> {
 
 /**
  * The content hash of a model and its plan under a receipt schema: the canonical form
- * above for `diagram.receipt/v4` (the default) and `diagram.receipt/v3`, the original serialization for any other
+ * above for `diagram.receipt/v5` (the default), `v4` and `v3`, the original serialization for any other
  * id the verifier accepts. `files` are the plan files and `order` the names, in the
  * order the receipt records them.
  */

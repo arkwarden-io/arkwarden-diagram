@@ -4,15 +4,15 @@
 import { z } from "zod";
 
 import { CLOUD_DESCRIPTION, CLOUDS } from "./model.ts";
-import { LEGACY_RECEIPT_SCHEMA, RECEIPT_SCHEMA, RECEIPT_SCHEMA_V3 } from "./receipt.ts";
+import { LEGACY_RECEIPT_SCHEMA, RECEIPT_SCHEMA, RECEIPT_SCHEMA_V3, RECEIPT_SCHEMA_V4 } from "./receipt.ts";
 
 /**
  * The evidence receipt as a schema: the contract `receipt.json` keeps, written so a
- * reader who has never seen `receipt.ts` can validate one. `schemas/receipt.v4.schema.json`
+ * reader who has never seen `receipt.ts` can validate one. `schemas/receipt.v5.schema.json`
  * is generated from this (`npm run schemas:gen`), and a test holds it two-way
  * assignable to the `EvidenceReceipt` type, so neither can change without the other.
- * `schemas/receipt.v3.schema.json` and `schemas/receipt.v2.schema.json` stay published for the
- * receipts already issued under `diagram.receipt/v3` (the same document, whose signature covers the
+ * `schemas/receipt.v4.schema.json`, `v3` and `v2` stay published for the receipts already issued under
+ * `diagram.receipt/v4` (the same document, whose content hash leaves out access), `diagram.receipt/v3` (the same document, whose signature covers the
  * content hash only) and `diagram.receipt/v2` (whose content hash is the original one).
  *
  * Reading is not what the verifier does with it: `verifyBundle` accepts v2 and older
@@ -26,17 +26,25 @@ const isoDateTime = z
   .refine((value) => !Number.isNaN(Date.parse(value)), "an ISO 8601 date-time")
   .meta({ format: "date-time" });
 
-/** The v3 and v4 content hash, as the published schemas word it. The form itself is defined
+const ROWS_BEFORE_V5 =
+  "A node is [id, category, kind, label, [[attribute key, value], ...], flagged]; an edge is [source, target, origin]; ";
+
+const ROWS_V5 =
+  "A node is [id, category, kind, label, [[attribute key, value], ...], flag reason or null, selfAccess or null, " +
+  "selfConditional (false when absent), selfUnconditional or null, readFrom or null, [notKept, sorted]]; " +
+  "an edge is [source, target, origin, access or null, conditional (false when absent), unconditional or null]; ";
+
+/** The v3, v4 and v5 content hash, as the published schemas word it. The form itself is defined
  *  (and commented) beside the code that computes it, `canonicalPayload` in `receipt.ts`. */
-const contentHashDescription = (id: string) =>
+const contentHashDescription = (id: string, rows = ROWS_BEFORE_V5) =>
   `SHA-256 over the UTF-8 bytes of one JSON document, as JSON.stringify writes it: ["${id}", cloud, nodes, edges, plan]. ` +
-  "A node is [id, category, kind, label, [[attribute key, value], ...], flagged]; an edge is [source, target, origin]; " +
+  rows +
   "plan is [[file name, file content or null when missing], ...] in the order of the receipt's plan array. " +
   "Nodes, edges and attributes are sorted by their JSON text in UTF-16 code-unit order, never a locale's, so the hash " +
   "is the same on every machine, and every string is escaped, so two different models never serialise alike. " +
   "Node and edge order, canvas positions and edge ids do not participate.";
 
-const SIGNATURE_V4 =
+const SIGNATURE_WHOLE =
   "Ed25519 signature, base64, over the whole receipt: the UTF-8 bytes of the receipt as JSON with every object's keys in UTF-16 code-unit order " +
   "and `signature` set to null. It covers `contentHash` and every other field, so the approver, the approval time, the explanation, " +
   "the omitted list, the SBOM and the provenance cannot be changed without breaking it.";
@@ -74,11 +82,18 @@ const receiptBody = (signature?: string) => ({
   }),
 });
 
-/** A receipt this build writes (`diagram.receipt/v4`). */
+/** A receipt this build writes (`diagram.receipt/v5`). */
 export const evidenceReceiptSchema = z.object({
   schema: z.literal(RECEIPT_SCHEMA),
-  contentHash: hexHash.meta({ description: contentHashDescription(RECEIPT_SCHEMA) }),
-  ...receiptBody(SIGNATURE_V4),
+  contentHash: hexHash.meta({ description: contentHashDescription(RECEIPT_SCHEMA, ROWS_V5) }),
+  ...receiptBody(SIGNATURE_WHOLE),
+});
+
+/** A receipt as issued under `diagram.receipt/v4`: the same, but its content hash leaves out access and flag reasons. */
+export const evidenceReceiptV4Schema = z.object({
+  schema: z.literal(RECEIPT_SCHEMA_V4),
+  contentHash: hexHash.meta({ description: contentHashDescription(RECEIPT_SCHEMA_V4) }),
+  ...receiptBody(SIGNATURE_WHOLE),
 });
 
 /** A receipt as issued under `diagram.receipt/v3`: the same, but its signature covers the content hash only. */
