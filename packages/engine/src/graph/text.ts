@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { SEVERITIES } from "./findings.ts";
-import type { GraphView } from "./view.ts";
+import { type GraphView, glueCutNote } from "./view.ts";
 
 /** The text every picture of a {@link GraphView} shares, so that the SVG, the draw.io file and the layout say the same words. */
 
@@ -69,6 +69,7 @@ export function footerLines(view: GraphView): string[] {
     const more = view.hidden.types.length - shown.length;
     lines.push(`${view.hidden.count} glue resource${view.hidden.count === 1 ? "" : "s"} hidden: ${shown.join(", ")}${more > 0 ? `, and ${more} more type${more === 1 ? "" : "s"}` : ""}.`);
   }
+  if (view.glueCut) lines.push(glueCutNote(view));
   if (view.findings) {
     const parts = SEVERITIES.flatMap((s) => (view.findings?.bySeverity[s] ? [`${view.findings.bySeverity[s]} ${s}`] : []));
     const placed = view.findings.total - view.findings.unplaced;

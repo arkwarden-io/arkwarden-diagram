@@ -212,3 +212,38 @@ describe("what is built from many nodes", () => {
     assert.ok(view.nodes.length <= 50);
   });
 });
+
+describe("lines through glue resources", () => {
+  /** `width` instances that refer to one hidden resource, which refers to `width` others. */
+  const fan = (width: number): GraphDocument => {
+    const ends = Array.from({ length: width * 2 }, (_, i) => res("aws_instance", `i-${String(i).padStart(4, "0")}`));
+    const glue = ends.length;
+    return document([...ends, res("random_id", "glue")], ends.map((_, i) => (i < width ? { from: i, to: glue } : { from: glue, to: i })));
+  };
+
+  it("draws every one for a small fan and says nothing", () => {
+    const view = projectGraph(fan(10));
+    assert.equal(view.edges.length, 100);
+    assert.equal(view.glueCut, undefined);
+    assert.doesNotMatch(renderGraphMermaid(view), /glue_cut/);
+  });
+
+  it("stops at the cap for a wide fan, and the picture says so", () => {
+    const view = projectGraph(fan(500));
+    assert.equal(view.edges.length, 1000);
+    assert.equal(view.glueCut, true);
+    assert.match(renderGraphSvg(view), /some are not drawn/);
+    assert.match(renderGraphMermaid(view), /glue_cut\["[^"]*some are not drawn/);
+    assert.equal(diffGraphs(fan(10), fan(500)).glueCut, true);
+    assert.equal(diffGraphs(fan(10), fan(10)).glueCut, undefined);
+    assert.match(renderGraphSvg(projectGraph(fan(500), { base: fan(10) })), /Added and removed references may be wrong/);
+    assert.equal(projectGraph(fan(500), { level: "overview" }).glueCut, true);
+  });
+
+  it("follows a long chain of glue without running out of stack", () => {
+    const length = 20_000;
+    const nodes = [res("aws_instance", "a"), ...Array.from({ length }, (_, i) => res("random_id", `g-${i}`)), res("aws_instance", "b")];
+    const view = projectGraph(document(nodes, Array.from({ length: length + 1 }, (_, i) => ({ from: i, to: i + 1 }))));
+    assert.equal(view.edges.length, 1);
+  });
+});

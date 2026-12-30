@@ -76,6 +76,8 @@ export type NormalGraph = {
   edges: Map<string, NormalEdge>;
   /** The glue resources, in key order: not drawn, but findings on them count for their container. */
   hidden: NormalNode[];
+  /** True when lines through glue were left out at {@link MAX_GLUE_EDGES} or the search budget. */
+  glueCut: boolean;
 };
 
 /** The region is part of a resource's identity: the same ID in two regions is two resources, and dropping one must not shift the other's key. */
@@ -83,6 +85,14 @@ const resourceKey = (n: { account: string; type?: string | undefined; id?: strin
   `r|${n.account}|${n.type}|${n.id}${n.region === undefined ? "" : `|${n.region}`}`;
 
 const placeAddressOf = (n: GraphDocument["nodes"][number]) => (n.kind === "module" ? n.module_address : n.address);
+
+/**
+ * The most lines drawn through glue that the document does not also draw directly. `k` references into one glue
+ * resource and `k` out of it are `k * k` lines, so a small document could otherwise ask for a picture no layout finishes.
+ */
+const MAX_GLUE_EDGES = 1000;
+/** The most references followed out of glue resources while looking for those lines, over the whole document. */
+const MAX_GLUE_STEPS = 500_000;
 
 export type NormalizeOptions = {
   /**
@@ -247,20 +257,45 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
     else out.add(to);
   }
 
-  // A line from a drawn node to a drawn node, directly or through glue alone.
+  // A line from a drawn node to a drawn node, directly or through glue alone. Direct lines come first and are all
+  // kept, since the document lists each one; the lines through glue are found within a budget.
+  const ordered = new Map([...successors].map(([from, tos]) => [from, [...tos].sort(compareText)]));
   const edges = new Map<string, NormalEdge>();
   for (const from of keys) {
     if (hiddenKeys.has(from)) continue;
-    const seen = new Set<string>([from]);
-    const walk = (at: string) => {
-      for (const next of [...(successors.get(at) ?? [])].sort(compareText)) {
+    for (const to of ordered.get(from) ?? []) if (!hiddenKeys.has(to)) edges.set(`${from} -> ${to}`, { from, to });
+  }
+  let glueEdges = 0;
+  let steps = 0;
+  let glueCut = false;
+  for (const from of keys) {
+    if (glueCut) break;
+    if (hiddenKeys.has(from)) continue;
+    // A stack, not recursion: a long chain of glue must not overflow.
+    const stack = (ordered.get(from) ?? []).filter((to) => hiddenKeys.has(to)).reverse();
+    const seen = new Set<string>([from, ...stack]);
+    for (let at = stack.pop(); at !== undefined && !glueCut; at = stack.pop()) {
+      for (const next of ordered.get(at) ?? []) {
+        if (++steps > MAX_GLUE_STEPS) {
+          glueCut = true;
+          break;
+        }
         if (seen.has(next)) continue;
         seen.add(next);
-        if (hiddenKeys.has(next)) walk(next);
-        else edges.set(`${from} -> ${next}`, { from, to: next });
+        if (hiddenKeys.has(next)) {
+          stack.push(next);
+          continue;
+        }
+        const key = `${from} -> ${next}`;
+        if (edges.has(key)) continue;
+        if (glueEdges >= MAX_GLUE_EDGES) {
+          glueCut = true;
+          break;
+        }
+        glueEdges++;
+        edges.set(key, { from, to: next });
       }
-    };
-    walk(from);
+    }
   }
 
   if (options.bridge !== undefined && options.bridge.length > 0) {
@@ -297,5 +332,5 @@ export function normalizeGraph(doc: GraphDocument, glue: Readonly<GlueRule> | fa
     else nodes.set(key, n);
   }
   const sortedEdges = new Map([...edges].sort(([a], [b]) => compareText(a, b)));
-  return { idsHashed: doc.redaction.ids_hashed, addressesPlain: doc.redaction.addresses === "plain", nodes, edges: sortedEdges, hidden };
+  return { idsHashed: doc.redaction.ids_hashed, addressesPlain: doc.redaction.addresses === "plain", nodes, edges: sortedEdges, hidden, glueCut };
 }
