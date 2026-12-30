@@ -123,6 +123,11 @@ file's first line. Both go through the same registry: a service's label is match
 as a flowchart box's is, every edge becomes a connection you own, and a service that matches nothing
 stays on the diagram as a flagged generic component. Nothing is guessed and nothing is fetched.
 
+In a flowchart, nodes, `@{ }` properties, arrows, chains, `&` groups and `;` separators are read. An invisible link
+(`~~~`) keeps both nodes and draws no connection. Styling, classes, click handlers and subgraph boundaries are skipped,
+and the members of a subgraph are kept. Any other line that cannot be read stops the run with an error that names the
+line.
+
 | Syntax | What ArkWarden Diagram does |
 | --- | --- |
 | `service id(icon)[Title]` | A component. The title decides the kind; the icon never does. |
