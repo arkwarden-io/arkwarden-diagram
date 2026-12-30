@@ -5,6 +5,20 @@ All notable changes to ArkWarden Diagram are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.7](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.6...v0.2.7) (2026-12-30)
+
+
+### Bug Fixes
+
+* cover access levels in receipts and fail the check on override files ([#78](https://github.com/arkwarden-io/arkwarden-diagram/issues/78)) ([3ba5d0a](https://github.com/arkwarden-io/arkwarden-diagram/commit/3ba5d0aa5b70938c7551a2f77b1cdbd65a165464b2d364fc9461c4c7a1d1fc9f))
+* **engine:** stop on flowchart lines that cannot be read instead of dropping them ([#76](https://github.com/arkwarden-io/arkwarden-diagram/issues/76)) ([1a52995](https://github.com/arkwarden-io/arkwarden-diagram/commit/1a52995925c8ce43ada7fea6e4e40e22ba507fcab067d98b29e5ae1a0e9b4cfb))
+
+
+### Build & Dependencies
+
+* **deps-dev:** bump the npm-minor-patch group with 4 updates ([#68](https://github.com/arkwarden-io/arkwarden-diagram/issues/68)) ([a9d0980](https://github.com/arkwarden-io/arkwarden-diagram/commit/a9d098011c546573d14e89e2070ff3349105c6c87c805d35f9a0977fade7bc4e))
+* **deps-dev:** move minimatch to 11.0.31, past its security advisory ([#79](https://github.com/arkwarden-io/arkwarden-diagram/issues/79)) ([0f1d4ef](https://github.com/arkwarden-io/arkwarden-diagram/commit/0f1d4ef07622cc0ee93b4d642b3a55ad0b4b165e5a0224adb18ff474f9c3fd44))
+
 ## [0.2.6](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.5...v0.2.6) (2026-12-28)
 
 
