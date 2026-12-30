@@ -119,6 +119,10 @@ export type ViewEdge = {
   confidence?: AccessConfidence;
 };
 
+/** What a picture says when {@link GraphView.glueCut} is set. */
+export const glueCutNote = (view: { compared: boolean }): string =>
+  `Too many references run through hidden glue resources: some are not drawn.${view.compared ? " Added and removed references may be wrong." : ""}`;
+
 export type GraphView = {
   schema: "diagram.graph-view/v3";
   cloud: GraphDocument["cloud"];
@@ -149,6 +153,8 @@ export type GraphView = {
   nodes: ViewNode[];
   edges: ViewEdge[];
   hidden: { count: number; types: { type: string; count: number }[] };
+  /** Present when a document asks for more lines through hidden glue resources than are drawn: some are missing. */
+  glueCut?: boolean;
   /** Counts of what changed between base and head, with glue left out. */
   changes?: { nodesAdded: number; nodesRemoved: number; nodesChanged: number; edgesAdded: number; edgesRemoved: number };
   /** Present when the picture was cut to its first `maxNodes` cards: how many cards and references were left out. */

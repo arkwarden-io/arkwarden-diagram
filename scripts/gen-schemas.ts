@@ -24,7 +24,7 @@ import { z } from "zod";
 
 import { graphLayoutSchema, MAX_GRAPH_NODES } from "@arkwarden/diagram-engine/graph";
 import { modelDocumentSchema } from "@arkwarden/diagram-engine/model";
-import { evidenceReceiptSchema, evidenceReceiptV3Schema, legacyEvidenceReceiptSchema } from "@arkwarden/diagram-engine/receipt-schema";
+import { evidenceReceiptSchema, evidenceReceiptV3Schema, evidenceReceiptV4Schema, legacyEvidenceReceiptSchema } from "@arkwarden/diagram-engine/receipt-schema";
 
 /** Where the published schemas live, until they have a home of their own. */
 const ID_BASE = "https://github.com/arkwarden-io/arkwarden-diagram/schemas";
@@ -52,11 +52,18 @@ const SCHEMAS: SchemaSpec[] = [
     schema: modelDocumentSchema,
   },
   {
+    file: "receipt.v5.schema.json",
+    title: "Diagram evidence receipt (diagram.receipt/v5)",
+    description:
+      "The receipt.json of an evidence bundle: the content hash over the approved model (access and flag reasons included) and plan, a signature over the whole receipt and the key that checks it, and who produced what.",
+    schema: evidenceReceiptSchema,
+  },
+  {
     file: "receipt.v4.schema.json",
     title: "Diagram evidence receipt (diagram.receipt/v4)",
     description:
       "The receipt.json of an evidence bundle: the content hash over the approved model and plan, a signature over the whole receipt and the key that checks it, and who produced what.",
-    schema: evidenceReceiptSchema,
+    schema: evidenceReceiptV4Schema,
   },
   {
     file: "receipt.v3.schema.json",

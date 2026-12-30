@@ -420,6 +420,7 @@ export function projectGraph(doc: GraphDocument, options: ProjectOptions = {}): 
       count: head.hidden.length,
       types: [...hiddenCounts].map(([type, count]) => ({ type, count })).sort((a, b) => b.count - a.count || compareText(a.type, b.type)),
     },
+    ...((head.glueCut || base?.glueCut) && { glueCut: true }),
     ...(diff && {
       changes: {
         nodesAdded: diff.nodes.added.length,

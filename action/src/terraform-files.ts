@@ -14,7 +14,9 @@ import { ActionError } from "./workflow.ts";
  * The generated Terraform against the Terraform in the repository.
  *
  * Only the files the Action generates are compared: a directory may hold a lock file,
- * tfvars or modules of its own, and none of that is the Action's business.
+ * variable files or modules of its own, and none of that is the Action's business. Other
+ * configuration files beside them are listed (see `otherConfiguration`), since Terraform
+ * reads them too.
  *
  * Only `.tf` files are managed: the model owns them. The other generated files (the
  * placeholder source of a Lambda or Cloud Function, `src/<name>/...`) are scaffolds the
@@ -85,6 +87,40 @@ export function compareFiles(root: string, dir: string, shownDir: string, genera
     const diff = unifiedDiff(committed, file.content, `a/${shown}`, `b/${shown}`);
     return { name: file.name, status: diff === "" ? "same" : "different", diff };
   });
+}
+
+export type OtherConfiguration = {
+  /** Files that change what a generated file says: an override file, or a `.tofu` file OpenTofu reads in its place. */
+  overrides: string[];
+  /** Other configuration files in the directory, which the check does not compare. */
+  unmanaged: string[];
+};
+
+/** Configuration, and the variable files Terraform and OpenTofu load without being asked. */
+const CONFIGURATION = /\.(tf|tofu)(\.json)?$|(^terraform|\.auto)\.tfvars(\.json)?$/;
+const OVERRIDE = /(^|_)override\.(tf|tofu)(\.json)?$/;
+
+/**
+ * The configuration files directly in `dir` that the Action did not generate: Terraform and
+ * OpenTofu merge every one of them with the generated files, and take variable values from
+ * `terraform.tfvars` and `*.auto.tfvars`. Names they ignore (hidden and
+ * editor backup files) are left out; a link counts, a directory does not.
+ */
+export function otherConfiguration(root: string, dir: string, generated: readonly TerraformFile[]): OtherConfiguration {
+  const found: OtherConfiguration = { overrides: [], unmanaged: [] };
+  assertNoSymlinks(root, dir, "terraform-dir");
+  if (!existsSync(dir) || !lstatSync(dir).isDirectory()) return found;
+  const names = new Set(generated.map((f) => f.name));
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const { name } = entry;
+    if (entry.isDirectory() || names.has(name) || !CONFIGURATION.test(name)) continue;
+    if (name.startsWith(".") || (name.startsWith("#") && name.endsWith("#"))) continue;
+    const replaces = name.endsWith(".tofu") && names.has(`${name.slice(0, -".tofu".length)}.tf`);
+    found[OVERRIDE.test(name) || replaces ? "overrides" : "unmanaged"].push(name);
+  }
+  found.overrides.sort();
+  found.unmanaged.sort();
+  return found;
 }
 
 /** Write the files that are not already in the directory as generated; returns the names written. */

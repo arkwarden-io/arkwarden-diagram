@@ -3,7 +3,7 @@
 
 import { edgeWords } from "./edge-kinds.ts";
 import { kindOf } from "./layout-view.ts";
-import { type EdgeStatus, type GraphStatus, type GraphView, isAccessKind, type ViewEdge, type ViewGroup, type ViewNode } from "./view.ts";
+import { type EdgeStatus, type GraphStatus, type GraphView, glueCutNote, isAccessKind, type ViewEdge, type ViewGroup, type ViewNode } from "./view.ts";
 
 /**
  * A {@link GraphView} as a Mermaid flowchart, for places that draw Mermaid themselves,
@@ -74,6 +74,7 @@ export function renderGraphMermaid(view: GraphView): string {
   if (view.title) lines.push(`---`, `title: "${text(view.title)}"`, `---`);
   lines.push("flowchart TB");
   if (view.nodes.length === 0) lines.push(`  empty["${view.mode === "delta" ? "No changes." : "No resources to draw."}"]`);
+  if (view.glueCut) lines.push(`  glue_cut["${text(glueCutNote(view))}"]`);
 
   const emit = (group: ViewGroup, depth: number) => {
     const pad = "  ".repeat(depth);

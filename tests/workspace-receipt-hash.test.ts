@@ -24,6 +24,7 @@ import { nonAsciiModel } from "./helpers/hash-model.ts";
 
 const WEB_PROMPT = "A web app with a Postgres database and Redis cache";
 const V2 = "diagram.receipt/v2";
+const FIXTURE_V4 = fileURLToPath(new URL("./fixtures/receipt-v4-signed/", import.meta.url));
 const HELPER = fileURLToPath(new URL("./helpers/hash-model.ts", import.meta.url));
 const FIXTURE = fileURLToPath(new URL("./fixtures/receipt-v2/", import.meta.url));
 const FIXTURE_V3 = fileURLToPath(new URL("./fixtures/receipt-v3-signed/", import.meta.url));
@@ -112,16 +113,60 @@ describe("receipt content hash", () => {
 });
 
 describe("receipt schema versions", () => {
-  it("writes v4 receipts that verify against a trusted key", async () => {
+  it("writes v5 receipts that verify against a trusted key", async () => {
     const { model } = composeFromPrompt(WEB_PROMPT);
     const built = await buildEvidenceReceipt(model, "azure", "deterministic", "alice", "2026-09-11T00:00:00Z", { signer: testSigner() });
-    assert.equal(built.receipt.schema, "diagram.receipt/v4");
+    assert.equal(built.receipt.schema, "diagram.receipt/v5");
     assert.equal(built.receipt.schema, RECEIPT_SCHEMA);
     const bundle = buildBundle(built.receipt, model, built.terraform.files, built.attestation);
     assert.ok(built.receipt.publicKey);
     const report = await verifyBundle(bundle, { trustedKeys: [built.receipt.publicKey] });
     assert.equal(report.hash.status, "pass", report.hash.detail);
     assert.equal(report.ok, true);
+  });
+
+  it("fails when access or a flag reason in a signed bundle's model.json is edited", async () => {
+    const { model } = composeFromPrompt(WEB_PROMPT);
+    const [first] = model.nodes;
+    const [edge] = model.edges;
+    assert.ok(first && edge);
+    Object.assign(first, { flag: { reason: "size unsure" }, selfAccess: "unscoped", selfConditional: true, selfUnconditional: "admin", readFrom: "azurerm_x", notKept: ["sku (size)"] });
+    Object.assign(edge, { access: "admin", conditional: true, unconditional: "write" });
+    const built = await buildEvidenceReceipt(model, "azure", "deterministic", "alice", "2026-09-11T00:00:00Z", { signer: testSigner() });
+    assert.ok(built.receipt.publicKey);
+    const options = { trustedKeys: [built.receipt.publicKey] };
+    const bundle = buildBundle(built.receipt, model, built.terraform.files, built.attestation);
+    assert.equal((await verifyBundle(bundle, options)).ok, true);
+
+    const edits: [string, (m: InfraModel) => void][] = [
+      ["access", (m) => Object.assign(m.edges[0] ?? {}, { access: "read" })],
+      ["conditional", (m) => delete m.edges[0]?.conditional],
+      ["unconditional", (m) => delete m.edges[0]?.unconditional],
+      ["selfAccess", (m) => delete m.nodes[0]?.selfAccess],
+      ["selfConditional", (m) => delete m.nodes[0]?.selfConditional],
+      ["selfUnconditional", (m) => delete m.nodes[0]?.selfUnconditional],
+      ["flag reason", (m) => Object.assign(m.nodes[0] ?? {}, { flag: { reason: "checked" } })],
+      ["readFrom", (m) => delete m.nodes[0]?.readFrom],
+      ["notKept", (m) => delete m.nodes[0]?.notKept],
+    ];
+    for (const [name, edit] of edits) {
+      const changed = structuredClone(model);
+      edit(changed);
+      const entries = bundle.map((e) => (e.name === "model.json" ? { ...e, content: JSON.stringify(changed) } : e));
+      const report = await verifyBundle(entries, options);
+      assert.equal(report.hash.status, "fail", name);
+      assert.equal(report.ok, false, name);
+    }
+  });
+
+  it("still verifies a signed v4 receipt issued before v5, and says access is not covered", async () => {
+    const bundle = readTree(FIXTURE_V4);
+    const receipt = JSON.parse(bundle.find((e) => e.name === "receipt.json")?.content ?? "{}") as { schema: string; publicKey: string };
+    assert.equal(receipt.schema, "diagram.receipt/v4");
+    const report = await verifyBundle(bundle, { trustedKeys: [receipt.publicKey] });
+    assert.equal(report.ok, true, `${report.hash.detail} ${report.signature.detail}`);
+    assert.equal(report.signature.covers, "receipt");
+    assert.match(report.hash.detail, /does not cover access/);
   });
 
   it("still verifies a v2 receipt issued before v3, signature included", async () => {

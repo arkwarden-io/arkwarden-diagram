@@ -17,6 +17,8 @@ export type GraphDiff = {
     changed: { before: GraphNodeRef; after: GraphNodeRef }[];
   };
   edges: { added: GraphEdgeRef[]; removed: GraphEdgeRef[] };
+  /** Present when either graph has more lines through glue than are followed: added and removed edges may be wrong. */
+  glueCut?: boolean;
 };
 
 /** What about a node a diff compares: everything but its key and its address, which a hashed graph changes from run to run. */
@@ -31,7 +33,11 @@ const rootMoved = (base: NormalGraph, head: NormalGraph, before: NormalNode, aft
   base.addressesPlain && head.addressesPlain && before.root !== undefined && after.root !== undefined && before.root !== after.root;
 
 export function diffNormal(base: NormalGraph, head: NormalGraph): GraphDiff {
-  const diff: GraphDiff = { nodes: { added: [], removed: [], changed: [] }, edges: { added: [], removed: [] } };
+  const diff: GraphDiff = {
+    nodes: { added: [], removed: [], changed: [] },
+    edges: { added: [], removed: [] },
+    ...((base.glueCut || head.glueCut) && { glueCut: true }),
+  };
   for (const [key, after] of head.nodes) {
     const before = base.nodes.get(key);
     if (before === undefined) diff.nodes.added.push(after);

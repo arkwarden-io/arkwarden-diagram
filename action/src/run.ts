@@ -21,7 +21,7 @@ import { parseModelDocument } from "./model-file.ts";
 import { type BaseModel, readBaseModel, readPullRequest } from "./pull-request.ts";
 import { type BaseState, commentBody, renderReport } from "./report.ts";
 import { loadSigner, maskableParts } from "./signer.ts";
-import { compareFiles, isDrift, replaceDirectory, writeFiles } from "./terraform-files.ts";
+import { compareFiles, isDrift, otherConfiguration, replaceDirectory, writeFiles } from "./terraform-files.ts";
 import { pushSkipReason } from "./push.ts";
 import { type UploadResult, uploadBundle } from "./upload.ts";
 import { ActionError, createWorkflow, type Host, type Workflow } from "./workflow.ts";
@@ -80,6 +80,9 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
   const terraform = emitTerraform(model, cloud, "terraform");
   const files = compareFiles(root, terraformDir, inputs.terraformDir, terraform.files);
   const drifted = files.filter(isDrift);
+  const other = otherConfiguration(root, terraformDir, terraform.files);
+  // Check mode fails on a file that changes the generated ones, however well those match.
+  const overridden = inputs.mode === "check" ? other.overrides : [];
   const written = inputs.mode === "write" ? writeFiles(root, terraformDir, terraform.files, files) : [];
 
   const signer = inputs.signingKey ? loadSigner(inputs.signingKey, host.now().toISOString()) : null;
@@ -130,13 +133,15 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
     warnings,
     terraformChanged,
     files,
+    other,
     written,
     contentHash: receipt.contentHash,
     signed: receipt.signed,
   });
   workflow.summary(report);
 
-  const changed = inputs.mode === "check" ? drifted.length > 0 : written.length > 0;
+  const failed = drifted.length > 0 || overridden.length > 0;
+  const changed = inputs.mode === "check" ? failed : written.length > 0;
   workflow.setOutput("changed", String(changed));
   workflow.setOutput("receipt-path", receiptPath);
   workflow.setOutput("content-hash", receipt.contentHash);
@@ -153,6 +158,10 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
       const shown = `${inputs.terraformDir.replace(/\/+$/, "")}/${file.name}`;
       workflow.group(`${shown} ${file.status === "missing" ? "is missing" : "differs from the model"}`, file.diff.split("\n"));
       workflow.error(`${shown} ${file.status === "missing" ? "is missing" : "does not match"} ${inputs.model}. Regenerate it (mode: write) and commit the result.`, shown);
+    }
+    for (const name of overridden) {
+      const shown = `${inputs.terraformDir.replace(/\/+$/, "")}/${name}`;
+      workflow.error(`${shown} overrides the Terraform generated from ${inputs.model}. Remove it, and record its settings in the model.`, shown);
     }
   }
 
@@ -202,7 +211,7 @@ async function execute(host: Host, workflow: Workflow): Promise<number> {
     }
   }
 
-  if (inputs.mode === "check" && drifted.length > 0) return 1;
+  if (inputs.mode === "check" && failed) return 1;
   if (uploadFailed) return 1;
   workflow.log(inputs.mode === "check" ? `${inputs.terraformDir} matches ${inputs.model}` : "done");
   return 0;

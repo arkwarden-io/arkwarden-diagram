@@ -5,10 +5,10 @@ import { createPublicKey, type KeyObject, verify as verifySignature } from "node
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { type BundleEntry, RECEIPT_SCHEMA, signedTextOf } from "@arkwarden/diagram-engine/receipt";
+import { type BundleEntry, signedTextOf, signsWholeReceipt } from "@arkwarden/diagram-engine/receipt";
 import { verifyBundle } from "@arkwarden/diagram-engine/verify";
 
-import { CommandError, type Io, isDirectory, isFile, listFiles, readText, UsageError } from "../io.ts";
+import { CommandError, type Io, isDirectory, isFile, listFiles, readText, strayEntry, UsageError } from "../io.ts";
 
 /** The schema ids receipts carried before they were renamed to `diagram.receipt/*`.
  *  They hash and sign exactly as today's do, so they still verify; none is written. */
@@ -28,6 +28,11 @@ From diagram.receipt/v4 the signature covers the whole receipt: the approver, th
 time, the explanation, the omitted list, the SBOM and the provenance, as well as the content
 hash. An older receipt's signature covers the hash only, so for those receipt.json.sig (a
 signature over the whole file) is required too, and a missing one does not verify.
+
+From diagram.receipt/v5 the content hash covers the access levels and flag reasons in
+model.json. The hash of an older receipt does not, and the result says so.
+
+Every entry under plan/ must be a regular file or a directory: a link is refused.
 
 The trusted key comes from outside the bundle: --key, or --trust. A key shipped inside
 the bundle (signing-key.pem) is never used, because whoever can alter the bundle can
@@ -104,6 +109,11 @@ function bundleEntries(io: Io, receiptPath: string): BundleEntry[] {
   const explanation = join(dir, "explanation.txt");
   if (isFile(io, explanation)) entries.push({ name: "explanation.txt", content: readText(io, explanation) });
   const plan = join(dir, "plan");
+  // Terraform follows a link, so one under plan/ (or plan/ itself) would add code the hash never saw.
+  const stray = strayEntry(io, plan);
+  if (stray !== undefined) {
+    throw new CommandError(`${stray} is not a regular file or directory (a link, for instance): the bundle cannot be checked`);
+  }
   if (isDirectory(io, plan)) {
     for (const name of listFiles(io, plan)) {
       entries.push({ name: `plan/${name}`, content: readText(io, join(plan, name)) });
@@ -180,7 +190,7 @@ export async function verify(argv: string[], io: Io): Promise<number> {
       carried === spkiBase64(trusted)
         ? { status: "pass", detail: `The key the receipt carries is the trusted key (key id ${receipt.keyId ?? "none"}).` }
         : { status: "fail", detail: "The key the receipt carries is NOT the trusted key." };
-    const whole = receipt.schema === RECEIPT_SCHEMA;
+    const whole = signsWholeReceipt(receipt.schema);
     const covers = whole ? "the whole receipt" : "the content hash";
     signature = checkSignature(signedTextOf(receipt, receipt.schema), receipt.signature ?? "", trusted)
       ? { status: "pass", detail: `The signature over ${covers} verifies against the trusted key (signed ${receipt.signedAt ?? "at an unrecorded time"}).` }
@@ -199,7 +209,7 @@ export async function verify(argv: string[], io: Io): Promise<number> {
       : { status: "fail", detail: "receipt.json's detached signature does not verify against the trusted key." };
   } else if (values.sig !== undefined) {
     detached = { status: "fail", detail: "The detached signature could not be checked: no trusted key for this receipt." };
-  } else if (trusted !== null && !unsigned && receipt.schema !== RECEIPT_SCHEMA) {
+  } else if (trusted !== null && !unsigned && !signsWholeReceipt(receipt.schema)) {
     detached = {
       status: "fail",
       detail: `There is no receipt.json.sig: this ${receipt.schema} receipt's signature covers only the content hash, so the approver, the approval time, the explanation and the other fields are unprotected without it.`,

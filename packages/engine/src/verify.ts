@@ -7,8 +7,9 @@ import {
   bundlePlanFiles,
   contentHashFor,
   type EvidenceReceipt,
-  RECEIPT_SCHEMA,
+  hashCoversAccess,
   signedTextOf,
+  signsWholeReceipt,
   VERIFIABLE_RECEIPT_SCHEMAS,
 } from "./receipt.ts";
 
@@ -34,7 +35,7 @@ export type VerifyReport = {
   signature: {
     status: VerifyStatus;
     detail: string;
-    /** What a passing signature vouches for: `receipt` is every field (`diagram.receipt/v4`); `content-hash` is the
+    /** What a passing signature vouches for: `receipt` is every field (`diagram.receipt/v4` and `v5`); `content-hash` is the
      *  model and plan only, so the approver, the approval time and the rest of an older receipt are not protected. */
     covers?: "receipt" | "content-hash";
   };
@@ -157,8 +158,8 @@ export async function verifyBundle(entries: BundleEntry[], options: VerifyOption
   }
   if (typeof receipt !== "object" || receipt === null) return failure("receipt.json is not a receipt.");
   // Receipts already issued still verify: `diagram.receipt/v2` (and the older ids a
-  // caller passes in `alsoAccept`) by the original hash, `diagram.receipt/v3` and `v4` by the
-  // canonical one (v4 also signs the whole receipt). The id decides which; an id nobody listed is refused.
+  // caller passes in `alsoAccept`) by the original hash, `diagram.receipt/v3`, `v4` and `v5` by the
+  // canonical one (v4 and v5 also sign the whole receipt). The id decides which; an id nobody listed is refused.
   const schema = receipt?.schema as string;
   if (!VERIFIABLE_RECEIPT_SCHEMAS.includes(schema) && !(options.alsoAccept ?? []).includes(schema)) {
     return failure(`Unrecognised receipt schema: ${String(receipt?.schema ?? "missing")}.`);
@@ -209,12 +210,16 @@ export async function verifyBundle(entries: BundleEntry[], options: VerifyOption
         schema,
       );
       const match = equalStrings(actual, receipt.contentHash);
+      // Before v5 the hash leaves out access and flag reasons, so a pass must not be read as covering them.
+      const uncovered = hashCoversAccess(schema)
+        ? ""
+        : " This older receipt's hash does not cover access levels or flag reasons: do not rely on those in model.json.";
       hash = {
         status: match ? "pass" : "fail",
         expected: receipt.contentHash,
         actual,
         detail: match
-          ? "The model and plan in this bundle hash to exactly the value the receipt records."
+          ? `The model and plan in this bundle hash to exactly the value the receipt records.${uncovered}`
           : "The bundle's contents do not hash to the receipt's value — the model or plan has changed since it was approved.",
       };
     }
@@ -248,7 +253,7 @@ export async function verifyBundle(entries: BundleEntry[], options: VerifyOption
     signature = { status: "fail", detail: "The key this receipt carries is not one of the trusted keys." };
   } else {
     try {
-      const wholeReceipt = schema === RECEIPT_SCHEMA;
+      const wholeReceipt = signsWholeReceipt(schema);
       const valid = await ed25519Valid(spkiOf(receipt.publicKey), receipt.signature, signedTextOf(receipt, schema));
       // Before v4 the signature covers the content hash only. A detached signature over receipt.json's
       // exact bytes, when the bundle has one, is what covers the rest, so it is held to the same key (trusted when one was given).
