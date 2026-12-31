@@ -281,6 +281,32 @@ describe("feasibility", () => {
     }
   });
 
+  it("suggests no kind for a principal a policy names", () => {
+    const parsed = parseTerraform(`
+resource "aws_iam_role" "fn" {
+  assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Service = "lambda.amazonaws.com", AWS = "*" }, Action = "sts:AssumeRole" }] })
+}
+resource "google_storage_bucket" "b" {
+  name = "b"
+}
+resource "google_storage_bucket_iam_member" "m" {
+  bucket = google_storage_bucket.b.name
+  role   = "roles/storage.objectViewer"
+  member = "serviceAccount:x@example.iam.gserviceaccount.com"
+}
+`);
+    assert.ok(parsed.ok);
+    const principals = assessFeasibility(parsed.model, "aws").components.filter((c) => c.id.startsWith("principal-"));
+    assert.deepEqual(
+      principals.map((c) => [c.id, c.suggestion]).sort(),
+      [
+        ["principal-aws-anyone", null],
+        ["principal-aws-service", null],
+        ["principal-service-account", null],
+      ],
+    );
+  });
+
   it("counts flagged components as needing review, not as unbuildable", () => {
     const { model } = composeFromPrompt("A web app with a Redis cache");
     const f = assessFeasibility(model, "azure");

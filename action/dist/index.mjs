@@ -32736,6 +32736,62 @@ function matchKinds(text) {
   );
 }
 
+// ../packages/engine/src/iam.ts
+var ANY_RESOURCE_ID = "any-resource";
+var RANK = { "runs-as": 0, read: 1, write: 2, admin: 3, unscoped: 4 };
+function strongerAccess(a, b) {
+  return a !== void 0 && RANK[a] >= RANK[b] ? a : b;
+}
+function unconditionalLevel(t) {
+  return t?.conditional === true ? t.unconditional : t?.access;
+}
+function mergeAccess(a, b) {
+  const access = strongerAccess(a?.access, b.access);
+  const holds = (t) => t?.access === access;
+  const conditional = [a, b].filter(holds).every((t) => t?.conditional === true);
+  if (!conditional) return { access };
+  const floor = [unconditionalLevel(a), unconditionalLevel(b)].reduce(
+    (best, level) => level === void 0 || level === "runs-as" ? best : strongerAccess(best, level),
+    void 0
+  );
+  return floor !== void 0 && floor !== access ? { access, conditional: true, unconditional: floor } : { access, conditional: true };
+}
+var GCP_FEDERATED_LABEL = "A federated identity";
+var GCP_OTHER_LABEL = "Another principal";
+var AWS_HOLDER_STAND_INS = {
+  role: { id: "principal-aws-role", label: "An IAM role (not drawn)" },
+  user: { id: "principal-aws-user", label: "An IAM user (not drawn)" },
+  group: { id: "principal-aws-group", label: "An IAM group (not drawn)" }
+};
+var AWS_PRINCIPALS = {
+  anyone: { id: "principal-aws-anyone", label: "Anyone (*)" },
+  account: { id: "principal-aws-account", label: "An AWS account or principal (not drawn)" },
+  service: { id: "principal-aws-service", label: "An AWS service" },
+  federated: { id: "principal-federated", label: GCP_FEDERATED_LABEL },
+  other: { id: "principal-other", label: GCP_OTHER_LABEL }
+};
+var PUBLIC_PRINCIPAL_IDS = /* @__PURE__ */ new Set(["principal-aws-anyone", "principal-all-users", "principal-all-authenticated-users"]);
+var OVERFLOW_PRINCIPAL_ID = "principal-overflow";
+var AZURE_PRINCIPAL = { id: "principal-azure", label: "An Azure principal (not drawn)" };
+var GCP_PRINCIPALS = {
+  user: "A person (user)",
+  group: "A group",
+  domain: "A whole domain",
+  serviceAccount: "A service account (not drawn)",
+  allUsers: "Anyone on the internet (allUsers)",
+  allAuthenticatedUsers: "Any Google account (allAuthenticatedUsers)",
+  federated: GCP_FEDERATED_LABEL,
+  other: GCP_OTHER_LABEL
+};
+var gcpPrincipalId = (kind) => `principal-${kind.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
+var STAND_IN_IDS = /* @__PURE__ */ new Set([
+  ANY_RESOURCE_ID,
+  OVERFLOW_PRINCIPAL_ID,
+  AZURE_PRINCIPAL.id,
+  ...[...Object.values(AWS_PRINCIPALS), ...Object.values(AWS_HOLDER_STAND_INS)].map((s) => s.id),
+  ...Object.keys(GCP_PRINCIPALS).map(gcpPrincipalId)
+]);
+
 // ../packages/engine/src/feasibility.ts
 function isConceptualEdge(node2) {
   return node2.kind === "internet";
@@ -32750,6 +32806,7 @@ var NEAREST = [
   { pattern: /\b(?:vm|virtual machine|ec2|server)\b/i, kind: "app-service" }
 ];
 function suggestionFor(node2, cloud) {
+  if (node2.kind === "external" && STAND_IN_IDS.has(node2.id)) return null;
   const builds = (kind) => cloudSpec(kind, cloud) !== null;
   return matchKinds(node2.label).find(builds) ?? NEAREST.find((n) => n.pattern.test(node2.label) && builds(n.kind))?.kind ?? null;
 }
@@ -34399,27 +34456,6 @@ function writeRegularFile(root, target, content, label) {
     closeSync(fd);
   }
 }
-
-// ../packages/engine/src/iam.ts
-var RANK = { "runs-as": 0, read: 1, write: 2, admin: 3, unscoped: 4 };
-function strongerAccess(a, b) {
-  return a !== void 0 && RANK[a] >= RANK[b] ? a : b;
-}
-function unconditionalLevel(t) {
-  return t?.conditional === true ? t.unconditional : t?.access;
-}
-function mergeAccess(a, b) {
-  const access = strongerAccess(a?.access, b.access);
-  const holds = (t) => t?.access === access;
-  const conditional = [a, b].filter(holds).every((t) => t?.conditional === true);
-  if (!conditional) return { access };
-  const floor = [unconditionalLevel(a), unconditionalLevel(b)].reduce(
-    (best, level) => level === void 0 || level === "runs-as" ? best : strongerAccess(best, level),
-    void 0
-  );
-  return floor !== void 0 && floor !== access ? { access, conditional: true, unconditional: floor } : { access, conditional: true };
-}
-var PUBLIC_PRINCIPAL_IDS = /* @__PURE__ */ new Set(["principal-aws-anyone", "principal-all-users", "principal-all-authenticated-users"]);
 
 // src/model-diff.ts
 function nodeSignature(node2, withSelf = true) {

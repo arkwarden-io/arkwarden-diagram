@@ -1453,6 +1453,18 @@ type GcpPrincipal = keyof typeof GCP_PRINCIPALS;
 
 const gcpPrincipalId = (kind: GcpPrincipal) => `principal-${kind.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
 
+/**
+ * The ids of the nodes that stand for what a policy names and the picture does not draw: a principal, or any resource.
+ * None of them is a component to build.
+ */
+export const STAND_IN_IDS: ReadonlySet<string> = new Set([
+  ANY_RESOURCE_ID,
+  OVERFLOW_PRINCIPAL_ID,
+  AZURE_PRINCIPAL.id,
+  ...[...Object.values(AWS_PRINCIPALS), ...Object.values(AWS_HOLDER_STAND_INS)].map((s) => s.id),
+  ...(Object.keys(GCP_PRINCIPALS) as GcpPrincipal[]).map(gcpPrincipalId),
+]);
+
 /** What a member string's text before its first colon says it is. Matched by equality: nothing from the string is kept. */
 const GCP_MEMBER_PREFIXES = new Map<string, GcpPrincipal>([
   ["user", "user"],

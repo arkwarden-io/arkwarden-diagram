@@ -3,6 +3,7 @@
 
 import { matchKinds } from "./engine.ts";
 import { PLAIN_HTTP_REASON, plainHttpFrontEnds } from "./gcp-kinds.ts";
+import { STAND_IN_IDS } from "./iam.ts";
 import { cloudSpec, kindLabel } from "./kinds.ts";
 import type { Cloud, InfraModel, ModelNode } from "./model.ts";
 
@@ -66,6 +67,8 @@ const NEAREST: ReadonlyArray<{ pattern: RegExp; kind: string }> = [
 
 /** The nearest kind that the target cloud can build: naming the one it already has, and cannot, would help nobody. */
 function suggestionFor(node: ModelNode, cloud: Cloud): string | null {
+  // A principal a policy names is not something to build, whatever its words suggest.
+  if (node.kind === "external" && STAND_IN_IDS.has(node.id)) return null;
   const builds = (kind: string) => cloudSpec(kind, cloud) !== null;
   return matchKinds(node.label).find(builds) ?? NEAREST.find((n) => n.pattern.test(node.label) && builds(n.kind))?.kind ?? null;
 }
