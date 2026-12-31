@@ -91,7 +91,7 @@ export function explainModel(model: InfraModel, cloud: Cloud, regionLabel?: stri
   paragraphs.push(
     `This design targets ${CLOUD_LABEL[cloud]}${regionLabel ? ` in ${regionLabel}` : ""}. It has ${resources.length} ${
       resources.length === 1 ? "component" : "components"
-    }${model.topology === "manual" ? ", with connections you set by hand" : ""}.`,
+    }${model.topology === "manual" ? ", with connections read from the code or drawn by hand" : ""}.`,
   );
 
   /* ---------------------------------------------------------- the request path -- */

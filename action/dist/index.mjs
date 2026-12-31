@@ -32643,7 +32643,7 @@ function explainModel(model, cloud, regionLabel) {
   }
   const paragraphs = [];
   paragraphs.push(
-    `This design targets ${CLOUD_LABEL[cloud]}${regionLabel ? ` in ${regionLabel}` : ""}. It has ${resources.length} ${resources.length === 1 ? "component" : "components"}${model.topology === "manual" ? ", with connections you set by hand" : ""}.`
+    `This design targets ${CLOUD_LABEL[cloud]}${regionLabel ? ` in ${regionLabel}` : ""}. It has ${resources.length} ${resources.length === 1 ? "component" : "components"}${model.topology === "manual" ? ", with connections read from the code or drawn by hand" : ""}.`
   );
   const byId2 = new Map(model.nodes.map((n) => [n.id, n]));
   const internet = model.nodes.find((n) => n.kind === "internet");
