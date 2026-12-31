@@ -28140,7 +28140,7 @@ var DEFAULT_THEME = "dark";
 var DARK = {
   name: "dark",
   canvas: "#0b0b0d",
-  gridDot: "#24242b",
+  gridDot: "#4a4a4a",
   surface: "#141418",
   border: "#2b2b33",
   lift: { colour: "#000000", opacity: 0.35 },
@@ -28186,7 +28186,7 @@ var DARK = {
 var LIGHT = {
   name: "light",
   canvas: "#ffffff",
-  gridDot: "#d9dcdf",
+  gridDot: "#b2b2b2",
   surface: "#ffffff",
   border: "#d9dcdf",
   lift: { colour: "#111417", opacity: 0.06 },
