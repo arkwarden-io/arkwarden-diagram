@@ -28140,7 +28140,7 @@ var DEFAULT_THEME = "dark";
 var DARK = {
   name: "dark",
   canvas: "#0b0b0d",
-  gridDot: "#24242b",
+  gridDot: "#4a4a4a",
   surface: "#141418",
   border: "#2b2b33",
   lift: { colour: "#000000", opacity: 0.35 },
@@ -28186,7 +28186,7 @@ var DARK = {
 var LIGHT = {
   name: "light",
   canvas: "#ffffff",
-  gridDot: "#d9dcdf",
+  gridDot: "#b2b2b2",
   surface: "#ffffff",
   border: "#d9dcdf",
   lift: { colour: "#111417", opacity: 0.06 },
@@ -32643,7 +32643,7 @@ function explainModel(model, cloud, regionLabel) {
   }
   const paragraphs = [];
   paragraphs.push(
-    `This design targets ${CLOUD_LABEL[cloud]}${regionLabel ? ` in ${regionLabel}` : ""}. It has ${resources.length} ${resources.length === 1 ? "component" : "components"}${model.topology === "manual" ? ", with connections you set by hand" : ""}.`
+    `This design targets ${CLOUD_LABEL[cloud]}${regionLabel ? ` in ${regionLabel}` : ""}. It has ${resources.length} ${resources.length === 1 ? "component" : "components"}${model.topology === "manual" ? ", with connections read from the code or drawn by hand" : ""}.`
   );
   const byId2 = new Map(model.nodes.map((n) => [n.id, n]));
   const internet = model.nodes.find((n) => n.kind === "internet");
@@ -32736,6 +32736,62 @@ function matchKinds(text) {
   );
 }
 
+// ../packages/engine/src/iam.ts
+var ANY_RESOURCE_ID = "any-resource";
+var RANK = { "runs-as": 0, read: 1, write: 2, admin: 3, unscoped: 4 };
+function strongerAccess(a, b) {
+  return a !== void 0 && RANK[a] >= RANK[b] ? a : b;
+}
+function unconditionalLevel(t) {
+  return t?.conditional === true ? t.unconditional : t?.access;
+}
+function mergeAccess(a, b) {
+  const access = strongerAccess(a?.access, b.access);
+  const holds = (t) => t?.access === access;
+  const conditional = [a, b].filter(holds).every((t) => t?.conditional === true);
+  if (!conditional) return { access };
+  const floor = [unconditionalLevel(a), unconditionalLevel(b)].reduce(
+    (best, level) => level === void 0 || level === "runs-as" ? best : strongerAccess(best, level),
+    void 0
+  );
+  return floor !== void 0 && floor !== access ? { access, conditional: true, unconditional: floor } : { access, conditional: true };
+}
+var GCP_FEDERATED_LABEL = "A federated identity";
+var GCP_OTHER_LABEL = "Another principal";
+var AWS_HOLDER_STAND_INS = {
+  role: { id: "principal-aws-role", label: "An IAM role (not drawn)" },
+  user: { id: "principal-aws-user", label: "An IAM user (not drawn)" },
+  group: { id: "principal-aws-group", label: "An IAM group (not drawn)" }
+};
+var AWS_PRINCIPALS = {
+  anyone: { id: "principal-aws-anyone", label: "Anyone (*)" },
+  account: { id: "principal-aws-account", label: "An AWS account or principal (not drawn)" },
+  service: { id: "principal-aws-service", label: "An AWS service" },
+  federated: { id: "principal-federated", label: GCP_FEDERATED_LABEL },
+  other: { id: "principal-other", label: GCP_OTHER_LABEL }
+};
+var PUBLIC_PRINCIPAL_IDS = /* @__PURE__ */ new Set(["principal-aws-anyone", "principal-all-users", "principal-all-authenticated-users"]);
+var OVERFLOW_PRINCIPAL_ID = "principal-overflow";
+var AZURE_PRINCIPAL = { id: "principal-azure", label: "An Azure principal (not drawn)" };
+var GCP_PRINCIPALS = {
+  user: "A person (user)",
+  group: "A group",
+  domain: "A whole domain",
+  serviceAccount: "A service account (not drawn)",
+  allUsers: "Anyone on the internet (allUsers)",
+  allAuthenticatedUsers: "Any Google account (allAuthenticatedUsers)",
+  federated: GCP_FEDERATED_LABEL,
+  other: GCP_OTHER_LABEL
+};
+var gcpPrincipalId = (kind) => `principal-${kind.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`;
+var STAND_IN_IDS = /* @__PURE__ */ new Set([
+  ANY_RESOURCE_ID,
+  OVERFLOW_PRINCIPAL_ID,
+  AZURE_PRINCIPAL.id,
+  ...[...Object.values(AWS_PRINCIPALS), ...Object.values(AWS_HOLDER_STAND_INS)].map((s) => s.id),
+  ...Object.keys(GCP_PRINCIPALS).map(gcpPrincipalId)
+]);
+
 // ../packages/engine/src/feasibility.ts
 function isConceptualEdge(node2) {
   return node2.kind === "internet";
@@ -32750,6 +32806,7 @@ var NEAREST = [
   { pattern: /\b(?:vm|virtual machine|ec2|server)\b/i, kind: "app-service" }
 ];
 function suggestionFor(node2, cloud) {
+  if (node2.kind === "external" && STAND_IN_IDS.has(node2.id)) return null;
   const builds = (kind) => cloudSpec(kind, cloud) !== null;
   return matchKinds(node2.label).find(builds) ?? NEAREST.find((n) => n.pattern.test(node2.label) && builds(n.kind))?.kind ?? null;
 }
@@ -33818,9 +33875,13 @@ function cardSvg(theme, box, look, category, picture, text) {
   else if (text.mono !== void 0) lines2.push(`<text x="${x + CARD_INSET}" y="${y + 78}" font-family="${FONT_MONO}" font-size="10" fill="${theme.textFaint}">${esc2(text.mono)}</text>`);
   return lines2.join("\n");
 }
+var PILL_HEIGHT = 18;
+function pillWidth(label) {
+  return Math.round(label.length * 6 + 16);
+}
 function pillSvg(theme, label, at, stroke, ink, title) {
-  const width = Math.round(label.length * 6 + 16);
-  const body = `<rect x="${num(at.x - width / 2)}" y="${num(at.y - 9)}" width="${width}" height="18" rx="9" fill="${theme.canvas}" stroke="${stroke}" stroke-width="1"/><text x="${num(at.x)}" y="${num(at.y + 3.5)}" text-anchor="middle" font-family="${FONT_SANS}" font-size="10.5" font-weight="500" fill="${ink}">${esc2(label)}</text>`;
+  const width = pillWidth(label);
+  const body = `<rect x="${num(at.x - width / 2)}" y="${num(at.y - 9)}" width="${width}" height="${PILL_HEIGHT}" rx="9" fill="${theme.canvas}" stroke="${stroke}" stroke-width="1"/><text x="${num(at.x)}" y="${num(at.y + 3.5)}" text-anchor="middle" font-family="${FONT_SANS}" font-size="10.5" font-weight="500" fill="${ink}">${esc2(label)}</text>`;
   return title === void 0 ? `<g>${body}</g>` : `<g><title>${esc2(title)}</title>${body}</g>`;
 }
 
@@ -33913,6 +33974,24 @@ function bezier(x1, y1, x2, y2, t) {
   const u = 1 - t;
   return { x: u * u * u * x1 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x2, y: u * u * u * y1 + 3 * u * u * t * midY + 3 * u * t * t * midY + t * t * t * y2 };
 }
+var overlaps = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+var LABEL_STEPS = [0.7, 0.6, 0.5, 0.4, 0.3, 0.2];
+function labelPlace(width, usual, along, taken, canvas) {
+  const boxAt = (at) => ({ x: at.x - width / 2, y: at.y - PILL_HEIGHT / 2, width, height: PILL_HEIGHT });
+  const free = (at) => {
+    const box = boxAt(at);
+    const inside2 = box.x >= 0 && box.y >= 0 && box.x + width <= canvas.width && box.y + PILL_HEIGHT <= canvas.height;
+    return inside2 && !taken.some((other) => overlaps(box, other));
+  };
+  if (!taken.some((other) => overlaps(boxAt(usual), other))) return usual;
+  const beside = [1, 2, 3].flatMap((n) => [
+    { x: usual.x - n * (width + 4), y: usual.y },
+    { x: usual.x + n * (width + 4), y: usual.y },
+    { x: usual.x, y: usual.y - n * (PILL_HEIGHT + 4) },
+    { x: usual.x, y: usual.y + n * (PILL_HEIGHT + 4) }
+  ]);
+  return [...LABEL_STEPS.map(along), ...beside].find(free) ?? usual;
+}
 var DATABASE_KINDS = /* @__PURE__ */ new Set(["postgres", "mysql", "nosql", "data-warehouse"]);
 function kindRole(node2, cloud) {
   const kind = KIND_BY_ID.has(node2.kind) ? kindLabel(node2.kind, cloud) : void 0;
@@ -33941,6 +34020,7 @@ function modelToSvg(model, options2 = {}) {
   const width = Math.ceil(maxX + pad);
   const height = Math.ceil(maxY + pad);
   const pos = new Map(nodes.map((n) => [n.node.id, n.position]));
+  const taken = nodes.map((n) => ({ ...n.position, width: NODE_WIDTH, height: NODE_HEIGHT }));
   const edgeLines = edges.map((e) => {
     const s = pos.get(e.source);
     const t = pos.get(e.target);
@@ -33958,7 +34038,11 @@ function modelToSvg(model, options2 = {}) {
     const ends = `${dotSvg({ x: x1, y: y1 }, stroke)}${dotSvg({ x: x2, y: y2 }, stroke)}`;
     if (!meta3) return { line, ends, label: "" };
     const label = edgeAccessLabel({ access: e.access, conditional: e.conditional, unconditional: e.unconditional });
-    return { line, ends, label: pillSvg(theme, label, y2 > y1 + 40 ? bezier(x1, y1, x2, y2, 0.8) : { x: (x1 + x2) / 2, y: midY }, stroke, stroke) };
+    const usual = y2 > y1 + 40 ? bezier(x1, y1, x2, y2, 0.8) : { x: (x1 + x2) / 2, y: midY };
+    const size = pillWidth(label);
+    const at = labelPlace(size, usual, (step) => bezier(x1, y1, x2, y2, step), taken, { x: 0, y: 0, width, height });
+    taken.push({ x: at.x - size / 2, y: at.y - PILL_HEIGHT / 2, width: size, height: PILL_HEIGHT });
+    return { line, ends, label: pillSvg(theme, label, at, stroke, stroke) };
   });
   const nodeCards = nodes.map((n) => {
     const { node: node2 } = n;
@@ -34372,27 +34456,6 @@ function writeRegularFile(root, target, content, label) {
     closeSync(fd);
   }
 }
-
-// ../packages/engine/src/iam.ts
-var RANK = { "runs-as": 0, read: 1, write: 2, admin: 3, unscoped: 4 };
-function strongerAccess(a, b) {
-  return a !== void 0 && RANK[a] >= RANK[b] ? a : b;
-}
-function unconditionalLevel(t) {
-  return t?.conditional === true ? t.unconditional : t?.access;
-}
-function mergeAccess(a, b) {
-  const access = strongerAccess(a?.access, b.access);
-  const holds = (t) => t?.access === access;
-  const conditional = [a, b].filter(holds).every((t) => t?.conditional === true);
-  if (!conditional) return { access };
-  const floor = [unconditionalLevel(a), unconditionalLevel(b)].reduce(
-    (best, level) => level === void 0 || level === "runs-as" ? best : strongerAccess(best, level),
-    void 0
-  );
-  return floor !== void 0 && floor !== access ? { access, conditional: true, unconditional: floor } : { access, conditional: true };
-}
-var PUBLIC_PRINCIPAL_IDS = /* @__PURE__ */ new Set(["principal-aws-anyone", "principal-all-users", "principal-all-authenticated-users"]);
 
 // src/model-diff.ts
 function nodeSignature(node2, withSelf = true) {

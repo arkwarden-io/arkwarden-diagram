@@ -89,9 +89,15 @@ export function cardSvg(theme: Theme, box: { x: number; y: number; width: number
   return lines.join("\n");
 }
 
+export const PILL_HEIGHT = 18;
+
+export function pillWidth(label: string): number {
+  return Math.round(label.length * 6 + 16);
+}
+
 /** The pill a line's words sit in, centred on `at`: the canvas colour behind the words so the line does not run through them, a hairline in the line's colour. */
 export function pillSvg(theme: Theme, label: string, at: { x: number; y: number }, stroke: string, ink: string, title?: string): string {
-  const width = Math.round(label.length * 6 + 16);
-  const body = `<rect x="${num(at.x - width / 2)}" y="${num(at.y - 9)}" width="${width}" height="18" rx="9" fill="${theme.canvas}" stroke="${stroke}" stroke-width="1"/><text x="${num(at.x)}" y="${num(at.y + 3.5)}" text-anchor="middle" font-family="${FONT_SANS}" font-size="10.5" font-weight="500" fill="${ink}">${esc(label)}</text>`;
+  const width = pillWidth(label);
+  const body = `<rect x="${num(at.x - width / 2)}" y="${num(at.y - 9)}" width="${width}" height="${PILL_HEIGHT}" rx="9" fill="${theme.canvas}" stroke="${stroke}" stroke-width="1"/><text x="${num(at.x)}" y="${num(at.y + 3.5)}" text-anchor="middle" font-family="${FONT_SANS}" font-size="10.5" font-weight="500" fill="${ink}">${esc(label)}</text>`;
   return title === undefined ? `<g>${body}</g>` : `<g><title>${esc(title)}</title>${body}</g>`;
 }

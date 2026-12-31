@@ -8,6 +8,7 @@ import { assembleModel, composeFromPrompt } from "@arkwarden/diagram-engine/engi
 import { explainModel } from "@arkwarden/diagram-engine/explain";
 import { addNode, removeNodes, setNodeAttribute } from "@arkwarden/diagram-engine/inspector";
 import { EMPTY_MODEL, type InfraModel } from "@arkwarden/diagram-engine/model";
+import { parseTerraform } from "@arkwarden/diagram-engine/parse";
 import { templateModel, WORKSPACE_TEMPLATES } from "@arkwarden/diagram-engine/templates";
 
 const WEB_PROMPT = "A web app with a Postgres database and Redis cache";
@@ -37,6 +38,17 @@ describe("explainModel", () => {
     assert.match(text, /^This design targets AWS\. /);
     assert.doesNotMatch(text, /London|public internet/);
     assert.match(text, /The path starts at orders and passes through worker\./);
+  });
+
+  it("does not claim that connections read from code were drawn by hand", () => {
+    const parsed = parseTerraform(`
+resource "aws_iam_role" "fn" {}
+resource "aws_lambda_function" "f" {
+  role = aws_iam_role.fn.arn
+}
+`);
+    assert.ok(parsed.ok);
+    assert.match(explainModel(parsed.model, "aws"), /with connections read from the code or drawn by hand\./);
   });
 
   it("names what still needs confirming, rather than glossing over it", () => {

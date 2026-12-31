@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1236" height="856" viewBox="0 0 1236 856" role="img" aria-labelledby="tg-title tg-desc">
 <title id="tg-title">Infrastructure graph</title>
 <desc id="tg-desc">9 resources in 6 groups, 6 references.</desc>
-<defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#24242b"/></pattern></defs>
+<defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#4a4a4a"/></pattern></defs>
 <rect width="1236" height="856" fill="#0b0b0d"/>
 <rect width="1236" height="856" fill="url(#tg-grid)"/>
 <text x="24" y="24" font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="400" fill="#8d8d99">Resources +1 -0 ~1, references +0 -0</text>

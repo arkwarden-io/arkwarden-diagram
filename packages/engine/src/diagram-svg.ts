@@ -1,7 +1,7 @@
 // Copyright 2026 Gabriel Ignat
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { canvasSvg, cardSvg, dotSvg, esc, glyphSvg, num, pillSvg } from "./draw.ts";
+import { canvasSvg, cardSvg, dotSvg, esc, glyphSvg, num, PILL_HEIGHT, pillSvg, pillWidth } from "./draw.ts";
 import { glyphOf } from "./graph/glyphs.ts";
 import { clip } from "./graph/text.ts";
 import { KIND_BY_ID, kindLabel } from "./kinds.ts";
@@ -39,6 +39,36 @@ function bezier(x1: number, y1: number, x2: number, y2: number, t: number): { x:
   const midY = (y1 + y2) / 2;
   const u = 1 - t;
   return { x: u * u * u * x1 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x2, y: u * u * u * y1 + 3 * u * u * t * midY + 3 * u * t * t * midY + t * t * t * y2 };
+}
+
+type Point = { x: number; y: number };
+type Box = Point & { width: number; height: number };
+
+const overlaps = (a: Box, b: Box) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+/** Where else on its own line a label may sit, nearest its usual place first. */
+const LABEL_STEPS = [0.7, 0.6, 0.5, 0.4, 0.3, 0.2];
+
+/**
+ * The first place for a label that covers none of `taken` (the cards and the labels already placed) and stays on the
+ * canvas: its usual place, then further back along its line, then beside and above or below the usual place. A label
+ * with no free place stays where it usually is.
+ */
+function labelPlace(width: number, usual: Point, along: (t: number) => Point, taken: readonly Box[], canvas: Box): Point {
+  const boxAt = (at: Point): Box => ({ x: at.x - width / 2, y: at.y - PILL_HEIGHT / 2, width, height: PILL_HEIGHT });
+  const free = (at: Point) => {
+    const box = boxAt(at);
+    const inside = box.x >= 0 && box.y >= 0 && box.x + width <= canvas.width && box.y + PILL_HEIGHT <= canvas.height;
+    return inside && !taken.some((other) => overlaps(box, other));
+  };
+  if (!taken.some((other) => overlaps(boxAt(usual), other))) return usual;
+  const beside = [1, 2, 3].flatMap((n) => [
+    { x: usual.x - n * (width + 4), y: usual.y },
+    { x: usual.x + n * (width + 4), y: usual.y },
+    { x: usual.x, y: usual.y - n * (PILL_HEIGHT + 4) },
+    { x: usual.x, y: usual.y + n * (PILL_HEIGHT + 4) },
+  ]);
+  return [...LABEL_STEPS.map(along), ...beside].find(free) ?? usual;
 }
 
 /** The kinds that are databases: drawn with the data tint and the cylinder, as the graph draws a database, while a cache and a bucket keep the storage tint. */
@@ -89,6 +119,9 @@ export function modelToSvg(model: InfraModel, options: ModelSvgOptions = {}): st
   const height = Math.ceil(maxY + pad);
   const pos = new Map(nodes.map((n) => [n.node.id, n.position]));
 
+  // What a label may not cover: every card, then each label as it is placed.
+  const taken: Box[] = nodes.map((n) => ({ ...n.position, width: NODE_WIDTH, height: NODE_HEIGHT }));
+
   const edgeLines = edges
     .map((e) => {
       const s = pos.get(e.source);
@@ -108,7 +141,11 @@ export function modelToSvg(model: InfraModel, options: ModelSvgOptions = {}): st
       if (!meta) return { line, ends, label: "" };
       // The type is written on the line as well as coloured and styled, so it survives greyscale and colour blindness.
       const label = edgeAccessLabel({ access: e.access as EdgeAccess, conditional: e.conditional, unconditional: e.unconditional });
-      return { line, ends, label: pillSvg(theme, label, y2 > y1 + 40 ? bezier(x1, y1, x2, y2, 0.8) : { x: (x1 + x2) / 2, y: midY }, stroke, stroke) };
+      const usual = y2 > y1 + 40 ? bezier(x1, y1, x2, y2, 0.8) : { x: (x1 + x2) / 2, y: midY };
+      const size = pillWidth(label);
+      const at = labelPlace(size, usual, (step) => bezier(x1, y1, x2, y2, step), taken, { x: 0, y: 0, width, height });
+      taken.push({ x: at.x - size / 2, y: at.y - PILL_HEIGHT / 2, width: size, height: PILL_HEIGHT });
+      return { line, ends, label: pillSvg(theme, label, at, stroke, stroke) };
     });
 
   const nodeCards = nodes

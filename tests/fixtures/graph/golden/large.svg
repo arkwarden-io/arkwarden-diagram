@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="3132" height="1716" viewBox="0 0 3132 1716" role="img" aria-labelledby="tg-title tg-desc">
 <title id="tg-title">Infrastructure graph</title>
 <desc id="tg-desc">55 resources in 7 groups, 48 references.</desc>
-<defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#24242b"/></pattern></defs>
+<defs><pattern id="tg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#4a4a4a"/></pattern></defs>
 <rect width="3132" height="1716" fill="#0b0b0d"/>
 <rect width="3132" height="1716" fill="url(#tg-grid)"/>
 <g><rect x="24" y="24" width="3084" height="804" rx="16" fill="#0d0d10" stroke="#34343c" stroke-width="1" stroke-dasharray="6 5"/>
