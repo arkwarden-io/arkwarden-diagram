@@ -5,6 +5,23 @@ All notable changes to ArkWarden Diagram are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.8](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.7...v0.2.8) (2026-12-31)
+
+
+### Bug Fixes
+
+* **engine:** prevent overlapping labels and show the dot grid in diagram pictures ([#83](https://github.com/arkwarden-io/arkwarden-diagram/issues/83)) ([7747a16](https://github.com/arkwarden-io/arkwarden-diagram/commit/7747a1616de41abac9e9b424d3c9c5dea521b0015bb5ad8f6a57b4f4043117f5))
+
+
+### Documentation
+
+* remove picture input from the README introduction ([#80](https://github.com/arkwarden-io/arkwarden-diagram/issues/80)) ([fdf8c80](https://github.com/arkwarden-io/arkwarden-diagram/commit/fdf8c80b9e8475a19bbf6cdfdf7495b083f7b75ee7c670a34e1d693c41cd6329))
+
+
+### Build & Dependencies
+
+* **deps-dev:** upgrade glob to 15.0.20 and js-yaml to 4.3.3 ([#82](https://github.com/arkwarden-io/arkwarden-diagram/issues/82)) ([a4b1b7d](https://github.com/arkwarden-io/arkwarden-diagram/commit/a4b1b7dc20561f73d4edb8217ecfa9467b82715b9ddecb756cac99f5716a5c5d))
+
 ## [0.2.7](https://github.com/arkwarden-io/arkwarden-diagram/compare/v0.2.6...v0.2.7) (2026-12-30)
 
 
