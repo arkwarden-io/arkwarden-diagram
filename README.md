@@ -5,8 +5,8 @@
 
 # ArkWarden Diagram
 
-**ArkWarden Diagram** turns a plain-English brief, a Mermaid flowchart or `architecture-beta` diagram, or an architecture picture into reviewed
-Terraform or OpenTofu for AWS, Azure and Google Cloud, and reads Terraform back into a diagram, through one auditable internal model.
+**ArkWarden Diagram** turns a plain-English brief, or a Mermaid flowchart or `architecture-beta` diagram, into
+Terraform or OpenTofu for AWS, Azure and Google Cloud for you to review, and reads Terraform back into a diagram, through one auditable internal model.
 This repository holds the TypeScript engine that does it, a command line over that engine, and a GitHub
 Action that keeps a repository's Terraform in line with a model file.
 
